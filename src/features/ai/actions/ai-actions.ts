@@ -52,3 +52,28 @@ export async function getTimelineIntelligenceAction() {
   const session = await requireOwner();
   return getTimelineIntelligence(session.user.id);
 }
+
+export async function runRagHybridSearchAction(queryInput: string) {
+  const session = await requireOwner();
+  const { runRagHybridSearch } = await import("../services/ai-service");
+  return runRagHybridSearch(session.user.id, queryInput);
+}
+
+export async function runReasoningEngineAction() {
+  const session = await requireOwner();
+  const { runReasoningEngine } = await import("../services/ai-service");
+  return runReasoningEngine(session.user.id);
+}
+
+export async function generateAiPredictionsAction() {
+  const session = await requireOwner();
+  const { generateAiPredictions } = await import("../services/ai-service");
+  return generateAiPredictions(session.user.id);
+}
+
+export async function generateAiIdentityReportAction() {
+  const session = await requireOwner();
+  const { generateAiIdentityReport } = await import("../services/ai-service");
+  return generateAiIdentityReport(session.user.id);
+}
+

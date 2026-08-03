@@ -18,7 +18,10 @@ export type AiViewType =
   | "timeline"
   | "recommendations"
   | "insights"
-  | "search";
+  | "search"
+  | "rag"
+  | "reasoning"
+  | "predictions";
 
 interface AiFiltersProps {
   search: string;
@@ -93,13 +96,31 @@ export function AiFilters({
             Insight Center
           </Button>
           <Button
-            variant={activeView === "search" ? "secondary" : "ghost"}
+            variant={activeView === "rag" ? "secondary" : "ghost"}
             size="sm"
-            onClick={() => onViewChange("search")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            onClick={() => onViewChange("rag")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-indigo-500 font-semibold"
           >
-            <Brain className="size-3.5" />
-            Semantic Search
+            <Brain className="size-3.5 text-indigo-500" />
+            RAG Engine
+          </Button>
+          <Button
+            variant={activeView === "reasoning" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("reasoning")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-emerald-500 font-semibold"
+          >
+            <Lightbulb className="size-3.5 text-emerald-500" />
+            Reasoning Engine
+          </Button>
+          <Button
+            variant={activeView === "predictions" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("predictions")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-rose-500 font-semibold"
+          >
+            <Sparkles className="size-3.5 text-rose-500" />
+            Predictions
           </Button>
         </div>
       </div>

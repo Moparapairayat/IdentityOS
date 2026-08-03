@@ -19,6 +19,9 @@ import { AiTimelineIntelligenceView } from "./ai-timeline-intelligence-view";
 import { AiRecommendationsView } from "./ai-recommendations-view";
 import { AiInsightsView } from "./ai-insights-view";
 import { AiSemanticSearchView } from "./ai-semantic-search-view";
+import { AiRagEngineView } from "./ai-rag-engine-view";
+import { AiReasoningEngineView } from "./ai-reasoning-engine-view";
+import { AiPredictionsView } from "./ai-predictions-view";
 
 interface AiDashboardProps {
   initialViewMode?: AiViewType;
@@ -133,8 +136,14 @@ export function AiDashboard({ initialViewMode = "graph" }: AiDashboardProps) {
         <AiRecommendationsView recommendations={recommendations} />
       ) : activeView === "insights" ? (
         <AiInsightsView insights={insights} />
-      ) : (
+      ) : activeView === "search" ? (
         <AiSemanticSearchView />
+      ) : activeView === "rag" ? (
+        <AiRagEngineView />
+      ) : activeView === "reasoning" ? (
+        <AiReasoningEngineView />
+      ) : (
+        <AiPredictionsView />
       )}
     </section>
   );

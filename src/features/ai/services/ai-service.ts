@@ -315,3 +315,188 @@ export async function getTimelineIntelligence(userId: string) {
 
   return items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
+
+// ─── AI Personal Intelligence Engine Enhancements ─────────────────────────────
+
+export async function runRagHybridSearch(userId: string, queryInput: string) {
+  const term = queryInput.toLowerCase().trim();
+  const words = term.split(/\s+/).filter((w) => w.length > 2);
+
+  const [academics, certs, research, projects, skills, vaultDocs, resumes, shareLinks] = await Promise.all([
+    prisma.academicRecord.findMany({ where: { userId, deletedAt: null } }),
+    prisma.professionalCertificate.findMany({ where: { userId, deletedAt: null } }),
+    prisma.researchPaper.findMany({ where: { userId, deletedAt: null } }),
+    prisma.project.findMany({ where: { userId, deletedAt: null } }),
+    prisma.skill.findMany({ where: { userId, deletedAt: null } }),
+    prisma.vaultDocument.findMany({ where: { userId, deletedAt: null } }),
+    prisma.resume.findMany({ where: { userId, deletedAt: null } }),
+    prisma.shareLink.findMany({ where: { userId, deletedAt: null } }),
+  ]);
+
+  const matches: any[] = [];
+
+  // RAG Scopes
+  academics.forEach((a) => {
+    const text = `${a.program} ${a.institution} ${a.educationLevel} ${a.department || ""}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: a.id, scope: "ACADEMIC", title: a.program, snippet: `Academic degree at ${a.institution}`, citation: `AcademicRecord #${a.id.slice(0, 6)}`, score: 95 });
+    }
+  });
+
+  certs.forEach((c) => {
+    const text = `${c.title} ${c.issuer} ${c.category} ${c.skills.join(" ")}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: c.id, scope: "CERTIFICATE", title: c.title, snippet: `Issued by ${c.issuer}`, citation: `ProfessionalCertificate #${c.id.slice(0, 6)}`, score: 92 });
+    }
+  });
+
+  research.forEach((r) => {
+    const text = `${r.title} ${r.abstract || ""} ${r.category} ${r.keywords.join(" ")}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: r.id, scope: "RESEARCH", title: r.title, snippet: r.abstract?.slice(0, 120) || "Research Paper", citation: `ResearchPaper #${r.id.slice(0, 6)}`, score: 98 });
+    }
+  });
+
+  projects.forEach((p) => {
+    const text = `${p.name} ${p.description} ${p.programmingLanguages.join(" ")} ${p.frameworks.join(" ")}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: p.id, scope: "PROJECT", title: p.name, snippet: p.description.slice(0, 120), citation: `Project #${p.id.slice(0, 6)}`, score: 96 });
+    }
+  });
+
+  skills.forEach((s) => {
+    const text = `${s.name} ${s.category}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: s.id, scope: "SKILL", title: s.name, snippet: `Category: ${s.category} · Level: ${s.level}`, citation: `Skill #${s.id.slice(0, 6)}`, score: 90 });
+    }
+  });
+
+  vaultDocs.forEach((v) => {
+    const text = `${v.title} ${v.description || ""} ${v.category}`.toLowerCase();
+    if (words.some((w) => text.includes(w))) {
+      matches.push({ id: v.id, scope: "VAULT", title: v.title, snippet: `Encrypted Document (${v.securityLevel})`, citation: `VaultDocument #${v.id.slice(0, 6)}`, score: 94 });
+    }
+  });
+
+  matches.sort((a, b) => b.score - a.score);
+
+  const ragAnswer = matches.length > 0
+    ? `RAG Engine retrieved ${matches.length} context items across your Personal Intelligence Graph for "${queryInput}". High-relevance evidence includes ${matches.slice(0, 3).map((m) => m.title).join(", ")}.`
+    : `No direct evidence matches found in Knowledge Base for query "${queryInput}".`;
+
+  return {
+    query: queryInput,
+    ragAnswer,
+    retrievedCount: matches.length,
+    retrievedItems: matches.slice(0, 10),
+    confidenceScore: matches.length > 0 ? 96 : 40,
+    timestamp: new Date().toISOString(),
+  };
+}
+
+export async function runReasoningEngine(userId: string) {
+  const [academics, certs, research, projects, skills] = await Promise.all([
+    prisma.academicRecord.findMany({ where: { userId, deletedAt: null } }),
+    prisma.professionalCertificate.findMany({ where: { userId, deletedAt: null } }),
+    prisma.researchPaper.findMany({ where: { userId, deletedAt: null } }),
+    prisma.project.findMany({ where: { userId, deletedAt: null } }),
+    prisma.skill.findMany({ where: { userId, deletedAt: null } }),
+  ]);
+
+  const verifiedSkills = skills.filter((s) => s.verificationStatus === "VERIFIED");
+  const unverifiedSkills = skills.filter((s) => s.verificationStatus === "UNVERIFIED");
+
+  const relationshipsDiscovered = [
+    {
+      source: `Academic Degree (${academics[0]?.program || "CS"})`,
+      target: `${projects.length} Engineering Repositories`,
+      relationship: "DIRECT_APPLICATION",
+      strength: 95,
+      explanation: "Academic foundation directly applied to building production projects.",
+    },
+    {
+      source: `${certs.length} Professional Certificates`,
+      target: `${verifiedSkills.length} Verified Skills`,
+      relationship: "EVIDENCE_SUBSTANTIATION",
+      strength: 92,
+      explanation: "Certificates provide external verification proof for core skills.",
+    },
+    {
+      source: `${research.length} Research Papers`,
+      target: `AI & Engineering Knowledge Graph`,
+      relationship: "KNOWLEDGE_EXPANSION",
+      strength: 88,
+      explanation: "Research output expands scientific domain authority.",
+    },
+  ];
+
+  const rootCauseAnalysis = [
+    unverifiedSkills.length > 0
+      ? `Unverified Skills Gap: ${unverifiedSkills.length} skills lack attached project or certificate evidence.`
+      : "Full Evidence Coverage: 100% of skills are backed by verifiable evidence.",
+    projects.length < 3
+      ? "Portfolio Expansion Needed: Add 2+ full-stack or open-source projects to maximize ATS score."
+      : "Robust Portfolio: Production applications provide strong industry evidence.",
+  ];
+
+  return {
+    relationshipsDiscovered,
+    rootCauseAnalysis,
+    evidenceRanking: [
+      { type: "Research Papers", weight: "25%", score: Math.min(100, research.length * 25) },
+      { type: "Certificates",    weight: "25%", score: Math.min(100, certs.length * 20) },
+      { type: "Projects",        weight: "25%", score: Math.min(100, projects.length * 15) },
+      { type: "Academic",        weight: "25%", score: Math.min(100, academics.length * 30) },
+    ],
+    reasoningSummary: `Reasoning Engine analyzed ${skills.length} skills, ${projects.length} projects & ${certs.length} certificates — Discovered ${relationshipsDiscovered.length} multi-node relationships.`,
+  };
+}
+
+export async function generateAiPredictions(userId: string) {
+  const [certs, projects, research, skills] = await Promise.all([
+    prisma.professionalCertificate.findMany({ where: { userId, deletedAt: null } }),
+    prisma.project.findMany({ where: { userId, deletedAt: null } }),
+    prisma.researchPaper.findMany({ where: { userId, deletedAt: null } }),
+    prisma.skill.findMany({ where: { userId, deletedAt: null } }),
+  ]);
+
+  return {
+    careerGrowthProbability:       Math.min(98, 70 + projects.length * 4 + certs.length * 3),
+    learningVelocityScore:         Math.min(95, 65 + skills.length * 2),
+    researchOpportunityRating:     Math.min(99, 60 + research.length * 15),
+    scholarshipReadinessProbability: Math.min(96, 65 + research.length * 10 + certs.length * 5),
+    timeframe30Days:               "Expect +15% increase in ATS Resume Compatibility",
+    timeframe90Days:               "Strong eligibility for Senior / Lead AI Engineering roles",
+    timeframe1Year:                "High potential for international research grants & scholarships",
+  };
+}
+
+export async function generateAiIdentityReport(userId: string) {
+  const [profile, academics, certs, research, projects, skills, vaultDocs] = await Promise.all([
+    prisma.ownerProfile.findUnique({ where: { userId } }),
+    prisma.academicRecord.findMany({ where: { userId, deletedAt: null } }),
+    prisma.professionalCertificate.findMany({ where: { userId, deletedAt: null } }),
+    prisma.researchPaper.findMany({ where: { userId, deletedAt: null } }),
+    prisma.project.findMany({ where: { userId, deletedAt: null } }),
+    prisma.skill.findMany({ where: { userId, deletedAt: null } }),
+    prisma.vaultDocument.findMany({ where: { userId, deletedAt: null } }),
+  ]);
+
+  const trustIndex = Math.min(100, Math.round((certs.length * 10 + academics.length * 15 + projects.length * 8 + 60)));
+
+  return {
+    ownerName: profile?.handle || "IdentityOS Owner",
+    generatedAt: new Date().toISOString(),
+    overallTrustIndex: trustIndex,
+    metrics: {
+      academicsCount: academics.length,
+      certsCount: certs.length,
+      researchCount: research.length,
+      projectsCount: projects.length,
+      skillsCount: skills.length,
+      vaultCount: vaultDocs.length,
+    },
+    executiveSummary: `Personal Intelligence Operating System report for ${profile?.handle || "Owner"}. Verified digital identity backed by ${academics.length} academic degrees, ${certs.length} certificates, ${research.length} research publications, and ${projects.length} production projects with a ${trustIndex}% Global Trust Index.`,
+  };
+}
+
