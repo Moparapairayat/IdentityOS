@@ -133,6 +133,11 @@ export type SharePackage = $Result.DefaultSelection<Prisma.$SharePackagePayload>
  * 
  */
 export type ShareAccessLog = $Result.DefaultSelection<Prisma.$ShareAccessLogPayload>
+/**
+ * Model ShareVerificationLog
+ * 
+ */
+export type ShareVerificationLog = $Result.DefaultSelection<Prisma.$ShareVerificationLogPayload>
 
 /**
  * Enums
@@ -1066,6 +1071,16 @@ export class PrismaClient<
     * ```
     */
   get shareAccessLog(): Prisma.ShareAccessLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.shareVerificationLog`: Exposes CRUD operations for the **ShareVerificationLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ShareVerificationLogs
+    * const shareVerificationLogs = await prisma.shareVerificationLog.findMany()
+    * ```
+    */
+  get shareVerificationLog(): Prisma.ShareVerificationLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1530,7 +1545,8 @@ export namespace Prisma {
     CoverLetter: 'CoverLetter',
     ShareLink: 'ShareLink',
     SharePackage: 'SharePackage',
-    ShareAccessLog: 'ShareAccessLog'
+    ShareAccessLog: 'ShareAccessLog',
+    ShareVerificationLog: 'ShareVerificationLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1549,7 +1565,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3329,6 +3345,80 @@ export namespace Prisma {
           }
         }
       }
+      ShareVerificationLog: {
+        payload: Prisma.$ShareVerificationLogPayload<ExtArgs>
+        fields: Prisma.ShareVerificationLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ShareVerificationLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ShareVerificationLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          findFirst: {
+            args: Prisma.ShareVerificationLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ShareVerificationLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          findMany: {
+            args: Prisma.ShareVerificationLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>[]
+          }
+          create: {
+            args: Prisma.ShareVerificationLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          createMany: {
+            args: Prisma.ShareVerificationLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ShareVerificationLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>[]
+          }
+          delete: {
+            args: Prisma.ShareVerificationLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          update: {
+            args: Prisma.ShareVerificationLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.ShareVerificationLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ShareVerificationLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ShareVerificationLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.ShareVerificationLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareVerificationLogPayload>
+          }
+          aggregate: {
+            args: Prisma.ShareVerificationLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateShareVerificationLog>
+          }
+          groupBy: {
+            args: Prisma.ShareVerificationLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ShareVerificationLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ShareVerificationLogCountArgs<ExtArgs>
+            result: $Utils.Optional<ShareVerificationLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3449,6 +3539,7 @@ export namespace Prisma {
     shareLink?: ShareLinkOmit
     sharePackage?: SharePackageOmit
     shareAccessLog?: ShareAccessLogOmit
+    shareVerificationLog?: ShareVerificationLogOmit
   }
 
   /* Types for Logging */
@@ -3838,10 +3929,12 @@ export namespace Prisma {
 
   export type ShareLinkCountOutputType = {
     accessLogs: number
+    verificationLogs: number
   }
 
   export type ShareLinkCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accessLogs?: boolean | ShareLinkCountOutputTypeCountAccessLogsArgs
+    verificationLogs?: boolean | ShareLinkCountOutputTypeCountVerificationLogsArgs
   }
 
   // Custom InputTypes
@@ -3860,6 +3953,13 @@ export namespace Prisma {
    */
   export type ShareLinkCountOutputTypeCountAccessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ShareAccessLogWhereInput
+  }
+
+  /**
+   * ShareLinkCountOutputType without action
+   */
+  export type ShareLinkCountOutputTypeCountVerificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareVerificationLogWhereInput
   }
 
 
@@ -31424,6 +31524,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     package?: boolean | ShareLink$packageArgs<ExtArgs>
     accessLogs?: boolean | ShareLink$accessLogsArgs<ExtArgs>
+    verificationLogs?: boolean | ShareLink$verificationLogsArgs<ExtArgs>
     _count?: boolean | ShareLinkCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["shareLink"]>
 
@@ -31532,6 +31633,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     package?: boolean | ShareLink$packageArgs<ExtArgs>
     accessLogs?: boolean | ShareLink$accessLogsArgs<ExtArgs>
+    verificationLogs?: boolean | ShareLink$verificationLogsArgs<ExtArgs>
     _count?: boolean | ShareLinkCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ShareLinkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31549,6 +31651,7 @@ export namespace Prisma {
       user: Prisma.$UserPayload<ExtArgs>
       package: Prisma.$SharePackagePayload<ExtArgs> | null
       accessLogs: Prisma.$ShareAccessLogPayload<ExtArgs>[]
+      verificationLogs: Prisma.$ShareVerificationLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -31977,6 +32080,7 @@ export namespace Prisma {
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     package<T extends ShareLink$packageArgs<ExtArgs> = {}>(args?: Subset<T, ShareLink$packageArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     accessLogs<T extends ShareLink$accessLogsArgs<ExtArgs> = {}>(args?: Subset<T, ShareLink$accessLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    verificationLogs<T extends ShareLink$verificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, ShareLink$verificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32471,6 +32575,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareLink.verificationLogs
+   */
+  export type ShareLink$verificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    where?: ShareVerificationLogWhereInput
+    orderBy?: ShareVerificationLogOrderByWithRelationInput | ShareVerificationLogOrderByWithRelationInput[]
+    cursor?: ShareVerificationLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShareVerificationLogScalarFieldEnum | ShareVerificationLogScalarFieldEnum[]
   }
 
   /**
@@ -34826,6 +34954,1090 @@ export namespace Prisma {
 
 
   /**
+   * Model ShareVerificationLog
+   */
+
+  export type AggregateShareVerificationLog = {
+    _count: ShareVerificationLogCountAggregateOutputType | null
+    _min: ShareVerificationLogMinAggregateOutputType | null
+    _max: ShareVerificationLogMaxAggregateOutputType | null
+  }
+
+  export type ShareVerificationLogMinAggregateOutputType = {
+    id: string | null
+    shareLinkId: string | null
+    verificationId: string | null
+    sha256Hash: string | null
+    verifiedByIp: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type ShareVerificationLogMaxAggregateOutputType = {
+    id: string | null
+    shareLinkId: string | null
+    verificationId: string | null
+    sha256Hash: string | null
+    verifiedByIp: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type ShareVerificationLogCountAggregateOutputType = {
+    id: number
+    shareLinkId: number
+    verificationId: number
+    sha256Hash: number
+    verifiedByIp: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ShareVerificationLogMinAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    verificationId?: true
+    sha256Hash?: true
+    verifiedByIp?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type ShareVerificationLogMaxAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    verificationId?: true
+    sha256Hash?: true
+    verifiedByIp?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type ShareVerificationLogCountAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    verificationId?: true
+    sha256Hash?: true
+    verifiedByIp?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ShareVerificationLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareVerificationLog to aggregate.
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareVerificationLogs to fetch.
+     */
+    orderBy?: ShareVerificationLogOrderByWithRelationInput | ShareVerificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ShareVerificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareVerificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareVerificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ShareVerificationLogs
+    **/
+    _count?: true | ShareVerificationLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ShareVerificationLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ShareVerificationLogMaxAggregateInputType
+  }
+
+  export type GetShareVerificationLogAggregateType<T extends ShareVerificationLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateShareVerificationLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateShareVerificationLog[P]>
+      : GetScalarType<T[P], AggregateShareVerificationLog[P]>
+  }
+
+
+
+
+  export type ShareVerificationLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareVerificationLogWhereInput
+    orderBy?: ShareVerificationLogOrderByWithAggregationInput | ShareVerificationLogOrderByWithAggregationInput[]
+    by: ShareVerificationLogScalarFieldEnum[] | ShareVerificationLogScalarFieldEnum
+    having?: ShareVerificationLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ShareVerificationLogCountAggregateInputType | true
+    _min?: ShareVerificationLogMinAggregateInputType
+    _max?: ShareVerificationLogMaxAggregateInputType
+  }
+
+  export type ShareVerificationLogGroupByOutputType = {
+    id: string
+    shareLinkId: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp: string | null
+    status: string
+    createdAt: Date
+    _count: ShareVerificationLogCountAggregateOutputType | null
+    _min: ShareVerificationLogMinAggregateOutputType | null
+    _max: ShareVerificationLogMaxAggregateOutputType | null
+  }
+
+  type GetShareVerificationLogGroupByPayload<T extends ShareVerificationLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ShareVerificationLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ShareVerificationLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ShareVerificationLogGroupByOutputType[P]>
+            : GetScalarType<T[P], ShareVerificationLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ShareVerificationLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    verificationId?: boolean
+    sha256Hash?: boolean
+    verifiedByIp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareVerificationLog"]>
+
+  export type ShareVerificationLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    verificationId?: boolean
+    sha256Hash?: boolean
+    verifiedByIp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareVerificationLog"]>
+
+  export type ShareVerificationLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    verificationId?: boolean
+    sha256Hash?: boolean
+    verifiedByIp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareVerificationLog"]>
+
+  export type ShareVerificationLogSelectScalar = {
+    id?: boolean
+    shareLinkId?: boolean
+    verificationId?: boolean
+    sha256Hash?: boolean
+    verifiedByIp?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type ShareVerificationLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "shareLinkId" | "verificationId" | "sha256Hash" | "verifiedByIp" | "status" | "createdAt", ExtArgs["result"]["shareVerificationLog"]>
+  export type ShareVerificationLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }
+  export type ShareVerificationLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }
+  export type ShareVerificationLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+  }
+
+  export type $ShareVerificationLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ShareVerificationLog"
+    objects: {
+      shareLink: Prisma.$ShareLinkPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      shareLinkId: string
+      verificationId: string
+      sha256Hash: string
+      verifiedByIp: string | null
+      status: string
+      createdAt: Date
+    }, ExtArgs["result"]["shareVerificationLog"]>
+    composites: {}
+  }
+
+  type ShareVerificationLogGetPayload<S extends boolean | null | undefined | ShareVerificationLogDefaultArgs> = $Result.GetResult<Prisma.$ShareVerificationLogPayload, S>
+
+  type ShareVerificationLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ShareVerificationLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ShareVerificationLogCountAggregateInputType | true
+    }
+
+  export interface ShareVerificationLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShareVerificationLog'], meta: { name: 'ShareVerificationLog' } }
+    /**
+     * Find zero or one ShareVerificationLog that matches the filter.
+     * @param {ShareVerificationLogFindUniqueArgs} args - Arguments to find a ShareVerificationLog
+     * @example
+     * // Get one ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ShareVerificationLogFindUniqueArgs>(args: SelectSubset<T, ShareVerificationLogFindUniqueArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ShareVerificationLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ShareVerificationLogFindUniqueOrThrowArgs} args - Arguments to find a ShareVerificationLog
+     * @example
+     * // Get one ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ShareVerificationLogFindUniqueOrThrowArgs>(args: SelectSubset<T, ShareVerificationLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareVerificationLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogFindFirstArgs} args - Arguments to find a ShareVerificationLog
+     * @example
+     * // Get one ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ShareVerificationLogFindFirstArgs>(args?: SelectSubset<T, ShareVerificationLogFindFirstArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareVerificationLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogFindFirstOrThrowArgs} args - Arguments to find a ShareVerificationLog
+     * @example
+     * // Get one ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ShareVerificationLogFindFirstOrThrowArgs>(args?: SelectSubset<T, ShareVerificationLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ShareVerificationLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ShareVerificationLogs
+     * const shareVerificationLogs = await prisma.shareVerificationLog.findMany()
+     * 
+     * // Get first 10 ShareVerificationLogs
+     * const shareVerificationLogs = await prisma.shareVerificationLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const shareVerificationLogWithIdOnly = await prisma.shareVerificationLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ShareVerificationLogFindManyArgs>(args?: SelectSubset<T, ShareVerificationLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ShareVerificationLog.
+     * @param {ShareVerificationLogCreateArgs} args - Arguments to create a ShareVerificationLog.
+     * @example
+     * // Create one ShareVerificationLog
+     * const ShareVerificationLog = await prisma.shareVerificationLog.create({
+     *   data: {
+     *     // ... data to create a ShareVerificationLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends ShareVerificationLogCreateArgs>(args: SelectSubset<T, ShareVerificationLogCreateArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ShareVerificationLogs.
+     * @param {ShareVerificationLogCreateManyArgs} args - Arguments to create many ShareVerificationLogs.
+     * @example
+     * // Create many ShareVerificationLogs
+     * const shareVerificationLog = await prisma.shareVerificationLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ShareVerificationLogCreateManyArgs>(args?: SelectSubset<T, ShareVerificationLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ShareVerificationLogs and returns the data saved in the database.
+     * @param {ShareVerificationLogCreateManyAndReturnArgs} args - Arguments to create many ShareVerificationLogs.
+     * @example
+     * // Create many ShareVerificationLogs
+     * const shareVerificationLog = await prisma.shareVerificationLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ShareVerificationLogs and only return the `id`
+     * const shareVerificationLogWithIdOnly = await prisma.shareVerificationLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ShareVerificationLogCreateManyAndReturnArgs>(args?: SelectSubset<T, ShareVerificationLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ShareVerificationLog.
+     * @param {ShareVerificationLogDeleteArgs} args - Arguments to delete one ShareVerificationLog.
+     * @example
+     * // Delete one ShareVerificationLog
+     * const ShareVerificationLog = await prisma.shareVerificationLog.delete({
+     *   where: {
+     *     // ... filter to delete one ShareVerificationLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ShareVerificationLogDeleteArgs>(args: SelectSubset<T, ShareVerificationLogDeleteArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ShareVerificationLog.
+     * @param {ShareVerificationLogUpdateArgs} args - Arguments to update one ShareVerificationLog.
+     * @example
+     * // Update one ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ShareVerificationLogUpdateArgs>(args: SelectSubset<T, ShareVerificationLogUpdateArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ShareVerificationLogs.
+     * @param {ShareVerificationLogDeleteManyArgs} args - Arguments to filter ShareVerificationLogs to delete.
+     * @example
+     * // Delete a few ShareVerificationLogs
+     * const { count } = await prisma.shareVerificationLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ShareVerificationLogDeleteManyArgs>(args?: SelectSubset<T, ShareVerificationLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareVerificationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ShareVerificationLogs
+     * const shareVerificationLog = await prisma.shareVerificationLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ShareVerificationLogUpdateManyArgs>(args: SelectSubset<T, ShareVerificationLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareVerificationLogs and returns the data updated in the database.
+     * @param {ShareVerificationLogUpdateManyAndReturnArgs} args - Arguments to update many ShareVerificationLogs.
+     * @example
+     * // Update many ShareVerificationLogs
+     * const shareVerificationLog = await prisma.shareVerificationLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ShareVerificationLogs and only return the `id`
+     * const shareVerificationLogWithIdOnly = await prisma.shareVerificationLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ShareVerificationLogUpdateManyAndReturnArgs>(args: SelectSubset<T, ShareVerificationLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ShareVerificationLog.
+     * @param {ShareVerificationLogUpsertArgs} args - Arguments to update or create a ShareVerificationLog.
+     * @example
+     * // Update or create a ShareVerificationLog
+     * const shareVerificationLog = await prisma.shareVerificationLog.upsert({
+     *   create: {
+     *     // ... data to create a ShareVerificationLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ShareVerificationLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ShareVerificationLogUpsertArgs>(args: SelectSubset<T, ShareVerificationLogUpsertArgs<ExtArgs>>): Prisma__ShareVerificationLogClient<$Result.GetResult<Prisma.$ShareVerificationLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ShareVerificationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogCountArgs} args - Arguments to filter ShareVerificationLogs to count.
+     * @example
+     * // Count the number of ShareVerificationLogs
+     * const count = await prisma.shareVerificationLog.count({
+     *   where: {
+     *     // ... the filter for the ShareVerificationLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends ShareVerificationLogCountArgs>(
+      args?: Subset<T, ShareVerificationLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ShareVerificationLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ShareVerificationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ShareVerificationLogAggregateArgs>(args: Subset<T, ShareVerificationLogAggregateArgs>): Prisma.PrismaPromise<GetShareVerificationLogAggregateType<T>>
+
+    /**
+     * Group by ShareVerificationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareVerificationLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ShareVerificationLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ShareVerificationLogGroupByArgs['orderBy'] }
+        : { orderBy?: ShareVerificationLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ShareVerificationLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShareVerificationLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ShareVerificationLog model
+   */
+  readonly fields: ShareVerificationLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ShareVerificationLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ShareVerificationLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    shareLink<T extends ShareLinkDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ShareLinkDefaultArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ShareVerificationLog model
+   */
+  interface ShareVerificationLogFieldRefs {
+    readonly id: FieldRef<"ShareVerificationLog", 'String'>
+    readonly shareLinkId: FieldRef<"ShareVerificationLog", 'String'>
+    readonly verificationId: FieldRef<"ShareVerificationLog", 'String'>
+    readonly sha256Hash: FieldRef<"ShareVerificationLog", 'String'>
+    readonly verifiedByIp: FieldRef<"ShareVerificationLog", 'String'>
+    readonly status: FieldRef<"ShareVerificationLog", 'String'>
+    readonly createdAt: FieldRef<"ShareVerificationLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ShareVerificationLog findUnique
+   */
+  export type ShareVerificationLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareVerificationLog to fetch.
+     */
+    where: ShareVerificationLogWhereUniqueInput
+  }
+
+  /**
+   * ShareVerificationLog findUniqueOrThrow
+   */
+  export type ShareVerificationLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareVerificationLog to fetch.
+     */
+    where: ShareVerificationLogWhereUniqueInput
+  }
+
+  /**
+   * ShareVerificationLog findFirst
+   */
+  export type ShareVerificationLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareVerificationLog to fetch.
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareVerificationLogs to fetch.
+     */
+    orderBy?: ShareVerificationLogOrderByWithRelationInput | ShareVerificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareVerificationLogs.
+     */
+    cursor?: ShareVerificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareVerificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareVerificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareVerificationLogs.
+     */
+    distinct?: ShareVerificationLogScalarFieldEnum | ShareVerificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareVerificationLog findFirstOrThrow
+   */
+  export type ShareVerificationLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareVerificationLog to fetch.
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareVerificationLogs to fetch.
+     */
+    orderBy?: ShareVerificationLogOrderByWithRelationInput | ShareVerificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareVerificationLogs.
+     */
+    cursor?: ShareVerificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareVerificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareVerificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareVerificationLogs.
+     */
+    distinct?: ShareVerificationLogScalarFieldEnum | ShareVerificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareVerificationLog findMany
+   */
+  export type ShareVerificationLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareVerificationLogs to fetch.
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareVerificationLogs to fetch.
+     */
+    orderBy?: ShareVerificationLogOrderByWithRelationInput | ShareVerificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ShareVerificationLogs.
+     */
+    cursor?: ShareVerificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareVerificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareVerificationLogs.
+     */
+    skip?: number
+    distinct?: ShareVerificationLogScalarFieldEnum | ShareVerificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareVerificationLog create
+   */
+  export type ShareVerificationLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ShareVerificationLog.
+     */
+    data: XOR<ShareVerificationLogCreateInput, ShareVerificationLogUncheckedCreateInput>
+  }
+
+  /**
+   * ShareVerificationLog createMany
+   */
+  export type ShareVerificationLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ShareVerificationLogs.
+     */
+    data: ShareVerificationLogCreateManyInput | ShareVerificationLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ShareVerificationLog createManyAndReturn
+   */
+  export type ShareVerificationLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many ShareVerificationLogs.
+     */
+    data: ShareVerificationLogCreateManyInput | ShareVerificationLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareVerificationLog update
+   */
+  export type ShareVerificationLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ShareVerificationLog.
+     */
+    data: XOR<ShareVerificationLogUpdateInput, ShareVerificationLogUncheckedUpdateInput>
+    /**
+     * Choose, which ShareVerificationLog to update.
+     */
+    where: ShareVerificationLogWhereUniqueInput
+  }
+
+  /**
+   * ShareVerificationLog updateMany
+   */
+  export type ShareVerificationLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ShareVerificationLogs.
+     */
+    data: XOR<ShareVerificationLogUpdateManyMutationInput, ShareVerificationLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareVerificationLogs to update
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * Limit how many ShareVerificationLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareVerificationLog updateManyAndReturn
+   */
+  export type ShareVerificationLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * The data used to update ShareVerificationLogs.
+     */
+    data: XOR<ShareVerificationLogUpdateManyMutationInput, ShareVerificationLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareVerificationLogs to update
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * Limit how many ShareVerificationLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareVerificationLog upsert
+   */
+  export type ShareVerificationLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ShareVerificationLog to update in case it exists.
+     */
+    where: ShareVerificationLogWhereUniqueInput
+    /**
+     * In case the ShareVerificationLog found by the `where` argument doesn't exist, create a new ShareVerificationLog with this data.
+     */
+    create: XOR<ShareVerificationLogCreateInput, ShareVerificationLogUncheckedCreateInput>
+    /**
+     * In case the ShareVerificationLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ShareVerificationLogUpdateInput, ShareVerificationLogUncheckedUpdateInput>
+  }
+
+  /**
+   * ShareVerificationLog delete
+   */
+  export type ShareVerificationLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+    /**
+     * Filter which ShareVerificationLog to delete.
+     */
+    where: ShareVerificationLogWhereUniqueInput
+  }
+
+  /**
+   * ShareVerificationLog deleteMany
+   */
+  export type ShareVerificationLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareVerificationLogs to delete
+     */
+    where?: ShareVerificationLogWhereInput
+    /**
+     * Limit how many ShareVerificationLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareVerificationLog without action
+   */
+  export type ShareVerificationLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareVerificationLog
+     */
+    select?: ShareVerificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareVerificationLog
+     */
+    omit?: ShareVerificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareVerificationLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -35444,6 +36656,19 @@ export namespace Prisma {
   };
 
   export type ShareAccessLogScalarFieldEnum = (typeof ShareAccessLogScalarFieldEnum)[keyof typeof ShareAccessLogScalarFieldEnum]
+
+
+  export const ShareVerificationLogScalarFieldEnum: {
+    id: 'id',
+    shareLinkId: 'shareLinkId',
+    verificationId: 'verificationId',
+    sha256Hash: 'sha256Hash',
+    verifiedByIp: 'verifiedByIp',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type ShareVerificationLogScalarFieldEnum = (typeof ShareVerificationLogScalarFieldEnum)[keyof typeof ShareVerificationLogScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -38818,6 +40043,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     package?: XOR<SharePackageNullableScalarRelationFilter, SharePackageWhereInput> | null
     accessLogs?: ShareAccessLogListRelationFilter
+    verificationLogs?: ShareVerificationLogListRelationFilter
   }
 
   export type ShareLinkOrderByWithRelationInput = {
@@ -38853,6 +40079,7 @@ export namespace Prisma {
     user?: UserOrderByWithRelationInput
     package?: SharePackageOrderByWithRelationInput
     accessLogs?: ShareAccessLogOrderByRelationAggregateInput
+    verificationLogs?: ShareVerificationLogOrderByRelationAggregateInput
   }
 
   export type ShareLinkWhereUniqueInput = Prisma.AtLeast<{
@@ -38891,6 +40118,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     package?: XOR<SharePackageNullableScalarRelationFilter, SharePackageWhereInput> | null
     accessLogs?: ShareAccessLogListRelationFilter
+    verificationLogs?: ShareVerificationLogListRelationFilter
   }, "id" | "token" | "slug">
 
   export type ShareLinkOrderByWithAggregationInput = {
@@ -39154,6 +40382,71 @@ export namespace Prisma {
     accessedModule?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
     metadata?: JsonNullableWithAggregatesFilter<"ShareAccessLog">
     createdAt?: DateTimeWithAggregatesFilter<"ShareAccessLog"> | Date | string
+  }
+
+  export type ShareVerificationLogWhereInput = {
+    AND?: ShareVerificationLogWhereInput | ShareVerificationLogWhereInput[]
+    OR?: ShareVerificationLogWhereInput[]
+    NOT?: ShareVerificationLogWhereInput | ShareVerificationLogWhereInput[]
+    id?: StringFilter<"ShareVerificationLog"> | string
+    shareLinkId?: StringFilter<"ShareVerificationLog"> | string
+    verificationId?: StringFilter<"ShareVerificationLog"> | string
+    sha256Hash?: StringFilter<"ShareVerificationLog"> | string
+    verifiedByIp?: StringNullableFilter<"ShareVerificationLog"> | string | null
+    status?: StringFilter<"ShareVerificationLog"> | string
+    createdAt?: DateTimeFilter<"ShareVerificationLog"> | Date | string
+    shareLink?: XOR<ShareLinkScalarRelationFilter, ShareLinkWhereInput>
+  }
+
+  export type ShareVerificationLogOrderByWithRelationInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    verificationId?: SortOrder
+    sha256Hash?: SortOrder
+    verifiedByIp?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    shareLink?: ShareLinkOrderByWithRelationInput
+  }
+
+  export type ShareVerificationLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ShareVerificationLogWhereInput | ShareVerificationLogWhereInput[]
+    OR?: ShareVerificationLogWhereInput[]
+    NOT?: ShareVerificationLogWhereInput | ShareVerificationLogWhereInput[]
+    shareLinkId?: StringFilter<"ShareVerificationLog"> | string
+    verificationId?: StringFilter<"ShareVerificationLog"> | string
+    sha256Hash?: StringFilter<"ShareVerificationLog"> | string
+    verifiedByIp?: StringNullableFilter<"ShareVerificationLog"> | string | null
+    status?: StringFilter<"ShareVerificationLog"> | string
+    createdAt?: DateTimeFilter<"ShareVerificationLog"> | Date | string
+    shareLink?: XOR<ShareLinkScalarRelationFilter, ShareLinkWhereInput>
+  }, "id">
+
+  export type ShareVerificationLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    verificationId?: SortOrder
+    sha256Hash?: SortOrder
+    verifiedByIp?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    _count?: ShareVerificationLogCountOrderByAggregateInput
+    _max?: ShareVerificationLogMaxOrderByAggregateInput
+    _min?: ShareVerificationLogMinOrderByAggregateInput
+  }
+
+  export type ShareVerificationLogScalarWhereWithAggregatesInput = {
+    AND?: ShareVerificationLogScalarWhereWithAggregatesInput | ShareVerificationLogScalarWhereWithAggregatesInput[]
+    OR?: ShareVerificationLogScalarWhereWithAggregatesInput[]
+    NOT?: ShareVerificationLogScalarWhereWithAggregatesInput | ShareVerificationLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ShareVerificationLog"> | string
+    shareLinkId?: StringWithAggregatesFilter<"ShareVerificationLog"> | string
+    verificationId?: StringWithAggregatesFilter<"ShareVerificationLog"> | string
+    sha256Hash?: StringWithAggregatesFilter<"ShareVerificationLog"> | string
+    verifiedByIp?: StringNullableWithAggregatesFilter<"ShareVerificationLog"> | string | null
+    status?: StringWithAggregatesFilter<"ShareVerificationLog"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ShareVerificationLog"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -42566,6 +43859,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutShareLinksInput
     package?: SharePackageCreateNestedOneWithoutShareLinksInput
     accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkUncheckedCreateInput = {
@@ -42599,6 +43893,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogUncheckedCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkUpdateInput = {
@@ -42632,6 +43927,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
     package?: SharePackageUpdateOneWithoutShareLinksNestedInput
     accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateInput = {
@@ -42665,6 +43961,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUncheckedUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkCreateManyInput = {
@@ -42976,6 +44273,75 @@ export namespace Prisma {
     device?: NullableStringFieldUpdateOperationsInput | string | null
     accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogCreateInput = {
+    id?: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+    shareLink: ShareLinkCreateNestedOneWithoutVerificationLogsInput
+  }
+
+  export type ShareVerificationLogUncheckedCreateInput = {
+    id?: string
+    shareLinkId: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type ShareVerificationLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLink?: ShareLinkUpdateOneRequiredWithoutVerificationLogsNestedInput
+  }
+
+  export type ShareVerificationLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogCreateManyInput = {
+    id?: string
+    shareLinkId: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type ShareVerificationLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -45451,6 +46817,16 @@ export namespace Prisma {
     isNot?: SharePackageWhereInput | null
   }
 
+  export type ShareVerificationLogListRelationFilter = {
+    every?: ShareVerificationLogWhereInput
+    some?: ShareVerificationLogWhereInput
+    none?: ShareVerificationLogWhereInput
+  }
+
+  export type ShareVerificationLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ShareLinkCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -45762,6 +47138,36 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type ShareVerificationLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    verificationId?: SortOrder
+    sha256Hash?: SortOrder
+    verifiedByIp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ShareVerificationLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    verificationId?: SortOrder
+    sha256Hash?: SortOrder
+    verifiedByIp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ShareVerificationLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    verificationId?: SortOrder
+    sha256Hash?: SortOrder
+    verifiedByIp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type AccountCreateNestedManyWithoutUserInput = {
@@ -47450,11 +48856,25 @@ export namespace Prisma {
     connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
   }
 
+  export type ShareVerificationLogCreateNestedManyWithoutShareLinkInput = {
+    create?: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput> | ShareVerificationLogCreateWithoutShareLinkInput[] | ShareVerificationLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareVerificationLogCreateOrConnectWithoutShareLinkInput | ShareVerificationLogCreateOrConnectWithoutShareLinkInput[]
+    createMany?: ShareVerificationLogCreateManyShareLinkInputEnvelope
+    connect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+  }
+
   export type ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput = {
     create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
     connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
     createMany?: ShareAccessLogCreateManyShareLinkInputEnvelope
     connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+  }
+
+  export type ShareVerificationLogUncheckedCreateNestedManyWithoutShareLinkInput = {
+    create?: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput> | ShareVerificationLogCreateWithoutShareLinkInput[] | ShareVerificationLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareVerificationLogCreateOrConnectWithoutShareLinkInput | ShareVerificationLogCreateOrConnectWithoutShareLinkInput[]
+    createMany?: ShareVerificationLogCreateManyShareLinkInputEnvelope
+    connect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
   }
 
   export type EnumRecipientTypeFieldUpdateOperationsInput = {
@@ -47510,6 +48930,20 @@ export namespace Prisma {
     deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
   }
 
+  export type ShareVerificationLogUpdateManyWithoutShareLinkNestedInput = {
+    create?: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput> | ShareVerificationLogCreateWithoutShareLinkInput[] | ShareVerificationLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareVerificationLogCreateOrConnectWithoutShareLinkInput | ShareVerificationLogCreateOrConnectWithoutShareLinkInput[]
+    upsert?: ShareVerificationLogUpsertWithWhereUniqueWithoutShareLinkInput | ShareVerificationLogUpsertWithWhereUniqueWithoutShareLinkInput[]
+    createMany?: ShareVerificationLogCreateManyShareLinkInputEnvelope
+    set?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    disconnect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    delete?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    connect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    update?: ShareVerificationLogUpdateWithWhereUniqueWithoutShareLinkInput | ShareVerificationLogUpdateWithWhereUniqueWithoutShareLinkInput[]
+    updateMany?: ShareVerificationLogUpdateManyWithWhereWithoutShareLinkInput | ShareVerificationLogUpdateManyWithWhereWithoutShareLinkInput[]
+    deleteMany?: ShareVerificationLogScalarWhereInput | ShareVerificationLogScalarWhereInput[]
+  }
+
   export type ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput = {
     create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
     connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
@@ -47522,6 +48956,20 @@ export namespace Prisma {
     update?: ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput | ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput[]
     updateMany?: ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput | ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput[]
     deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+  }
+
+  export type ShareVerificationLogUncheckedUpdateManyWithoutShareLinkNestedInput = {
+    create?: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput> | ShareVerificationLogCreateWithoutShareLinkInput[] | ShareVerificationLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareVerificationLogCreateOrConnectWithoutShareLinkInput | ShareVerificationLogCreateOrConnectWithoutShareLinkInput[]
+    upsert?: ShareVerificationLogUpsertWithWhereUniqueWithoutShareLinkInput | ShareVerificationLogUpsertWithWhereUniqueWithoutShareLinkInput[]
+    createMany?: ShareVerificationLogCreateManyShareLinkInputEnvelope
+    set?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    disconnect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    delete?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    connect?: ShareVerificationLogWhereUniqueInput | ShareVerificationLogWhereUniqueInput[]
+    update?: ShareVerificationLogUpdateWithWhereUniqueWithoutShareLinkInput | ShareVerificationLogUpdateWithWhereUniqueWithoutShareLinkInput[]
+    updateMany?: ShareVerificationLogUpdateManyWithWhereWithoutShareLinkInput | ShareVerificationLogUpdateManyWithWhereWithoutShareLinkInput[]
+    deleteMany?: ShareVerificationLogScalarWhereInput | ShareVerificationLogScalarWhereInput[]
   }
 
   export type SharePackageCreateincludedModulesInput = {
@@ -47632,6 +49080,20 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutShareAccessLogsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutShareAccessLogsInput, UserUpdateWithoutShareAccessLogsInput>, UserUncheckedUpdateWithoutShareAccessLogsInput>
+  }
+
+  export type ShareLinkCreateNestedOneWithoutVerificationLogsInput = {
+    create?: XOR<ShareLinkCreateWithoutVerificationLogsInput, ShareLinkUncheckedCreateWithoutVerificationLogsInput>
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutVerificationLogsInput
+    connect?: ShareLinkWhereUniqueInput
+  }
+
+  export type ShareLinkUpdateOneRequiredWithoutVerificationLogsNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutVerificationLogsInput, ShareLinkUncheckedCreateWithoutVerificationLogsInput>
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutVerificationLogsInput
+    upsert?: ShareLinkUpsertWithoutVerificationLogsInput
+    connect?: ShareLinkWhereUniqueInput
+    update?: XOR<XOR<ShareLinkUpdateToOneWithWhereWithoutVerificationLogsInput, ShareLinkUpdateWithoutVerificationLogsInput>, ShareLinkUncheckedUpdateWithoutVerificationLogsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -49324,6 +50786,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     package?: SharePackageCreateNestedOneWithoutShareLinksInput
     accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkUncheckedCreateWithoutUserInput = {
@@ -49356,6 +50819,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogUncheckedCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkCreateOrConnectWithoutUserInput = {
@@ -53548,6 +55012,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ShareVerificationLogCreateWithoutShareLinkInput = {
+    id?: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type ShareVerificationLogUncheckedCreateWithoutShareLinkInput = {
+    id?: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type ShareVerificationLogCreateOrConnectWithoutShareLinkInput = {
+    where: ShareVerificationLogWhereUniqueInput
+    create: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput>
+  }
+
+  export type ShareVerificationLogCreateManyShareLinkInputEnvelope = {
+    data: ShareVerificationLogCreateManyShareLinkInput | ShareVerificationLogCreateManyShareLinkInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutShareLinksInput = {
     update: XOR<UserUpdateWithoutShareLinksInput, UserUncheckedUpdateWithoutShareLinksInput>
     create: XOR<UserCreateWithoutShareLinksInput, UserUncheckedCreateWithoutShareLinksInput>
@@ -53668,6 +55160,35 @@ export namespace Prisma {
     data: XOR<ShareAccessLogUpdateManyMutationInput, ShareAccessLogUncheckedUpdateManyWithoutShareLinkInput>
   }
 
+  export type ShareVerificationLogUpsertWithWhereUniqueWithoutShareLinkInput = {
+    where: ShareVerificationLogWhereUniqueInput
+    update: XOR<ShareVerificationLogUpdateWithoutShareLinkInput, ShareVerificationLogUncheckedUpdateWithoutShareLinkInput>
+    create: XOR<ShareVerificationLogCreateWithoutShareLinkInput, ShareVerificationLogUncheckedCreateWithoutShareLinkInput>
+  }
+
+  export type ShareVerificationLogUpdateWithWhereUniqueWithoutShareLinkInput = {
+    where: ShareVerificationLogWhereUniqueInput
+    data: XOR<ShareVerificationLogUpdateWithoutShareLinkInput, ShareVerificationLogUncheckedUpdateWithoutShareLinkInput>
+  }
+
+  export type ShareVerificationLogUpdateManyWithWhereWithoutShareLinkInput = {
+    where: ShareVerificationLogScalarWhereInput
+    data: XOR<ShareVerificationLogUpdateManyMutationInput, ShareVerificationLogUncheckedUpdateManyWithoutShareLinkInput>
+  }
+
+  export type ShareVerificationLogScalarWhereInput = {
+    AND?: ShareVerificationLogScalarWhereInput | ShareVerificationLogScalarWhereInput[]
+    OR?: ShareVerificationLogScalarWhereInput[]
+    NOT?: ShareVerificationLogScalarWhereInput | ShareVerificationLogScalarWhereInput[]
+    id?: StringFilter<"ShareVerificationLog"> | string
+    shareLinkId?: StringFilter<"ShareVerificationLog"> | string
+    verificationId?: StringFilter<"ShareVerificationLog"> | string
+    sha256Hash?: StringFilter<"ShareVerificationLog"> | string
+    verifiedByIp?: StringNullableFilter<"ShareVerificationLog"> | string | null
+    status?: StringFilter<"ShareVerificationLog"> | string
+    createdAt?: DateTimeFilter<"ShareVerificationLog"> | Date | string
+  }
+
   export type UserCreateWithoutSharePackagesInput = {
     id: string
     name: string
@@ -53755,6 +55276,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutShareLinksInput
     accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkUncheckedCreateWithoutPackageInput = {
@@ -53787,6 +55309,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+    verificationLogs?: ShareVerificationLogUncheckedCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkCreateOrConnectWithoutPackageInput = {
@@ -53908,6 +55431,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutShareLinksInput
     package?: SharePackageCreateNestedOneWithoutShareLinksInput
+    verificationLogs?: ShareVerificationLogCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkUncheckedCreateWithoutAccessLogsInput = {
@@ -53940,6 +55464,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    verificationLogs?: ShareVerificationLogUncheckedCreateNestedManyWithoutShareLinkInput
   }
 
   export type ShareLinkCreateOrConnectWithoutAccessLogsInput = {
@@ -54045,6 +55570,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
     package?: SharePackageUpdateOneWithoutShareLinksNestedInput
+    verificationLogs?: ShareVerificationLogUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateWithoutAccessLogsInput = {
@@ -54077,6 +55603,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationLogs?: ShareVerificationLogUncheckedUpdateManyWithoutShareLinkNestedInput
   }
 
   export type UserUpsertWithoutShareAccessLogsInput = {
@@ -54140,6 +55667,154 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ShareLinkCreateWithoutVerificationLogsInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutShareLinksInput
+    package?: SharePackageCreateNestedOneWithoutShareLinksInput
+    accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkUncheckedCreateWithoutVerificationLogsInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkCreateOrConnectWithoutVerificationLogsInput = {
+    where: ShareLinkWhereUniqueInput
+    create: XOR<ShareLinkCreateWithoutVerificationLogsInput, ShareLinkUncheckedCreateWithoutVerificationLogsInput>
+  }
+
+  export type ShareLinkUpsertWithoutVerificationLogsInput = {
+    update: XOR<ShareLinkUpdateWithoutVerificationLogsInput, ShareLinkUncheckedUpdateWithoutVerificationLogsInput>
+    create: XOR<ShareLinkCreateWithoutVerificationLogsInput, ShareLinkUncheckedCreateWithoutVerificationLogsInput>
+    where?: ShareLinkWhereInput
+  }
+
+  export type ShareLinkUpdateToOneWithWhereWithoutVerificationLogsInput = {
+    where?: ShareLinkWhereInput
+    data: XOR<ShareLinkUpdateWithoutVerificationLogsInput, ShareLinkUncheckedUpdateWithoutVerificationLogsInput>
+  }
+
+  export type ShareLinkUpdateWithoutVerificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
+    package?: SharePackageUpdateOneWithoutShareLinksNestedInput
+    accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateWithoutVerificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -55582,6 +57257,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: SharePackageUpdateOneWithoutShareLinksNestedInput
     accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateWithoutUserInput = {
@@ -55614,6 +57290,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUncheckedUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateManyWithoutUserInput = {
@@ -56185,6 +57862,15 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type ShareVerificationLogCreateManyShareLinkInput = {
+    id?: string
+    verificationId: string
+    sha256Hash: string
+    verifiedByIp?: string | null
+    status?: string
+    createdAt?: Date | string
+  }
+
   export type ShareAccessLogUpdateWithoutShareLinkInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
@@ -56227,6 +57913,33 @@ export namespace Prisma {
     device?: NullableStringFieldUpdateOperationsInput | string | null
     accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogUpdateWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogUncheckedUpdateWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareVerificationLogUncheckedUpdateManyWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    verificationId?: StringFieldUpdateOperationsInput | string
+    sha256Hash?: StringFieldUpdateOperationsInput | string
+    verifiedByIp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -56291,6 +58004,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
     accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateWithoutPackageInput = {
@@ -56323,6 +58037,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+    verificationLogs?: ShareVerificationLogUncheckedUpdateManyWithoutShareLinkNestedInput
   }
 
   export type ShareLinkUncheckedUpdateManyWithoutPackageInput = {

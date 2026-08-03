@@ -138,3 +138,8 @@ export async function unlockPublicShareWithPasswordAction(token: string, passwor
   const parsed = unlockShareSchema.parse({ token, password: passwordAttempt });
   return unlockPublicShareWithPassword(parsed.token, parsed.password || "");
 }
+
+export async function verifyIntegrityBadgeAction(tokenOrVerificationId: string) {
+  const { verifyIntegrityBadge } = await import("@/features/share/services/verification-service");
+  return verifyIntegrityBadge(tokenOrVerificationId);
+}

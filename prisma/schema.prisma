@@ -1059,6 +1059,7 @@ model ShareLink {
   user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   package             SharePackage?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
   accessLogs          ShareAccessLog[]
+  verificationLogs    ShareVerificationLog[]
 
   @@index([userId])
   @@index([token])
@@ -1114,6 +1115,23 @@ model ShareAccessLog {
   @@index([eventType])
   @@map("share_access_logs")
 }
+
+model ShareVerificationLog {
+  id             String    @id @default(uuid())
+  shareLinkId    String    @map("share_link_id")
+  verificationId String    @map("verification_id")
+  sha256Hash     String    @map("sha256_hash")
+  verifiedByIp   String?   @map("verified_by_ip")
+  status         String    @default("VERIFIED_VALID")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  shareLink      ShareLink @relation(fields: [shareLinkId], references: [id], onDelete: Cascade)
+
+  @@index([shareLinkId])
+  @@index([verificationId])
+  @@map("share_verification_logs")
+}
+
 
 
 

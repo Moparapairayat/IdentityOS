@@ -656,6 +656,16 @@ exports.Prisma.ShareAccessLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ShareVerificationLogScalarFieldEnum = {
+  id: 'id',
+  shareLinkId: 'shareLinkId',
+  verificationId: 'verificationId',
+  sha256Hash: 'sha256Hash',
+  verifiedByIp: 'verifiedByIp',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1062,7 +1072,8 @@ exports.Prisma.ModelName = {
   CoverLetter: 'CoverLetter',
   ShareLink: 'ShareLink',
   SharePackage: 'SharePackage',
-  ShareAccessLog: 'ShareAccessLog'
+  ShareAccessLog: 'ShareAccessLog',
+  ShareVerificationLog: 'ShareVerificationLog'
 };
 
 /**
