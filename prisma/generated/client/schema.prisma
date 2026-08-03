@@ -1,0 +1,705 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                   String                    @id
+  name                 String
+  email                String                    @unique
+  emailVerified        Boolean                   @default(false) @map("email_verified")
+  image                String?
+  createdAt            DateTime                  @default(now()) @map("created_at")
+  updatedAt            DateTime                  @updatedAt @map("updated_at")
+  accounts             Account[]
+  sessions             Session[]
+  ownerProfile         OwnerProfile?
+  identity             Identity?
+  academicRecords      AcademicRecord[]
+  certificates         ProfessionalCertificate[]
+  researchPapers       ResearchPaper[]
+  projects             Project[]
+  professionalProfiles ProfessionalProfile[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model Identity {
+  id        String   @id @default("identityos")
+  ownerId   String   @unique @map("owner_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+
+  @@map("identities")
+}
+
+model OwnerProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique @map("user_id")
+  handle    String   @unique
+  headline  String?
+  location  String?
+  bio       String?
+  phone     String?
+  website   String?
+  linkedIn  String?  @map("linkedin")
+  github    String?
+  languages String[] @default([])
+  isPublic  Boolean  @default(false) @map("is_public")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("owner_profiles")
+}
+
+enum EducationLevel {
+  PRIMARY
+  SECONDARY
+  SSC
+  HSC
+  DIPLOMA
+  ASSOCIATE_DEGREE
+  BACHELOR
+  MASTER
+  PHD
+  POST_DOCTORATE
+  PROFESSIONAL_PROGRAMS
+  CUSTOM
+}
+
+enum AcademicStatus {
+  ENROLLED
+  GRADUATED
+  EXPECTED_GRADUATION
+  ON_LEAVE
+  DROPPED
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum AttachmentCategory {
+  TRANSCRIPT_PDF
+  RECOMMENDATION_LETTER
+  ENROLLMENT_LETTER
+  GRADUATION_CERTIFICATE
+  DIPLOMA_CERTIFICATE
+  OTHER
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+  UNLISTED
+}
+
+enum TranscriptType {
+  SEMESTER_BASED
+  YEAR_BASED
+  CREDIT_BASED
+  CUMULATIVE
+}
+
+enum CertificateCategory {
+  PROFESSIONAL
+  COURSE
+  WORKSHOP
+  TRAINING
+  BOOTCAMP
+  COMPETITION
+  HACKATHON
+  SEMINAR
+  WEBINAR
+  LICENSE
+  CUSTOM
+}
+
+enum CertificateLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum CertificateStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  PENDING
+}
+
+enum ResearchCategory {
+  ARTIFICIAL_INTELLIGENCE
+  MACHINE_LEARNING
+  COMPUTER_SCIENCE
+  CYBER_SECURITY
+  DATA_SCIENCE
+  SOFTWARE_ENGINEERING
+  ELECTRICAL_ENGINEERING
+  CIVIL_ENGINEERING
+  MECHANICAL_ENGINEERING
+  MATHEMATICS
+  PHYSICS
+  CUSTOM
+}
+
+enum PublicationType {
+  JOURNAL_PUBLICATION
+  CONFERENCE_PUBLICATION
+  BOOK_CHAPTER
+  BOOK
+  TECHNICAL_REPORT
+  WHITE_PAPER
+  PREPRINT
+  DATASET
+  POSTER
+  PRESENTATION_SLIDES
+  RESEARCH_NOTE
+  CUSTOM
+}
+
+enum PublicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  ACCEPTED
+  PUBLISHED
+  REJECTED
+  WITHDRAWN
+  ARCHIVED
+}
+
+model AcademicRecord {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  institution        String
+  institutionLogo    String?            @map("institution_logo")
+  country            String
+  city               String?
+  educationLevel     EducationLevel     @map("education_level")
+  program            String
+  department         String?
+  faculty            String?
+  major              String?
+  minor              String?
+  session            String?
+  startDate          DateTime           @map("start_date")
+  endDate            DateTime?          @map("end_date")
+  currentStatus      AcademicStatus     @default(ENROLLED) @map("current_status")
+  graduated          Boolean            @default(false)
+  expectedGraduation DateTime?          @map("expected_graduation")
+  studentId          String?            @map("student_id")
+  registrationNumber String?            @map("registration_number")
+  cgpa               Float?
+  scale              Float?             @default(4.0)
+  credits            Float?
+  language           String?            @default("English")
+  description        String?
+  achievements       String[]           @default([])
+  activities         String[]           @default([])
+  advisor            String?
+  website            String?
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  visibility         Visibility         @default(PUBLIC)
+  tags               String[]           @default([])
+  notes              String?
+  isArchived         Boolean            @default(false) @map("is_archived")
+  deletedAt          DateTime?          @map("deleted_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transcripts AcademicTranscript[]
+  semesters   AcademicSemester[]
+  courses     AcademicCourse[]
+  attachments AcademicAttachment[]
+
+  @@index([userId])
+  @@index([educationLevel])
+  @@index([institution])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("academic_records")
+}
+
+model AcademicTranscript {
+  id                 String             @id @default(uuid())
+  academicRecordId   String             @map("academic_record_id")
+  title              String
+  type               TranscriptType     @default(CUMULATIVE)
+  cgpa               Float?
+  totalCredits       Float?             @map("total_credits")
+  passedCredits      Float?             @map("passed_credits")
+  failedCoursesCount Int                @default(0) @map("failed_courses_count")
+  currentStatus      String?            @map("current_status")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verificationId     String?            @map("verification_id")
+  issueDate          DateTime?          @map("issue_date")
+  isArchived         Boolean            @default(false) @map("is_archived")
+  deletedAt          DateTime?          @map("deleted_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  academicRecord AcademicRecord     @relation(fields: [academicRecordId], references: [id], onDelete: Cascade)
+  semesters      AcademicSemester[]
+
+  @@index([academicRecordId])
+  @@map("academic_transcripts")
+}
+
+model AcademicSemester {
+  id               String    @id @default(uuid())
+  academicRecordId String    @map("academic_record_id")
+  transcriptId     String?   @map("transcript_id")
+  semesterNumber   Int       @map("semester_number")
+  semesterName     String    @map("semester_name")
+  academicYear     String    @map("academic_year")
+  credits          Float?
+  cgpa             Float?
+  resultStatus     String?   @map("result_status")
+  remarks          String?
+  deletedAt        DateTime? @map("deleted_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  academicRecord AcademicRecord      @relation(fields: [academicRecordId], references: [id], onDelete: Cascade)
+  transcript     AcademicTranscript? @relation(fields: [transcriptId], references: [id], onDelete: SetNull)
+  courses        AcademicCourse[]
+
+  @@index([academicRecordId])
+  @@index([transcriptId])
+  @@map("academic_semesters")
+}
+
+model AcademicCourse {
+  id               String    @id @default(uuid())
+  academicRecordId String    @map("academic_record_id")
+  semesterId       String?   @map("semester_id")
+  courseCode       String    @map("course_code")
+  courseName       String    @map("course_name")
+  credit           Float
+  grade            String
+  gradePoint       Float?    @map("grade_point")
+  instructor       String?
+  remarks          String?
+  deletedAt        DateTime? @map("deleted_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  academicRecord AcademicRecord    @relation(fields: [academicRecordId], references: [id], onDelete: Cascade)
+  semester       AcademicSemester? @relation(fields: [semesterId], references: [id], onDelete: SetNull)
+
+  @@index([academicRecordId])
+  @@index([semesterId])
+  @@map("academic_courses")
+}
+
+model AcademicAttachment {
+  id               String             @id @default(uuid())
+  academicRecordId String             @map("academic_record_id")
+  title            String
+  category         AttachmentCategory @default(OTHER)
+  fileUrl          String             @map("file_url")
+  fileName         String             @map("file_name")
+  fileType         String             @map("file_type")
+  fileSize         Int                @map("file_size")
+  deletedAt        DateTime?          @map("deleted_at")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+
+  academicRecord AcademicRecord @relation(fields: [academicRecordId], references: [id], onDelete: Cascade)
+
+  @@index([academicRecordId])
+  @@map("academic_attachments")
+}
+
+model ProfessionalCertificate {
+  id                 String              @id @default(uuid())
+  userId             String              @map("user_id")
+  title              String
+  certificateNumber  String?             @map("certificate_number")
+  credentialId       String?             @map("credential_id")
+  issuer             String
+  issuerLogo         String?             @map("issuer_logo")
+  issueDate          DateTime            @map("issue_date")
+  expiryDate         DateTime?           @map("expiry_date")
+  noExpiration       Boolean             @default(true) @map("no_expiration")
+  category           CertificateCategory @default(PROFESSIONAL)
+  level              CertificateLevel    @default(INTERMEDIATE)
+  skills             String[]            @default([])
+  description        String?
+  verificationUrl    String?             @map("verification_url")
+  verificationId     String?             @map("verification_id")
+  qrCodeUrl          String?             @map("qr_code_url")
+  certificatePdf     String?             @map("certificate_pdf")
+  certificateImage   String?             @map("certificate_image")
+  certificateHash    String?             @map("certificate_hash")
+  tags               String[]            @default([])
+  notes              String?
+  visibility         Visibility          @default(PUBLIC)
+  status             CertificateStatus   @default(ACTIVE)
+  verificationStatus VerificationStatus  @default(UNVERIFIED) @map("verification_status")
+  isArchived         Boolean             @default(false) @map("is_archived")
+  deletedAt          DateTime?           @map("deleted_at")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@index([issuer])
+  @@index([status])
+  @@index([verificationStatus])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("professional_certificates")
+}
+
+model ResearchPaper {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  title              String
+  subtitle           String?
+  abstract           String?
+  keywords           String[]           @default([])
+  category           ResearchCategory   @default(ARTIFICIAL_INTELLIGENCE)
+  researchArea       String?            @map("research_area")
+  publicationType    PublicationType    @default(JOURNAL_PUBLICATION) @map("publication_type")
+  publicationStatus  PublicationStatus  @default(PUBLISHED) @map("publication_status")
+  publicationDate    DateTime?          @map("publication_date")
+  journal            String?
+  conference         String?
+  publisher          String?
+  volume             String?
+  issue              String?
+  pages              String?
+  doi                String?
+  isbn               String?
+  issn               String?
+  url                String?
+  pdfUrl             String?            @map("pdf_url")
+  datasetUrl         String?            @map("dataset_url")
+  sourceCodeUrl      String?            @map("source_code_url")
+  presentationUrl    String?            @map("presentation_url")
+  posterUrl          String?            @map("poster_url")
+  language           String?            @default("English")
+  license            String?            @default("CC BY 4.0")
+  funding            String?
+  grant              String?
+  notes              String?
+  citationCount      Int                @default(0) @map("citation_count")
+  authors            Json               @default("[]")
+  supplementaryFiles Json               @default("[]") @map("supplementary_files")
+  externalLinks      Json               @default("[]") @map("external_links")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  visibility         Visibility         @default(PUBLIC)
+  isArchived         Boolean            @default(false) @map("is_archived")
+  deletedAt          DateTime?          @map("deleted_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@index([publicationType])
+  @@index([publicationStatus])
+  @@index([doi])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("research_papers")
+}
+
+enum ProjectType {
+  SOFTWARE
+  ACADEMIC
+  RESEARCH
+  PROFESSIONAL
+  OPEN_SOURCE
+  CLIENT
+  PERSONAL
+  CUSTOM
+}
+
+enum ProjectCategory {
+  SOFTWARE
+  WEB_APPLICATION
+  MOBILE_APPLICATION
+  DESKTOP_APPLICATION
+  AI_PROJECT
+  MACHINE_LEARNING
+  DEEP_LEARNING
+  RESEARCH
+  CYBER_SECURITY
+  DATA_SCIENCE
+  CLOUD
+  DEVOPS
+  IOT
+  BLOCKCHAIN
+  GAME_DEVELOPMENT
+  AUTOMATION
+  CUSTOM
+}
+
+enum ProjectStatus {
+  PLANNING
+  DEVELOPMENT
+  TESTING
+  DEPLOYMENT
+  COMPLETED
+  MAINTENANCE
+  ON_HOLD
+  ARCHIVED
+  DEPRECATED
+}
+
+enum ProjectPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ProjectDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+model Project {
+  id              String            @id @default(uuid())
+  userId          String            @map("user_id")
+  name            String
+  shortName       String?           @map("short_name")
+  slug            String?
+  logoUrl         String?           @map("logo_url")
+  thumbnailUrl    String?           @map("thumbnail_url")
+  coverImageUrl   String?           @map("cover_image_url")
+  description     String
+  longDescription String?           @map("long_description")
+  projectType     ProjectType       @default(SOFTWARE) @map("project_type")
+  category        ProjectCategory   @default(WEB_APPLICATION)
+  status          ProjectStatus     @default(COMPLETED)
+  priority        ProjectPriority   @default(MEDIUM)
+  version         String?           @default("1.0.0")
+  difficulty      ProjectDifficulty @default(INTERMEDIATE)
+  teamSize        Int               @default(1) @map("team_size")
+  startDate       DateTime?         @map("start_date")
+  endDate         DateTime?         @map("end_date")
+  isCompleted     Boolean           @default(true) @map("is_completed")
+  isFeatured      Boolean           @default(false) @map("is_featured")
+  isPinned        Boolean           @default(false) @map("is_pinned")
+  visibility      Visibility        @default(PUBLIC)
+  license         String?           @default("MIT")
+  tags            String[]          @default([])
+  notes           String?
+
+  // Tech Stack & Infrastructure
+  programmingLanguages String[] @default([]) @map("programming_languages")
+  frameworks           String[] @default([])
+  libraries            String[] @default([])
+  databases            String[] @default([])
+  cloudPlatforms       String[] @default([]) @map("cloud_platforms")
+  hosting              String?
+  authentication       String?
+  storage              String?
+  aiModels             String[] @default([]) @map("ai_models")
+  devopsTools          String[] @default([]) @map("devops_tools")
+  testingTools         String[] @default([]) @map("testing_tools")
+
+  // Source Control & Repository
+  repositoryProvider   String? @default("GitHub") @map("repository_provider")
+  repositoryUrl        String? @map("repository_url")
+  repositoryBranch     String? @default("main") @map("repository_branch")
+  repositoryVisibility String? @default("Public") @map("repository_visibility")
+  commitCount          Int     @default(0) @map("commit_count")
+  releaseTagsCount     Int     @default(0) @map("release_tags_count")
+  issuesCount          Int     @default(0) @map("issues_count")
+  pullRequestsCount    Int     @default(0) @map("pull_requests_count")
+  repositoryStatus     String? @default("Active") @map("repository_status")
+
+  // Links & Deployments
+  liveDemoUrl      String? @map("live_demo_url")
+  productionUrl    String? @map("production_url")
+  stagingUrl       String? @map("staging_url")
+  documentationUrl String? @map("documentation_url")
+  apiDocsUrl       String? @map("api_docs_url")
+  swaggerUrl       String? @map("swagger_url")
+  postmanUrl       String? @map("postman_url")
+  figmaUrl         String? @map("figma_url")
+  notionUrl        String? @map("notion_url")
+  videoDemoUrl     String? @map("video_demo_url")
+  presentationUrl  String? @map("presentation_url")
+
+  // Features, Media, Files
+  features             Json     @default("[]")
+  milestones           Json     @default("[]")
+  architectureDiagrams String[] @default([]) @map("architecture_diagrams")
+  screenshots          String[] @default([])
+  mediaGallery         Json     @default("[]") @map("media_gallery")
+  attachments          Json     @default("[]")
+
+  // Soft Delete & Audit Fields
+  isArchived Boolean   @default(false) @map("is_archived")
+  deletedAt  DateTime? @map("deleted_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([projectType])
+  @@index([category])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([isPinned])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("projects")
+}
+
+enum ProfilePlatform {
+  GITHUB
+  GITLAB
+  BITBUCKET
+  LINKEDIN
+  GOOGLE_SCHOLAR
+  RESEARCHGATE
+  ORCID
+  KAGGLE
+  HUGGING_FACE
+  STACK_OVERFLOW
+  MEDIUM
+  DEV_TO
+  HASHNODE
+  BEHANCE
+  DRIBBBLE
+  FIGMA
+  DOCKER_HUB
+  NPM
+  PYPI
+  GOOGLE_PLAY
+  APPLE_APP_STORE
+  YOUTUBE
+  X_TWITTER
+  PERSONAL_WEBSITE
+  CUSTOM
+}
+
+enum ProfileGroup {
+  DEVELOPMENT
+  RESEARCH
+  DESIGN
+  LEARNING
+  COMMUNITY
+  CAREER
+  BUSINESS
+  CUSTOM
+}
+
+model ProfessionalProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  platform           ProfilePlatform    @default(GITHUB)
+  customPlatformName String?            @map("custom_platform_name")
+  username           String
+  displayName        String?            @map("display_name")
+  profileUrl         String             @map("profile_url")
+  avatarUrl          String?            @map("avatar_url")
+  bio                String?
+  group              ProfileGroup       @default(DEVELOPMENT)
+  followers          Int                @default(0)
+  following          Int                @default(0)
+  repositories       Int                @default(0)
+  stars              Int                @default(0)
+  publications       Int                @default(0)
+  projects           Int                @default(0)
+  skills             String[]           @default([])
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verificationBadge  String?            @map("verification_badge")
+  visibility         Visibility         @default(PUBLIC)
+  isFeatured         Boolean            @default(false) @map("is_featured")
+  isPinned           Boolean            @default(false) @map("is_pinned")
+  isFavorite         Boolean            @default(false) @map("is_favorite")
+  sortOrder          Int                @default(0) @map("sort_order")
+  tags               String[]           @default([])
+  notes              String?
+
+  isArchived Boolean   @default(false) @map("is_archived")
+  deletedAt  DateTime? @map("deleted_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([platform])
+  @@index([group])
+  @@index([verificationStatus])
+  @@index([isFeatured])
+  @@index([isPinned])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("professional_profiles")
+}
