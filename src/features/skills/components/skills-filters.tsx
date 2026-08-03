@@ -4,6 +4,7 @@ import {
   Archive,
   BarChart3,
   Bot,
+  Brain,
   FileCheck,
   Grid,
   History,
@@ -23,7 +24,8 @@ export type SkillViewType =
   | "graph"
   | "timeline"
   | "analytics"
-  | "ai";
+  | "ai"
+  | "intelligence";
 
 interface SkillsFiltersProps {
   search: string;
@@ -184,6 +186,15 @@ export function SkillsFilters({
           >
             <Bot className="size-3.5" />
             AI Intelligence
+          </Button>
+          <Button
+            variant={activeView === "intelligence" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("intelligence")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-indigo-500 font-semibold"
+          >
+            <Brain className="size-3.5 text-indigo-500" />
+            AI Skills Platform
           </Button>
         </div>
       </div>

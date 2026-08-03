@@ -554,3 +554,275 @@ export async function autoScanAndDetectSkills(userId: string) {
 
   return { createdCount, totalDetected: skillSet.size };
 }
+
+// ─── AI Skills Intelligence Engine ────────────────────────────────────────────
+
+export async function analyzeSkillIntelligence(userId: string) {
+  const skills = await prisma.skill.findMany({
+    where: { userId, deletedAt: null, isArchived: false },
+    include: { evidences: true },
+    orderBy: { confidenceScore: "desc" },
+  });
+
+  const totalSkills = skills.length;
+  const verifiedSkills = skills.filter((s) => s.verificationStatus === "VERIFIED").length;
+  const avgConfidence = totalSkills > 0 ? Math.round(skills.reduce((acc, s) => acc + (s.confidenceScore ?? 0), 0) / totalSkills) : 0;
+
+  // Category distribution
+  const categoryMap: Record<string, number> = {};
+  for (const s of skills) {
+    categoryMap[s.category] = (categoryMap[s.category] ?? 0) + 1;
+  }
+  const topCategory = Object.entries(categoryMap).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "PROGRAMMING";
+  const totalEvidence = skills.reduce((acc, s) => acc + s.evidences.length, 0);
+
+  // Top & weak skills
+  const topSkills = skills.slice(0, 10).map((s) => ({
+    name: s.name,
+    category: s.category,
+    level: s.level,
+    confidence: s.confidenceScore ?? 0,
+    evidenceCount: s.evidences.length,
+    verificationStatus: s.verificationStatus,
+  }));
+
+  const weakSkills = skills
+    .filter((s) => (s.confidenceScore ?? 0) < 50)
+    .slice(0, 5)
+    .map((s) => ({ name: s.name, confidence: s.confidenceScore ?? 0, evidenceCount: s.evidences.length }));
+
+  // Learning velocity (skills created in last 30 days)
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const recentSkills = skills.filter((s) => new Date(s.createdAt) >= thirtyDaysAgo).length;
+
+  // Technology distribution
+  const technologyMap: Record<string, string[]> = {};
+  for (const s of skills) {
+    if (!technologyMap[s.category]) technologyMap[s.category] = [];
+    technologyMap[s.category].push(s.name);
+  }
+
+  return {
+    overview: {
+      totalSkills,
+      verifiedSkills,
+      avgConfidence,
+      topCategory,
+      totalEvidence,
+      verificationRate: totalSkills > 0 ? Math.round((verifiedSkills / totalSkills) * 100) : 0,
+      learningVelocity: recentSkills,
+    },
+    topSkills,
+    weakSkills,
+    technologyDistribution: technologyMap,
+    categoryBreakdown: categoryMap,
+    insightSummary: `You have ${totalSkills} cataloged skills with ${verifiedSkills} verified. Your strongest category is ${topCategory}. ${recentSkills} new skills added in the last 30 days.`,
+  };
+}
+
+export async function generateSkillGapAnalysis(userId: string) {
+  const skills = await prisma.skill.findMany({
+    where: { userId, deletedAt: null, isArchived: false },
+    select: { name: true, category: true, level: true, confidenceScore: true },
+  });
+
+  const currentSkillNames = new Set(skills.map((s) => s.name.toLowerCase()));
+
+  // Define essential skill clusters by domain
+  const coreClusters: Record<string, string[]> = {
+    "Full Stack": ["TypeScript", "React", "Node.js", "PostgreSQL", "REST APIs", "Docker"],
+    "AI/ML": ["Python", "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "LangChain"],
+    "DevOps/Cloud": ["Kubernetes", "Terraform", "AWS", "CI/CD", "Prometheus", "Linux"],
+    "Security": ["OAuth 2.0", "JWT", "OWASP", "Cryptography", "Penetration Testing"],
+    "Data Engineering": ["Apache Spark", "Kafka", "Airflow", "dbt", "BigQuery", "Pandas"],
+    "Mobile": ["React Native", "Flutter", "iOS", "Android", "Expo"],
+    "Research/Academia": ["LaTeX", "MATLAB", "R", "Statistical Analysis", "Academic Writing"],
+  };
+
+  const gaps: { cluster: string; missingSkills: string[]; priority: "HIGH" | "MEDIUM" | "LOW" }[] = [];
+
+  for (const [cluster, essentials] of Object.entries(coreClusters)) {
+    const missing = essentials.filter((e) => !currentSkillNames.has(e.toLowerCase()));
+    if (missing.length > 0) {
+      gaps.push({
+        cluster,
+        missingSkills: missing,
+        priority: missing.length >= 4 ? "HIGH" : missing.length >= 2 ? "MEDIUM" : "LOW",
+      });
+    }
+  }
+
+  // Outdated skills (no evidence + old)
+  const outdatedCandidates = skills.filter((s) => (s.confidenceScore ?? 0) < 40).map((s) => s.name);
+
+  const recommendations = gaps
+    .filter((g) => g.priority === "HIGH")
+    .flatMap((g) => g.missingSkills.slice(0, 2));
+
+  return {
+    gaps: gaps.sort((a, b) => (a.priority === "HIGH" ? -1 : 1)),
+    outdatedSkills: outdatedCandidates.slice(0, 8),
+    topRecommendations: recommendations.slice(0, 6),
+    totalGapsFound: gaps.reduce((acc, g) => acc + g.missingSkills.length, 0),
+    gapSummary: `${gaps.length} skill clusters have gaps. Top priorities: ${recommendations.slice(0, 3).join(", ")}.`,
+  };
+}
+
+export async function generateCareerReadinessReport(userId: string) {
+  const [skills, certs, projects, research] = await Promise.all([
+    prisma.skill.findMany({ where: { userId, deletedAt: null, isArchived: false }, include: { evidences: true } }),
+    prisma.professionalCertificate.findMany({ where: { userId, deletedAt: null, isArchived: false } }),
+    prisma.project.findMany({ where: { userId, deletedAt: null, isArchived: false } }),
+    prisma.researchPaper.findMany({ where: { userId, deletedAt: null, isArchived: false } }),
+  ]);
+
+  const totalSkills = skills.length;
+  const verifiedSkills = skills.filter((s) => s.verificationStatus === "VERIFIED").length;
+  const avgConfidence = totalSkills > 0 ? skills.reduce((acc, s) => acc + (s.confidenceScore ?? 0), 0) / totalSkills : 0;
+
+  // Score computation (each capped at 100)
+  const careerReadiness = Math.min(100, Math.round(
+    (verifiedSkills * 2) + (certs.length * 3) + (projects.length * 2) + Math.min(avgConfidence, 80)
+  ));
+  const scholarshipReadiness = Math.min(100, Math.round(
+    (research.length * 15) + (verifiedSkills * 1.5) + (avgConfidence * 0.5)
+  ));
+  const researchReadiness = Math.min(100, Math.round(
+    (research.length * 20) + (skills.filter((s) => s.category === "ARTIFICIAL_INTELLIGENCE" || s.category === "MACHINE_LEARNING" || s.category === "DATA_SCIENCE").length * 5)
+  ));
+  const industryReadiness = Math.min(100, Math.round(
+    (projects.length * 5) + (certs.length * 4) + (verifiedSkills * 2)
+  ));
+  const freelancingReadiness = Math.min(100, Math.round(
+    (projects.length * 6) + (totalSkills * 1.5)
+  ));
+  const leadershipReadiness = Math.min(100, Math.round(
+    (certs.length * 3) + (research.length * 4) + (verifiedSkills * 1)
+  ));
+
+  return {
+    scores: {
+      careerReadiness,
+      scholarshipReadiness,
+      researchReadiness,
+      industryReadiness,
+      freelancingReadiness,
+      leadershipReadiness,
+      overallScore: Math.round((careerReadiness + industryReadiness + freelancingReadiness) / 3),
+    },
+    breakdown: {
+      totalSkills,
+      verifiedSkills,
+      avgConfidence: Math.round(avgConfidence),
+      totalCertificates: certs.length,
+      totalProjects: projects.length,
+      totalResearch: research.length,
+    },
+    readinessSummary: `Career Readiness: ${careerReadiness}% | Industry: ${industryReadiness}% | Research: ${researchReadiness}% | Freelancing: ${freelancingReadiness}%`,
+  };
+}
+
+export async function generateSkillRecommendations(userId: string) {
+  const skills = await prisma.skill.findMany({
+    where: { userId, deletedAt: null, isArchived: false },
+    select: { name: true, category: true, confidenceScore: true },
+    orderBy: { confidenceScore: "desc" },
+  });
+
+  const strongCategories = new Set(
+    skills.filter((s) => (s.confidenceScore ?? 0) >= 70).map((s) => s.category)
+  );
+
+  const recommendations = {
+    nextSkills: [] as string[],
+    courses: [] as string[],
+    certifications: [] as string[],
+    projectIdeas: [] as string[],
+    careerPaths: [] as string[],
+  };
+
+  if (strongCategories.has("PROGRAMMING") || strongCategories.has("FRAMEWORKS")) {
+    recommendations.nextSkills.push("Rust", "WebAssembly", "Edge Computing", "GraphQL Federation");
+    recommendations.courses.push("Advanced TypeScript Patterns", "System Design for Senior Engineers");
+    recommendations.certifications.push("AWS Solutions Architect", "Google Cloud Professional Developer");
+    recommendations.projectIdeas.push("Build a distributed microservices platform", "Create an open-source library");
+    recommendations.careerPaths.push("Senior Software Engineer", "Staff Engineer", "Principal Architect");
+  }
+
+  if (strongCategories.has("ARTIFICIAL_INTELLIGENCE") || strongCategories.has("MACHINE_LEARNING") || strongCategories.has("DATA_SCIENCE")) {
+    recommendations.nextSkills.push("Agentic AI Frameworks", "Multimodal LLMs", "Reinforcement Learning");
+    recommendations.courses.push("Advanced Deep Learning", "LLMOps with MLflow");
+    recommendations.certifications.push("TensorFlow Developer Certificate", "AWS ML Specialty");
+    recommendations.projectIdeas.push("Build an AI-powered research assistant", "Fine-tune an LLM on domain data");
+    recommendations.careerPaths.push("ML Engineer", "AI Research Scientist", "Head of AI");
+  }
+
+  if (strongCategories.has("DEVOPS") || strongCategories.has("CLOUD")) {
+    recommendations.nextSkills.push("Platform Engineering", "eBPF", "Service Mesh", "GitOps");
+    recommendations.courses.push("Kubernetes Advanced", "Infrastructure as Code Masterclass");
+    recommendations.certifications.push("CKA", "HashiCorp Terraform Associate", "AWS DevOps Professional");
+    recommendations.projectIdeas.push("Design a multi-cloud deployment pipeline", "Build a self-healing infrastructure");
+    recommendations.careerPaths.push("Platform Engineer", "SRE", "Cloud Architect");
+  }
+
+  // Ensure non-empty defaults
+  if (recommendations.nextSkills.length === 0) {
+    recommendations.nextSkills = ["TypeScript", "Docker", "Python", "PostgreSQL"];
+    recommendations.courses = ["Clean Code Architecture", "Data Structures & Algorithms"];
+    recommendations.certifications = ["AWS Cloud Practitioner", "GitHub Actions Certification"];
+    recommendations.projectIdeas = ["Build a personal portfolio API", "Contribute to open source"];
+    recommendations.careerPaths = ["Full Stack Developer", "Backend Engineer", "DevOps Engineer"];
+  }
+
+  return {
+    recommendations,
+    basedOn: skills.slice(0, 5).map((s) => s.name),
+    generatedAt: new Date().toISOString(),
+  };
+}
+
+export async function generateSkillLearningPlan(userId: string) {
+  const skills = await prisma.skill.findMany({
+    where: { userId, deletedAt: null, isArchived: false },
+    select: { name: true, category: true, level: true, confidenceScore: true, verificationStatus: true },
+  });
+
+  const weak = skills.filter((s) => (s.confidenceScore ?? 0) < 60);
+  const unverified = skills.filter((s) => !["VERIFIED"].includes(s.verificationStatus ?? ""));
+  const strongCategories = [...new Set(skills.filter((s) => (s.confidenceScore ?? 0) >= 75).map((s) => s.category))];
+
+  const weeklyPlan = [
+    {
+      week: 1,
+      focus: "Strengthen Weak Skills",
+      tasks: weak.slice(0, 3).map((s) => `Practice ${s.name} through hands-on projects`),
+      goal: "Boost confidence scores on identified weak skills",
+    },
+    {
+      week: 2,
+      focus: "Earn Verification Evidence",
+      tasks: unverified.slice(0, 3).map((s) => `Add a certificate or project for ${s.name}`),
+      goal: "Achieve verified status on at least 3 skills",
+    },
+    {
+      week: 3,
+      focus: "Expand Technology Breadth",
+      tasks: ["Explore one emerging technology in your strongest category", "Build a mini-project showcasing it"],
+      goal: "Add 2 new skills to your catalog",
+    },
+    {
+      week: 4,
+      focus: "Career Positioning",
+      tasks: ["Update your resume with new skills", "Publish a project or write a technical article"],
+      goal: "Improve Career Readiness score by 10%",
+    },
+  ];
+
+  return {
+    weeklyPlan,
+    prioritySkills: weak.slice(0, 5).map((s) => s.name),
+    strengthAreas: strongCategories,
+    estimatedImprovementDays: 30,
+    planSummary: `30-day learning plan targeting ${weak.length} weak skills across ${strongCategories.length} strong categories.`,
+  };
+}

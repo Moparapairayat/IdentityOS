@@ -152,3 +152,34 @@ export async function autoScanAndDetectSkillsAction() {
   revalidatePath("/profile");
   return { success: true, data: result };
 }
+
+export async function analyzeSkillIntelligenceAction() {
+  const session = await requireOwner();
+  const { analyzeSkillIntelligence } = await import("../services/skill-service");
+  return analyzeSkillIntelligence(session.user.id);
+}
+
+export async function generateSkillGapAnalysisAction() {
+  const session = await requireOwner();
+  const { generateSkillGapAnalysis } = await import("../services/skill-service");
+  return generateSkillGapAnalysis(session.user.id);
+}
+
+export async function generateCareerReadinessReportAction() {
+  const session = await requireOwner();
+  const { generateCareerReadinessReport } = await import("../services/skill-service");
+  return generateCareerReadinessReport(session.user.id);
+}
+
+export async function generateSkillRecommendationsAction() {
+  const session = await requireOwner();
+  const { generateSkillRecommendations } = await import("../services/skill-service");
+  return generateSkillRecommendations(session.user.id);
+}
+
+export async function generateSkillLearningPlanAction() {
+  const session = await requireOwner();
+  const { generateSkillLearningPlan } = await import("../services/skill-service");
+  return generateSkillLearningPlan(session.user.id);
+}
+

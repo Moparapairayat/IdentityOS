@@ -29,6 +29,7 @@ import { SkillsGraphView } from "./skills-graph-view";
 import { SkillsTimelineView } from "./skills-timeline-view";
 import { SkillsAnalyticsView } from "./skills-analytics-view";
 import { SkillsAiAssistantView } from "./skills-ai-assistant-view";
+import { SkillsIntelligenceView } from "./skills-intelligence-view";
 import { SkillRecordFormDialog } from "./skill-record-form-dialog";
 import { SkillDetailModal } from "./skill-detail-modal";
 
@@ -278,8 +279,10 @@ export function SkillsDashboard({ initialViewMode = "grid" }: SkillsDashboardPro
         <SkillsTimelineView timelineItems={timelineItems} onView={handleViewClick} />
       ) : activeView === "analytics" ? (
         <SkillsAnalyticsView data={analyticsData} />
-      ) : (
+      ) : activeView === "ai" ? (
         <SkillsAiAssistantView onRefresh={loadData} />
+      ) : (
+        <SkillsIntelligenceView />
       )}
 
       {/* Form Modal */}
