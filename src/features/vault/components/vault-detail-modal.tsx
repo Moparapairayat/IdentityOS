@@ -73,6 +73,34 @@ export function VaultDetailModal({
           </Button>
         </div>
 
+        {/* Live Image / Document Preview Box */}
+        {record.fileUrl && (
+          <div className="rounded-2xl border border-border bg-muted/20 p-3 space-y-2">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase block">Live Document Preview</span>
+            {record.mimeType?.startsWith("image") || ["jpg", "jpeg", "png", "webp", "gif", "svg"].includes(record.fileType?.toLowerCase()) ? (
+              <div className="rounded-xl border border-border/80 bg-background/60 p-2 flex items-center justify-center max-h-64 overflow-hidden">
+                <img
+                  src={record.fileUrl}
+                  alt={record.title}
+                  className="max-h-60 object-contain rounded-lg shadow-sm"
+                />
+              </div>
+            ) : (
+              <div className="rounded-xl border border-border/80 bg-background/60 p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500 font-bold text-xs uppercase">
+                    {record.fileType || "DOC"}
+                  </div>
+                  <div>
+                    <p className="font-bold text-xs text-foreground">{record.fileName || record.title}</p>
+                    <p className="text-[10px] text-muted-foreground">Click Secure Download below to open full document</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Metadata Grid */}
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-xl bg-muted/30 border border-border/60">

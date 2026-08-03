@@ -1,32 +1,26 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, LoaderCircle, Save } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
-
+import { Camera, Check, LoaderCircle, Save, Upload } from "lucide-react";
 import { updateProfile } from "@/features/profile/actions/update-profile";
-import {
-  profileSchema,
-  type ProfileValues,
-} from "@/features/profile/schemas/profile-schema";
+import { profileSchema, type ProfileValues } from "@/features/profile/schemas/profile-schema";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 export function ProfileForm({ initialValues }: { initialValues: ProfileValues }) {
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
@@ -34,6 +28,33 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
   });
   const name = watch("name");
   const image = watch("image");
+
+  const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("category", "avatars");
+
+      const res = await fetch("/api/storage/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (data.url) {
+        setValue("image", data.url, { shouldValidate: true, shouldDirty: true });
+      }
+    } catch (err) {
+      console.error("Failed to upload avatar image to Cloudflare R2", err);
+    } finally {
+      setIsUploadingImage(false);
+    }
+  };
+
   const submit = async (values: ProfileValues) => {
     setStatus("idle");
     try {
@@ -53,12 +74,45 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
-          <div className="flex items-center gap-4 sm:col-span-2">
-            <Avatar src={image} alt={name} className="size-14 text-base" />
-            <div className="min-w-0 flex-1">
-              <Field label="Profile photo URL" error={errors.image?.message}>
-                <Input type="url" placeholder="https://..." {...register("image")} />
-              </Field>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:col-span-2 rounded-xl border border-border/60 bg-muted/30 p-4">
+            <div className="relative group size-16 shrink-0 rounded-full overflow-hidden border border-border shadow-sm">
+              <Avatar src={image} alt={name} className="size-16 text-lg" />
+              {isUploadingImage && (
+                <div className="absolute inset-0 bg-background/80 backdrop-blur-xs flex items-center justify-center">
+                  <LoaderCircle className="size-5 animate-spin text-primary" />
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleImageFileChange}
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  className="hidden"
+                />
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  disabled={isUploadingImage}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="h-8 text-xs gap-1.5 font-semibold"
+                >
+                  {isUploadingImage ? (
+                    <LoaderCircle className="size-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="size-3.5 text-primary" />
+                  )}
+                  {isUploadingImage ? "Uploading to Cloudflare R2..." : "Upload New Photo"}
+                </Button>
+              </div>
+
+              <p className="text-[11px] text-muted-foreground">
+                Supported formats: PNG, JPG, WebP or GIF. Uploaded directly to encrypted Cloudflare R2 storage.
+              </p>
             </div>
           </div>
           <Field label="Full name" error={errors.name?.message}>

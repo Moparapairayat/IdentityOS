@@ -1,5 +1,6 @@
 import { Prisma } from "../../../../prisma/generated/client";
 import { prisma } from "@/lib/prisma";
+import { generateGeminiContent, isGeminiConfigured } from "@/lib/ai/gemini";
 import { AiQueryValues, SemanticSearchValues } from "@/features/ai/schemas/ai-schema";
 
 export async function buildFullKnowledgeGraph(userId: string) {
@@ -154,22 +155,56 @@ export async function queryPersonalAiAssistant(userId: string, queryInput: strin
   let matchedItems: any[] = [];
   let confidence = 96;
 
-  if (term.includes("ai") && term.includes("certificate")) {
-    const matches = certs.filter((c) => c.title.toLowerCase().includes("ai") || c.title.toLowerCase().includes("machine learning") || c.category === "PROFESSIONAL");
-    answer = `Found ${matches.length} AI and Machine Learning professional certificates in your IdentityOS vault.`;
-    matchedItems = matches.map((m) => ({ title: m.title, issuer: m.issuer, category: m.category }));
-  } else if (term.includes("python") || term.includes("postgresql")) {
-    const matches = projects.filter((p) => p.programmingLanguages.some((l) => l.toLowerCase().includes("python") || l.toLowerCase().includes("postgresql")) || p.frameworks.some((f) => f.toLowerCase().includes("postgresql")));
-    answer = `Found ${matches.length} software projects matching technology stack query.`;
-    matchedItems = matches.map((m) => ({ title: m.name, description: m.description, tech: m.programmingLanguages.join(", ") }));
-  } else if (term.includes("university") || term.includes("shared")) {
-    const matches = shareLinks.filter((s) => s.recipientType === "UNIVERSITY" || s.title.toLowerCase().includes("university"));
-    answer = `Found ${matches.length} share packages configured for University Admissions and Academic committees.`;
-    matchedItems = matches.map((m) => ({ title: m.title, recipient: m.targetRecipient, token: m.token }));
-  } else {
-    const matches = [...skills, ...projects, ...certs].filter((item: any) => (item.name || item.title || "").toLowerCase().includes(term));
-    answer = `Scanned Knowledge Graph and found ${matches.length} relevant identity items matching "${queryInput}".`;
-    matchedItems = matches.map((m: any) => ({ title: m.name || m.title, category: m.category || "Identity Node" }));
+  // Filter RAG items
+  const matches = [...skills, ...projects, ...certs, ...research].filter((item: any) =>
+    (item.name || item.title || item.category || "").toLowerCase().includes(term) ||
+    (item.programmingLanguages || []).some((l: string) => l.toLowerCase().includes(term))
+  );
+
+  matchedItems = matches.slice(0, 8).map((m: any) => ({
+    title: m.name || m.title,
+    category: m.category || m.issuer || "Identity Node",
+  }));
+
+  // If Gemini API Key is configured, execute real LLM generation
+  if (isGeminiConfigured()) {
+    const contextPrompt = `
+You are IdentityOS Personal AI Assistant.
+Owner Data Context:
+- Cataloged Skills (${skills.length}): ${skills.map((s) => s.name).join(", ")}
+- Projects (${projects.length}): ${projects.map((p) => p.name).join(", ")}
+- Certificates (${certs.length}): ${certs.map((c) => c.title).join(", ")}
+- Research Papers (${research.length}): ${research.map((r) => r.title).join(", ")}
+
+User Query: "${queryInput}"
+
+Provide a direct, intelligent, professional answer summarizing evidence from the owner's portfolio. Keep response concise (max 3 sentences).
+`;
+    const geminiResponse = await generateGeminiContent({
+      prompt: contextPrompt,
+      systemInstruction: "You are the AI Assistant operating system for IdentityOS.",
+    });
+
+    if (geminiResponse) {
+      answer = geminiResponse;
+      confidence = 98;
+    }
+  }
+
+  // Fallback deterministic RAG answer if Gemini API Key is not set or API call skipped
+  if (!answer) {
+    if (term.includes("ai") && term.includes("certificate")) {
+      const cMatches = certs.filter((c) => c.title.toLowerCase().includes("ai") || c.title.toLowerCase().includes("machine learning") || c.category === "PROFESSIONAL");
+      answer = `Found ${cMatches.length} AI and Machine Learning professional certificates in your IdentityOS vault.`;
+    } else if (term.includes("python") || term.includes("postgresql")) {
+      const pMatches = projects.filter((p) => p.programmingLanguages.some((l) => l.toLowerCase().includes("python") || l.toLowerCase().includes("postgresql")) || p.frameworks.some((f) => f.toLowerCase().includes("postgresql")));
+      answer = `Found ${pMatches.length} software projects matching technology stack query.`;
+    } else if (term.includes("university") || term.includes("shared")) {
+      const sMatches = shareLinks.filter((s) => s.recipientType === "UNIVERSITY" || s.title.toLowerCase().includes("university"));
+      answer = `Found ${sMatches.length} share packages configured for University Admissions and Academic committees.`;
+    } else {
+      answer = `Scanned Knowledge Graph and found ${matches.length} relevant identity items matching "${queryInput}".`;
+    }
   }
 
   return {

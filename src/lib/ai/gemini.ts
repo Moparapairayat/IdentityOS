@@ -1,0 +1,67 @@
+import { GoogleGenAI } from "@google/genai";
+
+export interface GeminiGenerateOptions {
+  prompt: string;
+  systemInstruction?: string;
+  modelName?: string;
+}
+
+/**
+ * Checks whether Google Gemini API Key is configured in environment.
+ */
+export function isGeminiConfigured(): boolean {
+  return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== "");
+}
+
+/**
+ * Lazy instantiation of Google GenAI client.
+ */
+function getGeminiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY environment variable is not configured.");
+  }
+  return new GoogleGenAI({ apiKey });
+}
+
+/**
+ * Executes a real live Gemini 2.5 model generation call.
+ */
+export async function generateGeminiContent(options: GeminiGenerateOptions): Promise<string | null> {
+  if (!isGeminiConfigured()) {
+    return null;
+  }
+
+  try {
+    const ai = getGeminiClient();
+    const model = options.modelName || "gemini-2.5-flash";
+
+    const response = await ai.models.generateContent({
+      model,
+      contents: options.prompt,
+      config: options.systemInstruction
+        ? { systemInstruction: options.systemInstruction }
+        : undefined,
+    });
+
+    return response.text || null;
+  } catch (error) {
+    console.error("Gemini AI API Execution Error:", error);
+    return null;
+  }
+}
+
+/**
+ * Returns Gemini AI engine health and status summary.
+ */
+export function getGeminiAiStatus() {
+  const configured = isGeminiConfigured();
+  return {
+    status: configured ? "ONLINE" : "STANDBY",
+    provider: "Google Gemini 2.5 AI Engine",
+    model: "gemini-2.5-flash / gemini-2.5-pro",
+    isConfigured: configured,
+    knowledgeGraphReady: true,
+    ragEngineActive: true,
+  };
+}
