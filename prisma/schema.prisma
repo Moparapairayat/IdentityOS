@@ -618,3 +618,89 @@ model Project {
   @@map("projects")
 }
 
+enum ProfilePlatform {
+  GITHUB
+  GITLAB
+  BITBUCKET
+  LINKEDIN
+  GOOGLE_SCHOLAR
+  RESEARCHGATE
+  ORCID
+  KAGGLE
+  HUGGING_FACE
+  STACK_OVERFLOW
+  MEDIUM
+  DEV_TO
+  HASHNODE
+  BEHANCE
+  DRIBBBLE
+  FIGMA
+  DOCKER_HUB
+  NPM
+  PYPI
+  GOOGLE_PLAY
+  APPLE_APP_STORE
+  YOUTUBE
+  X_TWITTER
+  PERSONAL_WEBSITE
+  CUSTOM
+}
+
+enum ProfileGroup {
+  DEVELOPMENT
+  RESEARCH
+  DESIGN
+  LEARNING
+  COMMUNITY
+  CAREER
+  BUSINESS
+  CUSTOM
+}
+
+model ProfessionalProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  platform           ProfilePlatform    @default(GITHUB)
+  customPlatformName String?            @map("custom_platform_name")
+  username           String
+  displayName        String?            @map("display_name")
+  profileUrl         String             @map("profile_url")
+  avatarUrl          String?            @map("avatar_url")
+  bio                String?
+  group              ProfileGroup       @default(DEVELOPMENT)
+  followers          Int                @default(0)
+  following          Int                @default(0)
+  repositories       Int                @default(0)
+  stars              Int                @default(0)
+  publications       Int                @default(0)
+  projects           Int                @default(0)
+  skills             String[]           @default([])
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verificationBadge  String?            @map("verification_badge")
+  visibility         Visibility         @default(PUBLIC)
+  isFeatured         Boolean            @default(false) @map("is_featured")
+  isPinned           Boolean            @default(false) @map("is_pinned")
+  isFavorite         Boolean            @default(false) @map("is_favorite")
+  sortOrder          Int                @default(0) @map("sort_order")
+  tags               String[]           @default([])
+  notes              String?
+
+  isArchived         Boolean            @default(false) @map("is_archived")
+  deletedAt          DateTime?          @map("deleted_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([platform])
+  @@index([group])
+  @@index([verificationStatus])
+  @@index([isFeatured])
+  @@index([isPinned])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("professional_profiles")
+}
+
+
