@@ -111,3 +111,49 @@ summary:focus-visible,
   outline: 2px solid var(--ring) !important;
   outline-offset: 2px !important;
 }
+
+/* Print Preview Modal Target Engine */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  header,
+  nav,
+  aside,
+  .shrink-0,
+  .grid-cols-4,
+  .col-span-8 {
+    display: none !important;
+  }
+
+  .print-modal-target {
+    display: flex !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 999999 !important;
+  }
+
+  .print-modal-target > div {
+    width: 380px !important;
+    max-width: 380px !important;
+    min-width: 380px !important;
+    margin: auto !important;
+  }
+
+  .print-modal-target * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+
