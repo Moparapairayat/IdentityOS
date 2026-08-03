@@ -593,12 +593,80 @@ exports.Prisma.CoverLetterScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ShareLinkScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  token: 'token',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  targetRecipient: 'targetRecipient',
+  recipientType: 'recipientType',
+  permissionType: 'permissionType',
+  isPasswordProtected: 'isPasswordProtected',
+  passwordHash: 'passwordHash',
+  accessPin: 'accessPin',
+  expiresAt: 'expiresAt',
+  maxViews: 'maxViews',
+  currentViews: 'currentViews',
+  allowDownload: 'allowDownload',
+  allowPrint: 'allowPrint',
+  isWatermarked: 'isWatermarked',
+  watermarkText: 'watermarkText',
+  customMessage: 'customMessage',
+  allowedModules: 'allowedModules',
+  packageId: 'packageId',
+  qrCodeUrl: 'qrCodeUrl',
+  verificationId: 'verificationId',
+  isActive: 'isActive',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SharePackageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  packageType: 'packageType',
+  includedModules: 'includedModules',
+  itemReferences: 'itemReferences',
+  tags: 'tags',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ShareAccessLogScalarFieldEnum = {
+  id: 'id',
+  shareLinkId: 'shareLinkId',
+  userId: 'userId',
+  eventType: 'eventType',
+  visitorIp: 'visitorIp',
+  country: 'country',
+  city: 'city',
+  userAgent: 'userAgent',
+  browser: 'browser',
+  device: 'device',
+  accessedModule: 'accessedModule',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
 exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -930,6 +998,46 @@ exports.CoverLetterType = exports.$Enums.CoverLetterType = {
   CUSTOM: 'CUSTOM'
 };
 
+exports.RecipientType = exports.$Enums.RecipientType = {
+  UNIVERSITY: 'UNIVERSITY',
+  SCHOLARSHIP_COMMITTEE: 'SCHOLARSHIP_COMMITTEE',
+  EMPLOYER: 'EMPLOYER',
+  RECRUITER: 'RECRUITER',
+  RESEARCH_SUPERVISOR: 'RESEARCH_SUPERVISOR',
+  GOVERNMENT: 'GOVERNMENT',
+  IMMIGRATION: 'IMMIGRATION',
+  CLIENT: 'CLIENT',
+  FRIEND: 'FRIEND',
+  FAMILY: 'FAMILY',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.PermissionType = exports.$Enums.PermissionType = {
+  VIEW_ONLY: 'VIEW_ONLY',
+  DOWNLOAD: 'DOWNLOAD',
+  PRINT: 'PRINT',
+  WATERMARKED_VIEW: 'WATERMARKED_VIEW',
+  PASSWORD_PROTECTED: 'PASSWORD_PROTECTED',
+  TEMPORARY_ACCESS: 'TEMPORARY_ACCESS',
+  PERMANENT_ACCESS: 'PERMANENT_ACCESS'
+};
+
+exports.PackageType = exports.$Enums.PackageType = {
+  JOB_PACKAGE: 'JOB_PACKAGE',
+  UNIVERSITY_PACKAGE: 'UNIVERSITY_PACKAGE',
+  SCHOLARSHIP_PACKAGE: 'SCHOLARSHIP_PACKAGE',
+  RESEARCH_PACKAGE: 'RESEARCH_PACKAGE',
+  CUSTOM_PACKAGE: 'CUSTOM_PACKAGE'
+};
+
+exports.ShareEventType = exports.$Enums.ShareEventType = {
+  VIEW: 'VIEW',
+  DOWNLOAD: 'DOWNLOAD',
+  FAILED_PASSWORD: 'FAILED_PASSWORD',
+  EXPIRED_ATTEMPT: 'EXPIRED_ATTEMPT',
+  REVOKED_ATTEMPT: 'REVOKED_ATTEMPT'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -951,7 +1059,10 @@ exports.Prisma.ModelName = {
   CareerExperience: 'CareerExperience',
   CareerReference: 'CareerReference',
   Resume: 'Resume',
-  CoverLetter: 'CoverLetter'
+  CoverLetter: 'CoverLetter',
+  ShareLink: 'ShareLink',
+  SharePackage: 'SharePackage',
+  ShareAccessLog: 'ShareAccessLog'
 };
 
 /**

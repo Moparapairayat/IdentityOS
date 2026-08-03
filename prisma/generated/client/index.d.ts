@@ -118,6 +118,21 @@ export type Resume = $Result.DefaultSelection<Prisma.$ResumePayload>
  * 
  */
 export type CoverLetter = $Result.DefaultSelection<Prisma.$CoverLetterPayload>
+/**
+ * Model ShareLink
+ * 
+ */
+export type ShareLink = $Result.DefaultSelection<Prisma.$ShareLinkPayload>
+/**
+ * Model SharePackage
+ * 
+ */
+export type SharePackage = $Result.DefaultSelection<Prisma.$SharePackagePayload>
+/**
+ * Model ShareAccessLog
+ * 
+ */
+export type ShareAccessLog = $Result.DefaultSelection<Prisma.$ShareAccessLogPayload>
 
 /**
  * Enums
@@ -516,6 +531,58 @@ export const CoverLetterType: {
 
 export type CoverLetterType = (typeof CoverLetterType)[keyof typeof CoverLetterType]
 
+
+export const RecipientType: {
+  UNIVERSITY: 'UNIVERSITY',
+  SCHOLARSHIP_COMMITTEE: 'SCHOLARSHIP_COMMITTEE',
+  EMPLOYER: 'EMPLOYER',
+  RECRUITER: 'RECRUITER',
+  RESEARCH_SUPERVISOR: 'RESEARCH_SUPERVISOR',
+  GOVERNMENT: 'GOVERNMENT',
+  IMMIGRATION: 'IMMIGRATION',
+  CLIENT: 'CLIENT',
+  FRIEND: 'FRIEND',
+  FAMILY: 'FAMILY',
+  CUSTOM: 'CUSTOM'
+};
+
+export type RecipientType = (typeof RecipientType)[keyof typeof RecipientType]
+
+
+export const PermissionType: {
+  VIEW_ONLY: 'VIEW_ONLY',
+  DOWNLOAD: 'DOWNLOAD',
+  PRINT: 'PRINT',
+  WATERMARKED_VIEW: 'WATERMARKED_VIEW',
+  PASSWORD_PROTECTED: 'PASSWORD_PROTECTED',
+  TEMPORARY_ACCESS: 'TEMPORARY_ACCESS',
+  PERMANENT_ACCESS: 'PERMANENT_ACCESS'
+};
+
+export type PermissionType = (typeof PermissionType)[keyof typeof PermissionType]
+
+
+export const PackageType: {
+  JOB_PACKAGE: 'JOB_PACKAGE',
+  UNIVERSITY_PACKAGE: 'UNIVERSITY_PACKAGE',
+  SCHOLARSHIP_PACKAGE: 'SCHOLARSHIP_PACKAGE',
+  RESEARCH_PACKAGE: 'RESEARCH_PACKAGE',
+  CUSTOM_PACKAGE: 'CUSTOM_PACKAGE'
+};
+
+export type PackageType = (typeof PackageType)[keyof typeof PackageType]
+
+
+export const ShareEventType: {
+  VIEW: 'VIEW',
+  DOWNLOAD: 'DOWNLOAD',
+  FAILED_PASSWORD: 'FAILED_PASSWORD',
+  EXPIRED_ATTEMPT: 'EXPIRED_ATTEMPT',
+  REVOKED_ATTEMPT: 'REVOKED_ATTEMPT'
+};
+
+export type ShareEventType = (typeof ShareEventType)[keyof typeof ShareEventType]
+
 }
 
 export type EducationLevel = $Enums.EducationLevel
@@ -625,6 +692,22 @@ export const ReferenceType: typeof $Enums.ReferenceType
 export type CoverLetterType = $Enums.CoverLetterType
 
 export const CoverLetterType: typeof $Enums.CoverLetterType
+
+export type RecipientType = $Enums.RecipientType
+
+export const RecipientType: typeof $Enums.RecipientType
+
+export type PermissionType = $Enums.PermissionType
+
+export const PermissionType: typeof $Enums.PermissionType
+
+export type PackageType = $Enums.PackageType
+
+export const PackageType: typeof $Enums.PackageType
+
+export type ShareEventType = $Enums.ShareEventType
+
+export const ShareEventType: typeof $Enums.ShareEventType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -953,6 +1036,36 @@ export class PrismaClient<
     * ```
     */
   get coverLetter(): Prisma.CoverLetterDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.shareLink`: Exposes CRUD operations for the **ShareLink** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ShareLinks
+    * const shareLinks = await prisma.shareLink.findMany()
+    * ```
+    */
+  get shareLink(): Prisma.ShareLinkDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sharePackage`: Exposes CRUD operations for the **SharePackage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SharePackages
+    * const sharePackages = await prisma.sharePackage.findMany()
+    * ```
+    */
+  get sharePackage(): Prisma.SharePackageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.shareAccessLog`: Exposes CRUD operations for the **ShareAccessLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ShareAccessLogs
+    * const shareAccessLogs = await prisma.shareAccessLog.findMany()
+    * ```
+    */
+  get shareAccessLog(): Prisma.ShareAccessLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1414,7 +1527,10 @@ export namespace Prisma {
     CareerExperience: 'CareerExperience',
     CareerReference: 'CareerReference',
     Resume: 'Resume',
-    CoverLetter: 'CoverLetter'
+    CoverLetter: 'CoverLetter',
+    ShareLink: 'ShareLink',
+    SharePackage: 'SharePackage',
+    ShareAccessLog: 'ShareAccessLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1433,7 +1549,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2991,6 +3107,228 @@ export namespace Prisma {
           }
         }
       }
+      ShareLink: {
+        payload: Prisma.$ShareLinkPayload<ExtArgs>
+        fields: Prisma.ShareLinkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ShareLinkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ShareLinkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          findFirst: {
+            args: Prisma.ShareLinkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ShareLinkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          findMany: {
+            args: Prisma.ShareLinkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>[]
+          }
+          create: {
+            args: Prisma.ShareLinkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          createMany: {
+            args: Prisma.ShareLinkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ShareLinkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>[]
+          }
+          delete: {
+            args: Prisma.ShareLinkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          update: {
+            args: Prisma.ShareLinkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          deleteMany: {
+            args: Prisma.ShareLinkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ShareLinkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ShareLinkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>[]
+          }
+          upsert: {
+            args: Prisma.ShareLinkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareLinkPayload>
+          }
+          aggregate: {
+            args: Prisma.ShareLinkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateShareLink>
+          }
+          groupBy: {
+            args: Prisma.ShareLinkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ShareLinkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ShareLinkCountArgs<ExtArgs>
+            result: $Utils.Optional<ShareLinkCountAggregateOutputType> | number
+          }
+        }
+      }
+      SharePackage: {
+        payload: Prisma.$SharePackagePayload<ExtArgs>
+        fields: Prisma.SharePackageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SharePackageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SharePackageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          findFirst: {
+            args: Prisma.SharePackageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SharePackageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          findMany: {
+            args: Prisma.SharePackageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>[]
+          }
+          create: {
+            args: Prisma.SharePackageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          createMany: {
+            args: Prisma.SharePackageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SharePackageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>[]
+          }
+          delete: {
+            args: Prisma.SharePackageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          update: {
+            args: Prisma.SharePackageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          deleteMany: {
+            args: Prisma.SharePackageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SharePackageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SharePackageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>[]
+          }
+          upsert: {
+            args: Prisma.SharePackageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SharePackagePayload>
+          }
+          aggregate: {
+            args: Prisma.SharePackageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSharePackage>
+          }
+          groupBy: {
+            args: Prisma.SharePackageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SharePackageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SharePackageCountArgs<ExtArgs>
+            result: $Utils.Optional<SharePackageCountAggregateOutputType> | number
+          }
+        }
+      }
+      ShareAccessLog: {
+        payload: Prisma.$ShareAccessLogPayload<ExtArgs>
+        fields: Prisma.ShareAccessLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ShareAccessLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ShareAccessLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          findFirst: {
+            args: Prisma.ShareAccessLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ShareAccessLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          findMany: {
+            args: Prisma.ShareAccessLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>[]
+          }
+          create: {
+            args: Prisma.ShareAccessLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          createMany: {
+            args: Prisma.ShareAccessLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ShareAccessLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>[]
+          }
+          delete: {
+            args: Prisma.ShareAccessLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          update: {
+            args: Prisma.ShareAccessLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.ShareAccessLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ShareAccessLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ShareAccessLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.ShareAccessLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ShareAccessLogPayload>
+          }
+          aggregate: {
+            args: Prisma.ShareAccessLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateShareAccessLog>
+          }
+          groupBy: {
+            args: Prisma.ShareAccessLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ShareAccessLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ShareAccessLogCountArgs<ExtArgs>
+            result: $Utils.Optional<ShareAccessLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3108,6 +3446,9 @@ export namespace Prisma {
     careerReference?: CareerReferenceOmit
     resume?: ResumeOmit
     coverLetter?: CoverLetterOmit
+    shareLink?: ShareLinkOmit
+    sharePackage?: SharePackageOmit
+    shareAccessLog?: ShareAccessLogOmit
   }
 
   /* Types for Logging */
@@ -3200,6 +3541,9 @@ export namespace Prisma {
     careerReferences: number
     resumes: number
     coverLetters: number
+    shareLinks: number
+    sharePackages: number
+    shareAccessLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3215,6 +3559,9 @@ export namespace Prisma {
     careerReferences?: boolean | UserCountOutputTypeCountCareerReferencesArgs
     resumes?: boolean | UserCountOutputTypeCountResumesArgs
     coverLetters?: boolean | UserCountOutputTypeCountCoverLettersArgs
+    shareLinks?: boolean | UserCountOutputTypeCountShareLinksArgs
+    sharePackages?: boolean | UserCountOutputTypeCountSharePackagesArgs
+    shareAccessLogs?: boolean | UserCountOutputTypeCountShareAccessLogsArgs
   }
 
   // Custom InputTypes
@@ -3310,6 +3657,27 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountCoverLettersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CoverLetterWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountShareLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareLinkWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSharePackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SharePackageWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountShareAccessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareAccessLogWhereInput
   }
 
 
@@ -3461,6 +3829,68 @@ export namespace Prisma {
    */
   export type SkillCountOutputTypeCountEvidencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SkillEvidenceWhereInput
+  }
+
+
+  /**
+   * Count Type ShareLinkCountOutputType
+   */
+
+  export type ShareLinkCountOutputType = {
+    accessLogs: number
+  }
+
+  export type ShareLinkCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    accessLogs?: boolean | ShareLinkCountOutputTypeCountAccessLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ShareLinkCountOutputType without action
+   */
+  export type ShareLinkCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLinkCountOutputType
+     */
+    select?: ShareLinkCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ShareLinkCountOutputType without action
+   */
+  export type ShareLinkCountOutputTypeCountAccessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareAccessLogWhereInput
+  }
+
+
+  /**
+   * Count Type SharePackageCountOutputType
+   */
+
+  export type SharePackageCountOutputType = {
+    shareLinks: number
+  }
+
+  export type SharePackageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLinks?: boolean | SharePackageCountOutputTypeCountShareLinksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SharePackageCountOutputType without action
+   */
+  export type SharePackageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackageCountOutputType
+     */
+    select?: SharePackageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SharePackageCountOutputType without action
+   */
+  export type SharePackageCountOutputTypeCountShareLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareLinkWhereInput
   }
 
 
@@ -3662,6 +4092,9 @@ export namespace Prisma {
     careerReferences?: boolean | User$careerReferencesArgs<ExtArgs>
     resumes?: boolean | User$resumesArgs<ExtArgs>
     coverLetters?: boolean | User$coverLettersArgs<ExtArgs>
+    shareLinks?: boolean | User$shareLinksArgs<ExtArgs>
+    sharePackages?: boolean | User$sharePackagesArgs<ExtArgs>
+    shareAccessLogs?: boolean | User$shareAccessLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3711,6 +4144,9 @@ export namespace Prisma {
     careerReferences?: boolean | User$careerReferencesArgs<ExtArgs>
     resumes?: boolean | User$resumesArgs<ExtArgs>
     coverLetters?: boolean | User$coverLettersArgs<ExtArgs>
+    shareLinks?: boolean | User$shareLinksArgs<ExtArgs>
+    sharePackages?: boolean | User$sharePackagesArgs<ExtArgs>
+    shareAccessLogs?: boolean | User$shareAccessLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3733,6 +4169,9 @@ export namespace Prisma {
       careerReferences: Prisma.$CareerReferencePayload<ExtArgs>[]
       resumes: Prisma.$ResumePayload<ExtArgs>[]
       coverLetters: Prisma.$CoverLetterPayload<ExtArgs>[]
+      shareLinks: Prisma.$ShareLinkPayload<ExtArgs>[]
+      sharePackages: Prisma.$SharePackagePayload<ExtArgs>[]
+      shareAccessLogs: Prisma.$ShareAccessLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4150,6 +4589,9 @@ export namespace Prisma {
     careerReferences<T extends User$careerReferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$careerReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     resumes<T extends User$resumesArgs<ExtArgs> = {}>(args?: Subset<T, User$resumesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     coverLetters<T extends User$coverLettersArgs<ExtArgs> = {}>(args?: Subset<T, User$coverLettersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    shareLinks<T extends User$shareLinksArgs<ExtArgs> = {}>(args?: Subset<T, User$shareLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sharePackages<T extends User$sharePackagesArgs<ExtArgs> = {}>(args?: Subset<T, User$sharePackagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    shareAccessLogs<T extends User$shareAccessLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$shareAccessLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4897,6 +5339,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CoverLetterScalarFieldEnum | CoverLetterScalarFieldEnum[]
+  }
+
+  /**
+   * User.shareLinks
+   */
+  export type User$shareLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    where?: ShareLinkWhereInput
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    cursor?: ShareLinkWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShareLinkScalarFieldEnum | ShareLinkScalarFieldEnum[]
+  }
+
+  /**
+   * User.sharePackages
+   */
+  export type User$sharePackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    where?: SharePackageWhereInput
+    orderBy?: SharePackageOrderByWithRelationInput | SharePackageOrderByWithRelationInput[]
+    cursor?: SharePackageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SharePackageScalarFieldEnum | SharePackageScalarFieldEnum[]
+  }
+
+  /**
+   * User.shareAccessLogs
+   */
+  export type User$shareAccessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    where?: ShareAccessLogWhereInput
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    cursor?: ShareAccessLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
   }
 
   /**
@@ -30518,6 +31032,3800 @@ export namespace Prisma {
 
 
   /**
+   * Model ShareLink
+   */
+
+  export type AggregateShareLink = {
+    _count: ShareLinkCountAggregateOutputType | null
+    _avg: ShareLinkAvgAggregateOutputType | null
+    _sum: ShareLinkSumAggregateOutputType | null
+    _min: ShareLinkMinAggregateOutputType | null
+    _max: ShareLinkMaxAggregateOutputType | null
+  }
+
+  export type ShareLinkAvgAggregateOutputType = {
+    maxViews: number | null
+    currentViews: number | null
+  }
+
+  export type ShareLinkSumAggregateOutputType = {
+    maxViews: number | null
+    currentViews: number | null
+  }
+
+  export type ShareLinkMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    token: string | null
+    slug: string | null
+    title: string | null
+    description: string | null
+    targetRecipient: string | null
+    recipientType: $Enums.RecipientType | null
+    permissionType: $Enums.PermissionType | null
+    isPasswordProtected: boolean | null
+    passwordHash: string | null
+    accessPin: string | null
+    expiresAt: Date | null
+    maxViews: number | null
+    currentViews: number | null
+    allowDownload: boolean | null
+    allowPrint: boolean | null
+    isWatermarked: boolean | null
+    watermarkText: string | null
+    customMessage: string | null
+    packageId: string | null
+    qrCodeUrl: string | null
+    verificationId: string | null
+    isActive: boolean | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ShareLinkMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    token: string | null
+    slug: string | null
+    title: string | null
+    description: string | null
+    targetRecipient: string | null
+    recipientType: $Enums.RecipientType | null
+    permissionType: $Enums.PermissionType | null
+    isPasswordProtected: boolean | null
+    passwordHash: string | null
+    accessPin: string | null
+    expiresAt: Date | null
+    maxViews: number | null
+    currentViews: number | null
+    allowDownload: boolean | null
+    allowPrint: boolean | null
+    isWatermarked: boolean | null
+    watermarkText: string | null
+    customMessage: string | null
+    packageId: string | null
+    qrCodeUrl: string | null
+    verificationId: string | null
+    isActive: boolean | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ShareLinkCountAggregateOutputType = {
+    id: number
+    userId: number
+    token: number
+    slug: number
+    title: number
+    description: number
+    targetRecipient: number
+    recipientType: number
+    permissionType: number
+    isPasswordProtected: number
+    passwordHash: number
+    accessPin: number
+    expiresAt: number
+    maxViews: number
+    currentViews: number
+    allowDownload: number
+    allowPrint: number
+    isWatermarked: number
+    watermarkText: number
+    customMessage: number
+    allowedModules: number
+    packageId: number
+    qrCodeUrl: number
+    verificationId: number
+    isActive: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ShareLinkAvgAggregateInputType = {
+    maxViews?: true
+    currentViews?: true
+  }
+
+  export type ShareLinkSumAggregateInputType = {
+    maxViews?: true
+    currentViews?: true
+  }
+
+  export type ShareLinkMinAggregateInputType = {
+    id?: true
+    userId?: true
+    token?: true
+    slug?: true
+    title?: true
+    description?: true
+    targetRecipient?: true
+    recipientType?: true
+    permissionType?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    accessPin?: true
+    expiresAt?: true
+    maxViews?: true
+    currentViews?: true
+    allowDownload?: true
+    allowPrint?: true
+    isWatermarked?: true
+    watermarkText?: true
+    customMessage?: true
+    packageId?: true
+    qrCodeUrl?: true
+    verificationId?: true
+    isActive?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ShareLinkMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    token?: true
+    slug?: true
+    title?: true
+    description?: true
+    targetRecipient?: true
+    recipientType?: true
+    permissionType?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    accessPin?: true
+    expiresAt?: true
+    maxViews?: true
+    currentViews?: true
+    allowDownload?: true
+    allowPrint?: true
+    isWatermarked?: true
+    watermarkText?: true
+    customMessage?: true
+    packageId?: true
+    qrCodeUrl?: true
+    verificationId?: true
+    isActive?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ShareLinkCountAggregateInputType = {
+    id?: true
+    userId?: true
+    token?: true
+    slug?: true
+    title?: true
+    description?: true
+    targetRecipient?: true
+    recipientType?: true
+    permissionType?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    accessPin?: true
+    expiresAt?: true
+    maxViews?: true
+    currentViews?: true
+    allowDownload?: true
+    allowPrint?: true
+    isWatermarked?: true
+    watermarkText?: true
+    customMessage?: true
+    allowedModules?: true
+    packageId?: true
+    qrCodeUrl?: true
+    verificationId?: true
+    isActive?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ShareLinkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareLink to aggregate.
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareLinks to fetch.
+     */
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ShareLinkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareLinks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareLinks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ShareLinks
+    **/
+    _count?: true | ShareLinkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ShareLinkAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ShareLinkSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ShareLinkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ShareLinkMaxAggregateInputType
+  }
+
+  export type GetShareLinkAggregateType<T extends ShareLinkAggregateArgs> = {
+        [P in keyof T & keyof AggregateShareLink]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateShareLink[P]>
+      : GetScalarType<T[P], AggregateShareLink[P]>
+  }
+
+
+
+
+  export type ShareLinkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareLinkWhereInput
+    orderBy?: ShareLinkOrderByWithAggregationInput | ShareLinkOrderByWithAggregationInput[]
+    by: ShareLinkScalarFieldEnum[] | ShareLinkScalarFieldEnum
+    having?: ShareLinkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ShareLinkCountAggregateInputType | true
+    _avg?: ShareLinkAvgAggregateInputType
+    _sum?: ShareLinkSumAggregateInputType
+    _min?: ShareLinkMinAggregateInputType
+    _max?: ShareLinkMaxAggregateInputType
+  }
+
+  export type ShareLinkGroupByOutputType = {
+    id: string
+    userId: string
+    token: string
+    slug: string | null
+    title: string
+    description: string | null
+    targetRecipient: string | null
+    recipientType: $Enums.RecipientType
+    permissionType: $Enums.PermissionType
+    isPasswordProtected: boolean
+    passwordHash: string | null
+    accessPin: string | null
+    expiresAt: Date | null
+    maxViews: number | null
+    currentViews: number
+    allowDownload: boolean
+    allowPrint: boolean
+    isWatermarked: boolean
+    watermarkText: string | null
+    customMessage: string | null
+    allowedModules: string[]
+    packageId: string | null
+    qrCodeUrl: string | null
+    verificationId: string | null
+    isActive: boolean
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ShareLinkCountAggregateOutputType | null
+    _avg: ShareLinkAvgAggregateOutputType | null
+    _sum: ShareLinkSumAggregateOutputType | null
+    _min: ShareLinkMinAggregateOutputType | null
+    _max: ShareLinkMaxAggregateOutputType | null
+  }
+
+  type GetShareLinkGroupByPayload<T extends ShareLinkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ShareLinkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ShareLinkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ShareLinkGroupByOutputType[P]>
+            : GetScalarType<T[P], ShareLinkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ShareLinkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    token?: boolean
+    slug?: boolean
+    title?: boolean
+    description?: boolean
+    targetRecipient?: boolean
+    recipientType?: boolean
+    permissionType?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    accessPin?: boolean
+    expiresAt?: boolean
+    maxViews?: boolean
+    currentViews?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: boolean
+    customMessage?: boolean
+    allowedModules?: boolean
+    packageId?: boolean
+    qrCodeUrl?: boolean
+    verificationId?: boolean
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+    accessLogs?: boolean | ShareLink$accessLogsArgs<ExtArgs>
+    _count?: boolean | ShareLinkCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareLink"]>
+
+  export type ShareLinkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    token?: boolean
+    slug?: boolean
+    title?: boolean
+    description?: boolean
+    targetRecipient?: boolean
+    recipientType?: boolean
+    permissionType?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    accessPin?: boolean
+    expiresAt?: boolean
+    maxViews?: boolean
+    currentViews?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: boolean
+    customMessage?: boolean
+    allowedModules?: boolean
+    packageId?: boolean
+    qrCodeUrl?: boolean
+    verificationId?: boolean
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+  }, ExtArgs["result"]["shareLink"]>
+
+  export type ShareLinkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    token?: boolean
+    slug?: boolean
+    title?: boolean
+    description?: boolean
+    targetRecipient?: boolean
+    recipientType?: boolean
+    permissionType?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    accessPin?: boolean
+    expiresAt?: boolean
+    maxViews?: boolean
+    currentViews?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: boolean
+    customMessage?: boolean
+    allowedModules?: boolean
+    packageId?: boolean
+    qrCodeUrl?: boolean
+    verificationId?: boolean
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+  }, ExtArgs["result"]["shareLink"]>
+
+  export type ShareLinkSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    token?: boolean
+    slug?: boolean
+    title?: boolean
+    description?: boolean
+    targetRecipient?: boolean
+    recipientType?: boolean
+    permissionType?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    accessPin?: boolean
+    expiresAt?: boolean
+    maxViews?: boolean
+    currentViews?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: boolean
+    customMessage?: boolean
+    allowedModules?: boolean
+    packageId?: boolean
+    qrCodeUrl?: boolean
+    verificationId?: boolean
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ShareLinkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "token" | "slug" | "title" | "description" | "targetRecipient" | "recipientType" | "permissionType" | "isPasswordProtected" | "passwordHash" | "accessPin" | "expiresAt" | "maxViews" | "currentViews" | "allowDownload" | "allowPrint" | "isWatermarked" | "watermarkText" | "customMessage" | "allowedModules" | "packageId" | "qrCodeUrl" | "verificationId" | "isActive" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["shareLink"]>
+  export type ShareLinkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+    accessLogs?: boolean | ShareLink$accessLogsArgs<ExtArgs>
+    _count?: boolean | ShareLinkCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ShareLinkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+  }
+  export type ShareLinkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    package?: boolean | ShareLink$packageArgs<ExtArgs>
+  }
+
+  export type $ShareLinkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ShareLink"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      package: Prisma.$SharePackagePayload<ExtArgs> | null
+      accessLogs: Prisma.$ShareAccessLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      token: string
+      slug: string | null
+      title: string
+      description: string | null
+      targetRecipient: string | null
+      recipientType: $Enums.RecipientType
+      permissionType: $Enums.PermissionType
+      isPasswordProtected: boolean
+      passwordHash: string | null
+      accessPin: string | null
+      expiresAt: Date | null
+      maxViews: number | null
+      currentViews: number
+      allowDownload: boolean
+      allowPrint: boolean
+      isWatermarked: boolean
+      watermarkText: string | null
+      customMessage: string | null
+      allowedModules: string[]
+      packageId: string | null
+      qrCodeUrl: string | null
+      verificationId: string | null
+      isActive: boolean
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["shareLink"]>
+    composites: {}
+  }
+
+  type ShareLinkGetPayload<S extends boolean | null | undefined | ShareLinkDefaultArgs> = $Result.GetResult<Prisma.$ShareLinkPayload, S>
+
+  type ShareLinkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ShareLinkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ShareLinkCountAggregateInputType | true
+    }
+
+  export interface ShareLinkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShareLink'], meta: { name: 'ShareLink' } }
+    /**
+     * Find zero or one ShareLink that matches the filter.
+     * @param {ShareLinkFindUniqueArgs} args - Arguments to find a ShareLink
+     * @example
+     * // Get one ShareLink
+     * const shareLink = await prisma.shareLink.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ShareLinkFindUniqueArgs>(args: SelectSubset<T, ShareLinkFindUniqueArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ShareLink that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ShareLinkFindUniqueOrThrowArgs} args - Arguments to find a ShareLink
+     * @example
+     * // Get one ShareLink
+     * const shareLink = await prisma.shareLink.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ShareLinkFindUniqueOrThrowArgs>(args: SelectSubset<T, ShareLinkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareLink that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkFindFirstArgs} args - Arguments to find a ShareLink
+     * @example
+     * // Get one ShareLink
+     * const shareLink = await prisma.shareLink.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ShareLinkFindFirstArgs>(args?: SelectSubset<T, ShareLinkFindFirstArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareLink that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkFindFirstOrThrowArgs} args - Arguments to find a ShareLink
+     * @example
+     * // Get one ShareLink
+     * const shareLink = await prisma.shareLink.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ShareLinkFindFirstOrThrowArgs>(args?: SelectSubset<T, ShareLinkFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ShareLinks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ShareLinks
+     * const shareLinks = await prisma.shareLink.findMany()
+     * 
+     * // Get first 10 ShareLinks
+     * const shareLinks = await prisma.shareLink.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const shareLinkWithIdOnly = await prisma.shareLink.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ShareLinkFindManyArgs>(args?: SelectSubset<T, ShareLinkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ShareLink.
+     * @param {ShareLinkCreateArgs} args - Arguments to create a ShareLink.
+     * @example
+     * // Create one ShareLink
+     * const ShareLink = await prisma.shareLink.create({
+     *   data: {
+     *     // ... data to create a ShareLink
+     *   }
+     * })
+     * 
+     */
+    create<T extends ShareLinkCreateArgs>(args: SelectSubset<T, ShareLinkCreateArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ShareLinks.
+     * @param {ShareLinkCreateManyArgs} args - Arguments to create many ShareLinks.
+     * @example
+     * // Create many ShareLinks
+     * const shareLink = await prisma.shareLink.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ShareLinkCreateManyArgs>(args?: SelectSubset<T, ShareLinkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ShareLinks and returns the data saved in the database.
+     * @param {ShareLinkCreateManyAndReturnArgs} args - Arguments to create many ShareLinks.
+     * @example
+     * // Create many ShareLinks
+     * const shareLink = await prisma.shareLink.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ShareLinks and only return the `id`
+     * const shareLinkWithIdOnly = await prisma.shareLink.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ShareLinkCreateManyAndReturnArgs>(args?: SelectSubset<T, ShareLinkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ShareLink.
+     * @param {ShareLinkDeleteArgs} args - Arguments to delete one ShareLink.
+     * @example
+     * // Delete one ShareLink
+     * const ShareLink = await prisma.shareLink.delete({
+     *   where: {
+     *     // ... filter to delete one ShareLink
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ShareLinkDeleteArgs>(args: SelectSubset<T, ShareLinkDeleteArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ShareLink.
+     * @param {ShareLinkUpdateArgs} args - Arguments to update one ShareLink.
+     * @example
+     * // Update one ShareLink
+     * const shareLink = await prisma.shareLink.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ShareLinkUpdateArgs>(args: SelectSubset<T, ShareLinkUpdateArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ShareLinks.
+     * @param {ShareLinkDeleteManyArgs} args - Arguments to filter ShareLinks to delete.
+     * @example
+     * // Delete a few ShareLinks
+     * const { count } = await prisma.shareLink.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ShareLinkDeleteManyArgs>(args?: SelectSubset<T, ShareLinkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareLinks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ShareLinks
+     * const shareLink = await prisma.shareLink.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ShareLinkUpdateManyArgs>(args: SelectSubset<T, ShareLinkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareLinks and returns the data updated in the database.
+     * @param {ShareLinkUpdateManyAndReturnArgs} args - Arguments to update many ShareLinks.
+     * @example
+     * // Update many ShareLinks
+     * const shareLink = await prisma.shareLink.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ShareLinks and only return the `id`
+     * const shareLinkWithIdOnly = await prisma.shareLink.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ShareLinkUpdateManyAndReturnArgs>(args: SelectSubset<T, ShareLinkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ShareLink.
+     * @param {ShareLinkUpsertArgs} args - Arguments to update or create a ShareLink.
+     * @example
+     * // Update or create a ShareLink
+     * const shareLink = await prisma.shareLink.upsert({
+     *   create: {
+     *     // ... data to create a ShareLink
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ShareLink we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ShareLinkUpsertArgs>(args: SelectSubset<T, ShareLinkUpsertArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ShareLinks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkCountArgs} args - Arguments to filter ShareLinks to count.
+     * @example
+     * // Count the number of ShareLinks
+     * const count = await prisma.shareLink.count({
+     *   where: {
+     *     // ... the filter for the ShareLinks we want to count
+     *   }
+     * })
+    **/
+    count<T extends ShareLinkCountArgs>(
+      args?: Subset<T, ShareLinkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ShareLinkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ShareLink.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ShareLinkAggregateArgs>(args: Subset<T, ShareLinkAggregateArgs>): Prisma.PrismaPromise<GetShareLinkAggregateType<T>>
+
+    /**
+     * Group by ShareLink.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareLinkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ShareLinkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ShareLinkGroupByArgs['orderBy'] }
+        : { orderBy?: ShareLinkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ShareLinkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShareLinkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ShareLink model
+   */
+  readonly fields: ShareLinkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ShareLink.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ShareLinkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    package<T extends ShareLink$packageArgs<ExtArgs> = {}>(args?: Subset<T, ShareLink$packageArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    accessLogs<T extends ShareLink$accessLogsArgs<ExtArgs> = {}>(args?: Subset<T, ShareLink$accessLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ShareLink model
+   */
+  interface ShareLinkFieldRefs {
+    readonly id: FieldRef<"ShareLink", 'String'>
+    readonly userId: FieldRef<"ShareLink", 'String'>
+    readonly token: FieldRef<"ShareLink", 'String'>
+    readonly slug: FieldRef<"ShareLink", 'String'>
+    readonly title: FieldRef<"ShareLink", 'String'>
+    readonly description: FieldRef<"ShareLink", 'String'>
+    readonly targetRecipient: FieldRef<"ShareLink", 'String'>
+    readonly recipientType: FieldRef<"ShareLink", 'RecipientType'>
+    readonly permissionType: FieldRef<"ShareLink", 'PermissionType'>
+    readonly isPasswordProtected: FieldRef<"ShareLink", 'Boolean'>
+    readonly passwordHash: FieldRef<"ShareLink", 'String'>
+    readonly accessPin: FieldRef<"ShareLink", 'String'>
+    readonly expiresAt: FieldRef<"ShareLink", 'DateTime'>
+    readonly maxViews: FieldRef<"ShareLink", 'Int'>
+    readonly currentViews: FieldRef<"ShareLink", 'Int'>
+    readonly allowDownload: FieldRef<"ShareLink", 'Boolean'>
+    readonly allowPrint: FieldRef<"ShareLink", 'Boolean'>
+    readonly isWatermarked: FieldRef<"ShareLink", 'Boolean'>
+    readonly watermarkText: FieldRef<"ShareLink", 'String'>
+    readonly customMessage: FieldRef<"ShareLink", 'String'>
+    readonly allowedModules: FieldRef<"ShareLink", 'String[]'>
+    readonly packageId: FieldRef<"ShareLink", 'String'>
+    readonly qrCodeUrl: FieldRef<"ShareLink", 'String'>
+    readonly verificationId: FieldRef<"ShareLink", 'String'>
+    readonly isActive: FieldRef<"ShareLink", 'Boolean'>
+    readonly isArchived: FieldRef<"ShareLink", 'Boolean'>
+    readonly deletedAt: FieldRef<"ShareLink", 'DateTime'>
+    readonly createdAt: FieldRef<"ShareLink", 'DateTime'>
+    readonly updatedAt: FieldRef<"ShareLink", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ShareLink findUnique
+   */
+  export type ShareLinkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareLink to fetch.
+     */
+    where: ShareLinkWhereUniqueInput
+  }
+
+  /**
+   * ShareLink findUniqueOrThrow
+   */
+  export type ShareLinkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareLink to fetch.
+     */
+    where: ShareLinkWhereUniqueInput
+  }
+
+  /**
+   * ShareLink findFirst
+   */
+  export type ShareLinkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareLink to fetch.
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareLinks to fetch.
+     */
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareLinks.
+     */
+    cursor?: ShareLinkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareLinks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareLinks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareLinks.
+     */
+    distinct?: ShareLinkScalarFieldEnum | ShareLinkScalarFieldEnum[]
+  }
+
+  /**
+   * ShareLink findFirstOrThrow
+   */
+  export type ShareLinkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareLink to fetch.
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareLinks to fetch.
+     */
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareLinks.
+     */
+    cursor?: ShareLinkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareLinks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareLinks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareLinks.
+     */
+    distinct?: ShareLinkScalarFieldEnum | ShareLinkScalarFieldEnum[]
+  }
+
+  /**
+   * ShareLink findMany
+   */
+  export type ShareLinkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareLinks to fetch.
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareLinks to fetch.
+     */
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ShareLinks.
+     */
+    cursor?: ShareLinkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareLinks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareLinks.
+     */
+    skip?: number
+    distinct?: ShareLinkScalarFieldEnum | ShareLinkScalarFieldEnum[]
+  }
+
+  /**
+   * ShareLink create
+   */
+  export type ShareLinkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ShareLink.
+     */
+    data: XOR<ShareLinkCreateInput, ShareLinkUncheckedCreateInput>
+  }
+
+  /**
+   * ShareLink createMany
+   */
+  export type ShareLinkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ShareLinks.
+     */
+    data: ShareLinkCreateManyInput | ShareLinkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ShareLink createManyAndReturn
+   */
+  export type ShareLinkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * The data used to create many ShareLinks.
+     */
+    data: ShareLinkCreateManyInput | ShareLinkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareLink update
+   */
+  export type ShareLinkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ShareLink.
+     */
+    data: XOR<ShareLinkUpdateInput, ShareLinkUncheckedUpdateInput>
+    /**
+     * Choose, which ShareLink to update.
+     */
+    where: ShareLinkWhereUniqueInput
+  }
+
+  /**
+   * ShareLink updateMany
+   */
+  export type ShareLinkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ShareLinks.
+     */
+    data: XOR<ShareLinkUpdateManyMutationInput, ShareLinkUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareLinks to update
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * Limit how many ShareLinks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareLink updateManyAndReturn
+   */
+  export type ShareLinkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * The data used to update ShareLinks.
+     */
+    data: XOR<ShareLinkUpdateManyMutationInput, ShareLinkUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareLinks to update
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * Limit how many ShareLinks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareLink upsert
+   */
+  export type ShareLinkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ShareLink to update in case it exists.
+     */
+    where: ShareLinkWhereUniqueInput
+    /**
+     * In case the ShareLink found by the `where` argument doesn't exist, create a new ShareLink with this data.
+     */
+    create: XOR<ShareLinkCreateInput, ShareLinkUncheckedCreateInput>
+    /**
+     * In case the ShareLink was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ShareLinkUpdateInput, ShareLinkUncheckedUpdateInput>
+  }
+
+  /**
+   * ShareLink delete
+   */
+  export type ShareLinkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    /**
+     * Filter which ShareLink to delete.
+     */
+    where: ShareLinkWhereUniqueInput
+  }
+
+  /**
+   * ShareLink deleteMany
+   */
+  export type ShareLinkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareLinks to delete
+     */
+    where?: ShareLinkWhereInput
+    /**
+     * Limit how many ShareLinks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareLink.package
+   */
+  export type ShareLink$packageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    where?: SharePackageWhereInput
+  }
+
+  /**
+   * ShareLink.accessLogs
+   */
+  export type ShareLink$accessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    where?: ShareAccessLogWhereInput
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    cursor?: ShareAccessLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareLink without action
+   */
+  export type ShareLinkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SharePackage
+   */
+
+  export type AggregateSharePackage = {
+    _count: SharePackageCountAggregateOutputType | null
+    _min: SharePackageMinAggregateOutputType | null
+    _max: SharePackageMaxAggregateOutputType | null
+  }
+
+  export type SharePackageMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    packageType: $Enums.PackageType | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SharePackageMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    packageType: $Enums.PackageType | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SharePackageCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    description: number
+    packageType: number
+    includedModules: number
+    itemReferences: number
+    tags: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SharePackageMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    packageType?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SharePackageMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    packageType?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SharePackageCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    packageType?: true
+    includedModules?: true
+    itemReferences?: true
+    tags?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SharePackageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SharePackage to aggregate.
+     */
+    where?: SharePackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SharePackages to fetch.
+     */
+    orderBy?: SharePackageOrderByWithRelationInput | SharePackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SharePackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SharePackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SharePackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SharePackages
+    **/
+    _count?: true | SharePackageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SharePackageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SharePackageMaxAggregateInputType
+  }
+
+  export type GetSharePackageAggregateType<T extends SharePackageAggregateArgs> = {
+        [P in keyof T & keyof AggregateSharePackage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSharePackage[P]>
+      : GetScalarType<T[P], AggregateSharePackage[P]>
+  }
+
+
+
+
+  export type SharePackageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SharePackageWhereInput
+    orderBy?: SharePackageOrderByWithAggregationInput | SharePackageOrderByWithAggregationInput[]
+    by: SharePackageScalarFieldEnum[] | SharePackageScalarFieldEnum
+    having?: SharePackageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SharePackageCountAggregateInputType | true
+    _min?: SharePackageMinAggregateInputType
+    _max?: SharePackageMaxAggregateInputType
+  }
+
+  export type SharePackageGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    description: string | null
+    packageType: $Enums.PackageType
+    includedModules: string[]
+    itemReferences: JsonValue
+    tags: string[]
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SharePackageCountAggregateOutputType | null
+    _min: SharePackageMinAggregateOutputType | null
+    _max: SharePackageMaxAggregateOutputType | null
+  }
+
+  type GetSharePackageGroupByPayload<T extends SharePackageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SharePackageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SharePackageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SharePackageGroupByOutputType[P]>
+            : GetScalarType<T[P], SharePackageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SharePackageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    packageType?: boolean
+    includedModules?: boolean
+    itemReferences?: boolean
+    tags?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    shareLinks?: boolean | SharePackage$shareLinksArgs<ExtArgs>
+    _count?: boolean | SharePackageCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sharePackage"]>
+
+  export type SharePackageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    packageType?: boolean
+    includedModules?: boolean
+    itemReferences?: boolean
+    tags?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sharePackage"]>
+
+  export type SharePackageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    packageType?: boolean
+    includedModules?: boolean
+    itemReferences?: boolean
+    tags?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sharePackage"]>
+
+  export type SharePackageSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    packageType?: boolean
+    includedModules?: boolean
+    itemReferences?: boolean
+    tags?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SharePackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "description" | "packageType" | "includedModules" | "itemReferences" | "tags" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["sharePackage"]>
+  export type SharePackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    shareLinks?: boolean | SharePackage$shareLinksArgs<ExtArgs>
+    _count?: boolean | SharePackageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SharePackageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SharePackageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SharePackagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SharePackage"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      shareLinks: Prisma.$ShareLinkPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      description: string | null
+      packageType: $Enums.PackageType
+      includedModules: string[]
+      itemReferences: Prisma.JsonValue
+      tags: string[]
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["sharePackage"]>
+    composites: {}
+  }
+
+  type SharePackageGetPayload<S extends boolean | null | undefined | SharePackageDefaultArgs> = $Result.GetResult<Prisma.$SharePackagePayload, S>
+
+  type SharePackageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SharePackageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SharePackageCountAggregateInputType | true
+    }
+
+  export interface SharePackageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SharePackage'], meta: { name: 'SharePackage' } }
+    /**
+     * Find zero or one SharePackage that matches the filter.
+     * @param {SharePackageFindUniqueArgs} args - Arguments to find a SharePackage
+     * @example
+     * // Get one SharePackage
+     * const sharePackage = await prisma.sharePackage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SharePackageFindUniqueArgs>(args: SelectSubset<T, SharePackageFindUniqueArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SharePackage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SharePackageFindUniqueOrThrowArgs} args - Arguments to find a SharePackage
+     * @example
+     * // Get one SharePackage
+     * const sharePackage = await prisma.sharePackage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SharePackageFindUniqueOrThrowArgs>(args: SelectSubset<T, SharePackageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SharePackage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageFindFirstArgs} args - Arguments to find a SharePackage
+     * @example
+     * // Get one SharePackage
+     * const sharePackage = await prisma.sharePackage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SharePackageFindFirstArgs>(args?: SelectSubset<T, SharePackageFindFirstArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SharePackage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageFindFirstOrThrowArgs} args - Arguments to find a SharePackage
+     * @example
+     * // Get one SharePackage
+     * const sharePackage = await prisma.sharePackage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SharePackageFindFirstOrThrowArgs>(args?: SelectSubset<T, SharePackageFindFirstOrThrowArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SharePackages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SharePackages
+     * const sharePackages = await prisma.sharePackage.findMany()
+     * 
+     * // Get first 10 SharePackages
+     * const sharePackages = await prisma.sharePackage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sharePackageWithIdOnly = await prisma.sharePackage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SharePackageFindManyArgs>(args?: SelectSubset<T, SharePackageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SharePackage.
+     * @param {SharePackageCreateArgs} args - Arguments to create a SharePackage.
+     * @example
+     * // Create one SharePackage
+     * const SharePackage = await prisma.sharePackage.create({
+     *   data: {
+     *     // ... data to create a SharePackage
+     *   }
+     * })
+     * 
+     */
+    create<T extends SharePackageCreateArgs>(args: SelectSubset<T, SharePackageCreateArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SharePackages.
+     * @param {SharePackageCreateManyArgs} args - Arguments to create many SharePackages.
+     * @example
+     * // Create many SharePackages
+     * const sharePackage = await prisma.sharePackage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SharePackageCreateManyArgs>(args?: SelectSubset<T, SharePackageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SharePackages and returns the data saved in the database.
+     * @param {SharePackageCreateManyAndReturnArgs} args - Arguments to create many SharePackages.
+     * @example
+     * // Create many SharePackages
+     * const sharePackage = await prisma.sharePackage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SharePackages and only return the `id`
+     * const sharePackageWithIdOnly = await prisma.sharePackage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SharePackageCreateManyAndReturnArgs>(args?: SelectSubset<T, SharePackageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SharePackage.
+     * @param {SharePackageDeleteArgs} args - Arguments to delete one SharePackage.
+     * @example
+     * // Delete one SharePackage
+     * const SharePackage = await prisma.sharePackage.delete({
+     *   where: {
+     *     // ... filter to delete one SharePackage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SharePackageDeleteArgs>(args: SelectSubset<T, SharePackageDeleteArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SharePackage.
+     * @param {SharePackageUpdateArgs} args - Arguments to update one SharePackage.
+     * @example
+     * // Update one SharePackage
+     * const sharePackage = await prisma.sharePackage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SharePackageUpdateArgs>(args: SelectSubset<T, SharePackageUpdateArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SharePackages.
+     * @param {SharePackageDeleteManyArgs} args - Arguments to filter SharePackages to delete.
+     * @example
+     * // Delete a few SharePackages
+     * const { count } = await prisma.sharePackage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SharePackageDeleteManyArgs>(args?: SelectSubset<T, SharePackageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SharePackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SharePackages
+     * const sharePackage = await prisma.sharePackage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SharePackageUpdateManyArgs>(args: SelectSubset<T, SharePackageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SharePackages and returns the data updated in the database.
+     * @param {SharePackageUpdateManyAndReturnArgs} args - Arguments to update many SharePackages.
+     * @example
+     * // Update many SharePackages
+     * const sharePackage = await prisma.sharePackage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SharePackages and only return the `id`
+     * const sharePackageWithIdOnly = await prisma.sharePackage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SharePackageUpdateManyAndReturnArgs>(args: SelectSubset<T, SharePackageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SharePackage.
+     * @param {SharePackageUpsertArgs} args - Arguments to update or create a SharePackage.
+     * @example
+     * // Update or create a SharePackage
+     * const sharePackage = await prisma.sharePackage.upsert({
+     *   create: {
+     *     // ... data to create a SharePackage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SharePackage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SharePackageUpsertArgs>(args: SelectSubset<T, SharePackageUpsertArgs<ExtArgs>>): Prisma__SharePackageClient<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SharePackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageCountArgs} args - Arguments to filter SharePackages to count.
+     * @example
+     * // Count the number of SharePackages
+     * const count = await prisma.sharePackage.count({
+     *   where: {
+     *     // ... the filter for the SharePackages we want to count
+     *   }
+     * })
+    **/
+    count<T extends SharePackageCountArgs>(
+      args?: Subset<T, SharePackageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SharePackageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SharePackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SharePackageAggregateArgs>(args: Subset<T, SharePackageAggregateArgs>): Prisma.PrismaPromise<GetSharePackageAggregateType<T>>
+
+    /**
+     * Group by SharePackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SharePackageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SharePackageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SharePackageGroupByArgs['orderBy'] }
+        : { orderBy?: SharePackageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SharePackageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSharePackageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SharePackage model
+   */
+  readonly fields: SharePackageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SharePackage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SharePackageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    shareLinks<T extends SharePackage$shareLinksArgs<ExtArgs> = {}>(args?: Subset<T, SharePackage$shareLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SharePackage model
+   */
+  interface SharePackageFieldRefs {
+    readonly id: FieldRef<"SharePackage", 'String'>
+    readonly userId: FieldRef<"SharePackage", 'String'>
+    readonly title: FieldRef<"SharePackage", 'String'>
+    readonly description: FieldRef<"SharePackage", 'String'>
+    readonly packageType: FieldRef<"SharePackage", 'PackageType'>
+    readonly includedModules: FieldRef<"SharePackage", 'String[]'>
+    readonly itemReferences: FieldRef<"SharePackage", 'Json'>
+    readonly tags: FieldRef<"SharePackage", 'String[]'>
+    readonly isArchived: FieldRef<"SharePackage", 'Boolean'>
+    readonly deletedAt: FieldRef<"SharePackage", 'DateTime'>
+    readonly createdAt: FieldRef<"SharePackage", 'DateTime'>
+    readonly updatedAt: FieldRef<"SharePackage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SharePackage findUnique
+   */
+  export type SharePackageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter, which SharePackage to fetch.
+     */
+    where: SharePackageWhereUniqueInput
+  }
+
+  /**
+   * SharePackage findUniqueOrThrow
+   */
+  export type SharePackageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter, which SharePackage to fetch.
+     */
+    where: SharePackageWhereUniqueInput
+  }
+
+  /**
+   * SharePackage findFirst
+   */
+  export type SharePackageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter, which SharePackage to fetch.
+     */
+    where?: SharePackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SharePackages to fetch.
+     */
+    orderBy?: SharePackageOrderByWithRelationInput | SharePackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SharePackages.
+     */
+    cursor?: SharePackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SharePackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SharePackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SharePackages.
+     */
+    distinct?: SharePackageScalarFieldEnum | SharePackageScalarFieldEnum[]
+  }
+
+  /**
+   * SharePackage findFirstOrThrow
+   */
+  export type SharePackageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter, which SharePackage to fetch.
+     */
+    where?: SharePackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SharePackages to fetch.
+     */
+    orderBy?: SharePackageOrderByWithRelationInput | SharePackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SharePackages.
+     */
+    cursor?: SharePackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SharePackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SharePackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SharePackages.
+     */
+    distinct?: SharePackageScalarFieldEnum | SharePackageScalarFieldEnum[]
+  }
+
+  /**
+   * SharePackage findMany
+   */
+  export type SharePackageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter, which SharePackages to fetch.
+     */
+    where?: SharePackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SharePackages to fetch.
+     */
+    orderBy?: SharePackageOrderByWithRelationInput | SharePackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SharePackages.
+     */
+    cursor?: SharePackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SharePackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SharePackages.
+     */
+    skip?: number
+    distinct?: SharePackageScalarFieldEnum | SharePackageScalarFieldEnum[]
+  }
+
+  /**
+   * SharePackage create
+   */
+  export type SharePackageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SharePackage.
+     */
+    data: XOR<SharePackageCreateInput, SharePackageUncheckedCreateInput>
+  }
+
+  /**
+   * SharePackage createMany
+   */
+  export type SharePackageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SharePackages.
+     */
+    data: SharePackageCreateManyInput | SharePackageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SharePackage createManyAndReturn
+   */
+  export type SharePackageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * The data used to create many SharePackages.
+     */
+    data: SharePackageCreateManyInput | SharePackageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SharePackage update
+   */
+  export type SharePackageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SharePackage.
+     */
+    data: XOR<SharePackageUpdateInput, SharePackageUncheckedUpdateInput>
+    /**
+     * Choose, which SharePackage to update.
+     */
+    where: SharePackageWhereUniqueInput
+  }
+
+  /**
+   * SharePackage updateMany
+   */
+  export type SharePackageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SharePackages.
+     */
+    data: XOR<SharePackageUpdateManyMutationInput, SharePackageUncheckedUpdateManyInput>
+    /**
+     * Filter which SharePackages to update
+     */
+    where?: SharePackageWhereInput
+    /**
+     * Limit how many SharePackages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SharePackage updateManyAndReturn
+   */
+  export type SharePackageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * The data used to update SharePackages.
+     */
+    data: XOR<SharePackageUpdateManyMutationInput, SharePackageUncheckedUpdateManyInput>
+    /**
+     * Filter which SharePackages to update
+     */
+    where?: SharePackageWhereInput
+    /**
+     * Limit how many SharePackages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SharePackage upsert
+   */
+  export type SharePackageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SharePackage to update in case it exists.
+     */
+    where: SharePackageWhereUniqueInput
+    /**
+     * In case the SharePackage found by the `where` argument doesn't exist, create a new SharePackage with this data.
+     */
+    create: XOR<SharePackageCreateInput, SharePackageUncheckedCreateInput>
+    /**
+     * In case the SharePackage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SharePackageUpdateInput, SharePackageUncheckedUpdateInput>
+  }
+
+  /**
+   * SharePackage delete
+   */
+  export type SharePackageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+    /**
+     * Filter which SharePackage to delete.
+     */
+    where: SharePackageWhereUniqueInput
+  }
+
+  /**
+   * SharePackage deleteMany
+   */
+  export type SharePackageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SharePackages to delete
+     */
+    where?: SharePackageWhereInput
+    /**
+     * Limit how many SharePackages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SharePackage.shareLinks
+   */
+  export type SharePackage$shareLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareLink
+     */
+    select?: ShareLinkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareLink
+     */
+    omit?: ShareLinkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareLinkInclude<ExtArgs> | null
+    where?: ShareLinkWhereInput
+    orderBy?: ShareLinkOrderByWithRelationInput | ShareLinkOrderByWithRelationInput[]
+    cursor?: ShareLinkWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShareLinkScalarFieldEnum | ShareLinkScalarFieldEnum[]
+  }
+
+  /**
+   * SharePackage without action
+   */
+  export type SharePackageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SharePackage
+     */
+    select?: SharePackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SharePackage
+     */
+    omit?: SharePackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SharePackageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ShareAccessLog
+   */
+
+  export type AggregateShareAccessLog = {
+    _count: ShareAccessLogCountAggregateOutputType | null
+    _min: ShareAccessLogMinAggregateOutputType | null
+    _max: ShareAccessLogMaxAggregateOutputType | null
+  }
+
+  export type ShareAccessLogMinAggregateOutputType = {
+    id: string | null
+    shareLinkId: string | null
+    userId: string | null
+    eventType: $Enums.ShareEventType | null
+    visitorIp: string | null
+    country: string | null
+    city: string | null
+    userAgent: string | null
+    browser: string | null
+    device: string | null
+    accessedModule: string | null
+    createdAt: Date | null
+  }
+
+  export type ShareAccessLogMaxAggregateOutputType = {
+    id: string | null
+    shareLinkId: string | null
+    userId: string | null
+    eventType: $Enums.ShareEventType | null
+    visitorIp: string | null
+    country: string | null
+    city: string | null
+    userAgent: string | null
+    browser: string | null
+    device: string | null
+    accessedModule: string | null
+    createdAt: Date | null
+  }
+
+  export type ShareAccessLogCountAggregateOutputType = {
+    id: number
+    shareLinkId: number
+    userId: number
+    eventType: number
+    visitorIp: number
+    country: number
+    city: number
+    userAgent: number
+    browser: number
+    device: number
+    accessedModule: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ShareAccessLogMinAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    userId?: true
+    eventType?: true
+    visitorIp?: true
+    country?: true
+    city?: true
+    userAgent?: true
+    browser?: true
+    device?: true
+    accessedModule?: true
+    createdAt?: true
+  }
+
+  export type ShareAccessLogMaxAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    userId?: true
+    eventType?: true
+    visitorIp?: true
+    country?: true
+    city?: true
+    userAgent?: true
+    browser?: true
+    device?: true
+    accessedModule?: true
+    createdAt?: true
+  }
+
+  export type ShareAccessLogCountAggregateInputType = {
+    id?: true
+    shareLinkId?: true
+    userId?: true
+    eventType?: true
+    visitorIp?: true
+    country?: true
+    city?: true
+    userAgent?: true
+    browser?: true
+    device?: true
+    accessedModule?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ShareAccessLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareAccessLog to aggregate.
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareAccessLogs to fetch.
+     */
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ShareAccessLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareAccessLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareAccessLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ShareAccessLogs
+    **/
+    _count?: true | ShareAccessLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ShareAccessLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ShareAccessLogMaxAggregateInputType
+  }
+
+  export type GetShareAccessLogAggregateType<T extends ShareAccessLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateShareAccessLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateShareAccessLog[P]>
+      : GetScalarType<T[P], AggregateShareAccessLog[P]>
+  }
+
+
+
+
+  export type ShareAccessLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ShareAccessLogWhereInput
+    orderBy?: ShareAccessLogOrderByWithAggregationInput | ShareAccessLogOrderByWithAggregationInput[]
+    by: ShareAccessLogScalarFieldEnum[] | ShareAccessLogScalarFieldEnum
+    having?: ShareAccessLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ShareAccessLogCountAggregateInputType | true
+    _min?: ShareAccessLogMinAggregateInputType
+    _max?: ShareAccessLogMaxAggregateInputType
+  }
+
+  export type ShareAccessLogGroupByOutputType = {
+    id: string
+    shareLinkId: string
+    userId: string
+    eventType: $Enums.ShareEventType
+    visitorIp: string | null
+    country: string | null
+    city: string | null
+    userAgent: string | null
+    browser: string | null
+    device: string | null
+    accessedModule: string | null
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: ShareAccessLogCountAggregateOutputType | null
+    _min: ShareAccessLogMinAggregateOutputType | null
+    _max: ShareAccessLogMaxAggregateOutputType | null
+  }
+
+  type GetShareAccessLogGroupByPayload<T extends ShareAccessLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ShareAccessLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ShareAccessLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ShareAccessLogGroupByOutputType[P]>
+            : GetScalarType<T[P], ShareAccessLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ShareAccessLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    userId?: boolean
+    eventType?: boolean
+    visitorIp?: boolean
+    country?: boolean
+    city?: boolean
+    userAgent?: boolean
+    browser?: boolean
+    device?: boolean
+    accessedModule?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareAccessLog"]>
+
+  export type ShareAccessLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    userId?: boolean
+    eventType?: boolean
+    visitorIp?: boolean
+    country?: boolean
+    city?: boolean
+    userAgent?: boolean
+    browser?: boolean
+    device?: boolean
+    accessedModule?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareAccessLog"]>
+
+  export type ShareAccessLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    shareLinkId?: boolean
+    userId?: boolean
+    eventType?: boolean
+    visitorIp?: boolean
+    country?: boolean
+    city?: boolean
+    userAgent?: boolean
+    browser?: boolean
+    device?: boolean
+    accessedModule?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["shareAccessLog"]>
+
+  export type ShareAccessLogSelectScalar = {
+    id?: boolean
+    shareLinkId?: boolean
+    userId?: boolean
+    eventType?: boolean
+    visitorIp?: boolean
+    country?: boolean
+    city?: boolean
+    userAgent?: boolean
+    browser?: boolean
+    device?: boolean
+    accessedModule?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type ShareAccessLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "shareLinkId" | "userId" | "eventType" | "visitorIp" | "country" | "city" | "userAgent" | "browser" | "device" | "accessedModule" | "metadata" | "createdAt", ExtArgs["result"]["shareAccessLog"]>
+  export type ShareAccessLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ShareAccessLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ShareAccessLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shareLink?: boolean | ShareLinkDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ShareAccessLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ShareAccessLog"
+    objects: {
+      shareLink: Prisma.$ShareLinkPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      shareLinkId: string
+      userId: string
+      eventType: $Enums.ShareEventType
+      visitorIp: string | null
+      country: string | null
+      city: string | null
+      userAgent: string | null
+      browser: string | null
+      device: string | null
+      accessedModule: string | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["shareAccessLog"]>
+    composites: {}
+  }
+
+  type ShareAccessLogGetPayload<S extends boolean | null | undefined | ShareAccessLogDefaultArgs> = $Result.GetResult<Prisma.$ShareAccessLogPayload, S>
+
+  type ShareAccessLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ShareAccessLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ShareAccessLogCountAggregateInputType | true
+    }
+
+  export interface ShareAccessLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShareAccessLog'], meta: { name: 'ShareAccessLog' } }
+    /**
+     * Find zero or one ShareAccessLog that matches the filter.
+     * @param {ShareAccessLogFindUniqueArgs} args - Arguments to find a ShareAccessLog
+     * @example
+     * // Get one ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ShareAccessLogFindUniqueArgs>(args: SelectSubset<T, ShareAccessLogFindUniqueArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ShareAccessLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ShareAccessLogFindUniqueOrThrowArgs} args - Arguments to find a ShareAccessLog
+     * @example
+     * // Get one ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ShareAccessLogFindUniqueOrThrowArgs>(args: SelectSubset<T, ShareAccessLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareAccessLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogFindFirstArgs} args - Arguments to find a ShareAccessLog
+     * @example
+     * // Get one ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ShareAccessLogFindFirstArgs>(args?: SelectSubset<T, ShareAccessLogFindFirstArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ShareAccessLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogFindFirstOrThrowArgs} args - Arguments to find a ShareAccessLog
+     * @example
+     * // Get one ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ShareAccessLogFindFirstOrThrowArgs>(args?: SelectSubset<T, ShareAccessLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ShareAccessLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ShareAccessLogs
+     * const shareAccessLogs = await prisma.shareAccessLog.findMany()
+     * 
+     * // Get first 10 ShareAccessLogs
+     * const shareAccessLogs = await prisma.shareAccessLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const shareAccessLogWithIdOnly = await prisma.shareAccessLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ShareAccessLogFindManyArgs>(args?: SelectSubset<T, ShareAccessLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ShareAccessLog.
+     * @param {ShareAccessLogCreateArgs} args - Arguments to create a ShareAccessLog.
+     * @example
+     * // Create one ShareAccessLog
+     * const ShareAccessLog = await prisma.shareAccessLog.create({
+     *   data: {
+     *     // ... data to create a ShareAccessLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends ShareAccessLogCreateArgs>(args: SelectSubset<T, ShareAccessLogCreateArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ShareAccessLogs.
+     * @param {ShareAccessLogCreateManyArgs} args - Arguments to create many ShareAccessLogs.
+     * @example
+     * // Create many ShareAccessLogs
+     * const shareAccessLog = await prisma.shareAccessLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ShareAccessLogCreateManyArgs>(args?: SelectSubset<T, ShareAccessLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ShareAccessLogs and returns the data saved in the database.
+     * @param {ShareAccessLogCreateManyAndReturnArgs} args - Arguments to create many ShareAccessLogs.
+     * @example
+     * // Create many ShareAccessLogs
+     * const shareAccessLog = await prisma.shareAccessLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ShareAccessLogs and only return the `id`
+     * const shareAccessLogWithIdOnly = await prisma.shareAccessLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ShareAccessLogCreateManyAndReturnArgs>(args?: SelectSubset<T, ShareAccessLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ShareAccessLog.
+     * @param {ShareAccessLogDeleteArgs} args - Arguments to delete one ShareAccessLog.
+     * @example
+     * // Delete one ShareAccessLog
+     * const ShareAccessLog = await prisma.shareAccessLog.delete({
+     *   where: {
+     *     // ... filter to delete one ShareAccessLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ShareAccessLogDeleteArgs>(args: SelectSubset<T, ShareAccessLogDeleteArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ShareAccessLog.
+     * @param {ShareAccessLogUpdateArgs} args - Arguments to update one ShareAccessLog.
+     * @example
+     * // Update one ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ShareAccessLogUpdateArgs>(args: SelectSubset<T, ShareAccessLogUpdateArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ShareAccessLogs.
+     * @param {ShareAccessLogDeleteManyArgs} args - Arguments to filter ShareAccessLogs to delete.
+     * @example
+     * // Delete a few ShareAccessLogs
+     * const { count } = await prisma.shareAccessLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ShareAccessLogDeleteManyArgs>(args?: SelectSubset<T, ShareAccessLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareAccessLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ShareAccessLogs
+     * const shareAccessLog = await prisma.shareAccessLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ShareAccessLogUpdateManyArgs>(args: SelectSubset<T, ShareAccessLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ShareAccessLogs and returns the data updated in the database.
+     * @param {ShareAccessLogUpdateManyAndReturnArgs} args - Arguments to update many ShareAccessLogs.
+     * @example
+     * // Update many ShareAccessLogs
+     * const shareAccessLog = await prisma.shareAccessLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ShareAccessLogs and only return the `id`
+     * const shareAccessLogWithIdOnly = await prisma.shareAccessLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ShareAccessLogUpdateManyAndReturnArgs>(args: SelectSubset<T, ShareAccessLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ShareAccessLog.
+     * @param {ShareAccessLogUpsertArgs} args - Arguments to update or create a ShareAccessLog.
+     * @example
+     * // Update or create a ShareAccessLog
+     * const shareAccessLog = await prisma.shareAccessLog.upsert({
+     *   create: {
+     *     // ... data to create a ShareAccessLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ShareAccessLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ShareAccessLogUpsertArgs>(args: SelectSubset<T, ShareAccessLogUpsertArgs<ExtArgs>>): Prisma__ShareAccessLogClient<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ShareAccessLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogCountArgs} args - Arguments to filter ShareAccessLogs to count.
+     * @example
+     * // Count the number of ShareAccessLogs
+     * const count = await prisma.shareAccessLog.count({
+     *   where: {
+     *     // ... the filter for the ShareAccessLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends ShareAccessLogCountArgs>(
+      args?: Subset<T, ShareAccessLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ShareAccessLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ShareAccessLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ShareAccessLogAggregateArgs>(args: Subset<T, ShareAccessLogAggregateArgs>): Prisma.PrismaPromise<GetShareAccessLogAggregateType<T>>
+
+    /**
+     * Group by ShareAccessLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShareAccessLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ShareAccessLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ShareAccessLogGroupByArgs['orderBy'] }
+        : { orderBy?: ShareAccessLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ShareAccessLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShareAccessLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ShareAccessLog model
+   */
+  readonly fields: ShareAccessLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ShareAccessLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ShareAccessLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    shareLink<T extends ShareLinkDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ShareLinkDefaultArgs<ExtArgs>>): Prisma__ShareLinkClient<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ShareAccessLog model
+   */
+  interface ShareAccessLogFieldRefs {
+    readonly id: FieldRef<"ShareAccessLog", 'String'>
+    readonly shareLinkId: FieldRef<"ShareAccessLog", 'String'>
+    readonly userId: FieldRef<"ShareAccessLog", 'String'>
+    readonly eventType: FieldRef<"ShareAccessLog", 'ShareEventType'>
+    readonly visitorIp: FieldRef<"ShareAccessLog", 'String'>
+    readonly country: FieldRef<"ShareAccessLog", 'String'>
+    readonly city: FieldRef<"ShareAccessLog", 'String'>
+    readonly userAgent: FieldRef<"ShareAccessLog", 'String'>
+    readonly browser: FieldRef<"ShareAccessLog", 'String'>
+    readonly device: FieldRef<"ShareAccessLog", 'String'>
+    readonly accessedModule: FieldRef<"ShareAccessLog", 'String'>
+    readonly metadata: FieldRef<"ShareAccessLog", 'Json'>
+    readonly createdAt: FieldRef<"ShareAccessLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ShareAccessLog findUnique
+   */
+  export type ShareAccessLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareAccessLog to fetch.
+     */
+    where: ShareAccessLogWhereUniqueInput
+  }
+
+  /**
+   * ShareAccessLog findUniqueOrThrow
+   */
+  export type ShareAccessLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareAccessLog to fetch.
+     */
+    where: ShareAccessLogWhereUniqueInput
+  }
+
+  /**
+   * ShareAccessLog findFirst
+   */
+  export type ShareAccessLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareAccessLog to fetch.
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareAccessLogs to fetch.
+     */
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareAccessLogs.
+     */
+    cursor?: ShareAccessLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareAccessLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareAccessLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareAccessLogs.
+     */
+    distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareAccessLog findFirstOrThrow
+   */
+  export type ShareAccessLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareAccessLog to fetch.
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareAccessLogs to fetch.
+     */
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ShareAccessLogs.
+     */
+    cursor?: ShareAccessLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareAccessLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareAccessLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ShareAccessLogs.
+     */
+    distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareAccessLog findMany
+   */
+  export type ShareAccessLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ShareAccessLogs to fetch.
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ShareAccessLogs to fetch.
+     */
+    orderBy?: ShareAccessLogOrderByWithRelationInput | ShareAccessLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ShareAccessLogs.
+     */
+    cursor?: ShareAccessLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ShareAccessLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ShareAccessLogs.
+     */
+    skip?: number
+    distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * ShareAccessLog create
+   */
+  export type ShareAccessLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ShareAccessLog.
+     */
+    data: XOR<ShareAccessLogCreateInput, ShareAccessLogUncheckedCreateInput>
+  }
+
+  /**
+   * ShareAccessLog createMany
+   */
+  export type ShareAccessLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ShareAccessLogs.
+     */
+    data: ShareAccessLogCreateManyInput | ShareAccessLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ShareAccessLog createManyAndReturn
+   */
+  export type ShareAccessLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many ShareAccessLogs.
+     */
+    data: ShareAccessLogCreateManyInput | ShareAccessLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareAccessLog update
+   */
+  export type ShareAccessLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ShareAccessLog.
+     */
+    data: XOR<ShareAccessLogUpdateInput, ShareAccessLogUncheckedUpdateInput>
+    /**
+     * Choose, which ShareAccessLog to update.
+     */
+    where: ShareAccessLogWhereUniqueInput
+  }
+
+  /**
+   * ShareAccessLog updateMany
+   */
+  export type ShareAccessLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ShareAccessLogs.
+     */
+    data: XOR<ShareAccessLogUpdateManyMutationInput, ShareAccessLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareAccessLogs to update
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * Limit how many ShareAccessLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareAccessLog updateManyAndReturn
+   */
+  export type ShareAccessLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * The data used to update ShareAccessLogs.
+     */
+    data: XOR<ShareAccessLogUpdateManyMutationInput, ShareAccessLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ShareAccessLogs to update
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * Limit how many ShareAccessLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ShareAccessLog upsert
+   */
+  export type ShareAccessLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ShareAccessLog to update in case it exists.
+     */
+    where: ShareAccessLogWhereUniqueInput
+    /**
+     * In case the ShareAccessLog found by the `where` argument doesn't exist, create a new ShareAccessLog with this data.
+     */
+    create: XOR<ShareAccessLogCreateInput, ShareAccessLogUncheckedCreateInput>
+    /**
+     * In case the ShareAccessLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ShareAccessLogUpdateInput, ShareAccessLogUncheckedUpdateInput>
+  }
+
+  /**
+   * ShareAccessLog delete
+   */
+  export type ShareAccessLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+    /**
+     * Filter which ShareAccessLog to delete.
+     */
+    where: ShareAccessLogWhereUniqueInput
+  }
+
+  /**
+   * ShareAccessLog deleteMany
+   */
+  export type ShareAccessLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ShareAccessLogs to delete
+     */
+    where?: ShareAccessLogWhereInput
+    /**
+     * Limit how many ShareAccessLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ShareAccessLog without action
+   */
+  export type ShareAccessLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ShareAccessLog
+     */
+    select?: ShareAccessLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ShareAccessLog
+     */
+    omit?: ShareAccessLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ShareAccessLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -31066,6 +35374,78 @@ export namespace Prisma {
   export type CoverLetterScalarFieldEnum = (typeof CoverLetterScalarFieldEnum)[keyof typeof CoverLetterScalarFieldEnum]
 
 
+  export const ShareLinkScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    token: 'token',
+    slug: 'slug',
+    title: 'title',
+    description: 'description',
+    targetRecipient: 'targetRecipient',
+    recipientType: 'recipientType',
+    permissionType: 'permissionType',
+    isPasswordProtected: 'isPasswordProtected',
+    passwordHash: 'passwordHash',
+    accessPin: 'accessPin',
+    expiresAt: 'expiresAt',
+    maxViews: 'maxViews',
+    currentViews: 'currentViews',
+    allowDownload: 'allowDownload',
+    allowPrint: 'allowPrint',
+    isWatermarked: 'isWatermarked',
+    watermarkText: 'watermarkText',
+    customMessage: 'customMessage',
+    allowedModules: 'allowedModules',
+    packageId: 'packageId',
+    qrCodeUrl: 'qrCodeUrl',
+    verificationId: 'verificationId',
+    isActive: 'isActive',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ShareLinkScalarFieldEnum = (typeof ShareLinkScalarFieldEnum)[keyof typeof ShareLinkScalarFieldEnum]
+
+
+  export const SharePackageScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    description: 'description',
+    packageType: 'packageType',
+    includedModules: 'includedModules',
+    itemReferences: 'itemReferences',
+    tags: 'tags',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SharePackageScalarFieldEnum = (typeof SharePackageScalarFieldEnum)[keyof typeof SharePackageScalarFieldEnum]
+
+
+  export const ShareAccessLogScalarFieldEnum: {
+    id: 'id',
+    shareLinkId: 'shareLinkId',
+    userId: 'userId',
+    eventType: 'eventType',
+    visitorIp: 'visitorIp',
+    country: 'country',
+    city: 'city',
+    userAgent: 'userAgent',
+    browser: 'browser',
+    device: 'device',
+    accessedModule: 'accessedModule',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type ShareAccessLogScalarFieldEnum = (typeof ShareAccessLogScalarFieldEnum)[keyof typeof ShareAccessLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -31079,6 +35459,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -31564,6 +35952,62 @@ export namespace Prisma {
    */
   export type ListEnumCoverLetterTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CoverLetterType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'RecipientType'
+   */
+  export type EnumRecipientTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecipientType'>
+    
+
+
+  /**
+   * Reference to a field of type 'RecipientType[]'
+   */
+  export type ListEnumRecipientTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecipientType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PermissionType'
+   */
+  export type EnumPermissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PermissionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'PermissionType[]'
+   */
+  export type ListEnumPermissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PermissionType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PackageType'
+   */
+  export type EnumPackageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageType'>
+    
+
+
+  /**
+   * Reference to a field of type 'PackageType[]'
+   */
+  export type ListEnumPackageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ShareEventType'
+   */
+  export type EnumShareEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShareEventType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ShareEventType[]'
+   */
+  export type ListEnumShareEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShareEventType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -31594,6 +36038,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceListRelationFilter
     resumes?: ResumeListRelationFilter
     coverLetters?: CoverLetterListRelationFilter
+    shareLinks?: ShareLinkListRelationFilter
+    sharePackages?: SharePackageListRelationFilter
+    shareAccessLogs?: ShareAccessLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -31618,6 +36065,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceOrderByRelationAggregateInput
     resumes?: ResumeOrderByRelationAggregateInput
     coverLetters?: CoverLetterOrderByRelationAggregateInput
+    shareLinks?: ShareLinkOrderByRelationAggregateInput
+    sharePackages?: SharePackageOrderByRelationAggregateInput
+    shareAccessLogs?: ShareAccessLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -31645,6 +36095,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceListRelationFilter
     resumes?: ResumeListRelationFilter
     coverLetters?: CoverLetterListRelationFilter
+    shareLinks?: ShareLinkListRelationFilter
+    sharePackages?: SharePackageListRelationFilter
+    shareAccessLogs?: ShareAccessLogListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -34329,6 +38782,380 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"CoverLetter"> | Date | string
   }
 
+  export type ShareLinkWhereInput = {
+    AND?: ShareLinkWhereInput | ShareLinkWhereInput[]
+    OR?: ShareLinkWhereInput[]
+    NOT?: ShareLinkWhereInput | ShareLinkWhereInput[]
+    id?: StringFilter<"ShareLink"> | string
+    userId?: StringFilter<"ShareLink"> | string
+    token?: StringFilter<"ShareLink"> | string
+    slug?: StringNullableFilter<"ShareLink"> | string | null
+    title?: StringFilter<"ShareLink"> | string
+    description?: StringNullableFilter<"ShareLink"> | string | null
+    targetRecipient?: StringNullableFilter<"ShareLink"> | string | null
+    recipientType?: EnumRecipientTypeFilter<"ShareLink"> | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFilter<"ShareLink"> | $Enums.PermissionType
+    isPasswordProtected?: BoolFilter<"ShareLink"> | boolean
+    passwordHash?: StringNullableFilter<"ShareLink"> | string | null
+    accessPin?: StringNullableFilter<"ShareLink"> | string | null
+    expiresAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    maxViews?: IntNullableFilter<"ShareLink"> | number | null
+    currentViews?: IntFilter<"ShareLink"> | number
+    allowDownload?: BoolFilter<"ShareLink"> | boolean
+    allowPrint?: BoolFilter<"ShareLink"> | boolean
+    isWatermarked?: BoolFilter<"ShareLink"> | boolean
+    watermarkText?: StringNullableFilter<"ShareLink"> | string | null
+    customMessage?: StringNullableFilter<"ShareLink"> | string | null
+    allowedModules?: StringNullableListFilter<"ShareLink">
+    packageId?: StringNullableFilter<"ShareLink"> | string | null
+    qrCodeUrl?: StringNullableFilter<"ShareLink"> | string | null
+    verificationId?: StringNullableFilter<"ShareLink"> | string | null
+    isActive?: BoolFilter<"ShareLink"> | boolean
+    isArchived?: BoolFilter<"ShareLink"> | boolean
+    deletedAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    createdAt?: DateTimeFilter<"ShareLink"> | Date | string
+    updatedAt?: DateTimeFilter<"ShareLink"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    package?: XOR<SharePackageNullableScalarRelationFilter, SharePackageWhereInput> | null
+    accessLogs?: ShareAccessLogListRelationFilter
+  }
+
+  export type ShareLinkOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    token?: SortOrder
+    slug?: SortOrderInput | SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    targetRecipient?: SortOrderInput | SortOrder
+    recipientType?: SortOrder
+    permissionType?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    accessPin?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    maxViews?: SortOrderInput | SortOrder
+    currentViews?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    isWatermarked?: SortOrder
+    watermarkText?: SortOrderInput | SortOrder
+    customMessage?: SortOrderInput | SortOrder
+    allowedModules?: SortOrder
+    packageId?: SortOrderInput | SortOrder
+    qrCodeUrl?: SortOrderInput | SortOrder
+    verificationId?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    package?: SharePackageOrderByWithRelationInput
+    accessLogs?: ShareAccessLogOrderByRelationAggregateInput
+  }
+
+  export type ShareLinkWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    token?: string
+    slug?: string
+    AND?: ShareLinkWhereInput | ShareLinkWhereInput[]
+    OR?: ShareLinkWhereInput[]
+    NOT?: ShareLinkWhereInput | ShareLinkWhereInput[]
+    userId?: StringFilter<"ShareLink"> | string
+    title?: StringFilter<"ShareLink"> | string
+    description?: StringNullableFilter<"ShareLink"> | string | null
+    targetRecipient?: StringNullableFilter<"ShareLink"> | string | null
+    recipientType?: EnumRecipientTypeFilter<"ShareLink"> | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFilter<"ShareLink"> | $Enums.PermissionType
+    isPasswordProtected?: BoolFilter<"ShareLink"> | boolean
+    passwordHash?: StringNullableFilter<"ShareLink"> | string | null
+    accessPin?: StringNullableFilter<"ShareLink"> | string | null
+    expiresAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    maxViews?: IntNullableFilter<"ShareLink"> | number | null
+    currentViews?: IntFilter<"ShareLink"> | number
+    allowDownload?: BoolFilter<"ShareLink"> | boolean
+    allowPrint?: BoolFilter<"ShareLink"> | boolean
+    isWatermarked?: BoolFilter<"ShareLink"> | boolean
+    watermarkText?: StringNullableFilter<"ShareLink"> | string | null
+    customMessage?: StringNullableFilter<"ShareLink"> | string | null
+    allowedModules?: StringNullableListFilter<"ShareLink">
+    packageId?: StringNullableFilter<"ShareLink"> | string | null
+    qrCodeUrl?: StringNullableFilter<"ShareLink"> | string | null
+    verificationId?: StringNullableFilter<"ShareLink"> | string | null
+    isActive?: BoolFilter<"ShareLink"> | boolean
+    isArchived?: BoolFilter<"ShareLink"> | boolean
+    deletedAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    createdAt?: DateTimeFilter<"ShareLink"> | Date | string
+    updatedAt?: DateTimeFilter<"ShareLink"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    package?: XOR<SharePackageNullableScalarRelationFilter, SharePackageWhereInput> | null
+    accessLogs?: ShareAccessLogListRelationFilter
+  }, "id" | "token" | "slug">
+
+  export type ShareLinkOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    token?: SortOrder
+    slug?: SortOrderInput | SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    targetRecipient?: SortOrderInput | SortOrder
+    recipientType?: SortOrder
+    permissionType?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    accessPin?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    maxViews?: SortOrderInput | SortOrder
+    currentViews?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    isWatermarked?: SortOrder
+    watermarkText?: SortOrderInput | SortOrder
+    customMessage?: SortOrderInput | SortOrder
+    allowedModules?: SortOrder
+    packageId?: SortOrderInput | SortOrder
+    qrCodeUrl?: SortOrderInput | SortOrder
+    verificationId?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ShareLinkCountOrderByAggregateInput
+    _avg?: ShareLinkAvgOrderByAggregateInput
+    _max?: ShareLinkMaxOrderByAggregateInput
+    _min?: ShareLinkMinOrderByAggregateInput
+    _sum?: ShareLinkSumOrderByAggregateInput
+  }
+
+  export type ShareLinkScalarWhereWithAggregatesInput = {
+    AND?: ShareLinkScalarWhereWithAggregatesInput | ShareLinkScalarWhereWithAggregatesInput[]
+    OR?: ShareLinkScalarWhereWithAggregatesInput[]
+    NOT?: ShareLinkScalarWhereWithAggregatesInput | ShareLinkScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ShareLink"> | string
+    userId?: StringWithAggregatesFilter<"ShareLink"> | string
+    token?: StringWithAggregatesFilter<"ShareLink"> | string
+    slug?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    title?: StringWithAggregatesFilter<"ShareLink"> | string
+    description?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    targetRecipient?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    recipientType?: EnumRecipientTypeWithAggregatesFilter<"ShareLink"> | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeWithAggregatesFilter<"ShareLink"> | $Enums.PermissionType
+    isPasswordProtected?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    passwordHash?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    accessPin?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"ShareLink"> | Date | string | null
+    maxViews?: IntNullableWithAggregatesFilter<"ShareLink"> | number | null
+    currentViews?: IntWithAggregatesFilter<"ShareLink"> | number
+    allowDownload?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    allowPrint?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    isWatermarked?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    watermarkText?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    customMessage?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    allowedModules?: StringNullableListFilter<"ShareLink">
+    packageId?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    qrCodeUrl?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    verificationId?: StringNullableWithAggregatesFilter<"ShareLink"> | string | null
+    isActive?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    isArchived?: BoolWithAggregatesFilter<"ShareLink"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"ShareLink"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ShareLink"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ShareLink"> | Date | string
+  }
+
+  export type SharePackageWhereInput = {
+    AND?: SharePackageWhereInput | SharePackageWhereInput[]
+    OR?: SharePackageWhereInput[]
+    NOT?: SharePackageWhereInput | SharePackageWhereInput[]
+    id?: StringFilter<"SharePackage"> | string
+    userId?: StringFilter<"SharePackage"> | string
+    title?: StringFilter<"SharePackage"> | string
+    description?: StringNullableFilter<"SharePackage"> | string | null
+    packageType?: EnumPackageTypeFilter<"SharePackage"> | $Enums.PackageType
+    includedModules?: StringNullableListFilter<"SharePackage">
+    itemReferences?: JsonFilter<"SharePackage">
+    tags?: StringNullableListFilter<"SharePackage">
+    isArchived?: BoolFilter<"SharePackage"> | boolean
+    deletedAt?: DateTimeNullableFilter<"SharePackage"> | Date | string | null
+    createdAt?: DateTimeFilter<"SharePackage"> | Date | string
+    updatedAt?: DateTimeFilter<"SharePackage"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    shareLinks?: ShareLinkListRelationFilter
+  }
+
+  export type SharePackageOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    packageType?: SortOrder
+    includedModules?: SortOrder
+    itemReferences?: SortOrder
+    tags?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    shareLinks?: ShareLinkOrderByRelationAggregateInput
+  }
+
+  export type SharePackageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SharePackageWhereInput | SharePackageWhereInput[]
+    OR?: SharePackageWhereInput[]
+    NOT?: SharePackageWhereInput | SharePackageWhereInput[]
+    userId?: StringFilter<"SharePackage"> | string
+    title?: StringFilter<"SharePackage"> | string
+    description?: StringNullableFilter<"SharePackage"> | string | null
+    packageType?: EnumPackageTypeFilter<"SharePackage"> | $Enums.PackageType
+    includedModules?: StringNullableListFilter<"SharePackage">
+    itemReferences?: JsonFilter<"SharePackage">
+    tags?: StringNullableListFilter<"SharePackage">
+    isArchived?: BoolFilter<"SharePackage"> | boolean
+    deletedAt?: DateTimeNullableFilter<"SharePackage"> | Date | string | null
+    createdAt?: DateTimeFilter<"SharePackage"> | Date | string
+    updatedAt?: DateTimeFilter<"SharePackage"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    shareLinks?: ShareLinkListRelationFilter
+  }, "id">
+
+  export type SharePackageOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    packageType?: SortOrder
+    includedModules?: SortOrder
+    itemReferences?: SortOrder
+    tags?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SharePackageCountOrderByAggregateInput
+    _max?: SharePackageMaxOrderByAggregateInput
+    _min?: SharePackageMinOrderByAggregateInput
+  }
+
+  export type SharePackageScalarWhereWithAggregatesInput = {
+    AND?: SharePackageScalarWhereWithAggregatesInput | SharePackageScalarWhereWithAggregatesInput[]
+    OR?: SharePackageScalarWhereWithAggregatesInput[]
+    NOT?: SharePackageScalarWhereWithAggregatesInput | SharePackageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SharePackage"> | string
+    userId?: StringWithAggregatesFilter<"SharePackage"> | string
+    title?: StringWithAggregatesFilter<"SharePackage"> | string
+    description?: StringNullableWithAggregatesFilter<"SharePackage"> | string | null
+    packageType?: EnumPackageTypeWithAggregatesFilter<"SharePackage"> | $Enums.PackageType
+    includedModules?: StringNullableListFilter<"SharePackage">
+    itemReferences?: JsonWithAggregatesFilter<"SharePackage">
+    tags?: StringNullableListFilter<"SharePackage">
+    isArchived?: BoolWithAggregatesFilter<"SharePackage"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"SharePackage"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SharePackage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SharePackage"> | Date | string
+  }
+
+  export type ShareAccessLogWhereInput = {
+    AND?: ShareAccessLogWhereInput | ShareAccessLogWhereInput[]
+    OR?: ShareAccessLogWhereInput[]
+    NOT?: ShareAccessLogWhereInput | ShareAccessLogWhereInput[]
+    id?: StringFilter<"ShareAccessLog"> | string
+    shareLinkId?: StringFilter<"ShareAccessLog"> | string
+    userId?: StringFilter<"ShareAccessLog"> | string
+    eventType?: EnumShareEventTypeFilter<"ShareAccessLog"> | $Enums.ShareEventType
+    visitorIp?: StringNullableFilter<"ShareAccessLog"> | string | null
+    country?: StringNullableFilter<"ShareAccessLog"> | string | null
+    city?: StringNullableFilter<"ShareAccessLog"> | string | null
+    userAgent?: StringNullableFilter<"ShareAccessLog"> | string | null
+    browser?: StringNullableFilter<"ShareAccessLog"> | string | null
+    device?: StringNullableFilter<"ShareAccessLog"> | string | null
+    accessedModule?: StringNullableFilter<"ShareAccessLog"> | string | null
+    metadata?: JsonNullableFilter<"ShareAccessLog">
+    createdAt?: DateTimeFilter<"ShareAccessLog"> | Date | string
+    shareLink?: XOR<ShareLinkScalarRelationFilter, ShareLinkWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ShareAccessLogOrderByWithRelationInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    userId?: SortOrder
+    eventType?: SortOrder
+    visitorIp?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    browser?: SortOrderInput | SortOrder
+    device?: SortOrderInput | SortOrder
+    accessedModule?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    shareLink?: ShareLinkOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ShareAccessLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ShareAccessLogWhereInput | ShareAccessLogWhereInput[]
+    OR?: ShareAccessLogWhereInput[]
+    NOT?: ShareAccessLogWhereInput | ShareAccessLogWhereInput[]
+    shareLinkId?: StringFilter<"ShareAccessLog"> | string
+    userId?: StringFilter<"ShareAccessLog"> | string
+    eventType?: EnumShareEventTypeFilter<"ShareAccessLog"> | $Enums.ShareEventType
+    visitorIp?: StringNullableFilter<"ShareAccessLog"> | string | null
+    country?: StringNullableFilter<"ShareAccessLog"> | string | null
+    city?: StringNullableFilter<"ShareAccessLog"> | string | null
+    userAgent?: StringNullableFilter<"ShareAccessLog"> | string | null
+    browser?: StringNullableFilter<"ShareAccessLog"> | string | null
+    device?: StringNullableFilter<"ShareAccessLog"> | string | null
+    accessedModule?: StringNullableFilter<"ShareAccessLog"> | string | null
+    metadata?: JsonNullableFilter<"ShareAccessLog">
+    createdAt?: DateTimeFilter<"ShareAccessLog"> | Date | string
+    shareLink?: XOR<ShareLinkScalarRelationFilter, ShareLinkWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ShareAccessLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    userId?: SortOrder
+    eventType?: SortOrder
+    visitorIp?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    browser?: SortOrderInput | SortOrder
+    device?: SortOrderInput | SortOrder
+    accessedModule?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ShareAccessLogCountOrderByAggregateInput
+    _max?: ShareAccessLogMaxOrderByAggregateInput
+    _min?: ShareAccessLogMinOrderByAggregateInput
+  }
+
+  export type ShareAccessLogScalarWhereWithAggregatesInput = {
+    AND?: ShareAccessLogScalarWhereWithAggregatesInput | ShareAccessLogScalarWhereWithAggregatesInput[]
+    OR?: ShareAccessLogScalarWhereWithAggregatesInput[]
+    NOT?: ShareAccessLogScalarWhereWithAggregatesInput | ShareAccessLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ShareAccessLog"> | string
+    shareLinkId?: StringWithAggregatesFilter<"ShareAccessLog"> | string
+    userId?: StringWithAggregatesFilter<"ShareAccessLog"> | string
+    eventType?: EnumShareEventTypeWithAggregatesFilter<"ShareAccessLog"> | $Enums.ShareEventType
+    visitorIp?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    country?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    city?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    browser?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    device?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    accessedModule?: StringNullableWithAggregatesFilter<"ShareAccessLog"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"ShareAccessLog">
+    createdAt?: DateTimeWithAggregatesFilter<"ShareAccessLog"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -34351,6 +39178,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -34375,6 +39205,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -34399,6 +39232,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -34423,6 +39259,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -37696,6 +42535,450 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ShareLinkCreateInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutShareLinksInput
+    package?: SharePackageCreateNestedOneWithoutShareLinksInput
+    accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkUncheckedCreateInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
+    package?: SharePackageUpdateOneWithoutShareLinksNestedInput
+    accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkCreateManyInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ShareLinkUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareLinkUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SharePackageCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutSharePackagesInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutPackageInput
+  }
+
+  export type SharePackageUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutPackageInput
+  }
+
+  export type SharePackageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSharePackagesNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutPackageNestedInput
+  }
+
+  export type SharePackageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutPackageNestedInput
+  }
+
+  export type SharePackageCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SharePackageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SharePackageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogCreateInput = {
+    id?: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    shareLink: ShareLinkCreateNestedOneWithoutAccessLogsInput
+    user: UserCreateNestedOneWithoutShareAccessLogsInput
+  }
+
+  export type ShareAccessLogUncheckedCreateInput = {
+    id?: string
+    shareLinkId: string
+    userId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ShareAccessLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLink?: ShareLinkUpdateOneRequiredWithoutAccessLogsNestedInput
+    user?: UserUpdateOneRequiredWithoutShareAccessLogsNestedInput
+  }
+
+  export type ShareAccessLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogCreateManyInput = {
+    id?: string
+    shareLinkId: string
+    userId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ShareAccessLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -37824,6 +43107,24 @@ export namespace Prisma {
     none?: CoverLetterWhereInput
   }
 
+  export type ShareLinkListRelationFilter = {
+    every?: ShareLinkWhereInput
+    some?: ShareLinkWhereInput
+    none?: ShareLinkWhereInput
+  }
+
+  export type SharePackageListRelationFilter = {
+    every?: SharePackageWhereInput
+    some?: SharePackageWhereInput
+    none?: SharePackageWhereInput
+  }
+
+  export type ShareAccessLogListRelationFilter = {
+    every?: ShareAccessLogWhereInput
+    some?: ShareAccessLogWhereInput
+    none?: ShareAccessLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -37874,6 +43175,18 @@ export namespace Prisma {
   }
 
   export type CoverLetterOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ShareLinkOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SharePackageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ShareAccessLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -40108,6 +45421,349 @@ export namespace Prisma {
     _max?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
   }
 
+  export type EnumRecipientTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecipientType | EnumRecipientTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecipientTypeFilter<$PrismaModel> | $Enums.RecipientType
+  }
+
+  export type EnumPermissionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PermissionType | EnumPermissionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPermissionTypeFilter<$PrismaModel> | $Enums.PermissionType
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type SharePackageNullableScalarRelationFilter = {
+    is?: SharePackageWhereInput | null
+    isNot?: SharePackageWhereInput | null
+  }
+
+  export type ShareLinkCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    token?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    targetRecipient?: SortOrder
+    recipientType?: SortOrder
+    permissionType?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    accessPin?: SortOrder
+    expiresAt?: SortOrder
+    maxViews?: SortOrder
+    currentViews?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    isWatermarked?: SortOrder
+    watermarkText?: SortOrder
+    customMessage?: SortOrder
+    allowedModules?: SortOrder
+    packageId?: SortOrder
+    qrCodeUrl?: SortOrder
+    verificationId?: SortOrder
+    isActive?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ShareLinkAvgOrderByAggregateInput = {
+    maxViews?: SortOrder
+    currentViews?: SortOrder
+  }
+
+  export type ShareLinkMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    token?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    targetRecipient?: SortOrder
+    recipientType?: SortOrder
+    permissionType?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    accessPin?: SortOrder
+    expiresAt?: SortOrder
+    maxViews?: SortOrder
+    currentViews?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    isWatermarked?: SortOrder
+    watermarkText?: SortOrder
+    customMessage?: SortOrder
+    packageId?: SortOrder
+    qrCodeUrl?: SortOrder
+    verificationId?: SortOrder
+    isActive?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ShareLinkMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    token?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    targetRecipient?: SortOrder
+    recipientType?: SortOrder
+    permissionType?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    accessPin?: SortOrder
+    expiresAt?: SortOrder
+    maxViews?: SortOrder
+    currentViews?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    isWatermarked?: SortOrder
+    watermarkText?: SortOrder
+    customMessage?: SortOrder
+    packageId?: SortOrder
+    qrCodeUrl?: SortOrder
+    verificationId?: SortOrder
+    isActive?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ShareLinkSumOrderByAggregateInput = {
+    maxViews?: SortOrder
+    currentViews?: SortOrder
+  }
+
+  export type EnumRecipientTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecipientType | EnumRecipientTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecipientTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecipientType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRecipientTypeFilter<$PrismaModel>
+    _max?: NestedEnumRecipientTypeFilter<$PrismaModel>
+  }
+
+  export type EnumPermissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PermissionType | EnumPermissionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPermissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.PermissionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPermissionTypeFilter<$PrismaModel>
+    _max?: NestedEnumPermissionTypeFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type EnumPackageTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageType | EnumPackageTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageTypeFilter<$PrismaModel> | $Enums.PackageType
+  }
+
+  export type SharePackageCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    packageType?: SortOrder
+    includedModules?: SortOrder
+    itemReferences?: SortOrder
+    tags?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SharePackageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    packageType?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SharePackageMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    packageType?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumPackageTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageType | EnumPackageTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageTypeWithAggregatesFilter<$PrismaModel> | $Enums.PackageType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPackageTypeFilter<$PrismaModel>
+    _max?: NestedEnumPackageTypeFilter<$PrismaModel>
+  }
+
+  export type EnumShareEventTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ShareEventType | EnumShareEventTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumShareEventTypeFilter<$PrismaModel> | $Enums.ShareEventType
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type ShareLinkScalarRelationFilter = {
+    is?: ShareLinkWhereInput
+    isNot?: ShareLinkWhereInput
+  }
+
+  export type ShareAccessLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    userId?: SortOrder
+    eventType?: SortOrder
+    visitorIp?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    userAgent?: SortOrder
+    browser?: SortOrder
+    device?: SortOrder
+    accessedModule?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ShareAccessLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    userId?: SortOrder
+    eventType?: SortOrder
+    visitorIp?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    userAgent?: SortOrder
+    browser?: SortOrder
+    device?: SortOrder
+    accessedModule?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ShareAccessLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    shareLinkId?: SortOrder
+    userId?: SortOrder
+    eventType?: SortOrder
+    visitorIp?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    userAgent?: SortOrder
+    browser?: SortOrder
+    device?: SortOrder
+    accessedModule?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumShareEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ShareEventType | EnumShareEventTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumShareEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShareEventType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumShareEventTypeFilter<$PrismaModel>
+    _max?: NestedEnumShareEventTypeFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -40204,6 +45860,27 @@ export namespace Prisma {
     connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
   }
 
+  export type ShareLinkCreateNestedManyWithoutUserInput = {
+    create?: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput> | ShareLinkCreateWithoutUserInput[] | ShareLinkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutUserInput | ShareLinkCreateOrConnectWithoutUserInput[]
+    createMany?: ShareLinkCreateManyUserInputEnvelope
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+  }
+
+  export type SharePackageCreateNestedManyWithoutUserInput = {
+    create?: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput> | SharePackageCreateWithoutUserInput[] | SharePackageUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SharePackageCreateOrConnectWithoutUserInput | SharePackageCreateOrConnectWithoutUserInput[]
+    createMany?: SharePackageCreateManyUserInputEnvelope
+    connect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+  }
+
+  export type ShareAccessLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput> | ShareAccessLogCreateWithoutUserInput[] | ShareAccessLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutUserInput | ShareAccessLogCreateOrConnectWithoutUserInput[]
+    createMany?: ShareAccessLogCreateManyUserInputEnvelope
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -40298,6 +45975,27 @@ export namespace Prisma {
     connectOrCreate?: CoverLetterCreateOrConnectWithoutUserInput | CoverLetterCreateOrConnectWithoutUserInput[]
     createMany?: CoverLetterCreateManyUserInputEnvelope
     connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+  }
+
+  export type ShareLinkUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput> | ShareLinkCreateWithoutUserInput[] | ShareLinkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutUserInput | ShareLinkCreateOrConnectWithoutUserInput[]
+    createMany?: ShareLinkCreateManyUserInputEnvelope
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+  }
+
+  export type SharePackageUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput> | SharePackageCreateWithoutUserInput[] | SharePackageUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SharePackageCreateOrConnectWithoutUserInput | SharePackageCreateOrConnectWithoutUserInput[]
+    createMany?: SharePackageCreateManyUserInputEnvelope
+    connect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+  }
+
+  export type ShareAccessLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput> | ShareAccessLogCreateWithoutUserInput[] | ShareAccessLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutUserInput | ShareAccessLogCreateOrConnectWithoutUserInput[]
+    createMany?: ShareAccessLogCreateManyUserInputEnvelope
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -40504,6 +46202,48 @@ export namespace Prisma {
     deleteMany?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
   }
 
+  export type ShareLinkUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput> | ShareLinkCreateWithoutUserInput[] | ShareLinkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutUserInput | ShareLinkCreateOrConnectWithoutUserInput[]
+    upsert?: ShareLinkUpsertWithWhereUniqueWithoutUserInput | ShareLinkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ShareLinkCreateManyUserInputEnvelope
+    set?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    disconnect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    delete?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    update?: ShareLinkUpdateWithWhereUniqueWithoutUserInput | ShareLinkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ShareLinkUpdateManyWithWhereWithoutUserInput | ShareLinkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+  }
+
+  export type SharePackageUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput> | SharePackageCreateWithoutUserInput[] | SharePackageUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SharePackageCreateOrConnectWithoutUserInput | SharePackageCreateOrConnectWithoutUserInput[]
+    upsert?: SharePackageUpsertWithWhereUniqueWithoutUserInput | SharePackageUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SharePackageCreateManyUserInputEnvelope
+    set?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    disconnect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    delete?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    connect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    update?: SharePackageUpdateWithWhereUniqueWithoutUserInput | SharePackageUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SharePackageUpdateManyWithWhereWithoutUserInput | SharePackageUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SharePackageScalarWhereInput | SharePackageScalarWhereInput[]
+  }
+
+  export type ShareAccessLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput> | ShareAccessLogCreateWithoutUserInput[] | ShareAccessLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutUserInput | ShareAccessLogCreateOrConnectWithoutUserInput[]
+    upsert?: ShareAccessLogUpsertWithWhereUniqueWithoutUserInput | ShareAccessLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ShareAccessLogCreateManyUserInputEnvelope
+    set?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    disconnect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    delete?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    update?: ShareAccessLogUpdateWithWhereUniqueWithoutUserInput | ShareAccessLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ShareAccessLogUpdateManyWithWhereWithoutUserInput | ShareAccessLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -40690,6 +46430,48 @@ export namespace Prisma {
     update?: CoverLetterUpdateWithWhereUniqueWithoutUserInput | CoverLetterUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: CoverLetterUpdateManyWithWhereWithoutUserInput | CoverLetterUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
+  }
+
+  export type ShareLinkUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput> | ShareLinkCreateWithoutUserInput[] | ShareLinkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutUserInput | ShareLinkCreateOrConnectWithoutUserInput[]
+    upsert?: ShareLinkUpsertWithWhereUniqueWithoutUserInput | ShareLinkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ShareLinkCreateManyUserInputEnvelope
+    set?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    disconnect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    delete?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    update?: ShareLinkUpdateWithWhereUniqueWithoutUserInput | ShareLinkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ShareLinkUpdateManyWithWhereWithoutUserInput | ShareLinkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+  }
+
+  export type SharePackageUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput> | SharePackageCreateWithoutUserInput[] | SharePackageUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SharePackageCreateOrConnectWithoutUserInput | SharePackageCreateOrConnectWithoutUserInput[]
+    upsert?: SharePackageUpsertWithWhereUniqueWithoutUserInput | SharePackageUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SharePackageCreateManyUserInputEnvelope
+    set?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    disconnect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    delete?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    connect?: SharePackageWhereUniqueInput | SharePackageWhereUniqueInput[]
+    update?: SharePackageUpdateWithWhereUniqueWithoutUserInput | SharePackageUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SharePackageUpdateManyWithWhereWithoutUserInput | SharePackageUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SharePackageScalarWhereInput | SharePackageScalarWhereInput[]
+  }
+
+  export type ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput> | ShareAccessLogCreateWithoutUserInput[] | ShareAccessLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutUserInput | ShareAccessLogCreateOrConnectWithoutUserInput[]
+    upsert?: ShareAccessLogUpsertWithWhereUniqueWithoutUserInput | ShareAccessLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ShareAccessLogCreateManyUserInputEnvelope
+    set?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    disconnect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    delete?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    update?: ShareAccessLogUpdateWithWhereUniqueWithoutUserInput | ShareAccessLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ShareAccessLogUpdateManyWithWhereWithoutUserInput | ShareAccessLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -41645,6 +47427,213 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCoverLettersInput, UserUpdateWithoutCoverLettersInput>, UserUncheckedUpdateWithoutCoverLettersInput>
   }
 
+  export type ShareLinkCreateallowedModulesInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutShareLinksInput = {
+    create?: XOR<UserCreateWithoutShareLinksInput, UserUncheckedCreateWithoutShareLinksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutShareLinksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SharePackageCreateNestedOneWithoutShareLinksInput = {
+    create?: XOR<SharePackageCreateWithoutShareLinksInput, SharePackageUncheckedCreateWithoutShareLinksInput>
+    connectOrCreate?: SharePackageCreateOrConnectWithoutShareLinksInput
+    connect?: SharePackageWhereUniqueInput
+  }
+
+  export type ShareAccessLogCreateNestedManyWithoutShareLinkInput = {
+    create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
+    createMany?: ShareAccessLogCreateManyShareLinkInputEnvelope
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+  }
+
+  export type ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput = {
+    create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
+    createMany?: ShareAccessLogCreateManyShareLinkInputEnvelope
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+  }
+
+  export type EnumRecipientTypeFieldUpdateOperationsInput = {
+    set?: $Enums.RecipientType
+  }
+
+  export type EnumPermissionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.PermissionType
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type ShareLinkUpdateallowedModulesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutShareLinksNestedInput = {
+    create?: XOR<UserCreateWithoutShareLinksInput, UserUncheckedCreateWithoutShareLinksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutShareLinksInput
+    upsert?: UserUpsertWithoutShareLinksInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutShareLinksInput, UserUpdateWithoutShareLinksInput>, UserUncheckedUpdateWithoutShareLinksInput>
+  }
+
+  export type SharePackageUpdateOneWithoutShareLinksNestedInput = {
+    create?: XOR<SharePackageCreateWithoutShareLinksInput, SharePackageUncheckedCreateWithoutShareLinksInput>
+    connectOrCreate?: SharePackageCreateOrConnectWithoutShareLinksInput
+    upsert?: SharePackageUpsertWithoutShareLinksInput
+    disconnect?: SharePackageWhereInput | boolean
+    delete?: SharePackageWhereInput | boolean
+    connect?: SharePackageWhereUniqueInput
+    update?: XOR<XOR<SharePackageUpdateToOneWithWhereWithoutShareLinksInput, SharePackageUpdateWithoutShareLinksInput>, SharePackageUncheckedUpdateWithoutShareLinksInput>
+  }
+
+  export type ShareAccessLogUpdateManyWithoutShareLinkNestedInput = {
+    create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
+    upsert?: ShareAccessLogUpsertWithWhereUniqueWithoutShareLinkInput | ShareAccessLogUpsertWithWhereUniqueWithoutShareLinkInput[]
+    createMany?: ShareAccessLogCreateManyShareLinkInputEnvelope
+    set?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    disconnect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    delete?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    update?: ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput | ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput[]
+    updateMany?: ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput | ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput[]
+    deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+  }
+
+  export type ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput = {
+    create?: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput> | ShareAccessLogCreateWithoutShareLinkInput[] | ShareAccessLogUncheckedCreateWithoutShareLinkInput[]
+    connectOrCreate?: ShareAccessLogCreateOrConnectWithoutShareLinkInput | ShareAccessLogCreateOrConnectWithoutShareLinkInput[]
+    upsert?: ShareAccessLogUpsertWithWhereUniqueWithoutShareLinkInput | ShareAccessLogUpsertWithWhereUniqueWithoutShareLinkInput[]
+    createMany?: ShareAccessLogCreateManyShareLinkInputEnvelope
+    set?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    disconnect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    delete?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+    update?: ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput | ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput[]
+    updateMany?: ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput | ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput[]
+    deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+  }
+
+  export type SharePackageCreateincludedModulesInput = {
+    set: string[]
+  }
+
+  export type SharePackageCreatetagsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutSharePackagesInput = {
+    create?: XOR<UserCreateWithoutSharePackagesInput, UserUncheckedCreateWithoutSharePackagesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSharePackagesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ShareLinkCreateNestedManyWithoutPackageInput = {
+    create?: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput> | ShareLinkCreateWithoutPackageInput[] | ShareLinkUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutPackageInput | ShareLinkCreateOrConnectWithoutPackageInput[]
+    createMany?: ShareLinkCreateManyPackageInputEnvelope
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+  }
+
+  export type ShareLinkUncheckedCreateNestedManyWithoutPackageInput = {
+    create?: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput> | ShareLinkCreateWithoutPackageInput[] | ShareLinkUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutPackageInput | ShareLinkCreateOrConnectWithoutPackageInput[]
+    createMany?: ShareLinkCreateManyPackageInputEnvelope
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+  }
+
+  export type EnumPackageTypeFieldUpdateOperationsInput = {
+    set?: $Enums.PackageType
+  }
+
+  export type SharePackageUpdateincludedModulesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type SharePackageUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutSharePackagesNestedInput = {
+    create?: XOR<UserCreateWithoutSharePackagesInput, UserUncheckedCreateWithoutSharePackagesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSharePackagesInput
+    upsert?: UserUpsertWithoutSharePackagesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSharePackagesInput, UserUpdateWithoutSharePackagesInput>, UserUncheckedUpdateWithoutSharePackagesInput>
+  }
+
+  export type ShareLinkUpdateManyWithoutPackageNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput> | ShareLinkCreateWithoutPackageInput[] | ShareLinkUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutPackageInput | ShareLinkCreateOrConnectWithoutPackageInput[]
+    upsert?: ShareLinkUpsertWithWhereUniqueWithoutPackageInput | ShareLinkUpsertWithWhereUniqueWithoutPackageInput[]
+    createMany?: ShareLinkCreateManyPackageInputEnvelope
+    set?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    disconnect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    delete?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    update?: ShareLinkUpdateWithWhereUniqueWithoutPackageInput | ShareLinkUpdateWithWhereUniqueWithoutPackageInput[]
+    updateMany?: ShareLinkUpdateManyWithWhereWithoutPackageInput | ShareLinkUpdateManyWithWhereWithoutPackageInput[]
+    deleteMany?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+  }
+
+  export type ShareLinkUncheckedUpdateManyWithoutPackageNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput> | ShareLinkCreateWithoutPackageInput[] | ShareLinkUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutPackageInput | ShareLinkCreateOrConnectWithoutPackageInput[]
+    upsert?: ShareLinkUpsertWithWhereUniqueWithoutPackageInput | ShareLinkUpsertWithWhereUniqueWithoutPackageInput[]
+    createMany?: ShareLinkCreateManyPackageInputEnvelope
+    set?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    disconnect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    delete?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    connect?: ShareLinkWhereUniqueInput | ShareLinkWhereUniqueInput[]
+    update?: ShareLinkUpdateWithWhereUniqueWithoutPackageInput | ShareLinkUpdateWithWhereUniqueWithoutPackageInput[]
+    updateMany?: ShareLinkUpdateManyWithWhereWithoutPackageInput | ShareLinkUpdateManyWithWhereWithoutPackageInput[]
+    deleteMany?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+  }
+
+  export type ShareLinkCreateNestedOneWithoutAccessLogsInput = {
+    create?: XOR<ShareLinkCreateWithoutAccessLogsInput, ShareLinkUncheckedCreateWithoutAccessLogsInput>
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutAccessLogsInput
+    connect?: ShareLinkWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutShareAccessLogsInput = {
+    create?: XOR<UserCreateWithoutShareAccessLogsInput, UserUncheckedCreateWithoutShareAccessLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutShareAccessLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumShareEventTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ShareEventType
+  }
+
+  export type ShareLinkUpdateOneRequiredWithoutAccessLogsNestedInput = {
+    create?: XOR<ShareLinkCreateWithoutAccessLogsInput, ShareLinkUncheckedCreateWithoutAccessLogsInput>
+    connectOrCreate?: ShareLinkCreateOrConnectWithoutAccessLogsInput
+    upsert?: ShareLinkUpsertWithoutAccessLogsInput
+    connect?: ShareLinkWhereUniqueInput
+    update?: XOR<XOR<ShareLinkUpdateToOneWithWhereWithoutAccessLogsInput, ShareLinkUpdateWithoutAccessLogsInput>, ShareLinkUncheckedUpdateWithoutAccessLogsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutShareAccessLogsNestedInput = {
+    create?: XOR<UserCreateWithoutShareAccessLogsInput, UserUncheckedCreateWithoutShareAccessLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutShareAccessLogsInput
+    upsert?: UserUpsertWithoutShareAccessLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutShareAccessLogsInput, UserUpdateWithoutShareAccessLogsInput>, UserUncheckedUpdateWithoutShareAccessLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -42342,6 +48331,113 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
     _max?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRecipientTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecipientType | EnumRecipientTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecipientTypeFilter<$PrismaModel> | $Enums.RecipientType
+  }
+
+  export type NestedEnumPermissionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PermissionType | EnumPermissionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPermissionTypeFilter<$PrismaModel> | $Enums.PermissionType
+  }
+
+  export type NestedEnumRecipientTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecipientType | EnumRecipientTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecipientType[] | ListEnumRecipientTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecipientTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecipientType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRecipientTypeFilter<$PrismaModel>
+    _max?: NestedEnumRecipientTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPermissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PermissionType | EnumPermissionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PermissionType[] | ListEnumPermissionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPermissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.PermissionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPermissionTypeFilter<$PrismaModel>
+    _max?: NestedEnumPermissionTypeFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPackageTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageType | EnumPackageTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageTypeFilter<$PrismaModel> | $Enums.PackageType
+  }
+
+  export type NestedEnumPackageTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageType | EnumPackageTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageType[] | ListEnumPackageTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageTypeWithAggregatesFilter<$PrismaModel> | $Enums.PackageType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPackageTypeFilter<$PrismaModel>
+    _max?: NestedEnumPackageTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumShareEventTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ShareEventType | EnumShareEventTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumShareEventTypeFilter<$PrismaModel> | $Enums.ShareEventType
+  }
+
+  export type NestedEnumShareEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ShareEventType | EnumShareEventTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ShareEventType[] | ListEnumShareEventTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumShareEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShareEventType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumShareEventTypeFilter<$PrismaModel>
+    _max?: NestedEnumShareEventTypeFilter<$PrismaModel>
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -43198,6 +49294,160 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ShareLinkCreateWithoutUserInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    package?: SharePackageCreateNestedOneWithoutShareLinksInput
+    accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkUncheckedCreateWithoutUserInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkCreateOrConnectWithoutUserInput = {
+    where: ShareLinkWhereUniqueInput
+    create: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput>
+  }
+
+  export type ShareLinkCreateManyUserInputEnvelope = {
+    data: ShareLinkCreateManyUserInput | ShareLinkCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SharePackageCreateWithoutUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    shareLinks?: ShareLinkCreateNestedManyWithoutPackageInput
+  }
+
+  export type SharePackageUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutPackageInput
+  }
+
+  export type SharePackageCreateOrConnectWithoutUserInput = {
+    where: SharePackageWhereUniqueInput
+    create: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput>
+  }
+
+  export type SharePackageCreateManyUserInputEnvelope = {
+    data: SharePackageCreateManyUserInput | SharePackageCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ShareAccessLogCreateWithoutUserInput = {
+    id?: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    shareLink: ShareLinkCreateNestedOneWithoutAccessLogsInput
+  }
+
+  export type ShareAccessLogUncheckedCreateWithoutUserInput = {
+    id?: string
+    shareLinkId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ShareAccessLogCreateOrConnectWithoutUserInput = {
+    where: ShareAccessLogWhereUniqueInput
+    create: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type ShareAccessLogCreateManyUserInputEnvelope = {
+    data: ShareAccessLogCreateManyUserInput | ShareAccessLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -43839,6 +50089,126 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"CoverLetter"> | Date | string
   }
 
+  export type ShareLinkUpsertWithWhereUniqueWithoutUserInput = {
+    where: ShareLinkWhereUniqueInput
+    update: XOR<ShareLinkUpdateWithoutUserInput, ShareLinkUncheckedUpdateWithoutUserInput>
+    create: XOR<ShareLinkCreateWithoutUserInput, ShareLinkUncheckedCreateWithoutUserInput>
+  }
+
+  export type ShareLinkUpdateWithWhereUniqueWithoutUserInput = {
+    where: ShareLinkWhereUniqueInput
+    data: XOR<ShareLinkUpdateWithoutUserInput, ShareLinkUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ShareLinkUpdateManyWithWhereWithoutUserInput = {
+    where: ShareLinkScalarWhereInput
+    data: XOR<ShareLinkUpdateManyMutationInput, ShareLinkUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ShareLinkScalarWhereInput = {
+    AND?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+    OR?: ShareLinkScalarWhereInput[]
+    NOT?: ShareLinkScalarWhereInput | ShareLinkScalarWhereInput[]
+    id?: StringFilter<"ShareLink"> | string
+    userId?: StringFilter<"ShareLink"> | string
+    token?: StringFilter<"ShareLink"> | string
+    slug?: StringNullableFilter<"ShareLink"> | string | null
+    title?: StringFilter<"ShareLink"> | string
+    description?: StringNullableFilter<"ShareLink"> | string | null
+    targetRecipient?: StringNullableFilter<"ShareLink"> | string | null
+    recipientType?: EnumRecipientTypeFilter<"ShareLink"> | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFilter<"ShareLink"> | $Enums.PermissionType
+    isPasswordProtected?: BoolFilter<"ShareLink"> | boolean
+    passwordHash?: StringNullableFilter<"ShareLink"> | string | null
+    accessPin?: StringNullableFilter<"ShareLink"> | string | null
+    expiresAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    maxViews?: IntNullableFilter<"ShareLink"> | number | null
+    currentViews?: IntFilter<"ShareLink"> | number
+    allowDownload?: BoolFilter<"ShareLink"> | boolean
+    allowPrint?: BoolFilter<"ShareLink"> | boolean
+    isWatermarked?: BoolFilter<"ShareLink"> | boolean
+    watermarkText?: StringNullableFilter<"ShareLink"> | string | null
+    customMessage?: StringNullableFilter<"ShareLink"> | string | null
+    allowedModules?: StringNullableListFilter<"ShareLink">
+    packageId?: StringNullableFilter<"ShareLink"> | string | null
+    qrCodeUrl?: StringNullableFilter<"ShareLink"> | string | null
+    verificationId?: StringNullableFilter<"ShareLink"> | string | null
+    isActive?: BoolFilter<"ShareLink"> | boolean
+    isArchived?: BoolFilter<"ShareLink"> | boolean
+    deletedAt?: DateTimeNullableFilter<"ShareLink"> | Date | string | null
+    createdAt?: DateTimeFilter<"ShareLink"> | Date | string
+    updatedAt?: DateTimeFilter<"ShareLink"> | Date | string
+  }
+
+  export type SharePackageUpsertWithWhereUniqueWithoutUserInput = {
+    where: SharePackageWhereUniqueInput
+    update: XOR<SharePackageUpdateWithoutUserInput, SharePackageUncheckedUpdateWithoutUserInput>
+    create: XOR<SharePackageCreateWithoutUserInput, SharePackageUncheckedCreateWithoutUserInput>
+  }
+
+  export type SharePackageUpdateWithWhereUniqueWithoutUserInput = {
+    where: SharePackageWhereUniqueInput
+    data: XOR<SharePackageUpdateWithoutUserInput, SharePackageUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SharePackageUpdateManyWithWhereWithoutUserInput = {
+    where: SharePackageScalarWhereInput
+    data: XOR<SharePackageUpdateManyMutationInput, SharePackageUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SharePackageScalarWhereInput = {
+    AND?: SharePackageScalarWhereInput | SharePackageScalarWhereInput[]
+    OR?: SharePackageScalarWhereInput[]
+    NOT?: SharePackageScalarWhereInput | SharePackageScalarWhereInput[]
+    id?: StringFilter<"SharePackage"> | string
+    userId?: StringFilter<"SharePackage"> | string
+    title?: StringFilter<"SharePackage"> | string
+    description?: StringNullableFilter<"SharePackage"> | string | null
+    packageType?: EnumPackageTypeFilter<"SharePackage"> | $Enums.PackageType
+    includedModules?: StringNullableListFilter<"SharePackage">
+    itemReferences?: JsonFilter<"SharePackage">
+    tags?: StringNullableListFilter<"SharePackage">
+    isArchived?: BoolFilter<"SharePackage"> | boolean
+    deletedAt?: DateTimeNullableFilter<"SharePackage"> | Date | string | null
+    createdAt?: DateTimeFilter<"SharePackage"> | Date | string
+    updatedAt?: DateTimeFilter<"SharePackage"> | Date | string
+  }
+
+  export type ShareAccessLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: ShareAccessLogWhereUniqueInput
+    update: XOR<ShareAccessLogUpdateWithoutUserInput, ShareAccessLogUncheckedUpdateWithoutUserInput>
+    create: XOR<ShareAccessLogCreateWithoutUserInput, ShareAccessLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type ShareAccessLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: ShareAccessLogWhereUniqueInput
+    data: XOR<ShareAccessLogUpdateWithoutUserInput, ShareAccessLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ShareAccessLogUpdateManyWithWhereWithoutUserInput = {
+    where: ShareAccessLogScalarWhereInput
+    data: XOR<ShareAccessLogUpdateManyMutationInput, ShareAccessLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ShareAccessLogScalarWhereInput = {
+    AND?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+    OR?: ShareAccessLogScalarWhereInput[]
+    NOT?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+    id?: StringFilter<"ShareAccessLog"> | string
+    shareLinkId?: StringFilter<"ShareAccessLog"> | string
+    userId?: StringFilter<"ShareAccessLog"> | string
+    eventType?: EnumShareEventTypeFilter<"ShareAccessLog"> | $Enums.ShareEventType
+    visitorIp?: StringNullableFilter<"ShareAccessLog"> | string | null
+    country?: StringNullableFilter<"ShareAccessLog"> | string | null
+    city?: StringNullableFilter<"ShareAccessLog"> | string | null
+    userAgent?: StringNullableFilter<"ShareAccessLog"> | string | null
+    browser?: StringNullableFilter<"ShareAccessLog"> | string | null
+    device?: StringNullableFilter<"ShareAccessLog"> | string | null
+    accessedModule?: StringNullableFilter<"ShareAccessLog"> | string | null
+    metadata?: JsonNullableFilter<"ShareAccessLog">
+    createdAt?: DateTimeFilter<"ShareAccessLog"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -43860,6 +50230,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -43883,6 +50256,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -43922,6 +50298,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -43945,6 +50324,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -43968,6 +50350,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -43991,6 +50376,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -44030,6 +50418,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -44053,6 +50444,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -44076,6 +50470,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -44099,6 +50496,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -44138,6 +50538,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -44161,6 +50564,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -44184,6 +50590,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -44207,6 +50616,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -44246,6 +50658,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -44269,6 +50684,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -44292,6 +50710,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -44315,6 +50736,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -44520,6 +50944,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -44543,6 +50970,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -45745,6 +52175,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -45768,6 +52201,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -45807,6 +52243,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -45830,6 +52269,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -45853,6 +52295,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -45876,6 +52321,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -45915,6 +52363,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -45938,6 +52389,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -45961,6 +52415,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -45984,6 +52441,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -46023,6 +52483,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -46046,6 +52509,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -46069,6 +52535,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -46092,6 +52561,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -46131,6 +52603,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -46154,6 +52629,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -46219,6 +52697,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -46242,6 +52723,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -46317,6 +52801,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -46340,6 +52827,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -46467,6 +52957,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerExperiencesInput = {
@@ -46490,6 +52983,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerExperiencesInput = {
@@ -46529,6 +53025,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
@@ -46552,6 +53051,9 @@ export namespace Prisma {
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCareerReferencesInput = {
@@ -46575,6 +53077,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerReferencesInput = {
@@ -46598,6 +53103,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerReferencesInput = {
@@ -46637,6 +53145,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerReferencesInput = {
@@ -46660,6 +53171,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumesInput = {
@@ -46683,6 +53197,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumesInput = {
@@ -46706,6 +53223,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumesInput = {
@@ -46745,6 +53265,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumesInput = {
@@ -46768,6 +53291,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLettersInput = {
@@ -46791,6 +53317,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
     careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
     resumes?: ResumeCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLettersInput = {
@@ -46814,6 +53343,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
     careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
     resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLettersInput = {
@@ -46853,6 +53385,9 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
     careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
     resumes?: ResumeUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLettersInput = {
@@ -46876,6 +53411,735 @@ export namespace Prisma {
     careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
     careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
     resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutShareLinksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutShareLinksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutShareLinksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutShareLinksInput, UserUncheckedCreateWithoutShareLinksInput>
+  }
+
+  export type SharePackageCreateWithoutShareLinksInput = {
+    id?: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutSharePackagesInput
+  }
+
+  export type SharePackageUncheckedCreateWithoutShareLinksInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SharePackageCreateOrConnectWithoutShareLinksInput = {
+    where: SharePackageWhereUniqueInput
+    create: XOR<SharePackageCreateWithoutShareLinksInput, SharePackageUncheckedCreateWithoutShareLinksInput>
+  }
+
+  export type ShareAccessLogCreateWithoutShareLinkInput = {
+    id?: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutShareAccessLogsInput
+  }
+
+  export type ShareAccessLogUncheckedCreateWithoutShareLinkInput = {
+    id?: string
+    userId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ShareAccessLogCreateOrConnectWithoutShareLinkInput = {
+    where: ShareAccessLogWhereUniqueInput
+    create: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput>
+  }
+
+  export type ShareAccessLogCreateManyShareLinkInputEnvelope = {
+    data: ShareAccessLogCreateManyShareLinkInput | ShareAccessLogCreateManyShareLinkInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutShareLinksInput = {
+    update: XOR<UserUpdateWithoutShareLinksInput, UserUncheckedUpdateWithoutShareLinksInput>
+    create: XOR<UserCreateWithoutShareLinksInput, UserUncheckedCreateWithoutShareLinksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutShareLinksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutShareLinksInput, UserUncheckedUpdateWithoutShareLinksInput>
+  }
+
+  export type UserUpdateWithoutShareLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutShareLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type SharePackageUpsertWithoutShareLinksInput = {
+    update: XOR<SharePackageUpdateWithoutShareLinksInput, SharePackageUncheckedUpdateWithoutShareLinksInput>
+    create: XOR<SharePackageCreateWithoutShareLinksInput, SharePackageUncheckedCreateWithoutShareLinksInput>
+    where?: SharePackageWhereInput
+  }
+
+  export type SharePackageUpdateToOneWithWhereWithoutShareLinksInput = {
+    where?: SharePackageWhereInput
+    data: XOR<SharePackageUpdateWithoutShareLinksInput, SharePackageUncheckedUpdateWithoutShareLinksInput>
+  }
+
+  export type SharePackageUpdateWithoutShareLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSharePackagesNestedInput
+  }
+
+  export type SharePackageUncheckedUpdateWithoutShareLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogUpsertWithWhereUniqueWithoutShareLinkInput = {
+    where: ShareAccessLogWhereUniqueInput
+    update: XOR<ShareAccessLogUpdateWithoutShareLinkInput, ShareAccessLogUncheckedUpdateWithoutShareLinkInput>
+    create: XOR<ShareAccessLogCreateWithoutShareLinkInput, ShareAccessLogUncheckedCreateWithoutShareLinkInput>
+  }
+
+  export type ShareAccessLogUpdateWithWhereUniqueWithoutShareLinkInput = {
+    where: ShareAccessLogWhereUniqueInput
+    data: XOR<ShareAccessLogUpdateWithoutShareLinkInput, ShareAccessLogUncheckedUpdateWithoutShareLinkInput>
+  }
+
+  export type ShareAccessLogUpdateManyWithWhereWithoutShareLinkInput = {
+    where: ShareAccessLogScalarWhereInput
+    data: XOR<ShareAccessLogUpdateManyMutationInput, ShareAccessLogUncheckedUpdateManyWithoutShareLinkInput>
+  }
+
+  export type UserCreateWithoutSharePackagesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSharePackagesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSharePackagesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSharePackagesInput, UserUncheckedCreateWithoutSharePackagesInput>
+  }
+
+  export type ShareLinkCreateWithoutPackageInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutShareLinksInput
+    accessLogs?: ShareAccessLogCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkUncheckedCreateWithoutPackageInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutShareLinkInput
+  }
+
+  export type ShareLinkCreateOrConnectWithoutPackageInput = {
+    where: ShareLinkWhereUniqueInput
+    create: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput>
+  }
+
+  export type ShareLinkCreateManyPackageInputEnvelope = {
+    data: ShareLinkCreateManyPackageInput | ShareLinkCreateManyPackageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutSharePackagesInput = {
+    update: XOR<UserUpdateWithoutSharePackagesInput, UserUncheckedUpdateWithoutSharePackagesInput>
+    create: XOR<UserCreateWithoutSharePackagesInput, UserUncheckedCreateWithoutSharePackagesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSharePackagesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSharePackagesInput, UserUncheckedUpdateWithoutSharePackagesInput>
+  }
+
+  export type UserUpdateWithoutSharePackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSharePackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ShareLinkUpsertWithWhereUniqueWithoutPackageInput = {
+    where: ShareLinkWhereUniqueInput
+    update: XOR<ShareLinkUpdateWithoutPackageInput, ShareLinkUncheckedUpdateWithoutPackageInput>
+    create: XOR<ShareLinkCreateWithoutPackageInput, ShareLinkUncheckedCreateWithoutPackageInput>
+  }
+
+  export type ShareLinkUpdateWithWhereUniqueWithoutPackageInput = {
+    where: ShareLinkWhereUniqueInput
+    data: XOR<ShareLinkUpdateWithoutPackageInput, ShareLinkUncheckedUpdateWithoutPackageInput>
+  }
+
+  export type ShareLinkUpdateManyWithWhereWithoutPackageInput = {
+    where: ShareLinkScalarWhereInput
+    data: XOR<ShareLinkUpdateManyMutationInput, ShareLinkUncheckedUpdateManyWithoutPackageInput>
+  }
+
+  export type ShareLinkCreateWithoutAccessLogsInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutShareLinksInput
+    package?: SharePackageCreateNestedOneWithoutShareLinksInput
+  }
+
+  export type ShareLinkUncheckedCreateWithoutAccessLogsInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ShareLinkCreateOrConnectWithoutAccessLogsInput = {
+    where: ShareLinkWhereUniqueInput
+    create: XOR<ShareLinkCreateWithoutAccessLogsInput, ShareLinkUncheckedCreateWithoutAccessLogsInput>
+  }
+
+  export type UserCreateWithoutShareAccessLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutShareAccessLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutShareAccessLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutShareAccessLogsInput, UserUncheckedCreateWithoutShareAccessLogsInput>
+  }
+
+  export type ShareLinkUpsertWithoutAccessLogsInput = {
+    update: XOR<ShareLinkUpdateWithoutAccessLogsInput, ShareLinkUncheckedUpdateWithoutAccessLogsInput>
+    create: XOR<ShareLinkCreateWithoutAccessLogsInput, ShareLinkUncheckedCreateWithoutAccessLogsInput>
+    where?: ShareLinkWhereInput
+  }
+
+  export type ShareLinkUpdateToOneWithWhereWithoutAccessLogsInput = {
+    where?: ShareLinkWhereInput
+    data: XOR<ShareLinkUpdateWithoutAccessLogsInput, ShareLinkUncheckedUpdateWithoutAccessLogsInput>
+  }
+
+  export type ShareLinkUpdateWithoutAccessLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
+    package?: SharePackageUpdateOneWithoutShareLinksNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateWithoutAccessLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutShareAccessLogsInput = {
+    update: XOR<UserUpdateWithoutShareAccessLogsInput, UserUncheckedUpdateWithoutShareAccessLogsInput>
+    create: XOR<UserCreateWithoutShareAccessLogsInput, UserUncheckedCreateWithoutShareAccessLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutShareAccessLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutShareAccessLogsInput, UserUncheckedUpdateWithoutShareAccessLogsInput>
+  }
+
+  export type UserUpdateWithoutShareAccessLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutShareAccessLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -47211,6 +54475,66 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type ShareLinkCreateManyUserInput = {
+    id?: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    packageId?: string | null
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SharePackageCreateManyUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    packageType?: $Enums.PackageType
+    includedModules?: SharePackageCreateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageCreatetagsInput | string[]
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ShareAccessLogCreateManyUserInput = {
+    id?: string
+    shareLinkId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -48228,6 +55552,190 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ShareLinkUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    package?: SharePackageUpdateOneWithoutShareLinksNestedInput
+    accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SharePackageUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLinks?: ShareLinkUpdateManyWithoutPackageNestedInput
+  }
+
+  export type SharePackageUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutPackageNestedInput
+  }
+
+  export type SharePackageUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    packageType?: EnumPackageTypeFieldUpdateOperationsInput | $Enums.PackageType
+    includedModules?: SharePackageUpdateincludedModulesInput | string[]
+    itemReferences?: JsonNullValueInput | InputJsonValue
+    tags?: SharePackageUpdatetagsInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    shareLink?: ShareLinkUpdateOneRequiredWithoutAccessLogsNestedInput
+  }
+
+  export type ShareAccessLogUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    shareLinkId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AcademicTranscriptCreateManyAcademicRecordInput = {
     id?: string
     title: string
@@ -48658,6 +56166,192 @@ export namespace Prisma {
     referenceId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
     relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogCreateManyShareLinkInput = {
+    id?: string
+    userId: string
+    eventType?: $Enums.ShareEventType
+    visitorIp?: string | null
+    country?: string | null
+    city?: string | null
+    userAgent?: string | null
+    browser?: string | null
+    device?: string | null
+    accessedModule?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ShareAccessLogUpdateWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutShareAccessLogsNestedInput
+  }
+
+  export type ShareAccessLogUncheckedUpdateWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareAccessLogUncheckedUpdateManyWithoutShareLinkInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventType?: EnumShareEventTypeFieldUpdateOperationsInput | $Enums.ShareEventType
+    visitorIp?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    browser?: NullableStringFieldUpdateOperationsInput | string | null
+    device?: NullableStringFieldUpdateOperationsInput | string | null
+    accessedModule?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ShareLinkCreateManyPackageInput = {
+    id?: string
+    userId: string
+    token?: string
+    slug?: string | null
+    title: string
+    description?: string | null
+    targetRecipient?: string | null
+    recipientType?: $Enums.RecipientType
+    permissionType?: $Enums.PermissionType
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    accessPin?: string | null
+    expiresAt?: Date | string | null
+    maxViews?: number | null
+    currentViews?: number
+    allowDownload?: boolean
+    allowPrint?: boolean
+    isWatermarked?: boolean
+    watermarkText?: string | null
+    customMessage?: string | null
+    allowedModules?: ShareLinkCreateallowedModulesInput | string[]
+    qrCodeUrl?: string | null
+    verificationId?: string | null
+    isActive?: boolean
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ShareLinkUpdateWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutShareLinksNestedInput
+    accessLogs?: ShareAccessLogUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type ShareLinkUncheckedUpdateManyWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    targetRecipient?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientType?: EnumRecipientTypeFieldUpdateOperationsInput | $Enums.RecipientType
+    permissionType?: EnumPermissionTypeFieldUpdateOperationsInput | $Enums.PermissionType
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    accessPin?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxViews?: NullableIntFieldUpdateOperationsInput | number | null
+    currentViews?: IntFieldUpdateOperationsInput | number
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    isWatermarked?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    customMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedModules?: ShareLinkUpdateallowedModulesInput | string[]
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
