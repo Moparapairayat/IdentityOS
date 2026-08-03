@@ -22,6 +22,7 @@ import { CertificateGridView } from "./certificate-grid-view";
 import { CertificateTableView } from "./certificate-table-view";
 import { CertificateTimelineView } from "./certificate-timeline-view";
 import { CertificateAnalyticsView } from "./certificate-analytics-view";
+import { CertificateIntelligenceView } from "./certificate-intelligence-view";
 import { CertificateRecordFormDialog } from "./certificate-record-form-dialog";
 import { CertificateDetailModal } from "./certificate-detail-modal";
 
@@ -225,8 +226,10 @@ export function CertificateDashboard() {
         />
       ) : activeView === "timeline" ? (
         <CertificateTimelineView timelineItems={timelineItems} onView={handleViewClick} />
-      ) : (
+      ) : activeView === "analytics" ? (
         <CertificateAnalyticsView data={analyticsData} />
+      ) : (
+        <CertificateIntelligenceView />
       )}
 
       {/* Form Modal */}

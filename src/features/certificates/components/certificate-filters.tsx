@@ -2,6 +2,7 @@
 
 import {
   Archive,
+  Award,
   BarChart3,
   Grid,
   History,
@@ -13,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 
-export type CertificateViewType = "grid" | "table" | "timeline" | "analytics";
+export type CertificateViewType = "grid" | "table" | "timeline" | "analytics" | "intelligence";
 
 interface CertificateFiltersProps {
   search: string;
@@ -183,6 +184,15 @@ export function CertificateFilters({
           >
             <BarChart3 className="size-3.5" />
             Analytics
+          </Button>
+          <Button
+            variant={activeView === "intelligence" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("intelligence")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-purple-500 font-semibold"
+          >
+            <Award className="size-3.5 text-purple-500" />
+            AI Intelligence
           </Button>
         </div>
       </div>
