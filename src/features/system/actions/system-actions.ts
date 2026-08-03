@@ -102,3 +102,22 @@ export async function exportFullIdentityOSPackageAction() {
   await recordAuditLog(session.user.id, "EXPORT_FULL_PACKAGE", "SystemBackup", "Full JSON Backup Exported");
   return pkg;
 }
+
+export async function generateEnterpriseSecurityReportAction() {
+  const session = await requireOwner();
+  const { generateEnterpriseSecurityReport } = await import("../services/system-service");
+  return generateEnterpriseSecurityReport(session.user.id);
+}
+
+export async function getSystemObservabilityMetricsAction() {
+  const session = await requireOwner();
+  const { getSystemObservabilityMetrics } = await import("../services/system-service");
+  return getSystemObservabilityMetrics(session.user.id);
+}
+
+export async function triggerAiAutomationWorkflowAction(workflowType: string) {
+  const session = await requireOwner();
+  const { triggerAiAutomationWorkflow } = await import("../services/system-service");
+  return triggerAiAutomationWorkflow(session.user.id, workflowType);
+}
+

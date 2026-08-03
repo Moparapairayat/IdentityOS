@@ -21,6 +21,8 @@ import { SystemApiKeysView } from "./system-api-keys-view";
 import { SystemWebhooksView } from "./system-webhooks-view";
 import { SystemAuditLogsView } from "./system-audit-logs-view";
 import { SystemImportExportView } from "./system-import-export-view";
+import { SystemObservabilityView } from "./system-observability-view";
+import { SystemEnterpriseSecurityView } from "./system-enterprise-security-view";
 
 interface SystemDashboardProps {
   initialViewMode?: SystemViewType;
@@ -122,8 +124,12 @@ export function SystemDashboard({ initialViewMode = "health" }: SystemDashboardP
         <SystemWebhooksView webhooks={webhooks} onRefresh={loadData} />
       ) : activeView === "audit" ? (
         <SystemAuditLogsView logs={auditLogs} />
-      ) : (
+      ) : activeView === "backup" ? (
         <SystemImportExportView />
+      ) : activeView === "observability" ? (
+        <SystemObservabilityView />
+      ) : (
+        <SystemEnterpriseSecurityView />
       )}
     </section>
   );

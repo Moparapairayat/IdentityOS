@@ -18,7 +18,9 @@ export type SystemViewType =
   | "apikeys"
   | "webhooks"
   | "audit"
-  | "backup";
+  | "backup"
+  | "observability"
+  | "enterprise_security";
 
 interface SystemFiltersProps {
   activeView: SystemViewType;
@@ -94,6 +96,24 @@ export function SystemFilters({
         >
           <Download className="size-3.5" />
           Backup & Import/Export
+        </Button>
+        <Button
+          variant={activeView === "observability" ? "secondary" : "ghost"}
+          size="sm"
+          onClick={() => onViewChange("observability")}
+          className="h-8 text-xs gap-1.5 font-semibold text-indigo-500"
+        >
+          <Activity className="size-3.5 text-indigo-500" />
+          Observability
+        </Button>
+        <Button
+          variant={activeView === "enterprise_security" ? "secondary" : "ghost"}
+          size="sm"
+          onClick={() => onViewChange("enterprise_security")}
+          className="h-8 text-xs gap-1.5 font-semibold text-rose-500"
+        >
+          <ShieldCheck className="size-3.5 text-rose-500" />
+          Enterprise Security
         </Button>
       </div>
     </div>
