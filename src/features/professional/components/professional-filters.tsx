@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  UserCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +22,8 @@ export type ProfessionalViewType =
   | "links"
   | "verification"
   | "analytics"
-  | "ai";
+  | "ai"
+  | "identity";
 
 interface ProfessionalFiltersProps {
   search: string;
@@ -180,6 +182,15 @@ export function ProfessionalFilters({
           >
             <Bot className="size-3.5" />
             AI Workspace
+          </Button>
+          <Button
+            variant={activeView === "identity" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("identity")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-indigo-500 font-semibold"
+          >
+            <UserCheck className="size-3.5 text-indigo-500" />
+            AI Identity
           </Button>
         </div>
       </div>

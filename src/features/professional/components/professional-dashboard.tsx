@@ -29,6 +29,7 @@ import { ProfessionalLinkManager } from "./professional-link-manager";
 import { ProfessionalVerificationCenter } from "./professional-verification-center";
 import { ProfessionalAnalyticsView } from "./professional-analytics-view";
 import { ProfessionalAiAssistantView } from "./professional-ai-assistant-view";
+import { ProfessionalIdentityView } from "./professional-identity-view";
 import { ProfessionalRecordFormDialog } from "./professional-record-form-dialog";
 import { ProfessionalDetailModal } from "./professional-detail-modal";
 
@@ -288,8 +289,10 @@ export function ProfessionalDashboard({ initialViewMode = "grid" }: Professional
         <ProfessionalVerificationCenter records={records} onVerify={handleVerify} />
       ) : activeView === "analytics" ? (
         <ProfessionalAnalyticsView data={analyticsData} />
-      ) : (
+      ) : activeView === "ai" ? (
         <ProfessionalAiAssistantView />
+      ) : (
+        <ProfessionalIdentityView />
       )}
 
       {/* Form Modal */}

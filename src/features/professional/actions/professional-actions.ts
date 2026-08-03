@@ -161,3 +161,22 @@ export async function generateAiProfileSummaryAction() {
   const session = await requireOwner();
   return generateAiProfileSummary(session.user.id);
 }
+
+export async function analyzeProfessionalIdentityScoreAction() {
+  const session = await requireOwner();
+  const { analyzeProfessionalIdentityScore } = await import("../services/professional-service");
+  return analyzeProfessionalIdentityScore(session.user.id);
+}
+
+export async function generateAiProfessionalBioAction(targetType: "PROFESSIONAL" | "RESEARCH" | "SPEAKER" = "PROFESSIONAL") {
+  const session = await requireOwner();
+  const { generateAiProfessionalBio } = await import("../services/professional-service");
+  return generateAiProfessionalBio(session.user.id, targetType);
+}
+
+export async function verifyProfessionalLinksAndHealthAction() {
+  const session = await requireOwner();
+  const { verifyProfessionalLinksAndHealth } = await import("../services/professional-service");
+  return verifyProfessionalLinksAndHealth(session.user.id);
+}
+
