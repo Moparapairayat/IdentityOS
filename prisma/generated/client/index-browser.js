@@ -718,6 +718,67 @@ exports.Prisma.AiInsightScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SystemAutomationRuleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  triggerEvent: 'triggerEvent',
+  actionType: 'actionType',
+  configJson: 'configJson',
+  isActive: 'isActive',
+  lastRunAt: 'lastRunAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SystemNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  message: 'message',
+  category: 'category',
+  isRead: 'isRead',
+  linkUrl: 'linkUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SystemApiKeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  keyHash: 'keyHash',
+  prefix: 'prefix',
+  expiresAt: 'expiresAt',
+  lastUsedAt: 'lastUsedAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SystemWebhookScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  targetUrl: 'targetUrl',
+  secret: 'secret',
+  events: 'events',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SystemAuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  action: 'action',
+  resource: 'resource',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1174,7 +1235,12 @@ exports.Prisma.ModelName = {
   KnowledgeNode: 'KnowledgeNode',
   KnowledgeEdge: 'KnowledgeEdge',
   AiRecommendation: 'AiRecommendation',
-  AiInsight: 'AiInsight'
+  AiInsight: 'AiInsight',
+  SystemAutomationRule: 'SystemAutomationRule',
+  SystemNotification: 'SystemNotification',
+  SystemApiKey: 'SystemApiKey',
+  SystemWebhook: 'SystemWebhook',
+  SystemAuditLog: 'SystemAuditLog'
 };
 
 /**

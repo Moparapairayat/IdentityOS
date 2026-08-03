@@ -38,6 +38,11 @@ model User {
   knowledgeEdges    KnowledgeEdge[]
   aiRecommendations AiRecommendation[]
   aiInsights        AiInsight[]
+  automationRules   SystemAutomationRule[]
+  notifications     SystemNotification[]
+  apiKeys           SystemApiKey[]
+  webhooks          SystemWebhook[]
+  auditLogs         SystemAuditLog[]
 
   @@map("users")
 }
@@ -1268,6 +1273,100 @@ model AiInsight {
   @@index([insightCategory])
   @@map("ai_insights")
 }
+
+model SystemAutomationRule {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  name         String
+  triggerEvent String    @map("trigger_event")
+  actionType   String    @map("action_type")
+  configJson   Json      @default("{}") @map("config_json")
+  isActive     Boolean   @default(true) @map("is_active")
+  lastRunAt    DateTime? @map("last_run_at")
+
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("system_automation_rules")
+}
+
+model SystemNotification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  title     String
+  message   String
+  category  String   @default("SYSTEM")
+  isRead    Boolean  @default(false) @map("is_read")
+  linkUrl   String?  @map("link_url")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+  @@map("system_notifications")
+}
+
+model SystemApiKey {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  name       String
+  keyHash    String    @map("key_hash")
+  prefix     String
+  expiresAt  DateTime? @map("expires_at")
+  lastUsedAt DateTime? @map("last_used_at")
+  isActive   Boolean   @default(true) @map("is_active")
+
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("system_api_keys")
+}
+
+model SystemWebhook {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  name      String
+  targetUrl String   @map("target_url")
+  secret    String
+  events    String[] @default([])
+  isActive  Boolean  @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("system_webhooks")
+}
+
+model SystemAuditLog {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  action    String
+  resource  String
+  details   String?
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([action])
+  @@map("system_audit_logs")
+}
+
 
 
 

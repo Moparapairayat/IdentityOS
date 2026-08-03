@@ -158,6 +158,31 @@ export type AiRecommendation = $Result.DefaultSelection<Prisma.$AiRecommendation
  * 
  */
 export type AiInsight = $Result.DefaultSelection<Prisma.$AiInsightPayload>
+/**
+ * Model SystemAutomationRule
+ * 
+ */
+export type SystemAutomationRule = $Result.DefaultSelection<Prisma.$SystemAutomationRulePayload>
+/**
+ * Model SystemNotification
+ * 
+ */
+export type SystemNotification = $Result.DefaultSelection<Prisma.$SystemNotificationPayload>
+/**
+ * Model SystemApiKey
+ * 
+ */
+export type SystemApiKey = $Result.DefaultSelection<Prisma.$SystemApiKeyPayload>
+/**
+ * Model SystemWebhook
+ * 
+ */
+export type SystemWebhook = $Result.DefaultSelection<Prisma.$SystemWebhookPayload>
+/**
+ * Model SystemAuditLog
+ * 
+ */
+export type SystemAuditLog = $Result.DefaultSelection<Prisma.$SystemAuditLogPayload>
 
 /**
  * Enums
@@ -1214,6 +1239,56 @@ export class PrismaClient<
     * ```
     */
   get aiInsight(): Prisma.AiInsightDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemAutomationRule`: Exposes CRUD operations for the **SystemAutomationRule** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemAutomationRules
+    * const systemAutomationRules = await prisma.systemAutomationRule.findMany()
+    * ```
+    */
+  get systemAutomationRule(): Prisma.SystemAutomationRuleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemNotification`: Exposes CRUD operations for the **SystemNotification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemNotifications
+    * const systemNotifications = await prisma.systemNotification.findMany()
+    * ```
+    */
+  get systemNotification(): Prisma.SystemNotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemApiKey`: Exposes CRUD operations for the **SystemApiKey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemApiKeys
+    * const systemApiKeys = await prisma.systemApiKey.findMany()
+    * ```
+    */
+  get systemApiKey(): Prisma.SystemApiKeyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemWebhook`: Exposes CRUD operations for the **SystemWebhook** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemWebhooks
+    * const systemWebhooks = await prisma.systemWebhook.findMany()
+    * ```
+    */
+  get systemWebhook(): Prisma.SystemWebhookDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemAuditLog`: Exposes CRUD operations for the **SystemAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemAuditLogs
+    * const systemAuditLogs = await prisma.systemAuditLog.findMany()
+    * ```
+    */
+  get systemAuditLog(): Prisma.SystemAuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1683,7 +1758,12 @@ export namespace Prisma {
     KnowledgeNode: 'KnowledgeNode',
     KnowledgeEdge: 'KnowledgeEdge',
     AiRecommendation: 'AiRecommendation',
-    AiInsight: 'AiInsight'
+    AiInsight: 'AiInsight',
+    SystemAutomationRule: 'SystemAutomationRule',
+    SystemNotification: 'SystemNotification',
+    SystemApiKey: 'SystemApiKey',
+    SystemWebhook: 'SystemWebhook',
+    SystemAuditLog: 'SystemAuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1702,7 +1782,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight" | "systemAutomationRule" | "systemNotification" | "systemApiKey" | "systemWebhook" | "systemAuditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3852,6 +3932,376 @@ export namespace Prisma {
           }
         }
       }
+      SystemAutomationRule: {
+        payload: Prisma.$SystemAutomationRulePayload<ExtArgs>
+        fields: Prisma.SystemAutomationRuleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemAutomationRuleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemAutomationRuleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          findFirst: {
+            args: Prisma.SystemAutomationRuleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemAutomationRuleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          findMany: {
+            args: Prisma.SystemAutomationRuleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>[]
+          }
+          create: {
+            args: Prisma.SystemAutomationRuleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          createMany: {
+            args: Prisma.SystemAutomationRuleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemAutomationRuleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>[]
+          }
+          delete: {
+            args: Prisma.SystemAutomationRuleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          update: {
+            args: Prisma.SystemAutomationRuleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemAutomationRuleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemAutomationRuleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemAutomationRuleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemAutomationRuleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAutomationRulePayload>
+          }
+          aggregate: {
+            args: Prisma.SystemAutomationRuleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemAutomationRule>
+          }
+          groupBy: {
+            args: Prisma.SystemAutomationRuleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemAutomationRuleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemAutomationRuleCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemAutomationRuleCountAggregateOutputType> | number
+          }
+        }
+      }
+      SystemNotification: {
+        payload: Prisma.$SystemNotificationPayload<ExtArgs>
+        fields: Prisma.SystemNotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemNotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemNotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemNotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemNotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          findMany: {
+            args: Prisma.SystemNotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>[]
+          }
+          create: {
+            args: Prisma.SystemNotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          createMany: {
+            args: Prisma.SystemNotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemNotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemNotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          update: {
+            args: Prisma.SystemNotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemNotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemNotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemNotificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemNotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemNotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemNotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemNotification>
+          }
+          groupBy: {
+            args: Prisma.SystemNotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemNotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemNotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemNotificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      SystemApiKey: {
+        payload: Prisma.$SystemApiKeyPayload<ExtArgs>
+        fields: Prisma.SystemApiKeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemApiKeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemApiKeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemApiKeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemApiKeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          findMany: {
+            args: Prisma.SystemApiKeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>[]
+          }
+          create: {
+            args: Prisma.SystemApiKeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          createMany: {
+            args: Prisma.SystemApiKeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemApiKeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemApiKeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          update: {
+            args: Prisma.SystemApiKeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemApiKeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemApiKeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemApiKeyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemApiKeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemApiKeyPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemApiKeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemApiKey>
+          }
+          groupBy: {
+            args: Prisma.SystemApiKeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemApiKeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemApiKeyCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemApiKeyCountAggregateOutputType> | number
+          }
+        }
+      }
+      SystemWebhook: {
+        payload: Prisma.$SystemWebhookPayload<ExtArgs>
+        fields: Prisma.SystemWebhookFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemWebhookFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemWebhookFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemWebhookFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemWebhookFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          findMany: {
+            args: Prisma.SystemWebhookFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>[]
+          }
+          create: {
+            args: Prisma.SystemWebhookCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          createMany: {
+            args: Prisma.SystemWebhookCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemWebhookCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemWebhookDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          update: {
+            args: Prisma.SystemWebhookUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemWebhookDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemWebhookUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemWebhookUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemWebhookUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemWebhookPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemWebhookAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemWebhook>
+          }
+          groupBy: {
+            args: Prisma.SystemWebhookGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemWebhookGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemWebhookCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemWebhookCountAggregateOutputType> | number
+          }
+        }
+      }
+      SystemAuditLog: {
+        payload: Prisma.$SystemAuditLogPayload<ExtArgs>
+        fields: Prisma.SystemAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.SystemAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.SystemAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.SystemAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          update: {
+            args: Prisma.SystemAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemAuditLog>
+          }
+          groupBy: {
+            args: Prisma.SystemAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemAuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3977,6 +4427,11 @@ export namespace Prisma {
     knowledgeEdge?: KnowledgeEdgeOmit
     aiRecommendation?: AiRecommendationOmit
     aiInsight?: AiInsightOmit
+    systemAutomationRule?: SystemAutomationRuleOmit
+    systemNotification?: SystemNotificationOmit
+    systemApiKey?: SystemApiKeyOmit
+    systemWebhook?: SystemWebhookOmit
+    systemAuditLog?: SystemAuditLogOmit
   }
 
   /* Types for Logging */
@@ -4076,6 +4531,11 @@ export namespace Prisma {
     knowledgeEdges: number
     aiRecommendations: number
     aiInsights: number
+    automationRules: number
+    notifications: number
+    apiKeys: number
+    webhooks: number
+    auditLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4098,6 +4558,11 @@ export namespace Prisma {
     knowledgeEdges?: boolean | UserCountOutputTypeCountKnowledgeEdgesArgs
     aiRecommendations?: boolean | UserCountOutputTypeCountAiRecommendationsArgs
     aiInsights?: boolean | UserCountOutputTypeCountAiInsightsArgs
+    automationRules?: boolean | UserCountOutputTypeCountAutomationRulesArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
+    webhooks?: boolean | UserCountOutputTypeCountWebhooksArgs
+    auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   }
 
   // Custom InputTypes
@@ -4242,6 +4707,41 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAiInsightsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AiInsightWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAutomationRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemAutomationRuleWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemNotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountApiKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemApiKeyWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountWebhooksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemWebhookWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemAuditLogWhereInput
   }
 
 
@@ -4712,6 +5212,11 @@ export namespace Prisma {
     knowledgeEdges?: boolean | User$knowledgeEdgesArgs<ExtArgs>
     aiRecommendations?: boolean | User$aiRecommendationsArgs<ExtArgs>
     aiInsights?: boolean | User$aiInsightsArgs<ExtArgs>
+    automationRules?: boolean | User$automationRulesArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    apiKeys?: boolean | User$apiKeysArgs<ExtArgs>
+    webhooks?: boolean | User$webhooksArgs<ExtArgs>
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4768,6 +5273,11 @@ export namespace Prisma {
     knowledgeEdges?: boolean | User$knowledgeEdgesArgs<ExtArgs>
     aiRecommendations?: boolean | User$aiRecommendationsArgs<ExtArgs>
     aiInsights?: boolean | User$aiInsightsArgs<ExtArgs>
+    automationRules?: boolean | User$automationRulesArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    apiKeys?: boolean | User$apiKeysArgs<ExtArgs>
+    webhooks?: boolean | User$webhooksArgs<ExtArgs>
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4797,6 +5307,11 @@ export namespace Prisma {
       knowledgeEdges: Prisma.$KnowledgeEdgePayload<ExtArgs>[]
       aiRecommendations: Prisma.$AiRecommendationPayload<ExtArgs>[]
       aiInsights: Prisma.$AiInsightPayload<ExtArgs>[]
+      automationRules: Prisma.$SystemAutomationRulePayload<ExtArgs>[]
+      notifications: Prisma.$SystemNotificationPayload<ExtArgs>[]
+      apiKeys: Prisma.$SystemApiKeyPayload<ExtArgs>[]
+      webhooks: Prisma.$SystemWebhookPayload<ExtArgs>[]
+      auditLogs: Prisma.$SystemAuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5221,6 +5736,11 @@ export namespace Prisma {
     knowledgeEdges<T extends User$knowledgeEdgesArgs<ExtArgs> = {}>(args?: Subset<T, User$knowledgeEdgesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiRecommendations<T extends User$aiRecommendationsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiRecommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiInsights<T extends User$aiInsightsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiInsightsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    automationRules<T extends User$automationRulesArgs<ExtArgs> = {}>(args?: Subset<T, User$automationRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    apiKeys<T extends User$apiKeysArgs<ExtArgs> = {}>(args?: Subset<T, User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    webhooks<T extends User$webhooksArgs<ExtArgs> = {}>(args?: Subset<T, User$webhooksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6136,6 +6656,126 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AiInsightScalarFieldEnum | AiInsightScalarFieldEnum[]
+  }
+
+  /**
+   * User.automationRules
+   */
+  export type User$automationRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    where?: SystemAutomationRuleWhereInput
+    orderBy?: SystemAutomationRuleOrderByWithRelationInput | SystemAutomationRuleOrderByWithRelationInput[]
+    cursor?: SystemAutomationRuleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SystemAutomationRuleScalarFieldEnum | SystemAutomationRuleScalarFieldEnum[]
+  }
+
+  /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    where?: SystemNotificationWhereInput
+    orderBy?: SystemNotificationOrderByWithRelationInput | SystemNotificationOrderByWithRelationInput[]
+    cursor?: SystemNotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SystemNotificationScalarFieldEnum | SystemNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.apiKeys
+   */
+  export type User$apiKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    where?: SystemApiKeyWhereInput
+    orderBy?: SystemApiKeyOrderByWithRelationInput | SystemApiKeyOrderByWithRelationInput[]
+    cursor?: SystemApiKeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SystemApiKeyScalarFieldEnum | SystemApiKeyScalarFieldEnum[]
+  }
+
+  /**
+   * User.webhooks
+   */
+  export type User$webhooksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    where?: SystemWebhookWhereInput
+    orderBy?: SystemWebhookOrderByWithRelationInput | SystemWebhookOrderByWithRelationInput[]
+    cursor?: SystemWebhookWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SystemWebhookScalarFieldEnum | SystemWebhookScalarFieldEnum[]
+  }
+
+  /**
+   * User.auditLogs
+   */
+  export type User$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    where?: SystemAuditLogWhereInput
+    orderBy?: SystemAuditLogOrderByWithRelationInput | SystemAuditLogOrderByWithRelationInput[]
+    cursor?: SystemAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SystemAuditLogScalarFieldEnum | SystemAuditLogScalarFieldEnum[]
   }
 
   /**
@@ -41319,6 +41959,5561 @@ export namespace Prisma {
 
 
   /**
+   * Model SystemAutomationRule
+   */
+
+  export type AggregateSystemAutomationRule = {
+    _count: SystemAutomationRuleCountAggregateOutputType | null
+    _min: SystemAutomationRuleMinAggregateOutputType | null
+    _max: SystemAutomationRuleMaxAggregateOutputType | null
+  }
+
+  export type SystemAutomationRuleMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    triggerEvent: string | null
+    actionType: string | null
+    isActive: boolean | null
+    lastRunAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemAutomationRuleMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    triggerEvent: string | null
+    actionType: string | null
+    isActive: boolean | null
+    lastRunAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemAutomationRuleCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    triggerEvent: number
+    actionType: number
+    configJson: number
+    isActive: number
+    lastRunAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SystemAutomationRuleMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    triggerEvent?: true
+    actionType?: true
+    isActive?: true
+    lastRunAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemAutomationRuleMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    triggerEvent?: true
+    actionType?: true
+    isActive?: true
+    lastRunAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemAutomationRuleCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    triggerEvent?: true
+    actionType?: true
+    configJson?: true
+    isActive?: true
+    lastRunAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SystemAutomationRuleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemAutomationRule to aggregate.
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAutomationRules to fetch.
+     */
+    orderBy?: SystemAutomationRuleOrderByWithRelationInput | SystemAutomationRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemAutomationRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAutomationRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAutomationRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemAutomationRules
+    **/
+    _count?: true | SystemAutomationRuleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemAutomationRuleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemAutomationRuleMaxAggregateInputType
+  }
+
+  export type GetSystemAutomationRuleAggregateType<T extends SystemAutomationRuleAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemAutomationRule]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemAutomationRule[P]>
+      : GetScalarType<T[P], AggregateSystemAutomationRule[P]>
+  }
+
+
+
+
+  export type SystemAutomationRuleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemAutomationRuleWhereInput
+    orderBy?: SystemAutomationRuleOrderByWithAggregationInput | SystemAutomationRuleOrderByWithAggregationInput[]
+    by: SystemAutomationRuleScalarFieldEnum[] | SystemAutomationRuleScalarFieldEnum
+    having?: SystemAutomationRuleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemAutomationRuleCountAggregateInputType | true
+    _min?: SystemAutomationRuleMinAggregateInputType
+    _max?: SystemAutomationRuleMaxAggregateInputType
+  }
+
+  export type SystemAutomationRuleGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson: JsonValue
+    isActive: boolean
+    lastRunAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SystemAutomationRuleCountAggregateOutputType | null
+    _min: SystemAutomationRuleMinAggregateOutputType | null
+    _max: SystemAutomationRuleMaxAggregateOutputType | null
+  }
+
+  type GetSystemAutomationRuleGroupByPayload<T extends SystemAutomationRuleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemAutomationRuleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemAutomationRuleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemAutomationRuleGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemAutomationRuleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemAutomationRuleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    triggerEvent?: boolean
+    actionType?: boolean
+    configJson?: boolean
+    isActive?: boolean
+    lastRunAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAutomationRule"]>
+
+  export type SystemAutomationRuleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    triggerEvent?: boolean
+    actionType?: boolean
+    configJson?: boolean
+    isActive?: boolean
+    lastRunAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAutomationRule"]>
+
+  export type SystemAutomationRuleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    triggerEvent?: boolean
+    actionType?: boolean
+    configJson?: boolean
+    isActive?: boolean
+    lastRunAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAutomationRule"]>
+
+  export type SystemAutomationRuleSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    triggerEvent?: boolean
+    actionType?: boolean
+    configJson?: boolean
+    isActive?: boolean
+    lastRunAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SystemAutomationRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "triggerEvent" | "actionType" | "configJson" | "isActive" | "lastRunAt" | "createdAt" | "updatedAt", ExtArgs["result"]["systemAutomationRule"]>
+  export type SystemAutomationRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemAutomationRuleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemAutomationRuleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SystemAutomationRulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemAutomationRule"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      triggerEvent: string
+      actionType: string
+      configJson: Prisma.JsonValue
+      isActive: boolean
+      lastRunAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["systemAutomationRule"]>
+    composites: {}
+  }
+
+  type SystemAutomationRuleGetPayload<S extends boolean | null | undefined | SystemAutomationRuleDefaultArgs> = $Result.GetResult<Prisma.$SystemAutomationRulePayload, S>
+
+  type SystemAutomationRuleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemAutomationRuleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemAutomationRuleCountAggregateInputType | true
+    }
+
+  export interface SystemAutomationRuleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemAutomationRule'], meta: { name: 'SystemAutomationRule' } }
+    /**
+     * Find zero or one SystemAutomationRule that matches the filter.
+     * @param {SystemAutomationRuleFindUniqueArgs} args - Arguments to find a SystemAutomationRule
+     * @example
+     * // Get one SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemAutomationRuleFindUniqueArgs>(args: SelectSubset<T, SystemAutomationRuleFindUniqueArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemAutomationRule that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemAutomationRuleFindUniqueOrThrowArgs} args - Arguments to find a SystemAutomationRule
+     * @example
+     * // Get one SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemAutomationRuleFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemAutomationRuleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemAutomationRule that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleFindFirstArgs} args - Arguments to find a SystemAutomationRule
+     * @example
+     * // Get one SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemAutomationRuleFindFirstArgs>(args?: SelectSubset<T, SystemAutomationRuleFindFirstArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemAutomationRule that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleFindFirstOrThrowArgs} args - Arguments to find a SystemAutomationRule
+     * @example
+     * // Get one SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemAutomationRuleFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemAutomationRuleFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemAutomationRules that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemAutomationRules
+     * const systemAutomationRules = await prisma.systemAutomationRule.findMany()
+     * 
+     * // Get first 10 SystemAutomationRules
+     * const systemAutomationRules = await prisma.systemAutomationRule.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemAutomationRuleWithIdOnly = await prisma.systemAutomationRule.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemAutomationRuleFindManyArgs>(args?: SelectSubset<T, SystemAutomationRuleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemAutomationRule.
+     * @param {SystemAutomationRuleCreateArgs} args - Arguments to create a SystemAutomationRule.
+     * @example
+     * // Create one SystemAutomationRule
+     * const SystemAutomationRule = await prisma.systemAutomationRule.create({
+     *   data: {
+     *     // ... data to create a SystemAutomationRule
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemAutomationRuleCreateArgs>(args: SelectSubset<T, SystemAutomationRuleCreateArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemAutomationRules.
+     * @param {SystemAutomationRuleCreateManyArgs} args - Arguments to create many SystemAutomationRules.
+     * @example
+     * // Create many SystemAutomationRules
+     * const systemAutomationRule = await prisma.systemAutomationRule.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemAutomationRuleCreateManyArgs>(args?: SelectSubset<T, SystemAutomationRuleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemAutomationRules and returns the data saved in the database.
+     * @param {SystemAutomationRuleCreateManyAndReturnArgs} args - Arguments to create many SystemAutomationRules.
+     * @example
+     * // Create many SystemAutomationRules
+     * const systemAutomationRule = await prisma.systemAutomationRule.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemAutomationRules and only return the `id`
+     * const systemAutomationRuleWithIdOnly = await prisma.systemAutomationRule.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemAutomationRuleCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemAutomationRuleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemAutomationRule.
+     * @param {SystemAutomationRuleDeleteArgs} args - Arguments to delete one SystemAutomationRule.
+     * @example
+     * // Delete one SystemAutomationRule
+     * const SystemAutomationRule = await prisma.systemAutomationRule.delete({
+     *   where: {
+     *     // ... filter to delete one SystemAutomationRule
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemAutomationRuleDeleteArgs>(args: SelectSubset<T, SystemAutomationRuleDeleteArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemAutomationRule.
+     * @param {SystemAutomationRuleUpdateArgs} args - Arguments to update one SystemAutomationRule.
+     * @example
+     * // Update one SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemAutomationRuleUpdateArgs>(args: SelectSubset<T, SystemAutomationRuleUpdateArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemAutomationRules.
+     * @param {SystemAutomationRuleDeleteManyArgs} args - Arguments to filter SystemAutomationRules to delete.
+     * @example
+     * // Delete a few SystemAutomationRules
+     * const { count } = await prisma.systemAutomationRule.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemAutomationRuleDeleteManyArgs>(args?: SelectSubset<T, SystemAutomationRuleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemAutomationRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemAutomationRules
+     * const systemAutomationRule = await prisma.systemAutomationRule.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemAutomationRuleUpdateManyArgs>(args: SelectSubset<T, SystemAutomationRuleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemAutomationRules and returns the data updated in the database.
+     * @param {SystemAutomationRuleUpdateManyAndReturnArgs} args - Arguments to update many SystemAutomationRules.
+     * @example
+     * // Update many SystemAutomationRules
+     * const systemAutomationRule = await prisma.systemAutomationRule.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemAutomationRules and only return the `id`
+     * const systemAutomationRuleWithIdOnly = await prisma.systemAutomationRule.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemAutomationRuleUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemAutomationRuleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemAutomationRule.
+     * @param {SystemAutomationRuleUpsertArgs} args - Arguments to update or create a SystemAutomationRule.
+     * @example
+     * // Update or create a SystemAutomationRule
+     * const systemAutomationRule = await prisma.systemAutomationRule.upsert({
+     *   create: {
+     *     // ... data to create a SystemAutomationRule
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemAutomationRule we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemAutomationRuleUpsertArgs>(args: SelectSubset<T, SystemAutomationRuleUpsertArgs<ExtArgs>>): Prisma__SystemAutomationRuleClient<$Result.GetResult<Prisma.$SystemAutomationRulePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemAutomationRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleCountArgs} args - Arguments to filter SystemAutomationRules to count.
+     * @example
+     * // Count the number of SystemAutomationRules
+     * const count = await prisma.systemAutomationRule.count({
+     *   where: {
+     *     // ... the filter for the SystemAutomationRules we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemAutomationRuleCountArgs>(
+      args?: Subset<T, SystemAutomationRuleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemAutomationRuleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemAutomationRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemAutomationRuleAggregateArgs>(args: Subset<T, SystemAutomationRuleAggregateArgs>): Prisma.PrismaPromise<GetSystemAutomationRuleAggregateType<T>>
+
+    /**
+     * Group by SystemAutomationRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAutomationRuleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemAutomationRuleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemAutomationRuleGroupByArgs['orderBy'] }
+        : { orderBy?: SystemAutomationRuleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemAutomationRuleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemAutomationRuleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemAutomationRule model
+   */
+  readonly fields: SystemAutomationRuleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemAutomationRule.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemAutomationRuleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemAutomationRule model
+   */
+  interface SystemAutomationRuleFieldRefs {
+    readonly id: FieldRef<"SystemAutomationRule", 'String'>
+    readonly userId: FieldRef<"SystemAutomationRule", 'String'>
+    readonly name: FieldRef<"SystemAutomationRule", 'String'>
+    readonly triggerEvent: FieldRef<"SystemAutomationRule", 'String'>
+    readonly actionType: FieldRef<"SystemAutomationRule", 'String'>
+    readonly configJson: FieldRef<"SystemAutomationRule", 'Json'>
+    readonly isActive: FieldRef<"SystemAutomationRule", 'Boolean'>
+    readonly lastRunAt: FieldRef<"SystemAutomationRule", 'DateTime'>
+    readonly createdAt: FieldRef<"SystemAutomationRule", 'DateTime'>
+    readonly updatedAt: FieldRef<"SystemAutomationRule", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemAutomationRule findUnique
+   */
+  export type SystemAutomationRuleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAutomationRule to fetch.
+     */
+    where: SystemAutomationRuleWhereUniqueInput
+  }
+
+  /**
+   * SystemAutomationRule findUniqueOrThrow
+   */
+  export type SystemAutomationRuleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAutomationRule to fetch.
+     */
+    where: SystemAutomationRuleWhereUniqueInput
+  }
+
+  /**
+   * SystemAutomationRule findFirst
+   */
+  export type SystemAutomationRuleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAutomationRule to fetch.
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAutomationRules to fetch.
+     */
+    orderBy?: SystemAutomationRuleOrderByWithRelationInput | SystemAutomationRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemAutomationRules.
+     */
+    cursor?: SystemAutomationRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAutomationRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAutomationRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemAutomationRules.
+     */
+    distinct?: SystemAutomationRuleScalarFieldEnum | SystemAutomationRuleScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAutomationRule findFirstOrThrow
+   */
+  export type SystemAutomationRuleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAutomationRule to fetch.
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAutomationRules to fetch.
+     */
+    orderBy?: SystemAutomationRuleOrderByWithRelationInput | SystemAutomationRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemAutomationRules.
+     */
+    cursor?: SystemAutomationRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAutomationRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAutomationRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemAutomationRules.
+     */
+    distinct?: SystemAutomationRuleScalarFieldEnum | SystemAutomationRuleScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAutomationRule findMany
+   */
+  export type SystemAutomationRuleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAutomationRules to fetch.
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAutomationRules to fetch.
+     */
+    orderBy?: SystemAutomationRuleOrderByWithRelationInput | SystemAutomationRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemAutomationRules.
+     */
+    cursor?: SystemAutomationRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAutomationRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAutomationRules.
+     */
+    skip?: number
+    distinct?: SystemAutomationRuleScalarFieldEnum | SystemAutomationRuleScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAutomationRule create
+   */
+  export type SystemAutomationRuleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SystemAutomationRule.
+     */
+    data: XOR<SystemAutomationRuleCreateInput, SystemAutomationRuleUncheckedCreateInput>
+  }
+
+  /**
+   * SystemAutomationRule createMany
+   */
+  export type SystemAutomationRuleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemAutomationRules.
+     */
+    data: SystemAutomationRuleCreateManyInput | SystemAutomationRuleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemAutomationRule createManyAndReturn
+   */
+  export type SystemAutomationRuleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemAutomationRules.
+     */
+    data: SystemAutomationRuleCreateManyInput | SystemAutomationRuleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemAutomationRule update
+   */
+  export type SystemAutomationRuleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SystemAutomationRule.
+     */
+    data: XOR<SystemAutomationRuleUpdateInput, SystemAutomationRuleUncheckedUpdateInput>
+    /**
+     * Choose, which SystemAutomationRule to update.
+     */
+    where: SystemAutomationRuleWhereUniqueInput
+  }
+
+  /**
+   * SystemAutomationRule updateMany
+   */
+  export type SystemAutomationRuleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemAutomationRules.
+     */
+    data: XOR<SystemAutomationRuleUpdateManyMutationInput, SystemAutomationRuleUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemAutomationRules to update
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * Limit how many SystemAutomationRules to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemAutomationRule updateManyAndReturn
+   */
+  export type SystemAutomationRuleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemAutomationRules.
+     */
+    data: XOR<SystemAutomationRuleUpdateManyMutationInput, SystemAutomationRuleUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemAutomationRules to update
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * Limit how many SystemAutomationRules to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemAutomationRule upsert
+   */
+  export type SystemAutomationRuleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SystemAutomationRule to update in case it exists.
+     */
+    where: SystemAutomationRuleWhereUniqueInput
+    /**
+     * In case the SystemAutomationRule found by the `where` argument doesn't exist, create a new SystemAutomationRule with this data.
+     */
+    create: XOR<SystemAutomationRuleCreateInput, SystemAutomationRuleUncheckedCreateInput>
+    /**
+     * In case the SystemAutomationRule was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemAutomationRuleUpdateInput, SystemAutomationRuleUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemAutomationRule delete
+   */
+  export type SystemAutomationRuleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+    /**
+     * Filter which SystemAutomationRule to delete.
+     */
+    where: SystemAutomationRuleWhereUniqueInput
+  }
+
+  /**
+   * SystemAutomationRule deleteMany
+   */
+  export type SystemAutomationRuleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemAutomationRules to delete
+     */
+    where?: SystemAutomationRuleWhereInput
+    /**
+     * Limit how many SystemAutomationRules to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemAutomationRule without action
+   */
+  export type SystemAutomationRuleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAutomationRule
+     */
+    select?: SystemAutomationRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAutomationRule
+     */
+    omit?: SystemAutomationRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAutomationRuleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemNotification
+   */
+
+  export type AggregateSystemNotification = {
+    _count: SystemNotificationCountAggregateOutputType | null
+    _min: SystemNotificationMinAggregateOutputType | null
+    _max: SystemNotificationMaxAggregateOutputType | null
+  }
+
+  export type SystemNotificationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    message: string | null
+    category: string | null
+    isRead: boolean | null
+    linkUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemNotificationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    message: string | null
+    category: string | null
+    isRead: boolean | null
+    linkUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemNotificationCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    message: number
+    category: number
+    isRead: number
+    linkUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SystemNotificationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    message?: true
+    category?: true
+    isRead?: true
+    linkUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemNotificationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    message?: true
+    category?: true
+    isRead?: true
+    linkUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemNotificationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    message?: true
+    category?: true
+    isRead?: true
+    linkUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SystemNotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemNotification to aggregate.
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemNotifications to fetch.
+     */
+    orderBy?: SystemNotificationOrderByWithRelationInput | SystemNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemNotifications
+    **/
+    _count?: true | SystemNotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemNotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemNotificationMaxAggregateInputType
+  }
+
+  export type GetSystemNotificationAggregateType<T extends SystemNotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemNotification[P]>
+      : GetScalarType<T[P], AggregateSystemNotification[P]>
+  }
+
+
+
+
+  export type SystemNotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemNotificationWhereInput
+    orderBy?: SystemNotificationOrderByWithAggregationInput | SystemNotificationOrderByWithAggregationInput[]
+    by: SystemNotificationScalarFieldEnum[] | SystemNotificationScalarFieldEnum
+    having?: SystemNotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemNotificationCountAggregateInputType | true
+    _min?: SystemNotificationMinAggregateInputType
+    _max?: SystemNotificationMaxAggregateInputType
+  }
+
+  export type SystemNotificationGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    message: string
+    category: string
+    isRead: boolean
+    linkUrl: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SystemNotificationCountAggregateOutputType | null
+    _min: SystemNotificationMinAggregateOutputType | null
+    _max: SystemNotificationMaxAggregateOutputType | null
+  }
+
+  type GetSystemNotificationGroupByPayload<T extends SystemNotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemNotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemNotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemNotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemNotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemNotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    message?: boolean
+    category?: boolean
+    isRead?: boolean
+    linkUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemNotification"]>
+
+  export type SystemNotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    message?: boolean
+    category?: boolean
+    isRead?: boolean
+    linkUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemNotification"]>
+
+  export type SystemNotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    message?: boolean
+    category?: boolean
+    isRead?: boolean
+    linkUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemNotification"]>
+
+  export type SystemNotificationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    message?: boolean
+    category?: boolean
+    isRead?: boolean
+    linkUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SystemNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "message" | "category" | "isRead" | "linkUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["systemNotification"]>
+  export type SystemNotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemNotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemNotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SystemNotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemNotification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      message: string
+      category: string
+      isRead: boolean
+      linkUrl: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["systemNotification"]>
+    composites: {}
+  }
+
+  type SystemNotificationGetPayload<S extends boolean | null | undefined | SystemNotificationDefaultArgs> = $Result.GetResult<Prisma.$SystemNotificationPayload, S>
+
+  type SystemNotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemNotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemNotificationCountAggregateInputType | true
+    }
+
+  export interface SystemNotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemNotification'], meta: { name: 'SystemNotification' } }
+    /**
+     * Find zero or one SystemNotification that matches the filter.
+     * @param {SystemNotificationFindUniqueArgs} args - Arguments to find a SystemNotification
+     * @example
+     * // Get one SystemNotification
+     * const systemNotification = await prisma.systemNotification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemNotificationFindUniqueArgs>(args: SelectSubset<T, SystemNotificationFindUniqueArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemNotification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemNotificationFindUniqueOrThrowArgs} args - Arguments to find a SystemNotification
+     * @example
+     * // Get one SystemNotification
+     * const systemNotification = await prisma.systemNotification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemNotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemNotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemNotification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationFindFirstArgs} args - Arguments to find a SystemNotification
+     * @example
+     * // Get one SystemNotification
+     * const systemNotification = await prisma.systemNotification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemNotificationFindFirstArgs>(args?: SelectSubset<T, SystemNotificationFindFirstArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemNotification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationFindFirstOrThrowArgs} args - Arguments to find a SystemNotification
+     * @example
+     * // Get one SystemNotification
+     * const systemNotification = await prisma.systemNotification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemNotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemNotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemNotifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemNotifications
+     * const systemNotifications = await prisma.systemNotification.findMany()
+     * 
+     * // Get first 10 SystemNotifications
+     * const systemNotifications = await prisma.systemNotification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemNotificationWithIdOnly = await prisma.systemNotification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemNotificationFindManyArgs>(args?: SelectSubset<T, SystemNotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemNotification.
+     * @param {SystemNotificationCreateArgs} args - Arguments to create a SystemNotification.
+     * @example
+     * // Create one SystemNotification
+     * const SystemNotification = await prisma.systemNotification.create({
+     *   data: {
+     *     // ... data to create a SystemNotification
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemNotificationCreateArgs>(args: SelectSubset<T, SystemNotificationCreateArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemNotifications.
+     * @param {SystemNotificationCreateManyArgs} args - Arguments to create many SystemNotifications.
+     * @example
+     * // Create many SystemNotifications
+     * const systemNotification = await prisma.systemNotification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemNotificationCreateManyArgs>(args?: SelectSubset<T, SystemNotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemNotifications and returns the data saved in the database.
+     * @param {SystemNotificationCreateManyAndReturnArgs} args - Arguments to create many SystemNotifications.
+     * @example
+     * // Create many SystemNotifications
+     * const systemNotification = await prisma.systemNotification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemNotifications and only return the `id`
+     * const systemNotificationWithIdOnly = await prisma.systemNotification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemNotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemNotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemNotification.
+     * @param {SystemNotificationDeleteArgs} args - Arguments to delete one SystemNotification.
+     * @example
+     * // Delete one SystemNotification
+     * const SystemNotification = await prisma.systemNotification.delete({
+     *   where: {
+     *     // ... filter to delete one SystemNotification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemNotificationDeleteArgs>(args: SelectSubset<T, SystemNotificationDeleteArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemNotification.
+     * @param {SystemNotificationUpdateArgs} args - Arguments to update one SystemNotification.
+     * @example
+     * // Update one SystemNotification
+     * const systemNotification = await prisma.systemNotification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemNotificationUpdateArgs>(args: SelectSubset<T, SystemNotificationUpdateArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemNotifications.
+     * @param {SystemNotificationDeleteManyArgs} args - Arguments to filter SystemNotifications to delete.
+     * @example
+     * // Delete a few SystemNotifications
+     * const { count } = await prisma.systemNotification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemNotificationDeleteManyArgs>(args?: SelectSubset<T, SystemNotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemNotifications
+     * const systemNotification = await prisma.systemNotification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemNotificationUpdateManyArgs>(args: SelectSubset<T, SystemNotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemNotifications and returns the data updated in the database.
+     * @param {SystemNotificationUpdateManyAndReturnArgs} args - Arguments to update many SystemNotifications.
+     * @example
+     * // Update many SystemNotifications
+     * const systemNotification = await prisma.systemNotification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemNotifications and only return the `id`
+     * const systemNotificationWithIdOnly = await prisma.systemNotification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemNotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemNotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemNotification.
+     * @param {SystemNotificationUpsertArgs} args - Arguments to update or create a SystemNotification.
+     * @example
+     * // Update or create a SystemNotification
+     * const systemNotification = await prisma.systemNotification.upsert({
+     *   create: {
+     *     // ... data to create a SystemNotification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemNotification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemNotificationUpsertArgs>(args: SelectSubset<T, SystemNotificationUpsertArgs<ExtArgs>>): Prisma__SystemNotificationClient<$Result.GetResult<Prisma.$SystemNotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationCountArgs} args - Arguments to filter SystemNotifications to count.
+     * @example
+     * // Count the number of SystemNotifications
+     * const count = await prisma.systemNotification.count({
+     *   where: {
+     *     // ... the filter for the SystemNotifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemNotificationCountArgs>(
+      args?: Subset<T, SystemNotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemNotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemNotificationAggregateArgs>(args: Subset<T, SystemNotificationAggregateArgs>): Prisma.PrismaPromise<GetSystemNotificationAggregateType<T>>
+
+    /**
+     * Group by SystemNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemNotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemNotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemNotificationGroupByArgs['orderBy'] }
+        : { orderBy?: SystemNotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemNotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemNotification model
+   */
+  readonly fields: SystemNotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemNotification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemNotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemNotification model
+   */
+  interface SystemNotificationFieldRefs {
+    readonly id: FieldRef<"SystemNotification", 'String'>
+    readonly userId: FieldRef<"SystemNotification", 'String'>
+    readonly title: FieldRef<"SystemNotification", 'String'>
+    readonly message: FieldRef<"SystemNotification", 'String'>
+    readonly category: FieldRef<"SystemNotification", 'String'>
+    readonly isRead: FieldRef<"SystemNotification", 'Boolean'>
+    readonly linkUrl: FieldRef<"SystemNotification", 'String'>
+    readonly createdAt: FieldRef<"SystemNotification", 'DateTime'>
+    readonly updatedAt: FieldRef<"SystemNotification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemNotification findUnique
+   */
+  export type SystemNotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemNotification to fetch.
+     */
+    where: SystemNotificationWhereUniqueInput
+  }
+
+  /**
+   * SystemNotification findUniqueOrThrow
+   */
+  export type SystemNotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemNotification to fetch.
+     */
+    where: SystemNotificationWhereUniqueInput
+  }
+
+  /**
+   * SystemNotification findFirst
+   */
+  export type SystemNotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemNotification to fetch.
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemNotifications to fetch.
+     */
+    orderBy?: SystemNotificationOrderByWithRelationInput | SystemNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemNotifications.
+     */
+    cursor?: SystemNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemNotifications.
+     */
+    distinct?: SystemNotificationScalarFieldEnum | SystemNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * SystemNotification findFirstOrThrow
+   */
+  export type SystemNotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemNotification to fetch.
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemNotifications to fetch.
+     */
+    orderBy?: SystemNotificationOrderByWithRelationInput | SystemNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemNotifications.
+     */
+    cursor?: SystemNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemNotifications.
+     */
+    distinct?: SystemNotificationScalarFieldEnum | SystemNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * SystemNotification findMany
+   */
+  export type SystemNotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemNotifications to fetch.
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemNotifications to fetch.
+     */
+    orderBy?: SystemNotificationOrderByWithRelationInput | SystemNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemNotifications.
+     */
+    cursor?: SystemNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemNotifications.
+     */
+    skip?: number
+    distinct?: SystemNotificationScalarFieldEnum | SystemNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * SystemNotification create
+   */
+  export type SystemNotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SystemNotification.
+     */
+    data: XOR<SystemNotificationCreateInput, SystemNotificationUncheckedCreateInput>
+  }
+
+  /**
+   * SystemNotification createMany
+   */
+  export type SystemNotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemNotifications.
+     */
+    data: SystemNotificationCreateManyInput | SystemNotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemNotification createManyAndReturn
+   */
+  export type SystemNotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemNotifications.
+     */
+    data: SystemNotificationCreateManyInput | SystemNotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemNotification update
+   */
+  export type SystemNotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SystemNotification.
+     */
+    data: XOR<SystemNotificationUpdateInput, SystemNotificationUncheckedUpdateInput>
+    /**
+     * Choose, which SystemNotification to update.
+     */
+    where: SystemNotificationWhereUniqueInput
+  }
+
+  /**
+   * SystemNotification updateMany
+   */
+  export type SystemNotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemNotifications.
+     */
+    data: XOR<SystemNotificationUpdateManyMutationInput, SystemNotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemNotifications to update
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * Limit how many SystemNotifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemNotification updateManyAndReturn
+   */
+  export type SystemNotificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemNotifications.
+     */
+    data: XOR<SystemNotificationUpdateManyMutationInput, SystemNotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemNotifications to update
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * Limit how many SystemNotifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemNotification upsert
+   */
+  export type SystemNotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SystemNotification to update in case it exists.
+     */
+    where: SystemNotificationWhereUniqueInput
+    /**
+     * In case the SystemNotification found by the `where` argument doesn't exist, create a new SystemNotification with this data.
+     */
+    create: XOR<SystemNotificationCreateInput, SystemNotificationUncheckedCreateInput>
+    /**
+     * In case the SystemNotification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemNotificationUpdateInput, SystemNotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemNotification delete
+   */
+  export type SystemNotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+    /**
+     * Filter which SystemNotification to delete.
+     */
+    where: SystemNotificationWhereUniqueInput
+  }
+
+  /**
+   * SystemNotification deleteMany
+   */
+  export type SystemNotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemNotifications to delete
+     */
+    where?: SystemNotificationWhereInput
+    /**
+     * Limit how many SystemNotifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemNotification without action
+   */
+  export type SystemNotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemNotification
+     */
+    select?: SystemNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemNotification
+     */
+    omit?: SystemNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemNotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemApiKey
+   */
+
+  export type AggregateSystemApiKey = {
+    _count: SystemApiKeyCountAggregateOutputType | null
+    _min: SystemApiKeyMinAggregateOutputType | null
+    _max: SystemApiKeyMaxAggregateOutputType | null
+  }
+
+  export type SystemApiKeyMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    keyHash: string | null
+    prefix: string | null
+    expiresAt: Date | null
+    lastUsedAt: Date | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemApiKeyMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    keyHash: string | null
+    prefix: string | null
+    expiresAt: Date | null
+    lastUsedAt: Date | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemApiKeyCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    keyHash: number
+    prefix: number
+    expiresAt: number
+    lastUsedAt: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SystemApiKeyMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    keyHash?: true
+    prefix?: true
+    expiresAt?: true
+    lastUsedAt?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemApiKeyMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    keyHash?: true
+    prefix?: true
+    expiresAt?: true
+    lastUsedAt?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemApiKeyCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    keyHash?: true
+    prefix?: true
+    expiresAt?: true
+    lastUsedAt?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SystemApiKeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemApiKey to aggregate.
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemApiKeys to fetch.
+     */
+    orderBy?: SystemApiKeyOrderByWithRelationInput | SystemApiKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemApiKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemApiKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemApiKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemApiKeys
+    **/
+    _count?: true | SystemApiKeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemApiKeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemApiKeyMaxAggregateInputType
+  }
+
+  export type GetSystemApiKeyAggregateType<T extends SystemApiKeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemApiKey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemApiKey[P]>
+      : GetScalarType<T[P], AggregateSystemApiKey[P]>
+  }
+
+
+
+
+  export type SystemApiKeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemApiKeyWhereInput
+    orderBy?: SystemApiKeyOrderByWithAggregationInput | SystemApiKeyOrderByWithAggregationInput[]
+    by: SystemApiKeyScalarFieldEnum[] | SystemApiKeyScalarFieldEnum
+    having?: SystemApiKeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemApiKeyCountAggregateInputType | true
+    _min?: SystemApiKeyMinAggregateInputType
+    _max?: SystemApiKeyMaxAggregateInputType
+  }
+
+  export type SystemApiKeyGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt: Date | null
+    lastUsedAt: Date | null
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: SystemApiKeyCountAggregateOutputType | null
+    _min: SystemApiKeyMinAggregateOutputType | null
+    _max: SystemApiKeyMaxAggregateOutputType | null
+  }
+
+  type GetSystemApiKeyGroupByPayload<T extends SystemApiKeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemApiKeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemApiKeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemApiKeyGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemApiKeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemApiKeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    keyHash?: boolean
+    prefix?: boolean
+    expiresAt?: boolean
+    lastUsedAt?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemApiKey"]>
+
+  export type SystemApiKeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    keyHash?: boolean
+    prefix?: boolean
+    expiresAt?: boolean
+    lastUsedAt?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemApiKey"]>
+
+  export type SystemApiKeySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    keyHash?: boolean
+    prefix?: boolean
+    expiresAt?: boolean
+    lastUsedAt?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemApiKey"]>
+
+  export type SystemApiKeySelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    keyHash?: boolean
+    prefix?: boolean
+    expiresAt?: boolean
+    lastUsedAt?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SystemApiKeyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "keyHash" | "prefix" | "expiresAt" | "lastUsedAt" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["systemApiKey"]>
+  export type SystemApiKeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemApiKeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemApiKeyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SystemApiKeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemApiKey"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      keyHash: string
+      prefix: string
+      expiresAt: Date | null
+      lastUsedAt: Date | null
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["systemApiKey"]>
+    composites: {}
+  }
+
+  type SystemApiKeyGetPayload<S extends boolean | null | undefined | SystemApiKeyDefaultArgs> = $Result.GetResult<Prisma.$SystemApiKeyPayload, S>
+
+  type SystemApiKeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemApiKeyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemApiKeyCountAggregateInputType | true
+    }
+
+  export interface SystemApiKeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemApiKey'], meta: { name: 'SystemApiKey' } }
+    /**
+     * Find zero or one SystemApiKey that matches the filter.
+     * @param {SystemApiKeyFindUniqueArgs} args - Arguments to find a SystemApiKey
+     * @example
+     * // Get one SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemApiKeyFindUniqueArgs>(args: SelectSubset<T, SystemApiKeyFindUniqueArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemApiKey that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemApiKeyFindUniqueOrThrowArgs} args - Arguments to find a SystemApiKey
+     * @example
+     * // Get one SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemApiKeyFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemApiKeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemApiKey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyFindFirstArgs} args - Arguments to find a SystemApiKey
+     * @example
+     * // Get one SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemApiKeyFindFirstArgs>(args?: SelectSubset<T, SystemApiKeyFindFirstArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemApiKey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyFindFirstOrThrowArgs} args - Arguments to find a SystemApiKey
+     * @example
+     * // Get one SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemApiKeyFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemApiKeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemApiKeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemApiKeys
+     * const systemApiKeys = await prisma.systemApiKey.findMany()
+     * 
+     * // Get first 10 SystemApiKeys
+     * const systemApiKeys = await prisma.systemApiKey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemApiKeyWithIdOnly = await prisma.systemApiKey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemApiKeyFindManyArgs>(args?: SelectSubset<T, SystemApiKeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemApiKey.
+     * @param {SystemApiKeyCreateArgs} args - Arguments to create a SystemApiKey.
+     * @example
+     * // Create one SystemApiKey
+     * const SystemApiKey = await prisma.systemApiKey.create({
+     *   data: {
+     *     // ... data to create a SystemApiKey
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemApiKeyCreateArgs>(args: SelectSubset<T, SystemApiKeyCreateArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemApiKeys.
+     * @param {SystemApiKeyCreateManyArgs} args - Arguments to create many SystemApiKeys.
+     * @example
+     * // Create many SystemApiKeys
+     * const systemApiKey = await prisma.systemApiKey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemApiKeyCreateManyArgs>(args?: SelectSubset<T, SystemApiKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemApiKeys and returns the data saved in the database.
+     * @param {SystemApiKeyCreateManyAndReturnArgs} args - Arguments to create many SystemApiKeys.
+     * @example
+     * // Create many SystemApiKeys
+     * const systemApiKey = await prisma.systemApiKey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemApiKeys and only return the `id`
+     * const systemApiKeyWithIdOnly = await prisma.systemApiKey.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemApiKeyCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemApiKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemApiKey.
+     * @param {SystemApiKeyDeleteArgs} args - Arguments to delete one SystemApiKey.
+     * @example
+     * // Delete one SystemApiKey
+     * const SystemApiKey = await prisma.systemApiKey.delete({
+     *   where: {
+     *     // ... filter to delete one SystemApiKey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemApiKeyDeleteArgs>(args: SelectSubset<T, SystemApiKeyDeleteArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemApiKey.
+     * @param {SystemApiKeyUpdateArgs} args - Arguments to update one SystemApiKey.
+     * @example
+     * // Update one SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemApiKeyUpdateArgs>(args: SelectSubset<T, SystemApiKeyUpdateArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemApiKeys.
+     * @param {SystemApiKeyDeleteManyArgs} args - Arguments to filter SystemApiKeys to delete.
+     * @example
+     * // Delete a few SystemApiKeys
+     * const { count } = await prisma.systemApiKey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemApiKeyDeleteManyArgs>(args?: SelectSubset<T, SystemApiKeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemApiKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemApiKeys
+     * const systemApiKey = await prisma.systemApiKey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemApiKeyUpdateManyArgs>(args: SelectSubset<T, SystemApiKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemApiKeys and returns the data updated in the database.
+     * @param {SystemApiKeyUpdateManyAndReturnArgs} args - Arguments to update many SystemApiKeys.
+     * @example
+     * // Update many SystemApiKeys
+     * const systemApiKey = await prisma.systemApiKey.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemApiKeys and only return the `id`
+     * const systemApiKeyWithIdOnly = await prisma.systemApiKey.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemApiKeyUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemApiKeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemApiKey.
+     * @param {SystemApiKeyUpsertArgs} args - Arguments to update or create a SystemApiKey.
+     * @example
+     * // Update or create a SystemApiKey
+     * const systemApiKey = await prisma.systemApiKey.upsert({
+     *   create: {
+     *     // ... data to create a SystemApiKey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemApiKey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemApiKeyUpsertArgs>(args: SelectSubset<T, SystemApiKeyUpsertArgs<ExtArgs>>): Prisma__SystemApiKeyClient<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemApiKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyCountArgs} args - Arguments to filter SystemApiKeys to count.
+     * @example
+     * // Count the number of SystemApiKeys
+     * const count = await prisma.systemApiKey.count({
+     *   where: {
+     *     // ... the filter for the SystemApiKeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemApiKeyCountArgs>(
+      args?: Subset<T, SystemApiKeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemApiKeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemApiKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemApiKeyAggregateArgs>(args: Subset<T, SystemApiKeyAggregateArgs>): Prisma.PrismaPromise<GetSystemApiKeyAggregateType<T>>
+
+    /**
+     * Group by SystemApiKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemApiKeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemApiKeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemApiKeyGroupByArgs['orderBy'] }
+        : { orderBy?: SystemApiKeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemApiKeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemApiKeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemApiKey model
+   */
+  readonly fields: SystemApiKeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemApiKey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemApiKeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemApiKey model
+   */
+  interface SystemApiKeyFieldRefs {
+    readonly id: FieldRef<"SystemApiKey", 'String'>
+    readonly userId: FieldRef<"SystemApiKey", 'String'>
+    readonly name: FieldRef<"SystemApiKey", 'String'>
+    readonly keyHash: FieldRef<"SystemApiKey", 'String'>
+    readonly prefix: FieldRef<"SystemApiKey", 'String'>
+    readonly expiresAt: FieldRef<"SystemApiKey", 'DateTime'>
+    readonly lastUsedAt: FieldRef<"SystemApiKey", 'DateTime'>
+    readonly isActive: FieldRef<"SystemApiKey", 'Boolean'>
+    readonly createdAt: FieldRef<"SystemApiKey", 'DateTime'>
+    readonly updatedAt: FieldRef<"SystemApiKey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemApiKey findUnique
+   */
+  export type SystemApiKeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemApiKey to fetch.
+     */
+    where: SystemApiKeyWhereUniqueInput
+  }
+
+  /**
+   * SystemApiKey findUniqueOrThrow
+   */
+  export type SystemApiKeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemApiKey to fetch.
+     */
+    where: SystemApiKeyWhereUniqueInput
+  }
+
+  /**
+   * SystemApiKey findFirst
+   */
+  export type SystemApiKeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemApiKey to fetch.
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemApiKeys to fetch.
+     */
+    orderBy?: SystemApiKeyOrderByWithRelationInput | SystemApiKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemApiKeys.
+     */
+    cursor?: SystemApiKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemApiKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemApiKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemApiKeys.
+     */
+    distinct?: SystemApiKeyScalarFieldEnum | SystemApiKeyScalarFieldEnum[]
+  }
+
+  /**
+   * SystemApiKey findFirstOrThrow
+   */
+  export type SystemApiKeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemApiKey to fetch.
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemApiKeys to fetch.
+     */
+    orderBy?: SystemApiKeyOrderByWithRelationInput | SystemApiKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemApiKeys.
+     */
+    cursor?: SystemApiKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemApiKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemApiKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemApiKeys.
+     */
+    distinct?: SystemApiKeyScalarFieldEnum | SystemApiKeyScalarFieldEnum[]
+  }
+
+  /**
+   * SystemApiKey findMany
+   */
+  export type SystemApiKeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemApiKeys to fetch.
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemApiKeys to fetch.
+     */
+    orderBy?: SystemApiKeyOrderByWithRelationInput | SystemApiKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemApiKeys.
+     */
+    cursor?: SystemApiKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemApiKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemApiKeys.
+     */
+    skip?: number
+    distinct?: SystemApiKeyScalarFieldEnum | SystemApiKeyScalarFieldEnum[]
+  }
+
+  /**
+   * SystemApiKey create
+   */
+  export type SystemApiKeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SystemApiKey.
+     */
+    data: XOR<SystemApiKeyCreateInput, SystemApiKeyUncheckedCreateInput>
+  }
+
+  /**
+   * SystemApiKey createMany
+   */
+  export type SystemApiKeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemApiKeys.
+     */
+    data: SystemApiKeyCreateManyInput | SystemApiKeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemApiKey createManyAndReturn
+   */
+  export type SystemApiKeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemApiKeys.
+     */
+    data: SystemApiKeyCreateManyInput | SystemApiKeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemApiKey update
+   */
+  export type SystemApiKeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SystemApiKey.
+     */
+    data: XOR<SystemApiKeyUpdateInput, SystemApiKeyUncheckedUpdateInput>
+    /**
+     * Choose, which SystemApiKey to update.
+     */
+    where: SystemApiKeyWhereUniqueInput
+  }
+
+  /**
+   * SystemApiKey updateMany
+   */
+  export type SystemApiKeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemApiKeys.
+     */
+    data: XOR<SystemApiKeyUpdateManyMutationInput, SystemApiKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemApiKeys to update
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * Limit how many SystemApiKeys to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemApiKey updateManyAndReturn
+   */
+  export type SystemApiKeyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemApiKeys.
+     */
+    data: XOR<SystemApiKeyUpdateManyMutationInput, SystemApiKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemApiKeys to update
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * Limit how many SystemApiKeys to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemApiKey upsert
+   */
+  export type SystemApiKeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SystemApiKey to update in case it exists.
+     */
+    where: SystemApiKeyWhereUniqueInput
+    /**
+     * In case the SystemApiKey found by the `where` argument doesn't exist, create a new SystemApiKey with this data.
+     */
+    create: XOR<SystemApiKeyCreateInput, SystemApiKeyUncheckedCreateInput>
+    /**
+     * In case the SystemApiKey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemApiKeyUpdateInput, SystemApiKeyUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemApiKey delete
+   */
+  export type SystemApiKeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+    /**
+     * Filter which SystemApiKey to delete.
+     */
+    where: SystemApiKeyWhereUniqueInput
+  }
+
+  /**
+   * SystemApiKey deleteMany
+   */
+  export type SystemApiKeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemApiKeys to delete
+     */
+    where?: SystemApiKeyWhereInput
+    /**
+     * Limit how many SystemApiKeys to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemApiKey without action
+   */
+  export type SystemApiKeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemApiKey
+     */
+    select?: SystemApiKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemApiKey
+     */
+    omit?: SystemApiKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemApiKeyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemWebhook
+   */
+
+  export type AggregateSystemWebhook = {
+    _count: SystemWebhookCountAggregateOutputType | null
+    _min: SystemWebhookMinAggregateOutputType | null
+    _max: SystemWebhookMaxAggregateOutputType | null
+  }
+
+  export type SystemWebhookMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    targetUrl: string | null
+    secret: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemWebhookMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    targetUrl: string | null
+    secret: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SystemWebhookCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    targetUrl: number
+    secret: number
+    events: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SystemWebhookMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    targetUrl?: true
+    secret?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemWebhookMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    targetUrl?: true
+    secret?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SystemWebhookCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    targetUrl?: true
+    secret?: true
+    events?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SystemWebhookAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemWebhook to aggregate.
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemWebhooks to fetch.
+     */
+    orderBy?: SystemWebhookOrderByWithRelationInput | SystemWebhookOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemWebhookWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemWebhooks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemWebhooks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemWebhooks
+    **/
+    _count?: true | SystemWebhookCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemWebhookMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemWebhookMaxAggregateInputType
+  }
+
+  export type GetSystemWebhookAggregateType<T extends SystemWebhookAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemWebhook]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemWebhook[P]>
+      : GetScalarType<T[P], AggregateSystemWebhook[P]>
+  }
+
+
+
+
+  export type SystemWebhookGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemWebhookWhereInput
+    orderBy?: SystemWebhookOrderByWithAggregationInput | SystemWebhookOrderByWithAggregationInput[]
+    by: SystemWebhookScalarFieldEnum[] | SystemWebhookScalarFieldEnum
+    having?: SystemWebhookScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemWebhookCountAggregateInputType | true
+    _min?: SystemWebhookMinAggregateInputType
+    _max?: SystemWebhookMaxAggregateInputType
+  }
+
+  export type SystemWebhookGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    targetUrl: string
+    secret: string
+    events: string[]
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: SystemWebhookCountAggregateOutputType | null
+    _min: SystemWebhookMinAggregateOutputType | null
+    _max: SystemWebhookMaxAggregateOutputType | null
+  }
+
+  type GetSystemWebhookGroupByPayload<T extends SystemWebhookGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemWebhookGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemWebhookGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemWebhookGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemWebhookGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemWebhookSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    targetUrl?: boolean
+    secret?: boolean
+    events?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemWebhook"]>
+
+  export type SystemWebhookSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    targetUrl?: boolean
+    secret?: boolean
+    events?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemWebhook"]>
+
+  export type SystemWebhookSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    targetUrl?: boolean
+    secret?: boolean
+    events?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemWebhook"]>
+
+  export type SystemWebhookSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    targetUrl?: boolean
+    secret?: boolean
+    events?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SystemWebhookOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "targetUrl" | "secret" | "events" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["systemWebhook"]>
+  export type SystemWebhookInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemWebhookIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemWebhookIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SystemWebhookPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemWebhook"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      targetUrl: string
+      secret: string
+      events: string[]
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["systemWebhook"]>
+    composites: {}
+  }
+
+  type SystemWebhookGetPayload<S extends boolean | null | undefined | SystemWebhookDefaultArgs> = $Result.GetResult<Prisma.$SystemWebhookPayload, S>
+
+  type SystemWebhookCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemWebhookFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemWebhookCountAggregateInputType | true
+    }
+
+  export interface SystemWebhookDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemWebhook'], meta: { name: 'SystemWebhook' } }
+    /**
+     * Find zero or one SystemWebhook that matches the filter.
+     * @param {SystemWebhookFindUniqueArgs} args - Arguments to find a SystemWebhook
+     * @example
+     * // Get one SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemWebhookFindUniqueArgs>(args: SelectSubset<T, SystemWebhookFindUniqueArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemWebhook that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemWebhookFindUniqueOrThrowArgs} args - Arguments to find a SystemWebhook
+     * @example
+     * // Get one SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemWebhookFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemWebhookFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemWebhook that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookFindFirstArgs} args - Arguments to find a SystemWebhook
+     * @example
+     * // Get one SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemWebhookFindFirstArgs>(args?: SelectSubset<T, SystemWebhookFindFirstArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemWebhook that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookFindFirstOrThrowArgs} args - Arguments to find a SystemWebhook
+     * @example
+     * // Get one SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemWebhookFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemWebhookFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemWebhooks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemWebhooks
+     * const systemWebhooks = await prisma.systemWebhook.findMany()
+     * 
+     * // Get first 10 SystemWebhooks
+     * const systemWebhooks = await prisma.systemWebhook.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemWebhookWithIdOnly = await prisma.systemWebhook.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemWebhookFindManyArgs>(args?: SelectSubset<T, SystemWebhookFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemWebhook.
+     * @param {SystemWebhookCreateArgs} args - Arguments to create a SystemWebhook.
+     * @example
+     * // Create one SystemWebhook
+     * const SystemWebhook = await prisma.systemWebhook.create({
+     *   data: {
+     *     // ... data to create a SystemWebhook
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemWebhookCreateArgs>(args: SelectSubset<T, SystemWebhookCreateArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemWebhooks.
+     * @param {SystemWebhookCreateManyArgs} args - Arguments to create many SystemWebhooks.
+     * @example
+     * // Create many SystemWebhooks
+     * const systemWebhook = await prisma.systemWebhook.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemWebhookCreateManyArgs>(args?: SelectSubset<T, SystemWebhookCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemWebhooks and returns the data saved in the database.
+     * @param {SystemWebhookCreateManyAndReturnArgs} args - Arguments to create many SystemWebhooks.
+     * @example
+     * // Create many SystemWebhooks
+     * const systemWebhook = await prisma.systemWebhook.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemWebhooks and only return the `id`
+     * const systemWebhookWithIdOnly = await prisma.systemWebhook.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemWebhookCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemWebhookCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemWebhook.
+     * @param {SystemWebhookDeleteArgs} args - Arguments to delete one SystemWebhook.
+     * @example
+     * // Delete one SystemWebhook
+     * const SystemWebhook = await prisma.systemWebhook.delete({
+     *   where: {
+     *     // ... filter to delete one SystemWebhook
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemWebhookDeleteArgs>(args: SelectSubset<T, SystemWebhookDeleteArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemWebhook.
+     * @param {SystemWebhookUpdateArgs} args - Arguments to update one SystemWebhook.
+     * @example
+     * // Update one SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemWebhookUpdateArgs>(args: SelectSubset<T, SystemWebhookUpdateArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemWebhooks.
+     * @param {SystemWebhookDeleteManyArgs} args - Arguments to filter SystemWebhooks to delete.
+     * @example
+     * // Delete a few SystemWebhooks
+     * const { count } = await prisma.systemWebhook.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemWebhookDeleteManyArgs>(args?: SelectSubset<T, SystemWebhookDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemWebhooks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemWebhooks
+     * const systemWebhook = await prisma.systemWebhook.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemWebhookUpdateManyArgs>(args: SelectSubset<T, SystemWebhookUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemWebhooks and returns the data updated in the database.
+     * @param {SystemWebhookUpdateManyAndReturnArgs} args - Arguments to update many SystemWebhooks.
+     * @example
+     * // Update many SystemWebhooks
+     * const systemWebhook = await prisma.systemWebhook.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemWebhooks and only return the `id`
+     * const systemWebhookWithIdOnly = await prisma.systemWebhook.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemWebhookUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemWebhookUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemWebhook.
+     * @param {SystemWebhookUpsertArgs} args - Arguments to update or create a SystemWebhook.
+     * @example
+     * // Update or create a SystemWebhook
+     * const systemWebhook = await prisma.systemWebhook.upsert({
+     *   create: {
+     *     // ... data to create a SystemWebhook
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemWebhook we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemWebhookUpsertArgs>(args: SelectSubset<T, SystemWebhookUpsertArgs<ExtArgs>>): Prisma__SystemWebhookClient<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemWebhooks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookCountArgs} args - Arguments to filter SystemWebhooks to count.
+     * @example
+     * // Count the number of SystemWebhooks
+     * const count = await prisma.systemWebhook.count({
+     *   where: {
+     *     // ... the filter for the SystemWebhooks we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemWebhookCountArgs>(
+      args?: Subset<T, SystemWebhookCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemWebhookCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemWebhook.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemWebhookAggregateArgs>(args: Subset<T, SystemWebhookAggregateArgs>): Prisma.PrismaPromise<GetSystemWebhookAggregateType<T>>
+
+    /**
+     * Group by SystemWebhook.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemWebhookGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemWebhookGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemWebhookGroupByArgs['orderBy'] }
+        : { orderBy?: SystemWebhookGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemWebhookGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemWebhookGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemWebhook model
+   */
+  readonly fields: SystemWebhookFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemWebhook.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemWebhookClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemWebhook model
+   */
+  interface SystemWebhookFieldRefs {
+    readonly id: FieldRef<"SystemWebhook", 'String'>
+    readonly userId: FieldRef<"SystemWebhook", 'String'>
+    readonly name: FieldRef<"SystemWebhook", 'String'>
+    readonly targetUrl: FieldRef<"SystemWebhook", 'String'>
+    readonly secret: FieldRef<"SystemWebhook", 'String'>
+    readonly events: FieldRef<"SystemWebhook", 'String[]'>
+    readonly isActive: FieldRef<"SystemWebhook", 'Boolean'>
+    readonly createdAt: FieldRef<"SystemWebhook", 'DateTime'>
+    readonly updatedAt: FieldRef<"SystemWebhook", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemWebhook findUnique
+   */
+  export type SystemWebhookFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemWebhook to fetch.
+     */
+    where: SystemWebhookWhereUniqueInput
+  }
+
+  /**
+   * SystemWebhook findUniqueOrThrow
+   */
+  export type SystemWebhookFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemWebhook to fetch.
+     */
+    where: SystemWebhookWhereUniqueInput
+  }
+
+  /**
+   * SystemWebhook findFirst
+   */
+  export type SystemWebhookFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemWebhook to fetch.
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemWebhooks to fetch.
+     */
+    orderBy?: SystemWebhookOrderByWithRelationInput | SystemWebhookOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemWebhooks.
+     */
+    cursor?: SystemWebhookWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemWebhooks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemWebhooks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemWebhooks.
+     */
+    distinct?: SystemWebhookScalarFieldEnum | SystemWebhookScalarFieldEnum[]
+  }
+
+  /**
+   * SystemWebhook findFirstOrThrow
+   */
+  export type SystemWebhookFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemWebhook to fetch.
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemWebhooks to fetch.
+     */
+    orderBy?: SystemWebhookOrderByWithRelationInput | SystemWebhookOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemWebhooks.
+     */
+    cursor?: SystemWebhookWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemWebhooks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemWebhooks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemWebhooks.
+     */
+    distinct?: SystemWebhookScalarFieldEnum | SystemWebhookScalarFieldEnum[]
+  }
+
+  /**
+   * SystemWebhook findMany
+   */
+  export type SystemWebhookFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemWebhooks to fetch.
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemWebhooks to fetch.
+     */
+    orderBy?: SystemWebhookOrderByWithRelationInput | SystemWebhookOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemWebhooks.
+     */
+    cursor?: SystemWebhookWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemWebhooks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemWebhooks.
+     */
+    skip?: number
+    distinct?: SystemWebhookScalarFieldEnum | SystemWebhookScalarFieldEnum[]
+  }
+
+  /**
+   * SystemWebhook create
+   */
+  export type SystemWebhookCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SystemWebhook.
+     */
+    data: XOR<SystemWebhookCreateInput, SystemWebhookUncheckedCreateInput>
+  }
+
+  /**
+   * SystemWebhook createMany
+   */
+  export type SystemWebhookCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemWebhooks.
+     */
+    data: SystemWebhookCreateManyInput | SystemWebhookCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemWebhook createManyAndReturn
+   */
+  export type SystemWebhookCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemWebhooks.
+     */
+    data: SystemWebhookCreateManyInput | SystemWebhookCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemWebhook update
+   */
+  export type SystemWebhookUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SystemWebhook.
+     */
+    data: XOR<SystemWebhookUpdateInput, SystemWebhookUncheckedUpdateInput>
+    /**
+     * Choose, which SystemWebhook to update.
+     */
+    where: SystemWebhookWhereUniqueInput
+  }
+
+  /**
+   * SystemWebhook updateMany
+   */
+  export type SystemWebhookUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemWebhooks.
+     */
+    data: XOR<SystemWebhookUpdateManyMutationInput, SystemWebhookUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemWebhooks to update
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * Limit how many SystemWebhooks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemWebhook updateManyAndReturn
+   */
+  export type SystemWebhookUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemWebhooks.
+     */
+    data: XOR<SystemWebhookUpdateManyMutationInput, SystemWebhookUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemWebhooks to update
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * Limit how many SystemWebhooks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemWebhook upsert
+   */
+  export type SystemWebhookUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SystemWebhook to update in case it exists.
+     */
+    where: SystemWebhookWhereUniqueInput
+    /**
+     * In case the SystemWebhook found by the `where` argument doesn't exist, create a new SystemWebhook with this data.
+     */
+    create: XOR<SystemWebhookCreateInput, SystemWebhookUncheckedCreateInput>
+    /**
+     * In case the SystemWebhook was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemWebhookUpdateInput, SystemWebhookUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemWebhook delete
+   */
+  export type SystemWebhookDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+    /**
+     * Filter which SystemWebhook to delete.
+     */
+    where: SystemWebhookWhereUniqueInput
+  }
+
+  /**
+   * SystemWebhook deleteMany
+   */
+  export type SystemWebhookDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemWebhooks to delete
+     */
+    where?: SystemWebhookWhereInput
+    /**
+     * Limit how many SystemWebhooks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemWebhook without action
+   */
+  export type SystemWebhookDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemWebhook
+     */
+    select?: SystemWebhookSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemWebhook
+     */
+    omit?: SystemWebhookOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemWebhookInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemAuditLog
+   */
+
+  export type AggregateSystemAuditLog = {
+    _count: SystemAuditLogCountAggregateOutputType | null
+    _min: SystemAuditLogMinAggregateOutputType | null
+    _max: SystemAuditLogMaxAggregateOutputType | null
+  }
+
+  export type SystemAuditLogMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    action: string | null
+    resource: string | null
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type SystemAuditLogMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    action: string | null
+    resource: string | null
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type SystemAuditLogCountAggregateOutputType = {
+    id: number
+    userId: number
+    action: number
+    resource: number
+    details: number
+    ipAddress: number
+    userAgent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SystemAuditLogMinAggregateInputType = {
+    id?: true
+    userId?: true
+    action?: true
+    resource?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type SystemAuditLogMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    action?: true
+    resource?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type SystemAuditLogCountAggregateInputType = {
+    id?: true
+    userId?: true
+    action?: true
+    resource?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SystemAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemAuditLog to aggregate.
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAuditLogs to fetch.
+     */
+    orderBy?: SystemAuditLogOrderByWithRelationInput | SystemAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemAuditLogs
+    **/
+    _count?: true | SystemAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemAuditLogMaxAggregateInputType
+  }
+
+  export type GetSystemAuditLogAggregateType<T extends SystemAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemAuditLog[P]>
+      : GetScalarType<T[P], AggregateSystemAuditLog[P]>
+  }
+
+
+
+
+  export type SystemAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemAuditLogWhereInput
+    orderBy?: SystemAuditLogOrderByWithAggregationInput | SystemAuditLogOrderByWithAggregationInput[]
+    by: SystemAuditLogScalarFieldEnum[] | SystemAuditLogScalarFieldEnum
+    having?: SystemAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemAuditLogCountAggregateInputType | true
+    _min?: SystemAuditLogMinAggregateInputType
+    _max?: SystemAuditLogMaxAggregateInputType
+  }
+
+  export type SystemAuditLogGroupByOutputType = {
+    id: string
+    userId: string
+    action: string
+    resource: string
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date
+    _count: SystemAuditLogCountAggregateOutputType | null
+    _min: SystemAuditLogMinAggregateOutputType | null
+    _max: SystemAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetSystemAuditLogGroupByPayload<T extends SystemAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    action?: boolean
+    resource?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAuditLog"]>
+
+  export type SystemAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    action?: boolean
+    resource?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAuditLog"]>
+
+  export type SystemAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    action?: boolean
+    resource?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["systemAuditLog"]>
+
+  export type SystemAuditLogSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    action?: boolean
+    resource?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }
+
+  export type SystemAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "action" | "resource" | "details" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["systemAuditLog"]>
+  export type SystemAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SystemAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SystemAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemAuditLog"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      action: string
+      resource: string
+      details: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["systemAuditLog"]>
+    composites: {}
+  }
+
+  type SystemAuditLogGetPayload<S extends boolean | null | undefined | SystemAuditLogDefaultArgs> = $Result.GetResult<Prisma.$SystemAuditLogPayload, S>
+
+  type SystemAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemAuditLogCountAggregateInputType | true
+    }
+
+  export interface SystemAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemAuditLog'], meta: { name: 'SystemAuditLog' } }
+    /**
+     * Find zero or one SystemAuditLog that matches the filter.
+     * @param {SystemAuditLogFindUniqueArgs} args - Arguments to find a SystemAuditLog
+     * @example
+     * // Get one SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemAuditLogFindUniqueArgs>(args: SelectSubset<T, SystemAuditLogFindUniqueArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemAuditLogFindUniqueOrThrowArgs} args - Arguments to find a SystemAuditLog
+     * @example
+     * // Get one SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogFindFirstArgs} args - Arguments to find a SystemAuditLog
+     * @example
+     * // Get one SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemAuditLogFindFirstArgs>(args?: SelectSubset<T, SystemAuditLogFindFirstArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogFindFirstOrThrowArgs} args - Arguments to find a SystemAuditLog
+     * @example
+     * // Get one SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemAuditLogs
+     * const systemAuditLogs = await prisma.systemAuditLog.findMany()
+     * 
+     * // Get first 10 SystemAuditLogs
+     * const systemAuditLogs = await prisma.systemAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemAuditLogWithIdOnly = await prisma.systemAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemAuditLogFindManyArgs>(args?: SelectSubset<T, SystemAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemAuditLog.
+     * @param {SystemAuditLogCreateArgs} args - Arguments to create a SystemAuditLog.
+     * @example
+     * // Create one SystemAuditLog
+     * const SystemAuditLog = await prisma.systemAuditLog.create({
+     *   data: {
+     *     // ... data to create a SystemAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemAuditLogCreateArgs>(args: SelectSubset<T, SystemAuditLogCreateArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemAuditLogs.
+     * @param {SystemAuditLogCreateManyArgs} args - Arguments to create many SystemAuditLogs.
+     * @example
+     * // Create many SystemAuditLogs
+     * const systemAuditLog = await prisma.systemAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemAuditLogCreateManyArgs>(args?: SelectSubset<T, SystemAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemAuditLogs and returns the data saved in the database.
+     * @param {SystemAuditLogCreateManyAndReturnArgs} args - Arguments to create many SystemAuditLogs.
+     * @example
+     * // Create many SystemAuditLogs
+     * const systemAuditLog = await prisma.systemAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemAuditLogs and only return the `id`
+     * const systemAuditLogWithIdOnly = await prisma.systemAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemAuditLog.
+     * @param {SystemAuditLogDeleteArgs} args - Arguments to delete one SystemAuditLog.
+     * @example
+     * // Delete one SystemAuditLog
+     * const SystemAuditLog = await prisma.systemAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one SystemAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemAuditLogDeleteArgs>(args: SelectSubset<T, SystemAuditLogDeleteArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemAuditLog.
+     * @param {SystemAuditLogUpdateArgs} args - Arguments to update one SystemAuditLog.
+     * @example
+     * // Update one SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemAuditLogUpdateArgs>(args: SelectSubset<T, SystemAuditLogUpdateArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemAuditLogs.
+     * @param {SystemAuditLogDeleteManyArgs} args - Arguments to filter SystemAuditLogs to delete.
+     * @example
+     * // Delete a few SystemAuditLogs
+     * const { count } = await prisma.systemAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemAuditLogDeleteManyArgs>(args?: SelectSubset<T, SystemAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemAuditLogs
+     * const systemAuditLog = await prisma.systemAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemAuditLogUpdateManyArgs>(args: SelectSubset<T, SystemAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemAuditLogs and returns the data updated in the database.
+     * @param {SystemAuditLogUpdateManyAndReturnArgs} args - Arguments to update many SystemAuditLogs.
+     * @example
+     * // Update many SystemAuditLogs
+     * const systemAuditLog = await prisma.systemAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemAuditLogs and only return the `id`
+     * const systemAuditLogWithIdOnly = await prisma.systemAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemAuditLog.
+     * @param {SystemAuditLogUpsertArgs} args - Arguments to update or create a SystemAuditLog.
+     * @example
+     * // Update or create a SystemAuditLog
+     * const systemAuditLog = await prisma.systemAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a SystemAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemAuditLogUpsertArgs>(args: SelectSubset<T, SystemAuditLogUpsertArgs<ExtArgs>>): Prisma__SystemAuditLogClient<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogCountArgs} args - Arguments to filter SystemAuditLogs to count.
+     * @example
+     * // Count the number of SystemAuditLogs
+     * const count = await prisma.systemAuditLog.count({
+     *   where: {
+     *     // ... the filter for the SystemAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemAuditLogCountArgs>(
+      args?: Subset<T, SystemAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemAuditLogAggregateArgs>(args: Subset<T, SystemAuditLogAggregateArgs>): Prisma.PrismaPromise<GetSystemAuditLogAggregateType<T>>
+
+    /**
+     * Group by SystemAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: SystemAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemAuditLog model
+   */
+  readonly fields: SystemAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemAuditLog model
+   */
+  interface SystemAuditLogFieldRefs {
+    readonly id: FieldRef<"SystemAuditLog", 'String'>
+    readonly userId: FieldRef<"SystemAuditLog", 'String'>
+    readonly action: FieldRef<"SystemAuditLog", 'String'>
+    readonly resource: FieldRef<"SystemAuditLog", 'String'>
+    readonly details: FieldRef<"SystemAuditLog", 'String'>
+    readonly ipAddress: FieldRef<"SystemAuditLog", 'String'>
+    readonly userAgent: FieldRef<"SystemAuditLog", 'String'>
+    readonly createdAt: FieldRef<"SystemAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemAuditLog findUnique
+   */
+  export type SystemAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAuditLog to fetch.
+     */
+    where: SystemAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SystemAuditLog findUniqueOrThrow
+   */
+  export type SystemAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAuditLog to fetch.
+     */
+    where: SystemAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SystemAuditLog findFirst
+   */
+  export type SystemAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAuditLog to fetch.
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAuditLogs to fetch.
+     */
+    orderBy?: SystemAuditLogOrderByWithRelationInput | SystemAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemAuditLogs.
+     */
+    cursor?: SystemAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemAuditLogs.
+     */
+    distinct?: SystemAuditLogScalarFieldEnum | SystemAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAuditLog findFirstOrThrow
+   */
+  export type SystemAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAuditLog to fetch.
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAuditLogs to fetch.
+     */
+    orderBy?: SystemAuditLogOrderByWithRelationInput | SystemAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemAuditLogs.
+     */
+    cursor?: SystemAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemAuditLogs.
+     */
+    distinct?: SystemAuditLogScalarFieldEnum | SystemAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAuditLog findMany
+   */
+  export type SystemAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SystemAuditLogs to fetch.
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemAuditLogs to fetch.
+     */
+    orderBy?: SystemAuditLogOrderByWithRelationInput | SystemAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemAuditLogs.
+     */
+    cursor?: SystemAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemAuditLogs.
+     */
+    skip?: number
+    distinct?: SystemAuditLogScalarFieldEnum | SystemAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemAuditLog create
+   */
+  export type SystemAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SystemAuditLog.
+     */
+    data: XOR<SystemAuditLogCreateInput, SystemAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * SystemAuditLog createMany
+   */
+  export type SystemAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemAuditLogs.
+     */
+    data: SystemAuditLogCreateManyInput | SystemAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemAuditLog createManyAndReturn
+   */
+  export type SystemAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemAuditLogs.
+     */
+    data: SystemAuditLogCreateManyInput | SystemAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemAuditLog update
+   */
+  export type SystemAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SystemAuditLog.
+     */
+    data: XOR<SystemAuditLogUpdateInput, SystemAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which SystemAuditLog to update.
+     */
+    where: SystemAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SystemAuditLog updateMany
+   */
+  export type SystemAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemAuditLogs.
+     */
+    data: XOR<SystemAuditLogUpdateManyMutationInput, SystemAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemAuditLogs to update
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * Limit how many SystemAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemAuditLog updateManyAndReturn
+   */
+  export type SystemAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemAuditLogs.
+     */
+    data: XOR<SystemAuditLogUpdateManyMutationInput, SystemAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemAuditLogs to update
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * Limit how many SystemAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SystemAuditLog upsert
+   */
+  export type SystemAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SystemAuditLog to update in case it exists.
+     */
+    where: SystemAuditLogWhereUniqueInput
+    /**
+     * In case the SystemAuditLog found by the `where` argument doesn't exist, create a new SystemAuditLog with this data.
+     */
+    create: XOR<SystemAuditLogCreateInput, SystemAuditLogUncheckedCreateInput>
+    /**
+     * In case the SystemAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemAuditLogUpdateInput, SystemAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemAuditLog delete
+   */
+  export type SystemAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which SystemAuditLog to delete.
+     */
+    where: SystemAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SystemAuditLog deleteMany
+   */
+  export type SystemAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemAuditLogs to delete
+     */
+    where?: SystemAuditLogWhereInput
+    /**
+     * Limit how many SystemAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemAuditLog without action
+   */
+  export type SystemAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemAuditLog
+     */
+    select?: SystemAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemAuditLog
+     */
+    omit?: SystemAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SystemAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -42016,6 +48211,82 @@ export namespace Prisma {
   export type AiInsightScalarFieldEnum = (typeof AiInsightScalarFieldEnum)[keyof typeof AiInsightScalarFieldEnum]
 
 
+  export const SystemAutomationRuleScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    triggerEvent: 'triggerEvent',
+    actionType: 'actionType',
+    configJson: 'configJson',
+    isActive: 'isActive',
+    lastRunAt: 'lastRunAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SystemAutomationRuleScalarFieldEnum = (typeof SystemAutomationRuleScalarFieldEnum)[keyof typeof SystemAutomationRuleScalarFieldEnum]
+
+
+  export const SystemNotificationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    message: 'message',
+    category: 'category',
+    isRead: 'isRead',
+    linkUrl: 'linkUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SystemNotificationScalarFieldEnum = (typeof SystemNotificationScalarFieldEnum)[keyof typeof SystemNotificationScalarFieldEnum]
+
+
+  export const SystemApiKeyScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    keyHash: 'keyHash',
+    prefix: 'prefix',
+    expiresAt: 'expiresAt',
+    lastUsedAt: 'lastUsedAt',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SystemApiKeyScalarFieldEnum = (typeof SystemApiKeyScalarFieldEnum)[keyof typeof SystemApiKeyScalarFieldEnum]
+
+
+  export const SystemWebhookScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    targetUrl: 'targetUrl',
+    secret: 'secret',
+    events: 'events',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SystemWebhookScalarFieldEnum = (typeof SystemWebhookScalarFieldEnum)[keyof typeof SystemWebhookScalarFieldEnum]
+
+
+  export const SystemAuditLogScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    action: 'action',
+    resource: 'resource',
+    details: 'details',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt'
+  };
+
+  export type SystemAuditLogScalarFieldEnum = (typeof SystemAuditLogScalarFieldEnum)[keyof typeof SystemAuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -42671,6 +48942,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeListRelationFilter
     aiRecommendations?: AiRecommendationListRelationFilter
     aiInsights?: AiInsightListRelationFilter
+    automationRules?: SystemAutomationRuleListRelationFilter
+    notifications?: SystemNotificationListRelationFilter
+    apiKeys?: SystemApiKeyListRelationFilter
+    webhooks?: SystemWebhookListRelationFilter
+    auditLogs?: SystemAuditLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -42702,6 +48978,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeOrderByRelationAggregateInput
     aiRecommendations?: AiRecommendationOrderByRelationAggregateInput
     aiInsights?: AiInsightOrderByRelationAggregateInput
+    automationRules?: SystemAutomationRuleOrderByRelationAggregateInput
+    notifications?: SystemNotificationOrderByRelationAggregateInput
+    apiKeys?: SystemApiKeyOrderByRelationAggregateInput
+    webhooks?: SystemWebhookOrderByRelationAggregateInput
+    auditLogs?: SystemAuditLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -42736,6 +49017,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeListRelationFilter
     aiRecommendations?: AiRecommendationListRelationFilter
     aiInsights?: AiInsightListRelationFilter
+    automationRules?: SystemAutomationRuleListRelationFilter
+    notifications?: SystemNotificationListRelationFilter
+    apiKeys?: SystemApiKeyListRelationFilter
+    webhooks?: SystemWebhookListRelationFilter
+    auditLogs?: SystemAuditLogListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -46201,6 +52487,386 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"AiInsight"> | Date | string
   }
 
+  export type SystemAutomationRuleWhereInput = {
+    AND?: SystemAutomationRuleWhereInput | SystemAutomationRuleWhereInput[]
+    OR?: SystemAutomationRuleWhereInput[]
+    NOT?: SystemAutomationRuleWhereInput | SystemAutomationRuleWhereInput[]
+    id?: StringFilter<"SystemAutomationRule"> | string
+    userId?: StringFilter<"SystemAutomationRule"> | string
+    name?: StringFilter<"SystemAutomationRule"> | string
+    triggerEvent?: StringFilter<"SystemAutomationRule"> | string
+    actionType?: StringFilter<"SystemAutomationRule"> | string
+    configJson?: JsonFilter<"SystemAutomationRule">
+    isActive?: BoolFilter<"SystemAutomationRule"> | boolean
+    lastRunAt?: DateTimeNullableFilter<"SystemAutomationRule"> | Date | string | null
+    createdAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SystemAutomationRuleOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    triggerEvent?: SortOrder
+    actionType?: SortOrder
+    configJson?: SortOrder
+    isActive?: SortOrder
+    lastRunAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SystemAutomationRuleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemAutomationRuleWhereInput | SystemAutomationRuleWhereInput[]
+    OR?: SystemAutomationRuleWhereInput[]
+    NOT?: SystemAutomationRuleWhereInput | SystemAutomationRuleWhereInput[]
+    userId?: StringFilter<"SystemAutomationRule"> | string
+    name?: StringFilter<"SystemAutomationRule"> | string
+    triggerEvent?: StringFilter<"SystemAutomationRule"> | string
+    actionType?: StringFilter<"SystemAutomationRule"> | string
+    configJson?: JsonFilter<"SystemAutomationRule">
+    isActive?: BoolFilter<"SystemAutomationRule"> | boolean
+    lastRunAt?: DateTimeNullableFilter<"SystemAutomationRule"> | Date | string | null
+    createdAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SystemAutomationRuleOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    triggerEvent?: SortOrder
+    actionType?: SortOrder
+    configJson?: SortOrder
+    isActive?: SortOrder
+    lastRunAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SystemAutomationRuleCountOrderByAggregateInput
+    _max?: SystemAutomationRuleMaxOrderByAggregateInput
+    _min?: SystemAutomationRuleMinOrderByAggregateInput
+  }
+
+  export type SystemAutomationRuleScalarWhereWithAggregatesInput = {
+    AND?: SystemAutomationRuleScalarWhereWithAggregatesInput | SystemAutomationRuleScalarWhereWithAggregatesInput[]
+    OR?: SystemAutomationRuleScalarWhereWithAggregatesInput[]
+    NOT?: SystemAutomationRuleScalarWhereWithAggregatesInput | SystemAutomationRuleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemAutomationRule"> | string
+    userId?: StringWithAggregatesFilter<"SystemAutomationRule"> | string
+    name?: StringWithAggregatesFilter<"SystemAutomationRule"> | string
+    triggerEvent?: StringWithAggregatesFilter<"SystemAutomationRule"> | string
+    actionType?: StringWithAggregatesFilter<"SystemAutomationRule"> | string
+    configJson?: JsonWithAggregatesFilter<"SystemAutomationRule">
+    isActive?: BoolWithAggregatesFilter<"SystemAutomationRule"> | boolean
+    lastRunAt?: DateTimeNullableWithAggregatesFilter<"SystemAutomationRule"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SystemAutomationRule"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SystemAutomationRule"> | Date | string
+  }
+
+  export type SystemNotificationWhereInput = {
+    AND?: SystemNotificationWhereInput | SystemNotificationWhereInput[]
+    OR?: SystemNotificationWhereInput[]
+    NOT?: SystemNotificationWhereInput | SystemNotificationWhereInput[]
+    id?: StringFilter<"SystemNotification"> | string
+    userId?: StringFilter<"SystemNotification"> | string
+    title?: StringFilter<"SystemNotification"> | string
+    message?: StringFilter<"SystemNotification"> | string
+    category?: StringFilter<"SystemNotification"> | string
+    isRead?: BoolFilter<"SystemNotification"> | boolean
+    linkUrl?: StringNullableFilter<"SystemNotification"> | string | null
+    createdAt?: DateTimeFilter<"SystemNotification"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemNotification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SystemNotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    category?: SortOrder
+    isRead?: SortOrder
+    linkUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SystemNotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemNotificationWhereInput | SystemNotificationWhereInput[]
+    OR?: SystemNotificationWhereInput[]
+    NOT?: SystemNotificationWhereInput | SystemNotificationWhereInput[]
+    userId?: StringFilter<"SystemNotification"> | string
+    title?: StringFilter<"SystemNotification"> | string
+    message?: StringFilter<"SystemNotification"> | string
+    category?: StringFilter<"SystemNotification"> | string
+    isRead?: BoolFilter<"SystemNotification"> | boolean
+    linkUrl?: StringNullableFilter<"SystemNotification"> | string | null
+    createdAt?: DateTimeFilter<"SystemNotification"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemNotification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SystemNotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    category?: SortOrder
+    isRead?: SortOrder
+    linkUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SystemNotificationCountOrderByAggregateInput
+    _max?: SystemNotificationMaxOrderByAggregateInput
+    _min?: SystemNotificationMinOrderByAggregateInput
+  }
+
+  export type SystemNotificationScalarWhereWithAggregatesInput = {
+    AND?: SystemNotificationScalarWhereWithAggregatesInput | SystemNotificationScalarWhereWithAggregatesInput[]
+    OR?: SystemNotificationScalarWhereWithAggregatesInput[]
+    NOT?: SystemNotificationScalarWhereWithAggregatesInput | SystemNotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemNotification"> | string
+    userId?: StringWithAggregatesFilter<"SystemNotification"> | string
+    title?: StringWithAggregatesFilter<"SystemNotification"> | string
+    message?: StringWithAggregatesFilter<"SystemNotification"> | string
+    category?: StringWithAggregatesFilter<"SystemNotification"> | string
+    isRead?: BoolWithAggregatesFilter<"SystemNotification"> | boolean
+    linkUrl?: StringNullableWithAggregatesFilter<"SystemNotification"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SystemNotification"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SystemNotification"> | Date | string
+  }
+
+  export type SystemApiKeyWhereInput = {
+    AND?: SystemApiKeyWhereInput | SystemApiKeyWhereInput[]
+    OR?: SystemApiKeyWhereInput[]
+    NOT?: SystemApiKeyWhereInput | SystemApiKeyWhereInput[]
+    id?: StringFilter<"SystemApiKey"> | string
+    userId?: StringFilter<"SystemApiKey"> | string
+    name?: StringFilter<"SystemApiKey"> | string
+    keyHash?: StringFilter<"SystemApiKey"> | string
+    prefix?: StringFilter<"SystemApiKey"> | string
+    expiresAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    lastUsedAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    isActive?: BoolFilter<"SystemApiKey"> | boolean
+    createdAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SystemApiKeyOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    keyHash?: SortOrder
+    prefix?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SystemApiKeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemApiKeyWhereInput | SystemApiKeyWhereInput[]
+    OR?: SystemApiKeyWhereInput[]
+    NOT?: SystemApiKeyWhereInput | SystemApiKeyWhereInput[]
+    userId?: StringFilter<"SystemApiKey"> | string
+    name?: StringFilter<"SystemApiKey"> | string
+    keyHash?: StringFilter<"SystemApiKey"> | string
+    prefix?: StringFilter<"SystemApiKey"> | string
+    expiresAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    lastUsedAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    isActive?: BoolFilter<"SystemApiKey"> | boolean
+    createdAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SystemApiKeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    keyHash?: SortOrder
+    prefix?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SystemApiKeyCountOrderByAggregateInput
+    _max?: SystemApiKeyMaxOrderByAggregateInput
+    _min?: SystemApiKeyMinOrderByAggregateInput
+  }
+
+  export type SystemApiKeyScalarWhereWithAggregatesInput = {
+    AND?: SystemApiKeyScalarWhereWithAggregatesInput | SystemApiKeyScalarWhereWithAggregatesInput[]
+    OR?: SystemApiKeyScalarWhereWithAggregatesInput[]
+    NOT?: SystemApiKeyScalarWhereWithAggregatesInput | SystemApiKeyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemApiKey"> | string
+    userId?: StringWithAggregatesFilter<"SystemApiKey"> | string
+    name?: StringWithAggregatesFilter<"SystemApiKey"> | string
+    keyHash?: StringWithAggregatesFilter<"SystemApiKey"> | string
+    prefix?: StringWithAggregatesFilter<"SystemApiKey"> | string
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"SystemApiKey"> | Date | string | null
+    lastUsedAt?: DateTimeNullableWithAggregatesFilter<"SystemApiKey"> | Date | string | null
+    isActive?: BoolWithAggregatesFilter<"SystemApiKey"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"SystemApiKey"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SystemApiKey"> | Date | string
+  }
+
+  export type SystemWebhookWhereInput = {
+    AND?: SystemWebhookWhereInput | SystemWebhookWhereInput[]
+    OR?: SystemWebhookWhereInput[]
+    NOT?: SystemWebhookWhereInput | SystemWebhookWhereInput[]
+    id?: StringFilter<"SystemWebhook"> | string
+    userId?: StringFilter<"SystemWebhook"> | string
+    name?: StringFilter<"SystemWebhook"> | string
+    targetUrl?: StringFilter<"SystemWebhook"> | string
+    secret?: StringFilter<"SystemWebhook"> | string
+    events?: StringNullableListFilter<"SystemWebhook">
+    isActive?: BoolFilter<"SystemWebhook"> | boolean
+    createdAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SystemWebhookOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    targetUrl?: SortOrder
+    secret?: SortOrder
+    events?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SystemWebhookWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemWebhookWhereInput | SystemWebhookWhereInput[]
+    OR?: SystemWebhookWhereInput[]
+    NOT?: SystemWebhookWhereInput | SystemWebhookWhereInput[]
+    userId?: StringFilter<"SystemWebhook"> | string
+    name?: StringFilter<"SystemWebhook"> | string
+    targetUrl?: StringFilter<"SystemWebhook"> | string
+    secret?: StringFilter<"SystemWebhook"> | string
+    events?: StringNullableListFilter<"SystemWebhook">
+    isActive?: BoolFilter<"SystemWebhook"> | boolean
+    createdAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SystemWebhookOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    targetUrl?: SortOrder
+    secret?: SortOrder
+    events?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SystemWebhookCountOrderByAggregateInput
+    _max?: SystemWebhookMaxOrderByAggregateInput
+    _min?: SystemWebhookMinOrderByAggregateInput
+  }
+
+  export type SystemWebhookScalarWhereWithAggregatesInput = {
+    AND?: SystemWebhookScalarWhereWithAggregatesInput | SystemWebhookScalarWhereWithAggregatesInput[]
+    OR?: SystemWebhookScalarWhereWithAggregatesInput[]
+    NOT?: SystemWebhookScalarWhereWithAggregatesInput | SystemWebhookScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemWebhook"> | string
+    userId?: StringWithAggregatesFilter<"SystemWebhook"> | string
+    name?: StringWithAggregatesFilter<"SystemWebhook"> | string
+    targetUrl?: StringWithAggregatesFilter<"SystemWebhook"> | string
+    secret?: StringWithAggregatesFilter<"SystemWebhook"> | string
+    events?: StringNullableListFilter<"SystemWebhook">
+    isActive?: BoolWithAggregatesFilter<"SystemWebhook"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"SystemWebhook"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SystemWebhook"> | Date | string
+  }
+
+  export type SystemAuditLogWhereInput = {
+    AND?: SystemAuditLogWhereInput | SystemAuditLogWhereInput[]
+    OR?: SystemAuditLogWhereInput[]
+    NOT?: SystemAuditLogWhereInput | SystemAuditLogWhereInput[]
+    id?: StringFilter<"SystemAuditLog"> | string
+    userId?: StringFilter<"SystemAuditLog"> | string
+    action?: StringFilter<"SystemAuditLog"> | string
+    resource?: StringFilter<"SystemAuditLog"> | string
+    details?: StringNullableFilter<"SystemAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"SystemAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"SystemAuditLog"> | string | null
+    createdAt?: DateTimeFilter<"SystemAuditLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SystemAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    action?: SortOrder
+    resource?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SystemAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemAuditLogWhereInput | SystemAuditLogWhereInput[]
+    OR?: SystemAuditLogWhereInput[]
+    NOT?: SystemAuditLogWhereInput | SystemAuditLogWhereInput[]
+    userId?: StringFilter<"SystemAuditLog"> | string
+    action?: StringFilter<"SystemAuditLog"> | string
+    resource?: StringFilter<"SystemAuditLog"> | string
+    details?: StringNullableFilter<"SystemAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"SystemAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"SystemAuditLog"> | string | null
+    createdAt?: DateTimeFilter<"SystemAuditLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SystemAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    action?: SortOrder
+    resource?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: SystemAuditLogCountOrderByAggregateInput
+    _max?: SystemAuditLogMaxOrderByAggregateInput
+    _min?: SystemAuditLogMinOrderByAggregateInput
+  }
+
+  export type SystemAuditLogScalarWhereWithAggregatesInput = {
+    AND?: SystemAuditLogScalarWhereWithAggregatesInput | SystemAuditLogScalarWhereWithAggregatesInput[]
+    OR?: SystemAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: SystemAuditLogScalarWhereWithAggregatesInput | SystemAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemAuditLog"> | string
+    userId?: StringWithAggregatesFilter<"SystemAuditLog"> | string
+    action?: StringWithAggregatesFilter<"SystemAuditLog"> | string
+    resource?: StringWithAggregatesFilter<"SystemAuditLog"> | string
+    details?: StringNullableWithAggregatesFilter<"SystemAuditLog"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"SystemAuditLog"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"SystemAuditLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SystemAuditLog"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -46230,6 +52896,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -46261,6 +52932,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -46292,6 +52968,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -46323,6 +53004,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -50479,6 +57165,428 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SystemAutomationRuleCreateInput = {
+    id?: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAutomationRulesInput
+  }
+
+  export type SystemAutomationRuleUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemAutomationRuleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAutomationRulesNestedInput
+  }
+
+  export type SystemAutomationRuleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAutomationRuleCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemAutomationRuleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAutomationRuleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationCreateInput = {
+    id?: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type SystemNotificationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemNotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type SystemNotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemNotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyCreateInput = {
+    id?: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutApiKeysInput
+  }
+
+  export type SystemApiKeyUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemApiKeyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutApiKeysNestedInput
+  }
+
+  export type SystemApiKeyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemApiKeyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookCreateInput = {
+    id?: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutWebhooksInput
+  }
+
+  export type SystemWebhookUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemWebhookUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutWebhooksNestedInput
+  }
+
+  export type SystemWebhookUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemWebhookUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogCreateInput = {
+    id?: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type SystemAuditLogUncheckedCreateInput = {
+    id?: string
+    userId: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SystemAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAuditLogsNestedInput
+  }
+
+  export type SystemAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogCreateManyInput = {
+    id?: string
+    userId: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SystemAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -50649,6 +57757,36 @@ export namespace Prisma {
     none?: AiInsightWhereInput
   }
 
+  export type SystemAutomationRuleListRelationFilter = {
+    every?: SystemAutomationRuleWhereInput
+    some?: SystemAutomationRuleWhereInput
+    none?: SystemAutomationRuleWhereInput
+  }
+
+  export type SystemNotificationListRelationFilter = {
+    every?: SystemNotificationWhereInput
+    some?: SystemNotificationWhereInput
+    none?: SystemNotificationWhereInput
+  }
+
+  export type SystemApiKeyListRelationFilter = {
+    every?: SystemApiKeyWhereInput
+    some?: SystemApiKeyWhereInput
+    none?: SystemApiKeyWhereInput
+  }
+
+  export type SystemWebhookListRelationFilter = {
+    every?: SystemWebhookWhereInput
+    some?: SystemWebhookWhereInput
+    none?: SystemWebhookWhereInput
+  }
+
+  export type SystemAuditLogListRelationFilter = {
+    every?: SystemAuditLogWhereInput
+    some?: SystemAuditLogWhereInput
+    none?: SystemAuditLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -50727,6 +57865,26 @@ export namespace Prisma {
   }
 
   export type AiInsightOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SystemAutomationRuleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SystemNotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SystemApiKeyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SystemWebhookOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SystemAuditLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -53596,6 +60754,185 @@ export namespace Prisma {
     _max?: NestedEnumInsightCategoryFilter<$PrismaModel>
   }
 
+  export type SystemAutomationRuleCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    triggerEvent?: SortOrder
+    actionType?: SortOrder
+    configJson?: SortOrder
+    isActive?: SortOrder
+    lastRunAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemAutomationRuleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    triggerEvent?: SortOrder
+    actionType?: SortOrder
+    isActive?: SortOrder
+    lastRunAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemAutomationRuleMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    triggerEvent?: SortOrder
+    actionType?: SortOrder
+    isActive?: SortOrder
+    lastRunAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemNotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    category?: SortOrder
+    isRead?: SortOrder
+    linkUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemNotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    category?: SortOrder
+    isRead?: SortOrder
+    linkUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemNotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    category?: SortOrder
+    isRead?: SortOrder
+    linkUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemApiKeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    keyHash?: SortOrder
+    prefix?: SortOrder
+    expiresAt?: SortOrder
+    lastUsedAt?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemApiKeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    keyHash?: SortOrder
+    prefix?: SortOrder
+    expiresAt?: SortOrder
+    lastUsedAt?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemApiKeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    keyHash?: SortOrder
+    prefix?: SortOrder
+    expiresAt?: SortOrder
+    lastUsedAt?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemWebhookCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    targetUrl?: SortOrder
+    secret?: SortOrder
+    events?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemWebhookMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    targetUrl?: SortOrder
+    secret?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemWebhookMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    targetUrl?: SortOrder
+    secret?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SystemAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    action?: SortOrder
+    resource?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SystemAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    action?: SortOrder
+    resource?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SystemAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    action?: SortOrder
+    resource?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -53741,6 +61078,41 @@ export namespace Prisma {
     connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
   }
 
+  export type SystemAutomationRuleCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput> | SystemAutomationRuleCreateWithoutUserInput[] | SystemAutomationRuleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAutomationRuleCreateOrConnectWithoutUserInput | SystemAutomationRuleCreateOrConnectWithoutUserInput[]
+    createMany?: SystemAutomationRuleCreateManyUserInputEnvelope
+    connect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+  }
+
+  export type SystemNotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput> | SystemNotificationCreateWithoutUserInput[] | SystemNotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemNotificationCreateOrConnectWithoutUserInput | SystemNotificationCreateOrConnectWithoutUserInput[]
+    createMany?: SystemNotificationCreateManyUserInputEnvelope
+    connect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+  }
+
+  export type SystemApiKeyCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput> | SystemApiKeyCreateWithoutUserInput[] | SystemApiKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemApiKeyCreateOrConnectWithoutUserInput | SystemApiKeyCreateOrConnectWithoutUserInput[]
+    createMany?: SystemApiKeyCreateManyUserInputEnvelope
+    connect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+  }
+
+  export type SystemWebhookCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput> | SystemWebhookCreateWithoutUserInput[] | SystemWebhookUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemWebhookCreateOrConnectWithoutUserInput | SystemWebhookCreateOrConnectWithoutUserInput[]
+    createMany?: SystemWebhookCreateManyUserInputEnvelope
+    connect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+  }
+
+  export type SystemAuditLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput> | SystemAuditLogCreateWithoutUserInput[] | SystemAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAuditLogCreateOrConnectWithoutUserInput | SystemAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: SystemAuditLogCreateManyUserInputEnvelope
+    connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -53884,6 +61256,41 @@ export namespace Prisma {
     connectOrCreate?: AiInsightCreateOrConnectWithoutUserInput | AiInsightCreateOrConnectWithoutUserInput[]
     createMany?: AiInsightCreateManyUserInputEnvelope
     connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+  }
+
+  export type SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput> | SystemAutomationRuleCreateWithoutUserInput[] | SystemAutomationRuleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAutomationRuleCreateOrConnectWithoutUserInput | SystemAutomationRuleCreateOrConnectWithoutUserInput[]
+    createMany?: SystemAutomationRuleCreateManyUserInputEnvelope
+    connect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+  }
+
+  export type SystemNotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput> | SystemNotificationCreateWithoutUserInput[] | SystemNotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemNotificationCreateOrConnectWithoutUserInput | SystemNotificationCreateOrConnectWithoutUserInput[]
+    createMany?: SystemNotificationCreateManyUserInputEnvelope
+    connect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+  }
+
+  export type SystemApiKeyUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput> | SystemApiKeyCreateWithoutUserInput[] | SystemApiKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemApiKeyCreateOrConnectWithoutUserInput | SystemApiKeyCreateOrConnectWithoutUserInput[]
+    createMany?: SystemApiKeyCreateManyUserInputEnvelope
+    connect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+  }
+
+  export type SystemWebhookUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput> | SystemWebhookCreateWithoutUserInput[] | SystemWebhookUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemWebhookCreateOrConnectWithoutUserInput | SystemWebhookCreateOrConnectWithoutUserInput[]
+    createMany?: SystemWebhookCreateManyUserInputEnvelope
+    connect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+  }
+
+  export type SystemAuditLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput> | SystemAuditLogCreateWithoutUserInput[] | SystemAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAuditLogCreateOrConnectWithoutUserInput | SystemAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: SystemAuditLogCreateManyUserInputEnvelope
+    connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -54188,6 +61595,76 @@ export namespace Prisma {
     deleteMany?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
   }
 
+  export type SystemAutomationRuleUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput> | SystemAutomationRuleCreateWithoutUserInput[] | SystemAutomationRuleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAutomationRuleCreateOrConnectWithoutUserInput | SystemAutomationRuleCreateOrConnectWithoutUserInput[]
+    upsert?: SystemAutomationRuleUpsertWithWhereUniqueWithoutUserInput | SystemAutomationRuleUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemAutomationRuleCreateManyUserInputEnvelope
+    set?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    disconnect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    delete?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    connect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    update?: SystemAutomationRuleUpdateWithWhereUniqueWithoutUserInput | SystemAutomationRuleUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemAutomationRuleUpdateManyWithWhereWithoutUserInput | SystemAutomationRuleUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemAutomationRuleScalarWhereInput | SystemAutomationRuleScalarWhereInput[]
+  }
+
+  export type SystemNotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput> | SystemNotificationCreateWithoutUserInput[] | SystemNotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemNotificationCreateOrConnectWithoutUserInput | SystemNotificationCreateOrConnectWithoutUserInput[]
+    upsert?: SystemNotificationUpsertWithWhereUniqueWithoutUserInput | SystemNotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemNotificationCreateManyUserInputEnvelope
+    set?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    disconnect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    delete?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    connect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    update?: SystemNotificationUpdateWithWhereUniqueWithoutUserInput | SystemNotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemNotificationUpdateManyWithWhereWithoutUserInput | SystemNotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemNotificationScalarWhereInput | SystemNotificationScalarWhereInput[]
+  }
+
+  export type SystemApiKeyUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput> | SystemApiKeyCreateWithoutUserInput[] | SystemApiKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemApiKeyCreateOrConnectWithoutUserInput | SystemApiKeyCreateOrConnectWithoutUserInput[]
+    upsert?: SystemApiKeyUpsertWithWhereUniqueWithoutUserInput | SystemApiKeyUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemApiKeyCreateManyUserInputEnvelope
+    set?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    disconnect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    delete?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    connect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    update?: SystemApiKeyUpdateWithWhereUniqueWithoutUserInput | SystemApiKeyUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemApiKeyUpdateManyWithWhereWithoutUserInput | SystemApiKeyUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemApiKeyScalarWhereInput | SystemApiKeyScalarWhereInput[]
+  }
+
+  export type SystemWebhookUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput> | SystemWebhookCreateWithoutUserInput[] | SystemWebhookUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemWebhookCreateOrConnectWithoutUserInput | SystemWebhookCreateOrConnectWithoutUserInput[]
+    upsert?: SystemWebhookUpsertWithWhereUniqueWithoutUserInput | SystemWebhookUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemWebhookCreateManyUserInputEnvelope
+    set?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    disconnect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    delete?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    connect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    update?: SystemWebhookUpdateWithWhereUniqueWithoutUserInput | SystemWebhookUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemWebhookUpdateManyWithWhereWithoutUserInput | SystemWebhookUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemWebhookScalarWhereInput | SystemWebhookScalarWhereInput[]
+  }
+
+  export type SystemAuditLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput> | SystemAuditLogCreateWithoutUserInput[] | SystemAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAuditLogCreateOrConnectWithoutUserInput | SystemAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: SystemAuditLogUpsertWithWhereUniqueWithoutUserInput | SystemAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemAuditLogCreateManyUserInputEnvelope
+    set?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    disconnect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    delete?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    update?: SystemAuditLogUpdateWithWhereUniqueWithoutUserInput | SystemAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemAuditLogUpdateManyWithWhereWithoutUserInput | SystemAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -54472,6 +61949,76 @@ export namespace Prisma {
     update?: AiInsightUpdateWithWhereUniqueWithoutUserInput | AiInsightUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: AiInsightUpdateManyWithWhereWithoutUserInput | AiInsightUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
+  }
+
+  export type SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput> | SystemAutomationRuleCreateWithoutUserInput[] | SystemAutomationRuleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAutomationRuleCreateOrConnectWithoutUserInput | SystemAutomationRuleCreateOrConnectWithoutUserInput[]
+    upsert?: SystemAutomationRuleUpsertWithWhereUniqueWithoutUserInput | SystemAutomationRuleUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemAutomationRuleCreateManyUserInputEnvelope
+    set?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    disconnect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    delete?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    connect?: SystemAutomationRuleWhereUniqueInput | SystemAutomationRuleWhereUniqueInput[]
+    update?: SystemAutomationRuleUpdateWithWhereUniqueWithoutUserInput | SystemAutomationRuleUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemAutomationRuleUpdateManyWithWhereWithoutUserInput | SystemAutomationRuleUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemAutomationRuleScalarWhereInput | SystemAutomationRuleScalarWhereInput[]
+  }
+
+  export type SystemNotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput> | SystemNotificationCreateWithoutUserInput[] | SystemNotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemNotificationCreateOrConnectWithoutUserInput | SystemNotificationCreateOrConnectWithoutUserInput[]
+    upsert?: SystemNotificationUpsertWithWhereUniqueWithoutUserInput | SystemNotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemNotificationCreateManyUserInputEnvelope
+    set?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    disconnect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    delete?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    connect?: SystemNotificationWhereUniqueInput | SystemNotificationWhereUniqueInput[]
+    update?: SystemNotificationUpdateWithWhereUniqueWithoutUserInput | SystemNotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemNotificationUpdateManyWithWhereWithoutUserInput | SystemNotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemNotificationScalarWhereInput | SystemNotificationScalarWhereInput[]
+  }
+
+  export type SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput> | SystemApiKeyCreateWithoutUserInput[] | SystemApiKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemApiKeyCreateOrConnectWithoutUserInput | SystemApiKeyCreateOrConnectWithoutUserInput[]
+    upsert?: SystemApiKeyUpsertWithWhereUniqueWithoutUserInput | SystemApiKeyUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemApiKeyCreateManyUserInputEnvelope
+    set?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    disconnect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    delete?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    connect?: SystemApiKeyWhereUniqueInput | SystemApiKeyWhereUniqueInput[]
+    update?: SystemApiKeyUpdateWithWhereUniqueWithoutUserInput | SystemApiKeyUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemApiKeyUpdateManyWithWhereWithoutUserInput | SystemApiKeyUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemApiKeyScalarWhereInput | SystemApiKeyScalarWhereInput[]
+  }
+
+  export type SystemWebhookUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput> | SystemWebhookCreateWithoutUserInput[] | SystemWebhookUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemWebhookCreateOrConnectWithoutUserInput | SystemWebhookCreateOrConnectWithoutUserInput[]
+    upsert?: SystemWebhookUpsertWithWhereUniqueWithoutUserInput | SystemWebhookUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemWebhookCreateManyUserInputEnvelope
+    set?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    disconnect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    delete?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    connect?: SystemWebhookWhereUniqueInput | SystemWebhookWhereUniqueInput[]
+    update?: SystemWebhookUpdateWithWhereUniqueWithoutUserInput | SystemWebhookUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemWebhookUpdateManyWithWhereWithoutUserInput | SystemWebhookUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemWebhookScalarWhereInput | SystemWebhookScalarWhereInput[]
+  }
+
+  export type SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput> | SystemAuditLogCreateWithoutUserInput[] | SystemAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SystemAuditLogCreateOrConnectWithoutUserInput | SystemAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: SystemAuditLogUpsertWithWhereUniqueWithoutUserInput | SystemAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SystemAuditLogCreateManyUserInputEnvelope
+    set?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    disconnect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    delete?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+    update?: SystemAuditLogUpdateWithWhereUniqueWithoutUserInput | SystemAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SystemAuditLogUpdateManyWithWhereWithoutUserInput | SystemAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -55890,6 +63437,85 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAiInsightsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiInsightsInput, UserUpdateWithoutAiInsightsInput>, UserUncheckedUpdateWithoutAiInsightsInput>
+  }
+
+  export type UserCreateNestedOneWithoutAutomationRulesInput = {
+    create?: XOR<UserCreateWithoutAutomationRulesInput, UserUncheckedCreateWithoutAutomationRulesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutomationRulesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAutomationRulesNestedInput = {
+    create?: XOR<UserCreateWithoutAutomationRulesInput, UserUncheckedCreateWithoutAutomationRulesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutomationRulesInput
+    upsert?: UserUpsertWithoutAutomationRulesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAutomationRulesInput, UserUpdateWithoutAutomationRulesInput>, UserUncheckedUpdateWithoutAutomationRulesInput>
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserCreateNestedOneWithoutApiKeysInput = {
+    create?: XOR<UserCreateWithoutApiKeysInput, UserUncheckedCreateWithoutApiKeysInput>
+    connectOrCreate?: UserCreateOrConnectWithoutApiKeysInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutApiKeysNestedInput = {
+    create?: XOR<UserCreateWithoutApiKeysInput, UserUncheckedCreateWithoutApiKeysInput>
+    connectOrCreate?: UserCreateOrConnectWithoutApiKeysInput
+    upsert?: UserUpsertWithoutApiKeysInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutApiKeysInput, UserUpdateWithoutApiKeysInput>, UserUncheckedUpdateWithoutApiKeysInput>
+  }
+
+  export type SystemWebhookCreateeventsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutWebhooksInput = {
+    create?: XOR<UserCreateWithoutWebhooksInput, UserUncheckedCreateWithoutWebhooksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWebhooksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SystemWebhookUpdateeventsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutWebhooksNestedInput = {
+    create?: XOR<UserCreateWithoutWebhooksInput, UserUncheckedCreateWithoutWebhooksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWebhooksInput
+    upsert?: UserUpsertWithoutWebhooksInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWebhooksInput, UserUpdateWithoutWebhooksInput>, UserUncheckedUpdateWithoutWebhooksInput>
+  }
+
+  export type UserCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    upsert?: UserUpsertWithoutAuditLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -57916,6 +65542,168 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SystemAutomationRuleCreateWithoutUserInput = {
+    id?: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemAutomationRuleUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemAutomationRuleCreateOrConnectWithoutUserInput = {
+    where: SystemAutomationRuleWhereUniqueInput
+    create: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemAutomationRuleCreateManyUserInputEnvelope = {
+    data: SystemAutomationRuleCreateManyUserInput | SystemAutomationRuleCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SystemNotificationCreateWithoutUserInput = {
+    id?: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemNotificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemNotificationCreateOrConnectWithoutUserInput = {
+    where: SystemNotificationWhereUniqueInput
+    create: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemNotificationCreateManyUserInputEnvelope = {
+    data: SystemNotificationCreateManyUserInput | SystemNotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SystemApiKeyCreateWithoutUserInput = {
+    id?: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemApiKeyUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemApiKeyCreateOrConnectWithoutUserInput = {
+    where: SystemApiKeyWhereUniqueInput
+    create: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemApiKeyCreateManyUserInputEnvelope = {
+    data: SystemApiKeyCreateManyUserInput | SystemApiKeyCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SystemWebhookCreateWithoutUserInput = {
+    id?: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemWebhookUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemWebhookCreateOrConnectWithoutUserInput = {
+    where: SystemWebhookWhereUniqueInput
+    create: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemWebhookCreateManyUserInputEnvelope = {
+    data: SystemWebhookCreateManyUserInput | SystemWebhookCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SystemAuditLogCreateWithoutUserInput = {
+    id?: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SystemAuditLogUncheckedCreateWithoutUserInput = {
+    id?: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SystemAuditLogCreateOrConnectWithoutUserInput = {
+    where: SystemAuditLogWhereUniqueInput
+    create: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemAuditLogCreateManyUserInputEnvelope = {
+    data: SystemAuditLogCreateManyUserInput | SystemAuditLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -58805,6 +66593,162 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"AiInsight"> | Date | string
   }
 
+  export type SystemAutomationRuleUpsertWithWhereUniqueWithoutUserInput = {
+    where: SystemAutomationRuleWhereUniqueInput
+    update: XOR<SystemAutomationRuleUpdateWithoutUserInput, SystemAutomationRuleUncheckedUpdateWithoutUserInput>
+    create: XOR<SystemAutomationRuleCreateWithoutUserInput, SystemAutomationRuleUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemAutomationRuleUpdateWithWhereUniqueWithoutUserInput = {
+    where: SystemAutomationRuleWhereUniqueInput
+    data: XOR<SystemAutomationRuleUpdateWithoutUserInput, SystemAutomationRuleUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SystemAutomationRuleUpdateManyWithWhereWithoutUserInput = {
+    where: SystemAutomationRuleScalarWhereInput
+    data: XOR<SystemAutomationRuleUpdateManyMutationInput, SystemAutomationRuleUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SystemAutomationRuleScalarWhereInput = {
+    AND?: SystemAutomationRuleScalarWhereInput | SystemAutomationRuleScalarWhereInput[]
+    OR?: SystemAutomationRuleScalarWhereInput[]
+    NOT?: SystemAutomationRuleScalarWhereInput | SystemAutomationRuleScalarWhereInput[]
+    id?: StringFilter<"SystemAutomationRule"> | string
+    userId?: StringFilter<"SystemAutomationRule"> | string
+    name?: StringFilter<"SystemAutomationRule"> | string
+    triggerEvent?: StringFilter<"SystemAutomationRule"> | string
+    actionType?: StringFilter<"SystemAutomationRule"> | string
+    configJson?: JsonFilter<"SystemAutomationRule">
+    isActive?: BoolFilter<"SystemAutomationRule"> | boolean
+    lastRunAt?: DateTimeNullableFilter<"SystemAutomationRule"> | Date | string | null
+    createdAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemAutomationRule"> | Date | string
+  }
+
+  export type SystemNotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: SystemNotificationWhereUniqueInput
+    update: XOR<SystemNotificationUpdateWithoutUserInput, SystemNotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<SystemNotificationCreateWithoutUserInput, SystemNotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemNotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: SystemNotificationWhereUniqueInput
+    data: XOR<SystemNotificationUpdateWithoutUserInput, SystemNotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SystemNotificationUpdateManyWithWhereWithoutUserInput = {
+    where: SystemNotificationScalarWhereInput
+    data: XOR<SystemNotificationUpdateManyMutationInput, SystemNotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SystemNotificationScalarWhereInput = {
+    AND?: SystemNotificationScalarWhereInput | SystemNotificationScalarWhereInput[]
+    OR?: SystemNotificationScalarWhereInput[]
+    NOT?: SystemNotificationScalarWhereInput | SystemNotificationScalarWhereInput[]
+    id?: StringFilter<"SystemNotification"> | string
+    userId?: StringFilter<"SystemNotification"> | string
+    title?: StringFilter<"SystemNotification"> | string
+    message?: StringFilter<"SystemNotification"> | string
+    category?: StringFilter<"SystemNotification"> | string
+    isRead?: BoolFilter<"SystemNotification"> | boolean
+    linkUrl?: StringNullableFilter<"SystemNotification"> | string | null
+    createdAt?: DateTimeFilter<"SystemNotification"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemNotification"> | Date | string
+  }
+
+  export type SystemApiKeyUpsertWithWhereUniqueWithoutUserInput = {
+    where: SystemApiKeyWhereUniqueInput
+    update: XOR<SystemApiKeyUpdateWithoutUserInput, SystemApiKeyUncheckedUpdateWithoutUserInput>
+    create: XOR<SystemApiKeyCreateWithoutUserInput, SystemApiKeyUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemApiKeyUpdateWithWhereUniqueWithoutUserInput = {
+    where: SystemApiKeyWhereUniqueInput
+    data: XOR<SystemApiKeyUpdateWithoutUserInput, SystemApiKeyUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SystemApiKeyUpdateManyWithWhereWithoutUserInput = {
+    where: SystemApiKeyScalarWhereInput
+    data: XOR<SystemApiKeyUpdateManyMutationInput, SystemApiKeyUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SystemApiKeyScalarWhereInput = {
+    AND?: SystemApiKeyScalarWhereInput | SystemApiKeyScalarWhereInput[]
+    OR?: SystemApiKeyScalarWhereInput[]
+    NOT?: SystemApiKeyScalarWhereInput | SystemApiKeyScalarWhereInput[]
+    id?: StringFilter<"SystemApiKey"> | string
+    userId?: StringFilter<"SystemApiKey"> | string
+    name?: StringFilter<"SystemApiKey"> | string
+    keyHash?: StringFilter<"SystemApiKey"> | string
+    prefix?: StringFilter<"SystemApiKey"> | string
+    expiresAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    lastUsedAt?: DateTimeNullableFilter<"SystemApiKey"> | Date | string | null
+    isActive?: BoolFilter<"SystemApiKey"> | boolean
+    createdAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemApiKey"> | Date | string
+  }
+
+  export type SystemWebhookUpsertWithWhereUniqueWithoutUserInput = {
+    where: SystemWebhookWhereUniqueInput
+    update: XOR<SystemWebhookUpdateWithoutUserInput, SystemWebhookUncheckedUpdateWithoutUserInput>
+    create: XOR<SystemWebhookCreateWithoutUserInput, SystemWebhookUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemWebhookUpdateWithWhereUniqueWithoutUserInput = {
+    where: SystemWebhookWhereUniqueInput
+    data: XOR<SystemWebhookUpdateWithoutUserInput, SystemWebhookUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SystemWebhookUpdateManyWithWhereWithoutUserInput = {
+    where: SystemWebhookScalarWhereInput
+    data: XOR<SystemWebhookUpdateManyMutationInput, SystemWebhookUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SystemWebhookScalarWhereInput = {
+    AND?: SystemWebhookScalarWhereInput | SystemWebhookScalarWhereInput[]
+    OR?: SystemWebhookScalarWhereInput[]
+    NOT?: SystemWebhookScalarWhereInput | SystemWebhookScalarWhereInput[]
+    id?: StringFilter<"SystemWebhook"> | string
+    userId?: StringFilter<"SystemWebhook"> | string
+    name?: StringFilter<"SystemWebhook"> | string
+    targetUrl?: StringFilter<"SystemWebhook"> | string
+    secret?: StringFilter<"SystemWebhook"> | string
+    events?: StringNullableListFilter<"SystemWebhook">
+    isActive?: BoolFilter<"SystemWebhook"> | boolean
+    createdAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+    updatedAt?: DateTimeFilter<"SystemWebhook"> | Date | string
+  }
+
+  export type SystemAuditLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: SystemAuditLogWhereUniqueInput
+    update: XOR<SystemAuditLogUpdateWithoutUserInput, SystemAuditLogUncheckedUpdateWithoutUserInput>
+    create: XOR<SystemAuditLogCreateWithoutUserInput, SystemAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type SystemAuditLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: SystemAuditLogWhereUniqueInput
+    data: XOR<SystemAuditLogUpdateWithoutUserInput, SystemAuditLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SystemAuditLogUpdateManyWithWhereWithoutUserInput = {
+    where: SystemAuditLogScalarWhereInput
+    data: XOR<SystemAuditLogUpdateManyMutationInput, SystemAuditLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SystemAuditLogScalarWhereInput = {
+    AND?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
+    OR?: SystemAuditLogScalarWhereInput[]
+    NOT?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
+    id?: StringFilter<"SystemAuditLog"> | string
+    userId?: StringFilter<"SystemAuditLog"> | string
+    action?: StringFilter<"SystemAuditLog"> | string
+    resource?: StringFilter<"SystemAuditLog"> | string
+    details?: StringNullableFilter<"SystemAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"SystemAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"SystemAuditLog"> | string | null
+    createdAt?: DateTimeFilter<"SystemAuditLog"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -58833,6 +66777,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -58863,6 +66812,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -58909,6 +66863,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -58939,6 +66898,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -58969,6 +66933,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -58999,6 +66968,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -59045,6 +67019,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -59075,6 +67054,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -59105,6 +67089,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -59135,6 +67124,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -59181,6 +67175,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -59211,6 +67210,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -59241,6 +67245,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -59271,6 +67280,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -59317,6 +67331,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -59347,6 +67366,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -59377,6 +67401,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -59407,6 +67436,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -59619,6 +67653,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -59649,6 +67688,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -60858,6 +68902,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -60888,6 +68937,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -60934,6 +68988,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -60964,6 +69023,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -60994,6 +69058,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -61024,6 +69093,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -61070,6 +69144,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -61100,6 +69179,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -61130,6 +69214,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -61160,6 +69249,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -61206,6 +69300,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -61236,6 +69335,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -61266,6 +69370,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -61296,6 +69405,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -61342,6 +69456,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -61372,6 +69491,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -61444,6 +69568,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -61474,6 +69603,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -61556,6 +69690,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -61586,6 +69725,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -61720,6 +69864,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerExperiencesInput = {
@@ -61750,6 +69899,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerExperiencesInput = {
@@ -61796,6 +69950,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
@@ -61826,6 +69985,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCareerReferencesInput = {
@@ -61856,6 +70020,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerReferencesInput = {
@@ -61886,6 +70055,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerReferencesInput = {
@@ -61932,6 +70106,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerReferencesInput = {
@@ -61962,6 +70141,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumesInput = {
@@ -61992,6 +70176,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumesInput = {
@@ -62022,6 +70211,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumesInput = {
@@ -62068,6 +70262,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumesInput = {
@@ -62098,6 +70297,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLettersInput = {
@@ -62128,6 +70332,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLettersInput = {
@@ -62158,6 +70367,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLettersInput = {
@@ -62204,6 +70418,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLettersInput = {
@@ -62234,6 +70453,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutShareLinksInput = {
@@ -62264,6 +70488,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareLinksInput = {
@@ -62294,6 +70523,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareLinksInput = {
@@ -62443,6 +70677,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareLinksInput = {
@@ -62473,6 +70712,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SharePackageUpsertWithoutShareLinksInput = {
@@ -62589,6 +70833,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharePackagesInput = {
@@ -62619,6 +70868,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharePackagesInput = {
@@ -62741,6 +70995,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharePackagesInput = {
@@ -62771,6 +71030,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkUpsertWithWhereUniqueWithoutPackageInput = {
@@ -62888,6 +71152,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareAccessLogsInput = {
@@ -62918,6 +71187,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareAccessLogsInput = {
@@ -63041,6 +71315,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareAccessLogsInput = {
@@ -63071,6 +71350,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkCreateWithoutVerificationLogsInput = {
@@ -63249,6 +71533,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeNodesInput = {
@@ -63279,6 +71568,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeNodesInput = {
@@ -63389,6 +71683,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeNodesInput = {
@@ -63419,6 +71718,11 @@ export namespace Prisma {
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput = {
@@ -63481,6 +71785,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeEdgesInput = {
@@ -63511,6 +71820,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeEdgesInput = {
@@ -63627,6 +71941,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeEdgesInput = {
@@ -63657,6 +71976,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeNodeUpsertWithoutOutgoingEdgesInput = {
@@ -63769,6 +72093,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiRecommendationsInput = {
@@ -63799,6 +72128,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiRecommendationsInput = {
@@ -63845,6 +72179,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiRecommendationsInput = {
@@ -63875,6 +72214,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAiInsightsInput = {
@@ -63905,6 +72249,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
     knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiInsightsInput = {
@@ -63935,6 +72284,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
     knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
     aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiInsightsInput = {
@@ -63981,6 +72335,11 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
     knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiInsightsInput = {
@@ -64011,6 +72370,791 @@ export namespace Prisma {
     knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
     knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
     aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAutomationRulesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAutomationRulesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAutomationRulesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAutomationRulesInput, UserUncheckedCreateWithoutAutomationRulesInput>
+  }
+
+  export type UserUpsertWithoutAutomationRulesInput = {
+    update: XOR<UserUpdateWithoutAutomationRulesInput, UserUncheckedUpdateWithoutAutomationRulesInput>
+    create: XOR<UserCreateWithoutAutomationRulesInput, UserUncheckedCreateWithoutAutomationRulesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAutomationRulesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAutomationRulesInput, UserUncheckedUpdateWithoutAutomationRulesInput>
+  }
+
+  export type UserUpdateWithoutAutomationRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAutomationRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutNotificationsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutApiKeysInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutApiKeysInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutApiKeysInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutApiKeysInput, UserUncheckedCreateWithoutApiKeysInput>
+  }
+
+  export type UserUpsertWithoutApiKeysInput = {
+    update: XOR<UserUpdateWithoutApiKeysInput, UserUncheckedUpdateWithoutApiKeysInput>
+    create: XOR<UserCreateWithoutApiKeysInput, UserUncheckedCreateWithoutApiKeysInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutApiKeysInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutApiKeysInput, UserUncheckedUpdateWithoutApiKeysInput>
+  }
+
+  export type UserUpdateWithoutApiKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutApiKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutWebhooksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutWebhooksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutWebhooksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutWebhooksInput, UserUncheckedCreateWithoutWebhooksInput>
+  }
+
+  export type UserUpsertWithoutWebhooksInput = {
+    update: XOR<UserUpdateWithoutWebhooksInput, UserUncheckedUpdateWithoutWebhooksInput>
+    create: XOR<UserCreateWithoutWebhooksInput, UserUncheckedCreateWithoutWebhooksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutWebhooksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutWebhooksInput, UserUncheckedUpdateWithoutWebhooksInput>
+  }
+
+  export type UserUpdateWithoutWebhooksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutWebhooksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAuditLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAuditLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAuditLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type UserUpsertWithoutAuditLogsInput = {
+    update: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type UserUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -64454,6 +73598,62 @@ export namespace Prisma {
     tags?: AiInsightCreatetagsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type SystemAutomationRuleCreateManyUserInput = {
+    id?: string
+    name: string
+    triggerEvent: string
+    actionType: string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    lastRunAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemNotificationCreateManyUserInput = {
+    id?: string
+    title: string
+    message: string
+    category?: string
+    isRead?: boolean
+    linkUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemApiKeyCreateManyUserInput = {
+    id?: string
+    name: string
+    keyHash: string
+    prefix: string
+    expiresAt?: Date | string | null
+    lastUsedAt?: Date | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemWebhookCreateManyUserInput = {
+    id?: string
+    name: string
+    targetUrl: string
+    secret: string
+    events?: SystemWebhookCreateeventsInput | string[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SystemAuditLogCreateManyUserInput = {
+    id?: string
+    action: string
+    resource: string
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -65803,6 +75003,174 @@ export namespace Prisma {
     tags?: AiInsightUpdatetagsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAutomationRuleUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAutomationRuleUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAutomationRuleUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    configJson?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemNotificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemApiKeyUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    keyHash?: StringFieldUpdateOperationsInput | string
+    prefix?: StringFieldUpdateOperationsInput | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemWebhookUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    secret?: StringFieldUpdateOperationsInput | string
+    events?: SystemWebhookUpdateeventsInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemAuditLogUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    resource?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AcademicTranscriptCreateManyAcademicRecordInput = {
