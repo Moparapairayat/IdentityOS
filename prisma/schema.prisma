@@ -23,6 +23,7 @@ model User {
   academicRecords AcademicRecord[]
   certificates    ProfessionalCertificate[]
   researchPapers  ResearchPaper[]
+  projects        Project[]
 
   @@map("users")
 }
@@ -466,3 +467,153 @@ model ResearchPaper {
   @@index([deletedAt])
   @@map("research_papers")
 }
+
+enum ProjectType {
+  SOFTWARE
+  ACADEMIC
+  RESEARCH
+  PROFESSIONAL
+  OPEN_SOURCE
+  CLIENT
+  PERSONAL
+  CUSTOM
+}
+
+enum ProjectCategory {
+  SOFTWARE
+  WEB_APPLICATION
+  MOBILE_APPLICATION
+  DESKTOP_APPLICATION
+  AI_PROJECT
+  MACHINE_LEARNING
+  DEEP_LEARNING
+  RESEARCH
+  CYBER_SECURITY
+  DATA_SCIENCE
+  CLOUD
+  DEVOPS
+  IOT
+  BLOCKCHAIN
+  GAME_DEVELOPMENT
+  AUTOMATION
+  CUSTOM
+}
+
+enum ProjectStatus {
+  PLANNING
+  DEVELOPMENT
+  TESTING
+  DEPLOYMENT
+  COMPLETED
+  MAINTENANCE
+  ON_HOLD
+  ARCHIVED
+  DEPRECATED
+}
+
+enum ProjectPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ProjectDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+model Project {
+  id                   String            @id @default(uuid())
+  userId               String            @map("user_id")
+  name                 String
+  shortName            String?           @map("short_name")
+  slug                 String?
+  logoUrl              String?           @map("logo_url")
+  thumbnailUrl         String?           @map("thumbnail_url")
+  coverImageUrl        String?           @map("cover_image_url")
+  description          String
+  longDescription      String?           @map("long_description")
+  projectType          ProjectType       @default(SOFTWARE) @map("project_type")
+  category             ProjectCategory   @default(WEB_APPLICATION)
+  status               ProjectStatus     @default(COMPLETED)
+  priority             ProjectPriority   @default(MEDIUM)
+  version              String?           @default("1.0.0")
+  difficulty           ProjectDifficulty @default(INTERMEDIATE)
+  teamSize             Int               @default(1) @map("team_size")
+  startDate            DateTime?         @map("start_date")
+  endDate              DateTime?         @map("end_date")
+  isCompleted          Boolean           @default(true) @map("is_completed")
+  isFeatured           Boolean           @default(false) @map("is_featured")
+  isPinned             Boolean           @default(false) @map("is_pinned")
+  visibility           Visibility        @default(PUBLIC)
+  license              String?           @default("MIT")
+  tags                 String[]          @default([])
+  notes                String?
+
+  // Tech Stack & Infrastructure
+  programmingLanguages String[]          @default([]) @map("programming_languages")
+  frameworks           String[]          @default([])
+  libraries            String[]          @default([])
+  databases            String[]          @default([])
+  cloudPlatforms       String[]          @default([]) @map("cloud_platforms")
+  hosting              String?
+  authentication       String?
+  storage              String?
+  aiModels             String[]          @default([]) @map("ai_models")
+  devopsTools          String[]          @default([]) @map("devops_tools")
+  testingTools         String[]          @default([]) @map("testing_tools")
+
+  // Source Control & Repository
+  repositoryProvider   String?           @default("GitHub") @map("repository_provider")
+  repositoryUrl        String?           @map("repository_url")
+  repositoryBranch     String?           @default("main") @map("repository_branch")
+  repositoryVisibility String?           @default("Public") @map("repository_visibility")
+  commitCount          Int               @default(0) @map("commit_count")
+  releaseTagsCount     Int               @default(0) @map("release_tags_count")
+  issuesCount          Int               @default(0) @map("issues_count")
+  pullRequestsCount    Int               @default(0) @map("pull_requests_count")
+  repositoryStatus     String?           @default("Active") @map("repository_status")
+
+  // Links & Deployments
+  liveDemoUrl          String?           @map("live_demo_url")
+  productionUrl        String?           @map("production_url")
+  stagingUrl           String?           @map("staging_url")
+  documentationUrl     String?           @map("documentation_url")
+  apiDocsUrl           String?           @map("api_docs_url")
+  swaggerUrl           String?           @map("swagger_url")
+  postmanUrl           String?           @map("postman_url")
+  figmaUrl             String?           @map("figma_url")
+  notionUrl            String?           @map("notion_url")
+  videoDemoUrl         String?           @map("video_demo_url")
+  presentationUrl      String?           @map("presentation_url")
+
+  // Features, Media, Files
+  features             Json              @default("[]")
+  milestones           Json              @default("[]")
+  architectureDiagrams String[]          @default([]) @map("architecture_diagrams")
+  screenshots          String[]          @default([])
+  mediaGallery         Json              @default("[]") @map("media_gallery")
+  attachments          Json              @default("[]")
+
+  // Soft Delete & Audit Fields
+  isArchived           Boolean           @default(false) @map("is_archived")
+  deletedAt            DateTime?         @map("deleted_at")
+  createdAt            DateTime          @default(now()) @map("created_at")
+  updatedAt            DateTime          @updatedAt @map("updated_at")
+
+  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([projectType])
+  @@index([category])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([isPinned])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("projects")
+}
+
