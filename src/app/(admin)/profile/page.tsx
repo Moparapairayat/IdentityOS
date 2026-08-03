@@ -36,9 +36,8 @@ export default async function ProfilePage() {
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="IdentityOS Root Profile Matrix"
-        title="Profile & Sovereign Identity"
-        description="Manage your personal, professional, and cryptographic details attached to your root digital identity."
+        title="Profile & Identity"
+        description="Manage personal and cryptographic identity details."
       />
 
       {/* Signature Wavy Ribbon Swirl Stats Cards Grid */}

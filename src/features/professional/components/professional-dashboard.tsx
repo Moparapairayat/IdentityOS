@@ -189,9 +189,8 @@ export function ProfessionalDashboard({ initialViewMode = "grid" }: Professional
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Centralized Digital Footprint & Online Presence"
-        title="Professional Profiles & Digital Identity Hub"
-        description="Unified management hub for developer accounts, research profiles, social networks, personal portfolios, and verified digital identity claims."
+        title="Professional Profiles"
+        description="Connected developer hubs and verified digital profiles."
         actions={
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => loadData()} disabled={isLoading}>

@@ -205,9 +205,8 @@ export function ProjectDashboard({ initialViewMode = "grid" }: ProjectDashboardP
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Central Software & Research Portfolio Hub"
-        title="Projects & Portfolio Hub"
-        description="Centralized catalog for software applications, research codebases, academic projects, open-source repos, and verified case studies."
+        title="Projects & Code"
+        description="Software applications, open-source repos, and builds."
         actions={
           <div className="flex items-center gap-2">
             <Button

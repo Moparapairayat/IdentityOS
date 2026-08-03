@@ -182,9 +182,8 @@ export function SkillsDashboard({ initialViewMode = "grid" }: SkillsDashboardPro
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Evidence-Based Capability & Expertise Matrix"
-        title="Skills Intelligence Engine"
-        description="Centralized AI engine linking technical skills to real projects, certificates, research publications, and verified identity records."
+        title="Skills & Expertise"
+        description="Cataloged technical skills and verified evidence."
         actions={
           <div className="flex items-center gap-2">
             <Button

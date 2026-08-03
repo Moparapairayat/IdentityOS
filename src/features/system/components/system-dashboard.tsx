@@ -94,9 +94,8 @@ export function SystemDashboard({ initialViewMode = "health" }: SystemDashboardP
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="System Intelligence & Developer Control Matrix"
-        title="Settings & System Intelligence"
-        description="Configure automations, API keys, webhooks, third-party integrations, encrypted backup exports, and system health observability."
+        title="Settings & System"
+        description="Automations, API keys, webhooks, and health monitoring."
         actions={
           <Button variant="outline" size="sm" onClick={() => loadData()} disabled={isLoading}>
             <RefreshCw className={`size-4 ${isLoading ? "animate-spin" : ""}`} />

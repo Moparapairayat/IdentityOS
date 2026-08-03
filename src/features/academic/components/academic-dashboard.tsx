@@ -3,6 +3,7 @@
 import { useState, useEffect, useTransition } from "react";
 import { Plus, GraduationCap, RefreshCw, FileBadge, SlidersHorizontal, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { AcademicStats } from "./academic-stats";
 import { AcademicFilters, AcademicViewType } from "./academic-filters";
 import { AcademicGridView } from "./academic-grid-view";
@@ -161,37 +162,31 @@ export function AcademicDashboard() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Top Banner / Actions */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
-            <GraduationCap className="size-7 text-primary" /> Academic Module
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Lifetime educational qualifications, verified degrees, transcripts, and achievements.
-          </p>
-        </div>
+      <PageHeader
+        title="Academic History"
+        description="Verified degrees, diplomas, and transcripts."
+        actions={
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={fetchData}
+              disabled={isPending}
+              className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+            >
+              <RefreshCw className={`size-3.5 ${isPending ? "animate-spin" : ""}`} /> Refresh
+            </Button>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchData}
-            disabled={isPending}
-            className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
-          >
-            <RefreshCw className={`size-3.5 ${isPending ? "animate-spin" : ""}`} /> Refresh
-          </Button>
-
-          <Button
-            size="sm"
-            onClick={handleCreateNew}
-            className="h-10 rounded-full px-5 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0"
-          >
-            <Plus className="size-4" /> Add Qualification
-          </Button>
-        </div>
-      </div>
+            <Button
+              size="sm"
+              onClick={handleCreateNew}
+              className="h-10 rounded-full px-5 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0"
+            >
+              <Plus className="size-4" /> Add Qualification
+            </Button>
+          </div>
+        }
+      />
 
       {/* Summary Statistics */}
       <AcademicStats stats={stats} />

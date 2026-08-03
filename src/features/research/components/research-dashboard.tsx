@@ -161,9 +161,8 @@ export function ResearchDashboard() {
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Scholar & Open Research Repository"
-        title="Research Center"
-        description="Organize journal publications, conference proceedings, preprints, datasets, posters, software, and AI summaries."
+        title="Research & Publications"
+        description="Scholarly publications, preprints, and patents."
         actions={
           <div className="flex items-center gap-2">
             <Button

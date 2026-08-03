@@ -160,9 +160,8 @@ export function ShareDashboard({ initialViewMode = "grid text" as any }: ShareDa
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Permission-Based Access & Privacy Protection Engine"
-        title="Share Center & Access Control"
-        description="Share targeted identity evidence packages with employers, universities, and reviewers using password PINs, QR codes, and real-time audit logs."
+        title="Share & Access"
+        description="Secure share links, QR codes, and access logs."
         actions={
           <div className="flex items-center gap-2">
             <Button

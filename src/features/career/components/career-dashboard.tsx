@@ -203,9 +203,8 @@ export function CareerDashboard({ initialViewMode = "grid" }: CareerDashboardPro
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Multi-Version Career Intelligence & Document Generator"
-        title="Career Center & Resume Builder"
-        description="Build job-ready ATS resumes, academic CVs, research profiles, cover letters, and references populated automatically from IdentityOS."
+        title="Resumes & Career"
+        description="ATS resumes, cover letters, and work experience."
         actions={
           <div className="flex items-center gap-2">
             <Button

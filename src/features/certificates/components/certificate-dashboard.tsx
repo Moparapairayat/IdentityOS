@@ -163,9 +163,8 @@ export function CertificateDashboard() {
   return (
     <section className="space-y-6">
       <PageHeader
-        eyebrow="Lifetime Credential Vault"
-        title="Professional Certificates"
-        description="Organize, verify, and present your professional credentials, courses, licenses, and technical certifications."
+        title="Certificates"
+        description="Verified licenses, courses, and technical certifications."
         actions={
           <div className="flex items-center gap-2">
             <Button

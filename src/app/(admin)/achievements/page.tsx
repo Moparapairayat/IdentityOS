@@ -1,12 +1,13 @@
+"use client";
+
 import { Award, Trophy, Star, ShieldCheck } from "lucide-react";
 import { IdentityModulePage } from "@/features/identity/components/identity-module-page";
 
 export default function AchievementsPage() {
   return (
     <IdentityModulePage
-      eyebrow="IdentityOS Recognized Excellence Matrix"
       title="Achievements & Honors"
-      description="Cryptographically verifiable awards, hackathon recognitions, and professional milestones anchored to your identity profile."
+      description="Verifiable awards, hackathon recognitions, and milestones."
       icon={Award}
       moduleKey="achievements"
       stats={[

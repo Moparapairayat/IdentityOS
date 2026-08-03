@@ -232,7 +232,6 @@ export function IdentityModulePage({
     <section className="space-y-6">
       {/* ── Page Header ── */}
       <PageHeader
-        eyebrow={eyebrow || `IdentityOS Verified ${title} Matrix`}
         title={title}
         description={description}
         actions={

@@ -25,11 +25,6 @@ export function PageHeader({
       )}
     >
       <div>
-        {eyebrow ? (
-          <p className="text-muted-foreground mb-2 text-xs font-medium tracking-[0.12em] uppercase">
-            {eyebrow}
-          </p>
-        ) : null}
         <h1 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
           {title}
         </h1>

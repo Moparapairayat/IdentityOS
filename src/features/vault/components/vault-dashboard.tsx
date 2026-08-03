@@ -117,7 +117,7 @@ export function VaultDashboard() {
       {/* Page Header */}
       <PageHeader
         title="Digital Vault"
-        description="Encrypted, verifiable identity evidence & credentials stored securely."
+        description="Encrypted identity evidence and secure credentials."
         actions={
           <div className="flex items-center gap-2">
             <Button
