@@ -88,6 +88,16 @@ export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
  * 
  */
 export type ProfessionalProfile = $Result.DefaultSelection<Prisma.$ProfessionalProfilePayload>
+/**
+ * Model Skill
+ * 
+ */
+export type Skill = $Result.DefaultSelection<Prisma.$SkillPayload>
+/**
+ * Model SkillEvidence
+ * 
+ */
+export type SkillEvidence = $Result.DefaultSelection<Prisma.$SkillEvidencePayload>
 
 /**
  * Enums
@@ -366,6 +376,64 @@ export const ProfileGroup: {
 
 export type ProfileGroup = (typeof ProfileGroup)[keyof typeof ProfileGroup]
 
+
+export const SkillCategory: {
+  PROGRAMMING: 'PROGRAMMING',
+  FRAMEWORKS: 'FRAMEWORKS',
+  LIBRARIES: 'LIBRARIES',
+  DATABASES: 'DATABASES',
+  CLOUD: 'CLOUD',
+  DEVOPS: 'DEVOPS',
+  CYBER_SECURITY: 'CYBER_SECURITY',
+  NETWORKING: 'NETWORKING',
+  ARTIFICIAL_INTELLIGENCE: 'ARTIFICIAL_INTELLIGENCE',
+  MACHINE_LEARNING: 'MACHINE_LEARNING',
+  DEEP_LEARNING: 'DEEP_LEARNING',
+  DATA_SCIENCE: 'DATA_SCIENCE',
+  SOFTWARE_ENGINEERING: 'SOFTWARE_ENGINEERING',
+  UI_UX: 'UI_UX',
+  DESIGN: 'DESIGN',
+  PROJECT_MANAGEMENT: 'PROJECT_MANAGEMENT',
+  COMMUNICATION: 'COMMUNICATION',
+  LEADERSHIP: 'LEADERSHIP',
+  RESEARCH: 'RESEARCH',
+  LANGUAGES: 'LANGUAGES',
+  CUSTOM: 'CUSTOM'
+};
+
+export type SkillCategory = (typeof SkillCategory)[keyof typeof SkillCategory]
+
+
+export const SkillLevel: {
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED',
+  EXPERT: 'EXPERT',
+  PROFESSIONAL: 'PROFESSIONAL',
+  CUSTOM: 'CUSTOM'
+};
+
+export type SkillLevel = (typeof SkillLevel)[keyof typeof SkillLevel]
+
+
+export const EvidenceType: {
+  CERTIFICATE: 'CERTIFICATE',
+  PROJECT: 'PROJECT',
+  RESEARCH_PAPER: 'RESEARCH_PAPER',
+  PUBLICATION: 'PUBLICATION',
+  ACADEMIC_RECORD: 'ACADEMIC_RECORD',
+  COURSE: 'COURSE',
+  EXPERIENCE: 'EXPERIENCE',
+  GITHUB_REPOSITORY: 'GITHUB_REPOSITORY',
+  GITLAB_REPOSITORY: 'GITLAB_REPOSITORY',
+  PORTFOLIO: 'PORTFOLIO',
+  AWARD: 'AWARD',
+  COMPETITION: 'COMPETITION',
+  CUSTOM_EVIDENCE: 'CUSTOM_EVIDENCE'
+};
+
+export type EvidenceType = (typeof EvidenceType)[keyof typeof EvidenceType]
+
 }
 
 export type EducationLevel = $Enums.EducationLevel
@@ -443,6 +511,18 @@ export const ProfilePlatform: typeof $Enums.ProfilePlatform
 export type ProfileGroup = $Enums.ProfileGroup
 
 export const ProfileGroup: typeof $Enums.ProfileGroup
+
+export type SkillCategory = $Enums.SkillCategory
+
+export const SkillCategory: typeof $Enums.SkillCategory
+
+export type SkillLevel = $Enums.SkillLevel
+
+export const SkillLevel: typeof $Enums.SkillLevel
+
+export type EvidenceType = $Enums.EvidenceType
+
+export const EvidenceType: typeof $Enums.EvidenceType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -711,6 +791,26 @@ export class PrismaClient<
     * ```
     */
   get professionalProfile(): Prisma.ProfessionalProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.skill`: Exposes CRUD operations for the **Skill** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Skills
+    * const skills = await prisma.skill.findMany()
+    * ```
+    */
+  get skill(): Prisma.SkillDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.skillEvidence`: Exposes CRUD operations for the **SkillEvidence** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SkillEvidences
+    * const skillEvidences = await prisma.skillEvidence.findMany()
+    * ```
+    */
+  get skillEvidence(): Prisma.SkillEvidenceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1166,7 +1266,9 @@ export namespace Prisma {
     ProfessionalCertificate: 'ProfessionalCertificate',
     ResearchPaper: 'ResearchPaper',
     Project: 'Project',
-    ProfessionalProfile: 'ProfessionalProfile'
+    ProfessionalProfile: 'ProfessionalProfile',
+    Skill: 'Skill',
+    SkillEvidence: 'SkillEvidence'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1185,7 +1287,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2299,6 +2401,154 @@ export namespace Prisma {
           }
         }
       }
+      Skill: {
+        payload: Prisma.$SkillPayload<ExtArgs>
+        fields: Prisma.SkillFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SkillFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SkillFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          findFirst: {
+            args: Prisma.SkillFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SkillFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          findMany: {
+            args: Prisma.SkillFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>[]
+          }
+          create: {
+            args: Prisma.SkillCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          createMany: {
+            args: Prisma.SkillCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SkillCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>[]
+          }
+          delete: {
+            args: Prisma.SkillDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          update: {
+            args: Prisma.SkillUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          deleteMany: {
+            args: Prisma.SkillDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SkillUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SkillUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>[]
+          }
+          upsert: {
+            args: Prisma.SkillUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillPayload>
+          }
+          aggregate: {
+            args: Prisma.SkillAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSkill>
+          }
+          groupBy: {
+            args: Prisma.SkillGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SkillGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SkillCountArgs<ExtArgs>
+            result: $Utils.Optional<SkillCountAggregateOutputType> | number
+          }
+        }
+      }
+      SkillEvidence: {
+        payload: Prisma.$SkillEvidencePayload<ExtArgs>
+        fields: Prisma.SkillEvidenceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SkillEvidenceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SkillEvidenceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          findFirst: {
+            args: Prisma.SkillEvidenceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SkillEvidenceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          findMany: {
+            args: Prisma.SkillEvidenceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>[]
+          }
+          create: {
+            args: Prisma.SkillEvidenceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          createMany: {
+            args: Prisma.SkillEvidenceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SkillEvidenceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>[]
+          }
+          delete: {
+            args: Prisma.SkillEvidenceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          update: {
+            args: Prisma.SkillEvidenceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          deleteMany: {
+            args: Prisma.SkillEvidenceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SkillEvidenceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SkillEvidenceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>[]
+          }
+          upsert: {
+            args: Prisma.SkillEvidenceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SkillEvidencePayload>
+          }
+          aggregate: {
+            args: Prisma.SkillEvidenceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSkillEvidence>
+          }
+          groupBy: {
+            args: Prisma.SkillEvidenceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SkillEvidenceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SkillEvidenceCountArgs<ExtArgs>
+            result: $Utils.Optional<SkillEvidenceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2410,6 +2660,8 @@ export namespace Prisma {
     researchPaper?: ResearchPaperOmit
     project?: ProjectOmit
     professionalProfile?: ProfessionalProfileOmit
+    skill?: SkillOmit
+    skillEvidence?: SkillEvidenceOmit
   }
 
   /* Types for Logging */
@@ -2497,6 +2749,7 @@ export namespace Prisma {
     researchPapers: number
     projects: number
     professionalProfiles: number
+    skills: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2507,6 +2760,7 @@ export namespace Prisma {
     researchPapers?: boolean | UserCountOutputTypeCountResearchPapersArgs
     projects?: boolean | UserCountOutputTypeCountProjectsArgs
     professionalProfiles?: boolean | UserCountOutputTypeCountProfessionalProfilesArgs
+    skills?: boolean | UserCountOutputTypeCountSkillsArgs
   }
 
   // Custom InputTypes
@@ -2567,6 +2821,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountProfessionalProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProfessionalProfileWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSkillsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SkillWhereInput
   }
 
 
@@ -2687,6 +2948,37 @@ export namespace Prisma {
    */
   export type AcademicSemesterCountOutputTypeCountCoursesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AcademicCourseWhereInput
+  }
+
+
+  /**
+   * Count Type SkillCountOutputType
+   */
+
+  export type SkillCountOutputType = {
+    evidences: number
+  }
+
+  export type SkillCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evidences?: boolean | SkillCountOutputTypeCountEvidencesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SkillCountOutputType without action
+   */
+  export type SkillCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillCountOutputType
+     */
+    select?: SkillCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SkillCountOutputType without action
+   */
+  export type SkillCountOutputTypeCountEvidencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SkillEvidenceWhereInput
   }
 
 
@@ -2883,6 +3175,7 @@ export namespace Prisma {
     researchPapers?: boolean | User$researchPapersArgs<ExtArgs>
     projects?: boolean | User$projectsArgs<ExtArgs>
     professionalProfiles?: boolean | User$professionalProfilesArgs<ExtArgs>
+    skills?: boolean | User$skillsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2927,6 +3220,7 @@ export namespace Prisma {
     researchPapers?: boolean | User$researchPapersArgs<ExtArgs>
     projects?: boolean | User$projectsArgs<ExtArgs>
     professionalProfiles?: boolean | User$professionalProfilesArgs<ExtArgs>
+    skills?: boolean | User$skillsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2944,6 +3238,7 @@ export namespace Prisma {
       researchPapers: Prisma.$ResearchPaperPayload<ExtArgs>[]
       projects: Prisma.$ProjectPayload<ExtArgs>[]
       professionalProfiles: Prisma.$ProfessionalProfilePayload<ExtArgs>[]
+      skills: Prisma.$SkillPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3356,6 +3651,7 @@ export namespace Prisma {
     researchPapers<T extends User$researchPapersArgs<ExtArgs> = {}>(args?: Subset<T, User$researchPapersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResearchPaperPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     projects<T extends User$projectsArgs<ExtArgs> = {}>(args?: Subset<T, User$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     professionalProfiles<T extends User$professionalProfilesArgs<ExtArgs> = {}>(args?: Subset<T, User$professionalProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProfessionalProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    skills<T extends User$skillsArgs<ExtArgs> = {}>(args?: Subset<T, User$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3983,6 +4279,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProfessionalProfileScalarFieldEnum | ProfessionalProfileScalarFieldEnum[]
+  }
+
+  /**
+   * User.skills
+   */
+  export type User$skillsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    where?: SkillWhereInput
+    orderBy?: SkillOrderByWithRelationInput | SkillOrderByWithRelationInput[]
+    cursor?: SkillWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SkillScalarFieldEnum | SkillScalarFieldEnum[]
   }
 
   /**
@@ -22234,6 +22554,2519 @@ export namespace Prisma {
 
 
   /**
+   * Model Skill
+   */
+
+  export type AggregateSkill = {
+    _count: SkillCountAggregateOutputType | null
+    _avg: SkillAvgAggregateOutputType | null
+    _sum: SkillSumAggregateOutputType | null
+    _min: SkillMinAggregateOutputType | null
+    _max: SkillMaxAggregateOutputType | null
+  }
+
+  export type SkillAvgAggregateOutputType = {
+    yearsOfExperience: number | null
+    confidenceScore: number | null
+  }
+
+  export type SkillSumAggregateOutputType = {
+    yearsOfExperience: number | null
+    confidenceScore: number | null
+  }
+
+  export type SkillMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    category: $Enums.SkillCategory | null
+    subcategory: string | null
+    description: string | null
+    level: $Enums.SkillLevel | null
+    yearsOfExperience: number | null
+    confidenceScore: number | null
+    verificationStatus: $Enums.VerificationStatus | null
+    isFeatured: boolean | null
+    isPinned: boolean | null
+    visibility: $Enums.Visibility | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SkillMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    category: $Enums.SkillCategory | null
+    subcategory: string | null
+    description: string | null
+    level: $Enums.SkillLevel | null
+    yearsOfExperience: number | null
+    confidenceScore: number | null
+    verificationStatus: $Enums.VerificationStatus | null
+    isFeatured: boolean | null
+    isPinned: boolean | null
+    visibility: $Enums.Visibility | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SkillCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    category: number
+    subcategory: number
+    description: number
+    level: number
+    yearsOfExperience: number
+    confidenceScore: number
+    verificationStatus: number
+    isFeatured: number
+    isPinned: number
+    visibility: number
+    tags: number
+    notes: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SkillAvgAggregateInputType = {
+    yearsOfExperience?: true
+    confidenceScore?: true
+  }
+
+  export type SkillSumAggregateInputType = {
+    yearsOfExperience?: true
+    confidenceScore?: true
+  }
+
+  export type SkillMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    category?: true
+    subcategory?: true
+    description?: true
+    level?: true
+    yearsOfExperience?: true
+    confidenceScore?: true
+    verificationStatus?: true
+    isFeatured?: true
+    isPinned?: true
+    visibility?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SkillMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    category?: true
+    subcategory?: true
+    description?: true
+    level?: true
+    yearsOfExperience?: true
+    confidenceScore?: true
+    verificationStatus?: true
+    isFeatured?: true
+    isPinned?: true
+    visibility?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SkillCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    category?: true
+    subcategory?: true
+    description?: true
+    level?: true
+    yearsOfExperience?: true
+    confidenceScore?: true
+    verificationStatus?: true
+    isFeatured?: true
+    isPinned?: true
+    visibility?: true
+    tags?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SkillAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Skill to aggregate.
+     */
+    where?: SkillWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Skills to fetch.
+     */
+    orderBy?: SkillOrderByWithRelationInput | SkillOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SkillWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Skills from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Skills.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Skills
+    **/
+    _count?: true | SkillCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SkillAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SkillSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SkillMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SkillMaxAggregateInputType
+  }
+
+  export type GetSkillAggregateType<T extends SkillAggregateArgs> = {
+        [P in keyof T & keyof AggregateSkill]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSkill[P]>
+      : GetScalarType<T[P], AggregateSkill[P]>
+  }
+
+
+
+
+  export type SkillGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SkillWhereInput
+    orderBy?: SkillOrderByWithAggregationInput | SkillOrderByWithAggregationInput[]
+    by: SkillScalarFieldEnum[] | SkillScalarFieldEnum
+    having?: SkillScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SkillCountAggregateInputType | true
+    _avg?: SkillAvgAggregateInputType
+    _sum?: SkillSumAggregateInputType
+    _min?: SkillMinAggregateInputType
+    _max?: SkillMaxAggregateInputType
+  }
+
+  export type SkillGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    category: $Enums.SkillCategory
+    subcategory: string | null
+    description: string | null
+    level: $Enums.SkillLevel
+    yearsOfExperience: number
+    confidenceScore: number
+    verificationStatus: $Enums.VerificationStatus
+    isFeatured: boolean
+    isPinned: boolean
+    visibility: $Enums.Visibility
+    tags: string[]
+    notes: string | null
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SkillCountAggregateOutputType | null
+    _avg: SkillAvgAggregateOutputType | null
+    _sum: SkillSumAggregateOutputType | null
+    _min: SkillMinAggregateOutputType | null
+    _max: SkillMaxAggregateOutputType | null
+  }
+
+  type GetSkillGroupByPayload<T extends SkillGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SkillGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SkillGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SkillGroupByOutputType[P]>
+            : GetScalarType<T[P], SkillGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SkillSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    category?: boolean
+    subcategory?: boolean
+    description?: boolean
+    level?: boolean
+    yearsOfExperience?: boolean
+    confidenceScore?: boolean
+    verificationStatus?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: boolean
+    tags?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    evidences?: boolean | Skill$evidencesArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    _count?: boolean | SkillCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skill"]>
+
+  export type SkillSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    category?: boolean
+    subcategory?: boolean
+    description?: boolean
+    level?: boolean
+    yearsOfExperience?: boolean
+    confidenceScore?: boolean
+    verificationStatus?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: boolean
+    tags?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skill"]>
+
+  export type SkillSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    category?: boolean
+    subcategory?: boolean
+    description?: boolean
+    level?: boolean
+    yearsOfExperience?: boolean
+    confidenceScore?: boolean
+    verificationStatus?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: boolean
+    tags?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skill"]>
+
+  export type SkillSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    category?: boolean
+    subcategory?: boolean
+    description?: boolean
+    level?: boolean
+    yearsOfExperience?: boolean
+    confidenceScore?: boolean
+    verificationStatus?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: boolean
+    tags?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SkillOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "category" | "subcategory" | "description" | "level" | "yearsOfExperience" | "confidenceScore" | "verificationStatus" | "isFeatured" | "isPinned" | "visibility" | "tags" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["skill"]>
+  export type SkillInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evidences?: boolean | Skill$evidencesArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    _count?: boolean | SkillCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SkillIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SkillIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SkillPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Skill"
+    objects: {
+      evidences: Prisma.$SkillEvidencePayload<ExtArgs>[]
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      category: $Enums.SkillCategory
+      subcategory: string | null
+      description: string | null
+      level: $Enums.SkillLevel
+      yearsOfExperience: number
+      confidenceScore: number
+      verificationStatus: $Enums.VerificationStatus
+      isFeatured: boolean
+      isPinned: boolean
+      visibility: $Enums.Visibility
+      tags: string[]
+      notes: string | null
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["skill"]>
+    composites: {}
+  }
+
+  type SkillGetPayload<S extends boolean | null | undefined | SkillDefaultArgs> = $Result.GetResult<Prisma.$SkillPayload, S>
+
+  type SkillCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SkillFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SkillCountAggregateInputType | true
+    }
+
+  export interface SkillDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Skill'], meta: { name: 'Skill' } }
+    /**
+     * Find zero or one Skill that matches the filter.
+     * @param {SkillFindUniqueArgs} args - Arguments to find a Skill
+     * @example
+     * // Get one Skill
+     * const skill = await prisma.skill.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SkillFindUniqueArgs>(args: SelectSubset<T, SkillFindUniqueArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Skill that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SkillFindUniqueOrThrowArgs} args - Arguments to find a Skill
+     * @example
+     * // Get one Skill
+     * const skill = await prisma.skill.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SkillFindUniqueOrThrowArgs>(args: SelectSubset<T, SkillFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Skill that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillFindFirstArgs} args - Arguments to find a Skill
+     * @example
+     * // Get one Skill
+     * const skill = await prisma.skill.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SkillFindFirstArgs>(args?: SelectSubset<T, SkillFindFirstArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Skill that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillFindFirstOrThrowArgs} args - Arguments to find a Skill
+     * @example
+     * // Get one Skill
+     * const skill = await prisma.skill.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SkillFindFirstOrThrowArgs>(args?: SelectSubset<T, SkillFindFirstOrThrowArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Skills that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Skills
+     * const skills = await prisma.skill.findMany()
+     * 
+     * // Get first 10 Skills
+     * const skills = await prisma.skill.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const skillWithIdOnly = await prisma.skill.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SkillFindManyArgs>(args?: SelectSubset<T, SkillFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Skill.
+     * @param {SkillCreateArgs} args - Arguments to create a Skill.
+     * @example
+     * // Create one Skill
+     * const Skill = await prisma.skill.create({
+     *   data: {
+     *     // ... data to create a Skill
+     *   }
+     * })
+     * 
+     */
+    create<T extends SkillCreateArgs>(args: SelectSubset<T, SkillCreateArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Skills.
+     * @param {SkillCreateManyArgs} args - Arguments to create many Skills.
+     * @example
+     * // Create many Skills
+     * const skill = await prisma.skill.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SkillCreateManyArgs>(args?: SelectSubset<T, SkillCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Skills and returns the data saved in the database.
+     * @param {SkillCreateManyAndReturnArgs} args - Arguments to create many Skills.
+     * @example
+     * // Create many Skills
+     * const skill = await prisma.skill.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Skills and only return the `id`
+     * const skillWithIdOnly = await prisma.skill.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SkillCreateManyAndReturnArgs>(args?: SelectSubset<T, SkillCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Skill.
+     * @param {SkillDeleteArgs} args - Arguments to delete one Skill.
+     * @example
+     * // Delete one Skill
+     * const Skill = await prisma.skill.delete({
+     *   where: {
+     *     // ... filter to delete one Skill
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SkillDeleteArgs>(args: SelectSubset<T, SkillDeleteArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Skill.
+     * @param {SkillUpdateArgs} args - Arguments to update one Skill.
+     * @example
+     * // Update one Skill
+     * const skill = await prisma.skill.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SkillUpdateArgs>(args: SelectSubset<T, SkillUpdateArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Skills.
+     * @param {SkillDeleteManyArgs} args - Arguments to filter Skills to delete.
+     * @example
+     * // Delete a few Skills
+     * const { count } = await prisma.skill.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SkillDeleteManyArgs>(args?: SelectSubset<T, SkillDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Skills.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Skills
+     * const skill = await prisma.skill.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SkillUpdateManyArgs>(args: SelectSubset<T, SkillUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Skills and returns the data updated in the database.
+     * @param {SkillUpdateManyAndReturnArgs} args - Arguments to update many Skills.
+     * @example
+     * // Update many Skills
+     * const skill = await prisma.skill.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Skills and only return the `id`
+     * const skillWithIdOnly = await prisma.skill.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SkillUpdateManyAndReturnArgs>(args: SelectSubset<T, SkillUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Skill.
+     * @param {SkillUpsertArgs} args - Arguments to update or create a Skill.
+     * @example
+     * // Update or create a Skill
+     * const skill = await prisma.skill.upsert({
+     *   create: {
+     *     // ... data to create a Skill
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Skill we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SkillUpsertArgs>(args: SelectSubset<T, SkillUpsertArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Skills.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillCountArgs} args - Arguments to filter Skills to count.
+     * @example
+     * // Count the number of Skills
+     * const count = await prisma.skill.count({
+     *   where: {
+     *     // ... the filter for the Skills we want to count
+     *   }
+     * })
+    **/
+    count<T extends SkillCountArgs>(
+      args?: Subset<T, SkillCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SkillCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Skill.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SkillAggregateArgs>(args: Subset<T, SkillAggregateArgs>): Prisma.PrismaPromise<GetSkillAggregateType<T>>
+
+    /**
+     * Group by Skill.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SkillGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SkillGroupByArgs['orderBy'] }
+        : { orderBy?: SkillGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SkillGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSkillGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Skill model
+   */
+  readonly fields: SkillFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Skill.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SkillClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    evidences<T extends Skill$evidencesArgs<ExtArgs> = {}>(args?: Subset<T, Skill$evidencesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Skill model
+   */
+  interface SkillFieldRefs {
+    readonly id: FieldRef<"Skill", 'String'>
+    readonly userId: FieldRef<"Skill", 'String'>
+    readonly name: FieldRef<"Skill", 'String'>
+    readonly category: FieldRef<"Skill", 'SkillCategory'>
+    readonly subcategory: FieldRef<"Skill", 'String'>
+    readonly description: FieldRef<"Skill", 'String'>
+    readonly level: FieldRef<"Skill", 'SkillLevel'>
+    readonly yearsOfExperience: FieldRef<"Skill", 'Float'>
+    readonly confidenceScore: FieldRef<"Skill", 'Int'>
+    readonly verificationStatus: FieldRef<"Skill", 'VerificationStatus'>
+    readonly isFeatured: FieldRef<"Skill", 'Boolean'>
+    readonly isPinned: FieldRef<"Skill", 'Boolean'>
+    readonly visibility: FieldRef<"Skill", 'Visibility'>
+    readonly tags: FieldRef<"Skill", 'String[]'>
+    readonly notes: FieldRef<"Skill", 'String'>
+    readonly isArchived: FieldRef<"Skill", 'Boolean'>
+    readonly deletedAt: FieldRef<"Skill", 'DateTime'>
+    readonly createdAt: FieldRef<"Skill", 'DateTime'>
+    readonly updatedAt: FieldRef<"Skill", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Skill findUnique
+   */
+  export type SkillFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter, which Skill to fetch.
+     */
+    where: SkillWhereUniqueInput
+  }
+
+  /**
+   * Skill findUniqueOrThrow
+   */
+  export type SkillFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter, which Skill to fetch.
+     */
+    where: SkillWhereUniqueInput
+  }
+
+  /**
+   * Skill findFirst
+   */
+  export type SkillFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter, which Skill to fetch.
+     */
+    where?: SkillWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Skills to fetch.
+     */
+    orderBy?: SkillOrderByWithRelationInput | SkillOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Skills.
+     */
+    cursor?: SkillWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Skills from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Skills.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Skills.
+     */
+    distinct?: SkillScalarFieldEnum | SkillScalarFieldEnum[]
+  }
+
+  /**
+   * Skill findFirstOrThrow
+   */
+  export type SkillFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter, which Skill to fetch.
+     */
+    where?: SkillWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Skills to fetch.
+     */
+    orderBy?: SkillOrderByWithRelationInput | SkillOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Skills.
+     */
+    cursor?: SkillWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Skills from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Skills.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Skills.
+     */
+    distinct?: SkillScalarFieldEnum | SkillScalarFieldEnum[]
+  }
+
+  /**
+   * Skill findMany
+   */
+  export type SkillFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter, which Skills to fetch.
+     */
+    where?: SkillWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Skills to fetch.
+     */
+    orderBy?: SkillOrderByWithRelationInput | SkillOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Skills.
+     */
+    cursor?: SkillWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Skills from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Skills.
+     */
+    skip?: number
+    distinct?: SkillScalarFieldEnum | SkillScalarFieldEnum[]
+  }
+
+  /**
+   * Skill create
+   */
+  export type SkillCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Skill.
+     */
+    data: XOR<SkillCreateInput, SkillUncheckedCreateInput>
+  }
+
+  /**
+   * Skill createMany
+   */
+  export type SkillCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Skills.
+     */
+    data: SkillCreateManyInput | SkillCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Skill createManyAndReturn
+   */
+  export type SkillCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * The data used to create many Skills.
+     */
+    data: SkillCreateManyInput | SkillCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Skill update
+   */
+  export type SkillUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Skill.
+     */
+    data: XOR<SkillUpdateInput, SkillUncheckedUpdateInput>
+    /**
+     * Choose, which Skill to update.
+     */
+    where: SkillWhereUniqueInput
+  }
+
+  /**
+   * Skill updateMany
+   */
+  export type SkillUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Skills.
+     */
+    data: XOR<SkillUpdateManyMutationInput, SkillUncheckedUpdateManyInput>
+    /**
+     * Filter which Skills to update
+     */
+    where?: SkillWhereInput
+    /**
+     * Limit how many Skills to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Skill updateManyAndReturn
+   */
+  export type SkillUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * The data used to update Skills.
+     */
+    data: XOR<SkillUpdateManyMutationInput, SkillUncheckedUpdateManyInput>
+    /**
+     * Filter which Skills to update
+     */
+    where?: SkillWhereInput
+    /**
+     * Limit how many Skills to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Skill upsert
+   */
+  export type SkillUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Skill to update in case it exists.
+     */
+    where: SkillWhereUniqueInput
+    /**
+     * In case the Skill found by the `where` argument doesn't exist, create a new Skill with this data.
+     */
+    create: XOR<SkillCreateInput, SkillUncheckedCreateInput>
+    /**
+     * In case the Skill was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SkillUpdateInput, SkillUncheckedUpdateInput>
+  }
+
+  /**
+   * Skill delete
+   */
+  export type SkillDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+    /**
+     * Filter which Skill to delete.
+     */
+    where: SkillWhereUniqueInput
+  }
+
+  /**
+   * Skill deleteMany
+   */
+  export type SkillDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Skills to delete
+     */
+    where?: SkillWhereInput
+    /**
+     * Limit how many Skills to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Skill.evidences
+   */
+  export type Skill$evidencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    where?: SkillEvidenceWhereInput
+    orderBy?: SkillEvidenceOrderByWithRelationInput | SkillEvidenceOrderByWithRelationInput[]
+    cursor?: SkillEvidenceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SkillEvidenceScalarFieldEnum | SkillEvidenceScalarFieldEnum[]
+  }
+
+  /**
+   * Skill without action
+   */
+  export type SkillDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Skill
+     */
+    select?: SkillSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Skill
+     */
+    omit?: SkillOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SkillEvidence
+   */
+
+  export type AggregateSkillEvidence = {
+    _count: SkillEvidenceCountAggregateOutputType | null
+    _avg: SkillEvidenceAvgAggregateOutputType | null
+    _sum: SkillEvidenceSumAggregateOutputType | null
+    _min: SkillEvidenceMinAggregateOutputType | null
+    _max: SkillEvidenceMaxAggregateOutputType | null
+  }
+
+  export type SkillEvidenceAvgAggregateOutputType = {
+    relationshipStrength: number | null
+  }
+
+  export type SkillEvidenceSumAggregateOutputType = {
+    relationshipStrength: number | null
+  }
+
+  export type SkillEvidenceMinAggregateOutputType = {
+    id: string | null
+    skillId: string | null
+    userId: string | null
+    evidenceType: $Enums.EvidenceType | null
+    title: string | null
+    description: string | null
+    url: string | null
+    issuer: string | null
+    date: Date | null
+    referenceId: string | null
+    verificationBadge: string | null
+    relationshipStrength: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SkillEvidenceMaxAggregateOutputType = {
+    id: string | null
+    skillId: string | null
+    userId: string | null
+    evidenceType: $Enums.EvidenceType | null
+    title: string | null
+    description: string | null
+    url: string | null
+    issuer: string | null
+    date: Date | null
+    referenceId: string | null
+    verificationBadge: string | null
+    relationshipStrength: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SkillEvidenceCountAggregateOutputType = {
+    id: number
+    skillId: number
+    userId: number
+    evidenceType: number
+    title: number
+    description: number
+    url: number
+    issuer: number
+    date: number
+    referenceId: number
+    verificationBadge: number
+    relationshipStrength: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SkillEvidenceAvgAggregateInputType = {
+    relationshipStrength?: true
+  }
+
+  export type SkillEvidenceSumAggregateInputType = {
+    relationshipStrength?: true
+  }
+
+  export type SkillEvidenceMinAggregateInputType = {
+    id?: true
+    skillId?: true
+    userId?: true
+    evidenceType?: true
+    title?: true
+    description?: true
+    url?: true
+    issuer?: true
+    date?: true
+    referenceId?: true
+    verificationBadge?: true
+    relationshipStrength?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SkillEvidenceMaxAggregateInputType = {
+    id?: true
+    skillId?: true
+    userId?: true
+    evidenceType?: true
+    title?: true
+    description?: true
+    url?: true
+    issuer?: true
+    date?: true
+    referenceId?: true
+    verificationBadge?: true
+    relationshipStrength?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SkillEvidenceCountAggregateInputType = {
+    id?: true
+    skillId?: true
+    userId?: true
+    evidenceType?: true
+    title?: true
+    description?: true
+    url?: true
+    issuer?: true
+    date?: true
+    referenceId?: true
+    verificationBadge?: true
+    relationshipStrength?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SkillEvidenceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SkillEvidence to aggregate.
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SkillEvidences to fetch.
+     */
+    orderBy?: SkillEvidenceOrderByWithRelationInput | SkillEvidenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SkillEvidenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SkillEvidences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SkillEvidences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SkillEvidences
+    **/
+    _count?: true | SkillEvidenceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SkillEvidenceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SkillEvidenceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SkillEvidenceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SkillEvidenceMaxAggregateInputType
+  }
+
+  export type GetSkillEvidenceAggregateType<T extends SkillEvidenceAggregateArgs> = {
+        [P in keyof T & keyof AggregateSkillEvidence]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSkillEvidence[P]>
+      : GetScalarType<T[P], AggregateSkillEvidence[P]>
+  }
+
+
+
+
+  export type SkillEvidenceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SkillEvidenceWhereInput
+    orderBy?: SkillEvidenceOrderByWithAggregationInput | SkillEvidenceOrderByWithAggregationInput[]
+    by: SkillEvidenceScalarFieldEnum[] | SkillEvidenceScalarFieldEnum
+    having?: SkillEvidenceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SkillEvidenceCountAggregateInputType | true
+    _avg?: SkillEvidenceAvgAggregateInputType
+    _sum?: SkillEvidenceSumAggregateInputType
+    _min?: SkillEvidenceMinAggregateInputType
+    _max?: SkillEvidenceMaxAggregateInputType
+  }
+
+  export type SkillEvidenceGroupByOutputType = {
+    id: string
+    skillId: string
+    userId: string
+    evidenceType: $Enums.EvidenceType
+    title: string
+    description: string | null
+    url: string | null
+    issuer: string | null
+    date: Date | null
+    referenceId: string | null
+    verificationBadge: string | null
+    relationshipStrength: number
+    createdAt: Date
+    updatedAt: Date
+    _count: SkillEvidenceCountAggregateOutputType | null
+    _avg: SkillEvidenceAvgAggregateOutputType | null
+    _sum: SkillEvidenceSumAggregateOutputType | null
+    _min: SkillEvidenceMinAggregateOutputType | null
+    _max: SkillEvidenceMaxAggregateOutputType | null
+  }
+
+  type GetSkillEvidenceGroupByPayload<T extends SkillEvidenceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SkillEvidenceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SkillEvidenceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SkillEvidenceGroupByOutputType[P]>
+            : GetScalarType<T[P], SkillEvidenceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SkillEvidenceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    skillId?: boolean
+    userId?: boolean
+    evidenceType?: boolean
+    title?: boolean
+    description?: boolean
+    url?: boolean
+    issuer?: boolean
+    date?: boolean
+    referenceId?: boolean
+    verificationBadge?: boolean
+    relationshipStrength?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skillEvidence"]>
+
+  export type SkillEvidenceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    skillId?: boolean
+    userId?: boolean
+    evidenceType?: boolean
+    title?: boolean
+    description?: boolean
+    url?: boolean
+    issuer?: boolean
+    date?: boolean
+    referenceId?: boolean
+    verificationBadge?: boolean
+    relationshipStrength?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skillEvidence"]>
+
+  export type SkillEvidenceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    skillId?: boolean
+    userId?: boolean
+    evidenceType?: boolean
+    title?: boolean
+    description?: boolean
+    url?: boolean
+    issuer?: boolean
+    date?: boolean
+    referenceId?: boolean
+    verificationBadge?: boolean
+    relationshipStrength?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["skillEvidence"]>
+
+  export type SkillEvidenceSelectScalar = {
+    id?: boolean
+    skillId?: boolean
+    userId?: boolean
+    evidenceType?: boolean
+    title?: boolean
+    description?: boolean
+    url?: boolean
+    issuer?: boolean
+    date?: boolean
+    referenceId?: boolean
+    verificationBadge?: boolean
+    relationshipStrength?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SkillEvidenceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "skillId" | "userId" | "evidenceType" | "title" | "description" | "url" | "issuer" | "date" | "referenceId" | "verificationBadge" | "relationshipStrength" | "createdAt" | "updatedAt", ExtArgs["result"]["skillEvidence"]>
+  export type SkillEvidenceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }
+  export type SkillEvidenceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }
+  export type SkillEvidenceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    skill?: boolean | SkillDefaultArgs<ExtArgs>
+  }
+
+  export type $SkillEvidencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SkillEvidence"
+    objects: {
+      skill: Prisma.$SkillPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      skillId: string
+      userId: string
+      evidenceType: $Enums.EvidenceType
+      title: string
+      description: string | null
+      url: string | null
+      issuer: string | null
+      date: Date | null
+      referenceId: string | null
+      verificationBadge: string | null
+      relationshipStrength: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["skillEvidence"]>
+    composites: {}
+  }
+
+  type SkillEvidenceGetPayload<S extends boolean | null | undefined | SkillEvidenceDefaultArgs> = $Result.GetResult<Prisma.$SkillEvidencePayload, S>
+
+  type SkillEvidenceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SkillEvidenceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SkillEvidenceCountAggregateInputType | true
+    }
+
+  export interface SkillEvidenceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SkillEvidence'], meta: { name: 'SkillEvidence' } }
+    /**
+     * Find zero or one SkillEvidence that matches the filter.
+     * @param {SkillEvidenceFindUniqueArgs} args - Arguments to find a SkillEvidence
+     * @example
+     * // Get one SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SkillEvidenceFindUniqueArgs>(args: SelectSubset<T, SkillEvidenceFindUniqueArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SkillEvidence that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SkillEvidenceFindUniqueOrThrowArgs} args - Arguments to find a SkillEvidence
+     * @example
+     * // Get one SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SkillEvidenceFindUniqueOrThrowArgs>(args: SelectSubset<T, SkillEvidenceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SkillEvidence that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceFindFirstArgs} args - Arguments to find a SkillEvidence
+     * @example
+     * // Get one SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SkillEvidenceFindFirstArgs>(args?: SelectSubset<T, SkillEvidenceFindFirstArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SkillEvidence that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceFindFirstOrThrowArgs} args - Arguments to find a SkillEvidence
+     * @example
+     * // Get one SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SkillEvidenceFindFirstOrThrowArgs>(args?: SelectSubset<T, SkillEvidenceFindFirstOrThrowArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SkillEvidences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SkillEvidences
+     * const skillEvidences = await prisma.skillEvidence.findMany()
+     * 
+     * // Get first 10 SkillEvidences
+     * const skillEvidences = await prisma.skillEvidence.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const skillEvidenceWithIdOnly = await prisma.skillEvidence.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SkillEvidenceFindManyArgs>(args?: SelectSubset<T, SkillEvidenceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SkillEvidence.
+     * @param {SkillEvidenceCreateArgs} args - Arguments to create a SkillEvidence.
+     * @example
+     * // Create one SkillEvidence
+     * const SkillEvidence = await prisma.skillEvidence.create({
+     *   data: {
+     *     // ... data to create a SkillEvidence
+     *   }
+     * })
+     * 
+     */
+    create<T extends SkillEvidenceCreateArgs>(args: SelectSubset<T, SkillEvidenceCreateArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SkillEvidences.
+     * @param {SkillEvidenceCreateManyArgs} args - Arguments to create many SkillEvidences.
+     * @example
+     * // Create many SkillEvidences
+     * const skillEvidence = await prisma.skillEvidence.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SkillEvidenceCreateManyArgs>(args?: SelectSubset<T, SkillEvidenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SkillEvidences and returns the data saved in the database.
+     * @param {SkillEvidenceCreateManyAndReturnArgs} args - Arguments to create many SkillEvidences.
+     * @example
+     * // Create many SkillEvidences
+     * const skillEvidence = await prisma.skillEvidence.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SkillEvidences and only return the `id`
+     * const skillEvidenceWithIdOnly = await prisma.skillEvidence.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SkillEvidenceCreateManyAndReturnArgs>(args?: SelectSubset<T, SkillEvidenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SkillEvidence.
+     * @param {SkillEvidenceDeleteArgs} args - Arguments to delete one SkillEvidence.
+     * @example
+     * // Delete one SkillEvidence
+     * const SkillEvidence = await prisma.skillEvidence.delete({
+     *   where: {
+     *     // ... filter to delete one SkillEvidence
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SkillEvidenceDeleteArgs>(args: SelectSubset<T, SkillEvidenceDeleteArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SkillEvidence.
+     * @param {SkillEvidenceUpdateArgs} args - Arguments to update one SkillEvidence.
+     * @example
+     * // Update one SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SkillEvidenceUpdateArgs>(args: SelectSubset<T, SkillEvidenceUpdateArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SkillEvidences.
+     * @param {SkillEvidenceDeleteManyArgs} args - Arguments to filter SkillEvidences to delete.
+     * @example
+     * // Delete a few SkillEvidences
+     * const { count } = await prisma.skillEvidence.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SkillEvidenceDeleteManyArgs>(args?: SelectSubset<T, SkillEvidenceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SkillEvidences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SkillEvidences
+     * const skillEvidence = await prisma.skillEvidence.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SkillEvidenceUpdateManyArgs>(args: SelectSubset<T, SkillEvidenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SkillEvidences and returns the data updated in the database.
+     * @param {SkillEvidenceUpdateManyAndReturnArgs} args - Arguments to update many SkillEvidences.
+     * @example
+     * // Update many SkillEvidences
+     * const skillEvidence = await prisma.skillEvidence.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SkillEvidences and only return the `id`
+     * const skillEvidenceWithIdOnly = await prisma.skillEvidence.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SkillEvidenceUpdateManyAndReturnArgs>(args: SelectSubset<T, SkillEvidenceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SkillEvidence.
+     * @param {SkillEvidenceUpsertArgs} args - Arguments to update or create a SkillEvidence.
+     * @example
+     * // Update or create a SkillEvidence
+     * const skillEvidence = await prisma.skillEvidence.upsert({
+     *   create: {
+     *     // ... data to create a SkillEvidence
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SkillEvidence we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SkillEvidenceUpsertArgs>(args: SelectSubset<T, SkillEvidenceUpsertArgs<ExtArgs>>): Prisma__SkillEvidenceClient<$Result.GetResult<Prisma.$SkillEvidencePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SkillEvidences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceCountArgs} args - Arguments to filter SkillEvidences to count.
+     * @example
+     * // Count the number of SkillEvidences
+     * const count = await prisma.skillEvidence.count({
+     *   where: {
+     *     // ... the filter for the SkillEvidences we want to count
+     *   }
+     * })
+    **/
+    count<T extends SkillEvidenceCountArgs>(
+      args?: Subset<T, SkillEvidenceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SkillEvidenceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SkillEvidence.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SkillEvidenceAggregateArgs>(args: Subset<T, SkillEvidenceAggregateArgs>): Prisma.PrismaPromise<GetSkillEvidenceAggregateType<T>>
+
+    /**
+     * Group by SkillEvidence.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SkillEvidenceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SkillEvidenceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SkillEvidenceGroupByArgs['orderBy'] }
+        : { orderBy?: SkillEvidenceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SkillEvidenceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSkillEvidenceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SkillEvidence model
+   */
+  readonly fields: SkillEvidenceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SkillEvidence.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SkillEvidenceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    skill<T extends SkillDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SkillDefaultArgs<ExtArgs>>): Prisma__SkillClient<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SkillEvidence model
+   */
+  interface SkillEvidenceFieldRefs {
+    readonly id: FieldRef<"SkillEvidence", 'String'>
+    readonly skillId: FieldRef<"SkillEvidence", 'String'>
+    readonly userId: FieldRef<"SkillEvidence", 'String'>
+    readonly evidenceType: FieldRef<"SkillEvidence", 'EvidenceType'>
+    readonly title: FieldRef<"SkillEvidence", 'String'>
+    readonly description: FieldRef<"SkillEvidence", 'String'>
+    readonly url: FieldRef<"SkillEvidence", 'String'>
+    readonly issuer: FieldRef<"SkillEvidence", 'String'>
+    readonly date: FieldRef<"SkillEvidence", 'DateTime'>
+    readonly referenceId: FieldRef<"SkillEvidence", 'String'>
+    readonly verificationBadge: FieldRef<"SkillEvidence", 'String'>
+    readonly relationshipStrength: FieldRef<"SkillEvidence", 'Int'>
+    readonly createdAt: FieldRef<"SkillEvidence", 'DateTime'>
+    readonly updatedAt: FieldRef<"SkillEvidence", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SkillEvidence findUnique
+   */
+  export type SkillEvidenceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter, which SkillEvidence to fetch.
+     */
+    where: SkillEvidenceWhereUniqueInput
+  }
+
+  /**
+   * SkillEvidence findUniqueOrThrow
+   */
+  export type SkillEvidenceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter, which SkillEvidence to fetch.
+     */
+    where: SkillEvidenceWhereUniqueInput
+  }
+
+  /**
+   * SkillEvidence findFirst
+   */
+  export type SkillEvidenceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter, which SkillEvidence to fetch.
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SkillEvidences to fetch.
+     */
+    orderBy?: SkillEvidenceOrderByWithRelationInput | SkillEvidenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SkillEvidences.
+     */
+    cursor?: SkillEvidenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SkillEvidences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SkillEvidences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SkillEvidences.
+     */
+    distinct?: SkillEvidenceScalarFieldEnum | SkillEvidenceScalarFieldEnum[]
+  }
+
+  /**
+   * SkillEvidence findFirstOrThrow
+   */
+  export type SkillEvidenceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter, which SkillEvidence to fetch.
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SkillEvidences to fetch.
+     */
+    orderBy?: SkillEvidenceOrderByWithRelationInput | SkillEvidenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SkillEvidences.
+     */
+    cursor?: SkillEvidenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SkillEvidences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SkillEvidences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SkillEvidences.
+     */
+    distinct?: SkillEvidenceScalarFieldEnum | SkillEvidenceScalarFieldEnum[]
+  }
+
+  /**
+   * SkillEvidence findMany
+   */
+  export type SkillEvidenceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter, which SkillEvidences to fetch.
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SkillEvidences to fetch.
+     */
+    orderBy?: SkillEvidenceOrderByWithRelationInput | SkillEvidenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SkillEvidences.
+     */
+    cursor?: SkillEvidenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SkillEvidences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SkillEvidences.
+     */
+    skip?: number
+    distinct?: SkillEvidenceScalarFieldEnum | SkillEvidenceScalarFieldEnum[]
+  }
+
+  /**
+   * SkillEvidence create
+   */
+  export type SkillEvidenceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SkillEvidence.
+     */
+    data: XOR<SkillEvidenceCreateInput, SkillEvidenceUncheckedCreateInput>
+  }
+
+  /**
+   * SkillEvidence createMany
+   */
+  export type SkillEvidenceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SkillEvidences.
+     */
+    data: SkillEvidenceCreateManyInput | SkillEvidenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SkillEvidence createManyAndReturn
+   */
+  export type SkillEvidenceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * The data used to create many SkillEvidences.
+     */
+    data: SkillEvidenceCreateManyInput | SkillEvidenceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SkillEvidence update
+   */
+  export type SkillEvidenceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SkillEvidence.
+     */
+    data: XOR<SkillEvidenceUpdateInput, SkillEvidenceUncheckedUpdateInput>
+    /**
+     * Choose, which SkillEvidence to update.
+     */
+    where: SkillEvidenceWhereUniqueInput
+  }
+
+  /**
+   * SkillEvidence updateMany
+   */
+  export type SkillEvidenceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SkillEvidences.
+     */
+    data: XOR<SkillEvidenceUpdateManyMutationInput, SkillEvidenceUncheckedUpdateManyInput>
+    /**
+     * Filter which SkillEvidences to update
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * Limit how many SkillEvidences to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SkillEvidence updateManyAndReturn
+   */
+  export type SkillEvidenceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * The data used to update SkillEvidences.
+     */
+    data: XOR<SkillEvidenceUpdateManyMutationInput, SkillEvidenceUncheckedUpdateManyInput>
+    /**
+     * Filter which SkillEvidences to update
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * Limit how many SkillEvidences to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SkillEvidence upsert
+   */
+  export type SkillEvidenceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SkillEvidence to update in case it exists.
+     */
+    where: SkillEvidenceWhereUniqueInput
+    /**
+     * In case the SkillEvidence found by the `where` argument doesn't exist, create a new SkillEvidence with this data.
+     */
+    create: XOR<SkillEvidenceCreateInput, SkillEvidenceUncheckedCreateInput>
+    /**
+     * In case the SkillEvidence was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SkillEvidenceUpdateInput, SkillEvidenceUncheckedUpdateInput>
+  }
+
+  /**
+   * SkillEvidence delete
+   */
+  export type SkillEvidenceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+    /**
+     * Filter which SkillEvidence to delete.
+     */
+    where: SkillEvidenceWhereUniqueInput
+  }
+
+  /**
+   * SkillEvidence deleteMany
+   */
+  export type SkillEvidenceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SkillEvidences to delete
+     */
+    where?: SkillEvidenceWhereInput
+    /**
+     * Limit how many SkillEvidences to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SkillEvidence without action
+   */
+  export type SkillEvidenceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SkillEvidence
+     */
+    select?: SkillEvidenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SkillEvidence
+     */
+    omit?: SkillEvidenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SkillEvidenceInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -22646,6 +25479,51 @@ export namespace Prisma {
   export type ProfessionalProfileScalarFieldEnum = (typeof ProfessionalProfileScalarFieldEnum)[keyof typeof ProfessionalProfileScalarFieldEnum]
 
 
+  export const SkillScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    category: 'category',
+    subcategory: 'subcategory',
+    description: 'description',
+    level: 'level',
+    yearsOfExperience: 'yearsOfExperience',
+    confidenceScore: 'confidenceScore',
+    verificationStatus: 'verificationStatus',
+    isFeatured: 'isFeatured',
+    isPinned: 'isPinned',
+    visibility: 'visibility',
+    tags: 'tags',
+    notes: 'notes',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+  export const SkillEvidenceScalarFieldEnum: {
+    id: 'id',
+    skillId: 'skillId',
+    userId: 'userId',
+    evidenceType: 'evidenceType',
+    title: 'title',
+    description: 'description',
+    url: 'url',
+    issuer: 'issuer',
+    date: 'date',
+    referenceId: 'referenceId',
+    verificationBadge: 'verificationBadge',
+    relationshipStrength: 'relationshipStrength',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SkillEvidenceScalarFieldEnum = (typeof SkillEvidenceScalarFieldEnum)[keyof typeof SkillEvidenceScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -23032,6 +25910,48 @@ export namespace Prisma {
    */
   export type ListEnumProfileGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProfileGroup[]'>
     
+
+
+  /**
+   * Reference to a field of type 'SkillCategory'
+   */
+  export type EnumSkillCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SkillCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'SkillCategory[]'
+   */
+  export type ListEnumSkillCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SkillCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SkillLevel'
+   */
+  export type EnumSkillLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SkillLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'SkillLevel[]'
+   */
+  export type ListEnumSkillLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SkillLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'EvidenceType'
+   */
+  export type EnumEvidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceType'>
+    
+
+
+  /**
+   * Reference to a field of type 'EvidenceType[]'
+   */
+  export type ListEnumEvidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -23057,6 +25977,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperListRelationFilter
     projects?: ProjectListRelationFilter
     professionalProfiles?: ProfessionalProfileListRelationFilter
+    skills?: SkillListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -23076,6 +25997,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperOrderByRelationAggregateInput
     projects?: ProjectOrderByRelationAggregateInput
     professionalProfiles?: ProfessionalProfileOrderByRelationAggregateInput
+    skills?: SkillOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -23098,6 +26020,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperListRelationFilter
     projects?: ProjectListRelationFilter
     professionalProfiles?: ProfessionalProfileListRelationFilter
+    skills?: SkillListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -25093,6 +28016,238 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ProfessionalProfile"> | Date | string
   }
 
+  export type SkillWhereInput = {
+    AND?: SkillWhereInput | SkillWhereInput[]
+    OR?: SkillWhereInput[]
+    NOT?: SkillWhereInput | SkillWhereInput[]
+    id?: StringFilter<"Skill"> | string
+    userId?: StringFilter<"Skill"> | string
+    name?: StringFilter<"Skill"> | string
+    category?: EnumSkillCategoryFilter<"Skill"> | $Enums.SkillCategory
+    subcategory?: StringNullableFilter<"Skill"> | string | null
+    description?: StringNullableFilter<"Skill"> | string | null
+    level?: EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
+    yearsOfExperience?: FloatFilter<"Skill"> | number
+    confidenceScore?: IntFilter<"Skill"> | number
+    verificationStatus?: EnumVerificationStatusFilter<"Skill"> | $Enums.VerificationStatus
+    isFeatured?: BoolFilter<"Skill"> | boolean
+    isPinned?: BoolFilter<"Skill"> | boolean
+    visibility?: EnumVisibilityFilter<"Skill"> | $Enums.Visibility
+    tags?: StringNullableListFilter<"Skill">
+    notes?: StringNullableFilter<"Skill"> | string | null
+    isArchived?: BoolFilter<"Skill"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Skill"> | Date | string | null
+    createdAt?: DateTimeFilter<"Skill"> | Date | string
+    updatedAt?: DateTimeFilter<"Skill"> | Date | string
+    evidences?: SkillEvidenceListRelationFilter
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SkillOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    level?: SortOrder
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+    verificationStatus?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    visibility?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    evidences?: SkillEvidenceOrderByRelationAggregateInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SkillWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SkillWhereInput | SkillWhereInput[]
+    OR?: SkillWhereInput[]
+    NOT?: SkillWhereInput | SkillWhereInput[]
+    userId?: StringFilter<"Skill"> | string
+    name?: StringFilter<"Skill"> | string
+    category?: EnumSkillCategoryFilter<"Skill"> | $Enums.SkillCategory
+    subcategory?: StringNullableFilter<"Skill"> | string | null
+    description?: StringNullableFilter<"Skill"> | string | null
+    level?: EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
+    yearsOfExperience?: FloatFilter<"Skill"> | number
+    confidenceScore?: IntFilter<"Skill"> | number
+    verificationStatus?: EnumVerificationStatusFilter<"Skill"> | $Enums.VerificationStatus
+    isFeatured?: BoolFilter<"Skill"> | boolean
+    isPinned?: BoolFilter<"Skill"> | boolean
+    visibility?: EnumVisibilityFilter<"Skill"> | $Enums.Visibility
+    tags?: StringNullableListFilter<"Skill">
+    notes?: StringNullableFilter<"Skill"> | string | null
+    isArchived?: BoolFilter<"Skill"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Skill"> | Date | string | null
+    createdAt?: DateTimeFilter<"Skill"> | Date | string
+    updatedAt?: DateTimeFilter<"Skill"> | Date | string
+    evidences?: SkillEvidenceListRelationFilter
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SkillOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    level?: SortOrder
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+    verificationStatus?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    visibility?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SkillCountOrderByAggregateInput
+    _avg?: SkillAvgOrderByAggregateInput
+    _max?: SkillMaxOrderByAggregateInput
+    _min?: SkillMinOrderByAggregateInput
+    _sum?: SkillSumOrderByAggregateInput
+  }
+
+  export type SkillScalarWhereWithAggregatesInput = {
+    AND?: SkillScalarWhereWithAggregatesInput | SkillScalarWhereWithAggregatesInput[]
+    OR?: SkillScalarWhereWithAggregatesInput[]
+    NOT?: SkillScalarWhereWithAggregatesInput | SkillScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Skill"> | string
+    userId?: StringWithAggregatesFilter<"Skill"> | string
+    name?: StringWithAggregatesFilter<"Skill"> | string
+    category?: EnumSkillCategoryWithAggregatesFilter<"Skill"> | $Enums.SkillCategory
+    subcategory?: StringNullableWithAggregatesFilter<"Skill"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Skill"> | string | null
+    level?: EnumSkillLevelWithAggregatesFilter<"Skill"> | $Enums.SkillLevel
+    yearsOfExperience?: FloatWithAggregatesFilter<"Skill"> | number
+    confidenceScore?: IntWithAggregatesFilter<"Skill"> | number
+    verificationStatus?: EnumVerificationStatusWithAggregatesFilter<"Skill"> | $Enums.VerificationStatus
+    isFeatured?: BoolWithAggregatesFilter<"Skill"> | boolean
+    isPinned?: BoolWithAggregatesFilter<"Skill"> | boolean
+    visibility?: EnumVisibilityWithAggregatesFilter<"Skill"> | $Enums.Visibility
+    tags?: StringNullableListFilter<"Skill">
+    notes?: StringNullableWithAggregatesFilter<"Skill"> | string | null
+    isArchived?: BoolWithAggregatesFilter<"Skill"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Skill"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Skill"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Skill"> | Date | string
+  }
+
+  export type SkillEvidenceWhereInput = {
+    AND?: SkillEvidenceWhereInput | SkillEvidenceWhereInput[]
+    OR?: SkillEvidenceWhereInput[]
+    NOT?: SkillEvidenceWhereInput | SkillEvidenceWhereInput[]
+    id?: StringFilter<"SkillEvidence"> | string
+    skillId?: StringFilter<"SkillEvidence"> | string
+    userId?: StringFilter<"SkillEvidence"> | string
+    evidenceType?: EnumEvidenceTypeFilter<"SkillEvidence"> | $Enums.EvidenceType
+    title?: StringFilter<"SkillEvidence"> | string
+    description?: StringNullableFilter<"SkillEvidence"> | string | null
+    url?: StringNullableFilter<"SkillEvidence"> | string | null
+    issuer?: StringNullableFilter<"SkillEvidence"> | string | null
+    date?: DateTimeNullableFilter<"SkillEvidence"> | Date | string | null
+    referenceId?: StringNullableFilter<"SkillEvidence"> | string | null
+    verificationBadge?: StringNullableFilter<"SkillEvidence"> | string | null
+    relationshipStrength?: IntFilter<"SkillEvidence"> | number
+    createdAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+    updatedAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+    skill?: XOR<SkillScalarRelationFilter, SkillWhereInput>
+  }
+
+  export type SkillEvidenceOrderByWithRelationInput = {
+    id?: SortOrder
+    skillId?: SortOrder
+    userId?: SortOrder
+    evidenceType?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    url?: SortOrderInput | SortOrder
+    issuer?: SortOrderInput | SortOrder
+    date?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    verificationBadge?: SortOrderInput | SortOrder
+    relationshipStrength?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    skill?: SkillOrderByWithRelationInput
+  }
+
+  export type SkillEvidenceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SkillEvidenceWhereInput | SkillEvidenceWhereInput[]
+    OR?: SkillEvidenceWhereInput[]
+    NOT?: SkillEvidenceWhereInput | SkillEvidenceWhereInput[]
+    skillId?: StringFilter<"SkillEvidence"> | string
+    userId?: StringFilter<"SkillEvidence"> | string
+    evidenceType?: EnumEvidenceTypeFilter<"SkillEvidence"> | $Enums.EvidenceType
+    title?: StringFilter<"SkillEvidence"> | string
+    description?: StringNullableFilter<"SkillEvidence"> | string | null
+    url?: StringNullableFilter<"SkillEvidence"> | string | null
+    issuer?: StringNullableFilter<"SkillEvidence"> | string | null
+    date?: DateTimeNullableFilter<"SkillEvidence"> | Date | string | null
+    referenceId?: StringNullableFilter<"SkillEvidence"> | string | null
+    verificationBadge?: StringNullableFilter<"SkillEvidence"> | string | null
+    relationshipStrength?: IntFilter<"SkillEvidence"> | number
+    createdAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+    updatedAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+    skill?: XOR<SkillScalarRelationFilter, SkillWhereInput>
+  }, "id">
+
+  export type SkillEvidenceOrderByWithAggregationInput = {
+    id?: SortOrder
+    skillId?: SortOrder
+    userId?: SortOrder
+    evidenceType?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    url?: SortOrderInput | SortOrder
+    issuer?: SortOrderInput | SortOrder
+    date?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    verificationBadge?: SortOrderInput | SortOrder
+    relationshipStrength?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SkillEvidenceCountOrderByAggregateInput
+    _avg?: SkillEvidenceAvgOrderByAggregateInput
+    _max?: SkillEvidenceMaxOrderByAggregateInput
+    _min?: SkillEvidenceMinOrderByAggregateInput
+    _sum?: SkillEvidenceSumOrderByAggregateInput
+  }
+
+  export type SkillEvidenceScalarWhereWithAggregatesInput = {
+    AND?: SkillEvidenceScalarWhereWithAggregatesInput | SkillEvidenceScalarWhereWithAggregatesInput[]
+    OR?: SkillEvidenceScalarWhereWithAggregatesInput[]
+    NOT?: SkillEvidenceScalarWhereWithAggregatesInput | SkillEvidenceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SkillEvidence"> | string
+    skillId?: StringWithAggregatesFilter<"SkillEvidence"> | string
+    userId?: StringWithAggregatesFilter<"SkillEvidence"> | string
+    evidenceType?: EnumEvidenceTypeWithAggregatesFilter<"SkillEvidence"> | $Enums.EvidenceType
+    title?: StringWithAggregatesFilter<"SkillEvidence"> | string
+    description?: StringNullableWithAggregatesFilter<"SkillEvidence"> | string | null
+    url?: StringNullableWithAggregatesFilter<"SkillEvidence"> | string | null
+    issuer?: StringNullableWithAggregatesFilter<"SkillEvidence"> | string | null
+    date?: DateTimeNullableWithAggregatesFilter<"SkillEvidence"> | Date | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"SkillEvidence"> | string | null
+    verificationBadge?: StringNullableWithAggregatesFilter<"SkillEvidence"> | string | null
+    relationshipStrength?: IntWithAggregatesFilter<"SkillEvidence"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"SkillEvidence"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SkillEvidence"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -25110,6 +28265,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -25129,6 +28285,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -25148,6 +28305,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -25167,6 +28325,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -27616,6 +30775,281 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SkillCreateInput = {
+    id?: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidences?: SkillEvidenceCreateNestedManyWithoutSkillInput
+    user: UserCreateNestedOneWithoutSkillsInput
+  }
+
+  export type SkillUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidences?: SkillEvidenceUncheckedCreateNestedManyWithoutSkillInput
+  }
+
+  export type SkillUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidences?: SkillEvidenceUpdateManyWithoutSkillNestedInput
+    user?: UserUpdateOneRequiredWithoutSkillsNestedInput
+  }
+
+  export type SkillUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidences?: SkillEvidenceUncheckedUpdateManyWithoutSkillNestedInput
+  }
+
+  export type SkillCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceCreateInput = {
+    id?: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    skill: SkillCreateNestedOneWithoutEvidencesInput
+  }
+
+  export type SkillEvidenceUncheckedCreateInput = {
+    id?: string
+    skillId: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillEvidenceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    skill?: SkillUpdateOneRequiredWithoutEvidencesNestedInput
+  }
+
+  export type SkillEvidenceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skillId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceCreateManyInput = {
+    id?: string
+    skillId: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillEvidenceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skillId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -27714,6 +31148,12 @@ export namespace Prisma {
     none?: ProfessionalProfileWhereInput
   }
 
+  export type SkillListRelationFilter = {
+    every?: SkillWhereInput
+    some?: SkillWhereInput
+    none?: SkillWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -27744,6 +31184,10 @@ export namespace Prisma {
   }
 
   export type ProfessionalProfileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SkillOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -29459,6 +32903,205 @@ export namespace Prisma {
     _max?: NestedEnumProfileGroupFilter<$PrismaModel>
   }
 
+  export type EnumSkillCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillCategory | EnumSkillCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillCategoryFilter<$PrismaModel> | $Enums.SkillCategory
+  }
+
+  export type EnumSkillLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillLevel | EnumSkillLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillLevelFilter<$PrismaModel> | $Enums.SkillLevel
+  }
+
+  export type SkillEvidenceListRelationFilter = {
+    every?: SkillEvidenceWhereInput
+    some?: SkillEvidenceWhereInput
+    none?: SkillEvidenceWhereInput
+  }
+
+  export type SkillEvidenceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SkillCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    description?: SortOrder
+    level?: SortOrder
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+    verificationStatus?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    visibility?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillAvgOrderByAggregateInput = {
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+  }
+
+  export type SkillMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    description?: SortOrder
+    level?: SortOrder
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+    verificationStatus?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    visibility?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    description?: SortOrder
+    level?: SortOrder
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+    verificationStatus?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    visibility?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillSumOrderByAggregateInput = {
+    yearsOfExperience?: SortOrder
+    confidenceScore?: SortOrder
+  }
+
+  export type EnumSkillCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillCategory | EnumSkillCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SkillCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillCategoryFilter<$PrismaModel>
+    _max?: NestedEnumSkillCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumSkillLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillLevel | EnumSkillLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillLevelWithAggregatesFilter<$PrismaModel> | $Enums.SkillLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillLevelFilter<$PrismaModel>
+    _max?: NestedEnumSkillLevelFilter<$PrismaModel>
+  }
+
+  export type EnumEvidenceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.EvidenceType | EnumEvidenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumEvidenceTypeFilter<$PrismaModel> | $Enums.EvidenceType
+  }
+
+  export type SkillScalarRelationFilter = {
+    is?: SkillWhereInput
+    isNot?: SkillWhereInput
+  }
+
+  export type SkillEvidenceCountOrderByAggregateInput = {
+    id?: SortOrder
+    skillId?: SortOrder
+    userId?: SortOrder
+    evidenceType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    url?: SortOrder
+    issuer?: SortOrder
+    date?: SortOrder
+    referenceId?: SortOrder
+    verificationBadge?: SortOrder
+    relationshipStrength?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillEvidenceAvgOrderByAggregateInput = {
+    relationshipStrength?: SortOrder
+  }
+
+  export type SkillEvidenceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    skillId?: SortOrder
+    userId?: SortOrder
+    evidenceType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    url?: SortOrder
+    issuer?: SortOrder
+    date?: SortOrder
+    referenceId?: SortOrder
+    verificationBadge?: SortOrder
+    relationshipStrength?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillEvidenceMinOrderByAggregateInput = {
+    id?: SortOrder
+    skillId?: SortOrder
+    userId?: SortOrder
+    evidenceType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    url?: SortOrder
+    issuer?: SortOrder
+    date?: SortOrder
+    referenceId?: SortOrder
+    verificationBadge?: SortOrder
+    relationshipStrength?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SkillEvidenceSumOrderByAggregateInput = {
+    relationshipStrength?: SortOrder
+  }
+
+  export type EnumEvidenceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EvidenceType | EnumEvidenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumEvidenceTypeWithAggregatesFilter<$PrismaModel> | $Enums.EvidenceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEvidenceTypeFilter<$PrismaModel>
+    _max?: NestedEnumEvidenceTypeFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -29520,6 +33163,13 @@ export namespace Prisma {
     connect?: ProfessionalProfileWhereUniqueInput | ProfessionalProfileWhereUniqueInput[]
   }
 
+  export type SkillCreateNestedManyWithoutUserInput = {
+    create?: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput> | SkillCreateWithoutUserInput[] | SkillUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SkillCreateOrConnectWithoutUserInput | SkillCreateOrConnectWithoutUserInput[]
+    createMany?: SkillCreateManyUserInputEnvelope
+    connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -29579,6 +33229,13 @@ export namespace Prisma {
     connectOrCreate?: ProfessionalProfileCreateOrConnectWithoutUserInput | ProfessionalProfileCreateOrConnectWithoutUserInput[]
     createMany?: ProfessionalProfileCreateManyUserInputEnvelope
     connect?: ProfessionalProfileWhereUniqueInput | ProfessionalProfileWhereUniqueInput[]
+  }
+
+  export type SkillUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput> | SkillCreateWithoutUserInput[] | SkillUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SkillCreateOrConnectWithoutUserInput | SkillCreateOrConnectWithoutUserInput[]
+    createMany?: SkillCreateManyUserInputEnvelope
+    connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -29715,6 +33372,20 @@ export namespace Prisma {
     deleteMany?: ProfessionalProfileScalarWhereInput | ProfessionalProfileScalarWhereInput[]
   }
 
+  export type SkillUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput> | SkillCreateWithoutUserInput[] | SkillUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SkillCreateOrConnectWithoutUserInput | SkillCreateOrConnectWithoutUserInput[]
+    upsert?: SkillUpsertWithWhereUniqueWithoutUserInput | SkillUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SkillCreateManyUserInputEnvelope
+    set?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    disconnect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    delete?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    update?: SkillUpdateWithWhereUniqueWithoutUserInput | SkillUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SkillUpdateManyWithWhereWithoutUserInput | SkillUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SkillScalarWhereInput | SkillScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -29831,6 +33502,20 @@ export namespace Prisma {
     update?: ProfessionalProfileUpdateWithWhereUniqueWithoutUserInput | ProfessionalProfileUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ProfessionalProfileUpdateManyWithWhereWithoutUserInput | ProfessionalProfileUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ProfessionalProfileScalarWhereInput | ProfessionalProfileScalarWhereInput[]
+  }
+
+  export type SkillUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput> | SkillCreateWithoutUserInput[] | SkillUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SkillCreateOrConnectWithoutUserInput | SkillCreateOrConnectWithoutUserInput[]
+    upsert?: SkillUpsertWithWhereUniqueWithoutUserInput | SkillUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SkillCreateManyUserInputEnvelope
+    set?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    disconnect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    delete?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+    update?: SkillUpdateWithWhereUniqueWithoutUserInput | SkillUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SkillUpdateManyWithWhereWithoutUserInput | SkillUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SkillScalarWhereInput | SkillScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -30583,6 +34268,97 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProfessionalProfilesInput, UserUpdateWithoutProfessionalProfilesInput>, UserUncheckedUpdateWithoutProfessionalProfilesInput>
   }
 
+  export type SkillCreatetagsInput = {
+    set: string[]
+  }
+
+  export type SkillEvidenceCreateNestedManyWithoutSkillInput = {
+    create?: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput> | SkillEvidenceCreateWithoutSkillInput[] | SkillEvidenceUncheckedCreateWithoutSkillInput[]
+    connectOrCreate?: SkillEvidenceCreateOrConnectWithoutSkillInput | SkillEvidenceCreateOrConnectWithoutSkillInput[]
+    createMany?: SkillEvidenceCreateManySkillInputEnvelope
+    connect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+  }
+
+  export type UserCreateNestedOneWithoutSkillsInput = {
+    create?: XOR<UserCreateWithoutSkillsInput, UserUncheckedCreateWithoutSkillsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSkillsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SkillEvidenceUncheckedCreateNestedManyWithoutSkillInput = {
+    create?: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput> | SkillEvidenceCreateWithoutSkillInput[] | SkillEvidenceUncheckedCreateWithoutSkillInput[]
+    connectOrCreate?: SkillEvidenceCreateOrConnectWithoutSkillInput | SkillEvidenceCreateOrConnectWithoutSkillInput[]
+    createMany?: SkillEvidenceCreateManySkillInputEnvelope
+    connect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+  }
+
+  export type EnumSkillCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.SkillCategory
+  }
+
+  export type EnumSkillLevelFieldUpdateOperationsInput = {
+    set?: $Enums.SkillLevel
+  }
+
+  export type SkillUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type SkillEvidenceUpdateManyWithoutSkillNestedInput = {
+    create?: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput> | SkillEvidenceCreateWithoutSkillInput[] | SkillEvidenceUncheckedCreateWithoutSkillInput[]
+    connectOrCreate?: SkillEvidenceCreateOrConnectWithoutSkillInput | SkillEvidenceCreateOrConnectWithoutSkillInput[]
+    upsert?: SkillEvidenceUpsertWithWhereUniqueWithoutSkillInput | SkillEvidenceUpsertWithWhereUniqueWithoutSkillInput[]
+    createMany?: SkillEvidenceCreateManySkillInputEnvelope
+    set?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    disconnect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    delete?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    connect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    update?: SkillEvidenceUpdateWithWhereUniqueWithoutSkillInput | SkillEvidenceUpdateWithWhereUniqueWithoutSkillInput[]
+    updateMany?: SkillEvidenceUpdateManyWithWhereWithoutSkillInput | SkillEvidenceUpdateManyWithWhereWithoutSkillInput[]
+    deleteMany?: SkillEvidenceScalarWhereInput | SkillEvidenceScalarWhereInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutSkillsNestedInput = {
+    create?: XOR<UserCreateWithoutSkillsInput, UserUncheckedCreateWithoutSkillsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSkillsInput
+    upsert?: UserUpsertWithoutSkillsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSkillsInput, UserUpdateWithoutSkillsInput>, UserUncheckedUpdateWithoutSkillsInput>
+  }
+
+  export type SkillEvidenceUncheckedUpdateManyWithoutSkillNestedInput = {
+    create?: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput> | SkillEvidenceCreateWithoutSkillInput[] | SkillEvidenceUncheckedCreateWithoutSkillInput[]
+    connectOrCreate?: SkillEvidenceCreateOrConnectWithoutSkillInput | SkillEvidenceCreateOrConnectWithoutSkillInput[]
+    upsert?: SkillEvidenceUpsertWithWhereUniqueWithoutSkillInput | SkillEvidenceUpsertWithWhereUniqueWithoutSkillInput[]
+    createMany?: SkillEvidenceCreateManySkillInputEnvelope
+    set?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    disconnect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    delete?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    connect?: SkillEvidenceWhereUniqueInput | SkillEvidenceWhereUniqueInput[]
+    update?: SkillEvidenceUpdateWithWhereUniqueWithoutSkillInput | SkillEvidenceUpdateWithWhereUniqueWithoutSkillInput[]
+    updateMany?: SkillEvidenceUpdateManyWithWhereWithoutSkillInput | SkillEvidenceUpdateManyWithWhereWithoutSkillInput[]
+    deleteMany?: SkillEvidenceScalarWhereInput | SkillEvidenceScalarWhereInput[]
+  }
+
+  export type SkillCreateNestedOneWithoutEvidencesInput = {
+    create?: XOR<SkillCreateWithoutEvidencesInput, SkillUncheckedCreateWithoutEvidencesInput>
+    connectOrCreate?: SkillCreateOrConnectWithoutEvidencesInput
+    connect?: SkillWhereUniqueInput
+  }
+
+  export type EnumEvidenceTypeFieldUpdateOperationsInput = {
+    set?: $Enums.EvidenceType
+  }
+
+  export type SkillUpdateOneRequiredWithoutEvidencesNestedInput = {
+    create?: XOR<SkillCreateWithoutEvidencesInput, SkillUncheckedCreateWithoutEvidencesInput>
+    connectOrCreate?: SkillCreateOrConnectWithoutEvidencesInput
+    upsert?: SkillUpsertWithoutEvidencesInput
+    connect?: SkillWhereUniqueInput
+    update?: XOR<XOR<SkillUpdateToOneWithWhereWithoutEvidencesInput, SkillUpdateWithoutEvidencesInput>, SkillUncheckedUpdateWithoutEvidencesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -31144,6 +34920,57 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumProfileGroupFilter<$PrismaModel>
     _max?: NestedEnumProfileGroupFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSkillCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillCategory | EnumSkillCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillCategoryFilter<$PrismaModel> | $Enums.SkillCategory
+  }
+
+  export type NestedEnumSkillLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillLevel | EnumSkillLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillLevelFilter<$PrismaModel> | $Enums.SkillLevel
+  }
+
+  export type NestedEnumSkillCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillCategory | EnumSkillCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillCategory[] | ListEnumSkillCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SkillCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillCategoryFilter<$PrismaModel>
+    _max?: NestedEnumSkillCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSkillLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillLevel | EnumSkillLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillLevel[] | ListEnumSkillLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillLevelWithAggregatesFilter<$PrismaModel> | $Enums.SkillLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillLevelFilter<$PrismaModel>
+    _max?: NestedEnumSkillLevelFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEvidenceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.EvidenceType | EnumEvidenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumEvidenceTypeFilter<$PrismaModel> | $Enums.EvidenceType
+  }
+
+  export type NestedEnumEvidenceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EvidenceType | EnumEvidenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EvidenceType[] | ListEnumEvidenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumEvidenceTypeWithAggregatesFilter<$PrismaModel> | $Enums.EvidenceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEvidenceTypeFilter<$PrismaModel>
+    _max?: NestedEnumEvidenceTypeFilter<$PrismaModel>
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -31756,6 +35583,60 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SkillCreateWithoutUserInput = {
+    id?: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidences?: SkillEvidenceCreateNestedManyWithoutSkillInput
+  }
+
+  export type SkillUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidences?: SkillEvidenceUncheckedCreateNestedManyWithoutSkillInput
+  }
+
+  export type SkillCreateOrConnectWithoutUserInput = {
+    where: SkillWhereUniqueInput
+    create: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput>
+  }
+
+  export type SkillCreateManyUserInputEnvelope = {
+    data: SkillCreateManyUserInput | SkillCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -32201,6 +36082,47 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ProfessionalProfile"> | Date | string
   }
 
+  export type SkillUpsertWithWhereUniqueWithoutUserInput = {
+    where: SkillWhereUniqueInput
+    update: XOR<SkillUpdateWithoutUserInput, SkillUncheckedUpdateWithoutUserInput>
+    create: XOR<SkillCreateWithoutUserInput, SkillUncheckedCreateWithoutUserInput>
+  }
+
+  export type SkillUpdateWithWhereUniqueWithoutUserInput = {
+    where: SkillWhereUniqueInput
+    data: XOR<SkillUpdateWithoutUserInput, SkillUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SkillUpdateManyWithWhereWithoutUserInput = {
+    where: SkillScalarWhereInput
+    data: XOR<SkillUpdateManyMutationInput, SkillUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SkillScalarWhereInput = {
+    AND?: SkillScalarWhereInput | SkillScalarWhereInput[]
+    OR?: SkillScalarWhereInput[]
+    NOT?: SkillScalarWhereInput | SkillScalarWhereInput[]
+    id?: StringFilter<"Skill"> | string
+    userId?: StringFilter<"Skill"> | string
+    name?: StringFilter<"Skill"> | string
+    category?: EnumSkillCategoryFilter<"Skill"> | $Enums.SkillCategory
+    subcategory?: StringNullableFilter<"Skill"> | string | null
+    description?: StringNullableFilter<"Skill"> | string | null
+    level?: EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
+    yearsOfExperience?: FloatFilter<"Skill"> | number
+    confidenceScore?: IntFilter<"Skill"> | number
+    verificationStatus?: EnumVerificationStatusFilter<"Skill"> | $Enums.VerificationStatus
+    isFeatured?: BoolFilter<"Skill"> | boolean
+    isPinned?: BoolFilter<"Skill"> | boolean
+    visibility?: EnumVisibilityFilter<"Skill"> | $Enums.Visibility
+    tags?: StringNullableListFilter<"Skill">
+    notes?: StringNullableFilter<"Skill"> | string | null
+    isArchived?: BoolFilter<"Skill"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Skill"> | Date | string | null
+    createdAt?: DateTimeFilter<"Skill"> | Date | string
+    updatedAt?: DateTimeFilter<"Skill"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -32217,6 +36139,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -32235,6 +36158,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -32269,6 +36193,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -32287,6 +36212,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -32305,6 +36231,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -32323,6 +36250,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -32357,6 +36285,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -32375,6 +36304,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -32393,6 +36323,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -32411,6 +36342,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -32445,6 +36377,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -32463,6 +36396,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -32481,6 +36415,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -32499,6 +36434,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -32533,6 +36469,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -32551,6 +36488,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -32569,6 +36507,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -32587,6 +36526,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -32787,6 +36727,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -32805,6 +36746,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -34002,6 +37944,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -34020,6 +37963,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -34054,6 +37998,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -34072,6 +38017,7 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -34090,6 +38036,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -34108,6 +38055,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -34142,6 +38090,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -34160,6 +38109,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -34178,6 +38128,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -34196,6 +38147,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -34230,6 +38182,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -34248,6 +38201,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -34266,6 +38220,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -34284,6 +38239,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -34318,6 +38274,7 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -34336,6 +38293,281 @@ export namespace Prisma {
     certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type SkillEvidenceCreateWithoutSkillInput = {
+    id?: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillEvidenceUncheckedCreateWithoutSkillInput = {
+    id?: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillEvidenceCreateOrConnectWithoutSkillInput = {
+    where: SkillEvidenceWhereUniqueInput
+    create: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput>
+  }
+
+  export type SkillEvidenceCreateManySkillInputEnvelope = {
+    data: SkillEvidenceCreateManySkillInput | SkillEvidenceCreateManySkillInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserCreateWithoutSkillsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSkillsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSkillsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSkillsInput, UserUncheckedCreateWithoutSkillsInput>
+  }
+
+  export type SkillEvidenceUpsertWithWhereUniqueWithoutSkillInput = {
+    where: SkillEvidenceWhereUniqueInput
+    update: XOR<SkillEvidenceUpdateWithoutSkillInput, SkillEvidenceUncheckedUpdateWithoutSkillInput>
+    create: XOR<SkillEvidenceCreateWithoutSkillInput, SkillEvidenceUncheckedCreateWithoutSkillInput>
+  }
+
+  export type SkillEvidenceUpdateWithWhereUniqueWithoutSkillInput = {
+    where: SkillEvidenceWhereUniqueInput
+    data: XOR<SkillEvidenceUpdateWithoutSkillInput, SkillEvidenceUncheckedUpdateWithoutSkillInput>
+  }
+
+  export type SkillEvidenceUpdateManyWithWhereWithoutSkillInput = {
+    where: SkillEvidenceScalarWhereInput
+    data: XOR<SkillEvidenceUpdateManyMutationInput, SkillEvidenceUncheckedUpdateManyWithoutSkillInput>
+  }
+
+  export type SkillEvidenceScalarWhereInput = {
+    AND?: SkillEvidenceScalarWhereInput | SkillEvidenceScalarWhereInput[]
+    OR?: SkillEvidenceScalarWhereInput[]
+    NOT?: SkillEvidenceScalarWhereInput | SkillEvidenceScalarWhereInput[]
+    id?: StringFilter<"SkillEvidence"> | string
+    skillId?: StringFilter<"SkillEvidence"> | string
+    userId?: StringFilter<"SkillEvidence"> | string
+    evidenceType?: EnumEvidenceTypeFilter<"SkillEvidence"> | $Enums.EvidenceType
+    title?: StringFilter<"SkillEvidence"> | string
+    description?: StringNullableFilter<"SkillEvidence"> | string | null
+    url?: StringNullableFilter<"SkillEvidence"> | string | null
+    issuer?: StringNullableFilter<"SkillEvidence"> | string | null
+    date?: DateTimeNullableFilter<"SkillEvidence"> | Date | string | null
+    referenceId?: StringNullableFilter<"SkillEvidence"> | string | null
+    verificationBadge?: StringNullableFilter<"SkillEvidence"> | string | null
+    relationshipStrength?: IntFilter<"SkillEvidence"> | number
+    createdAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+    updatedAt?: DateTimeFilter<"SkillEvidence"> | Date | string
+  }
+
+  export type UserUpsertWithoutSkillsInput = {
+    update: XOR<UserUpdateWithoutSkillsInput, UserUncheckedUpdateWithoutSkillsInput>
+    create: XOR<UserCreateWithoutSkillsInput, UserUncheckedCreateWithoutSkillsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSkillsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSkillsInput, UserUncheckedUpdateWithoutSkillsInput>
+  }
+
+  export type UserUpdateWithoutSkillsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSkillsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type SkillCreateWithoutEvidencesInput = {
+    id?: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutSkillsInput
+  }
+
+  export type SkillUncheckedCreateWithoutEvidencesInput = {
+    id?: string
+    userId: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillCreateOrConnectWithoutEvidencesInput = {
+    where: SkillWhereUniqueInput
+    create: XOR<SkillCreateWithoutEvidencesInput, SkillUncheckedCreateWithoutEvidencesInput>
+  }
+
+  export type SkillUpsertWithoutEvidencesInput = {
+    update: XOR<SkillUpdateWithoutEvidencesInput, SkillUncheckedUpdateWithoutEvidencesInput>
+    create: XOR<SkillCreateWithoutEvidencesInput, SkillUncheckedCreateWithoutEvidencesInput>
+    where?: SkillWhereInput
+  }
+
+  export type SkillUpdateToOneWithWhereWithoutEvidencesInput = {
+    where?: SkillWhereInput
+    data: XOR<SkillUpdateWithoutEvidencesInput, SkillUncheckedUpdateWithoutEvidencesInput>
+  }
+
+  export type SkillUpdateWithoutEvidencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSkillsNestedInput
+  }
+
+  export type SkillUncheckedUpdateWithoutEvidencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateManyUserInput = {
@@ -34570,6 +38802,27 @@ export namespace Prisma {
     isFavorite?: boolean
     sortOrder?: number
     tags?: ProfessionalProfileCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillCreateManyUserInput = {
+    id?: string
+    name: string
+    category?: $Enums.SkillCategory
+    subcategory?: string | null
+    description?: string | null
+    level?: $Enums.SkillLevel
+    yearsOfExperience?: number
+    confidenceScore?: number
+    verificationStatus?: $Enums.VerificationStatus
+    isFeatured?: boolean
+    isPinned?: boolean
+    visibility?: $Enums.Visibility
+    tags?: SkillCreatetagsInput | string[]
     notes?: string | null
     isArchived?: boolean
     deletedAt?: Date | string | null
@@ -35302,6 +39555,71 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SkillUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidences?: SkillEvidenceUpdateManyWithoutSkillNestedInput
+  }
+
+  export type SkillUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidences?: SkillEvidenceUncheckedUpdateManyWithoutSkillNestedInput
+  }
+
+  export type SkillUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumSkillCategoryFieldUpdateOperationsInput | $Enums.SkillCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+    yearsOfExperience?: FloatFieldUpdateOperationsInput | number
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: SkillUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AcademicTranscriptCreateManyAcademicRecordInput = {
     id?: string
     title: string
@@ -35668,6 +39986,70 @@ export namespace Prisma {
     instructor?: NullableStringFieldUpdateOperationsInput | string | null
     remarks?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceCreateManySkillInput = {
+    id?: string
+    userId: string
+    evidenceType?: $Enums.EvidenceType
+    title: string
+    description?: string | null
+    url?: string | null
+    issuer?: string | null
+    date?: Date | string | null
+    referenceId?: string | null
+    verificationBadge?: string | null
+    relationshipStrength?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SkillEvidenceUpdateWithoutSkillInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceUncheckedUpdateWithoutSkillInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SkillEvidenceUncheckedUpdateManyWithoutSkillInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    evidenceType?: EnumEvidenceTypeFieldUpdateOperationsInput | $Enums.EvidenceType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    relationshipStrength?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

@@ -26,6 +26,7 @@ model User {
   researchPapers  ResearchPaper[]
   projects        Project[]
   professionalProfiles ProfessionalProfile[]
+  skills        Skill[]
 
   @@map("users")
 }
@@ -703,5 +704,117 @@ model ProfessionalProfile {
   @@index([deletedAt])
   @@map("professional_profiles")
 }
+
+enum SkillCategory {
+  PROGRAMMING
+  FRAMEWORKS
+  LIBRARIES
+  DATABASES
+  CLOUD
+  DEVOPS
+  CYBER_SECURITY
+  NETWORKING
+  ARTIFICIAL_INTELLIGENCE
+  MACHINE_LEARNING
+  DEEP_LEARNING
+  DATA_SCIENCE
+  SOFTWARE_ENGINEERING
+  UI_UX
+  DESIGN
+  PROJECT_MANAGEMENT
+  COMMUNICATION
+  LEADERSHIP
+  RESEARCH
+  LANGUAGES
+  CUSTOM
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+  PROFESSIONAL
+  CUSTOM
+}
+
+enum EvidenceType {
+  CERTIFICATE
+  PROJECT
+  RESEARCH_PAPER
+  PUBLICATION
+  ACADEMIC_RECORD
+  COURSE
+  EXPERIENCE
+  GITHUB_REPOSITORY
+  GITLAB_REPOSITORY
+  PORTFOLIO
+  AWARD
+  COMPETITION
+  CUSTOM_EVIDENCE
+}
+
+model Skill {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  name               String
+  category           SkillCategory      @default(PROGRAMMING)
+  subcategory        String?
+  description        String?
+  level              SkillLevel         @default(INTERMEDIATE)
+  yearsOfExperience  Float              @default(1.0) @map("years_of_experience")
+  confidenceScore    Int                @default(80) @map("confidence_score")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  isFeatured         Boolean            @default(false) @map("is_featured")
+  isPinned           Boolean            @default(false) @map("is_pinned")
+  visibility         Visibility         @default(PUBLIC)
+  tags               String[]           @default([])
+  notes              String?
+
+  evidences          SkillEvidence[]
+
+  isArchived         Boolean            @default(false) @map("is_archived")
+  deletedAt          DateTime?          @map("deleted_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@index([level])
+  @@index([verificationStatus])
+  @@index([isFeatured])
+  @@index([isPinned])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("skills")
+}
+
+model SkillEvidence {
+  id                   String       @id @default(uuid())
+  skillId              String       @map("skill_id")
+  userId               String       @map("user_id")
+  evidenceType         EvidenceType @default(PROJECT) @map("evidence_type")
+  title                String
+  description          String?
+  url                  String?
+  issuer               String?
+  date                 DateTime?
+  referenceId          String?      @map("reference_id")
+  verificationBadge    String?      @map("verification_badge")
+  relationshipStrength Int          @default(85) @map("relationship_strength")
+
+  createdAt            DateTime     @default(now()) @map("created_at")
+  updatedAt            DateTime     @updatedAt @map("updated_at")
+
+  skill                Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([skillId])
+  @@index([userId])
+  @@index([evidenceType])
+  @@map("skill_evidences")
+}
+
 
 

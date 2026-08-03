@@ -475,6 +475,45 @@ exports.Prisma.ProfessionalProfileScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SkillScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  category: 'category',
+  subcategory: 'subcategory',
+  description: 'description',
+  level: 'level',
+  yearsOfExperience: 'yearsOfExperience',
+  confidenceScore: 'confidenceScore',
+  verificationStatus: 'verificationStatus',
+  isFeatured: 'isFeatured',
+  isPinned: 'isPinned',
+  visibility: 'visibility',
+  tags: 'tags',
+  notes: 'notes',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SkillEvidenceScalarFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  userId: 'userId',
+  evidenceType: 'evidenceType',
+  title: 'title',
+  description: 'description',
+  url: 'url',
+  issuer: 'issuer',
+  date: 'date',
+  referenceId: 'referenceId',
+  verificationBadge: 'verificationBadge',
+  relationshipStrength: 'relationshipStrength',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -716,6 +755,55 @@ exports.ProfileGroup = exports.$Enums.ProfileGroup = {
   CUSTOM: 'CUSTOM'
 };
 
+exports.SkillCategory = exports.$Enums.SkillCategory = {
+  PROGRAMMING: 'PROGRAMMING',
+  FRAMEWORKS: 'FRAMEWORKS',
+  LIBRARIES: 'LIBRARIES',
+  DATABASES: 'DATABASES',
+  CLOUD: 'CLOUD',
+  DEVOPS: 'DEVOPS',
+  CYBER_SECURITY: 'CYBER_SECURITY',
+  NETWORKING: 'NETWORKING',
+  ARTIFICIAL_INTELLIGENCE: 'ARTIFICIAL_INTELLIGENCE',
+  MACHINE_LEARNING: 'MACHINE_LEARNING',
+  DEEP_LEARNING: 'DEEP_LEARNING',
+  DATA_SCIENCE: 'DATA_SCIENCE',
+  SOFTWARE_ENGINEERING: 'SOFTWARE_ENGINEERING',
+  UI_UX: 'UI_UX',
+  DESIGN: 'DESIGN',
+  PROJECT_MANAGEMENT: 'PROJECT_MANAGEMENT',
+  COMMUNICATION: 'COMMUNICATION',
+  LEADERSHIP: 'LEADERSHIP',
+  RESEARCH: 'RESEARCH',
+  LANGUAGES: 'LANGUAGES',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.SkillLevel = exports.$Enums.SkillLevel = {
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED',
+  EXPERT: 'EXPERT',
+  PROFESSIONAL: 'PROFESSIONAL',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.EvidenceType = exports.$Enums.EvidenceType = {
+  CERTIFICATE: 'CERTIFICATE',
+  PROJECT: 'PROJECT',
+  RESEARCH_PAPER: 'RESEARCH_PAPER',
+  PUBLICATION: 'PUBLICATION',
+  ACADEMIC_RECORD: 'ACADEMIC_RECORD',
+  COURSE: 'COURSE',
+  EXPERIENCE: 'EXPERIENCE',
+  GITHUB_REPOSITORY: 'GITHUB_REPOSITORY',
+  GITLAB_REPOSITORY: 'GITLAB_REPOSITORY',
+  PORTFOLIO: 'PORTFOLIO',
+  AWARD: 'AWARD',
+  COMPETITION: 'COMPETITION',
+  CUSTOM_EVIDENCE: 'CUSTOM_EVIDENCE'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -731,7 +819,9 @@ exports.Prisma.ModelName = {
   ProfessionalCertificate: 'ProfessionalCertificate',
   ResearchPaper: 'ResearchPaper',
   Project: 'Project',
-  ProfessionalProfile: 'ProfessionalProfile'
+  ProfessionalProfile: 'ProfessionalProfile',
+  Skill: 'Skill',
+  SkillEvidence: 'SkillEvidence'
 };
 
 /**
