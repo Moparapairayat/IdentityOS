@@ -183,6 +183,16 @@ export type SystemWebhook = $Result.DefaultSelection<Prisma.$SystemWebhookPayloa
  * 
  */
 export type SystemAuditLog = $Result.DefaultSelection<Prisma.$SystemAuditLogPayload>
+/**
+ * Model VaultDocument
+ * 
+ */
+export type VaultDocument = $Result.DefaultSelection<Prisma.$VaultDocumentPayload>
+/**
+ * Model VaultAuditLog
+ * 
+ */
+export type VaultAuditLog = $Result.DefaultSelection<Prisma.$VaultAuditLogPayload>
 
 /**
  * Enums
@@ -690,6 +700,87 @@ export const InsightCategory: {
 
 export type InsightCategory = (typeof InsightCategory)[keyof typeof InsightCategory]
 
+
+export const VaultDocumentCategory: {
+  IDENTITY: 'IDENTITY',
+  PASSPORT: 'PASSPORT',
+  NATIONAL_ID: 'NATIONAL_ID',
+  DRIVING_LICENSE: 'DRIVING_LICENSE',
+  VISA: 'VISA',
+  RESIDENCE_PERMIT: 'RESIDENCE_PERMIT',
+  BIRTH_CERTIFICATE: 'BIRTH_CERTIFICATE',
+  MARRIAGE_CERTIFICATE: 'MARRIAGE_CERTIFICATE',
+  EDUCATION: 'EDUCATION',
+  DEGREE_CERTIFICATE: 'DEGREE_CERTIFICATE',
+  TRANSCRIPT: 'TRANSCRIPT',
+  LETTER_OF_ADMISSION: 'LETTER_OF_ADMISSION',
+  SCHOLARSHIP_LETTER: 'SCHOLARSHIP_LETTER',
+  FINANCIAL: 'FINANCIAL',
+  BANK_STATEMENT: 'BANK_STATEMENT',
+  TAX_DOCUMENT: 'TAX_DOCUMENT',
+  INSURANCE_POLICY: 'INSURANCE_POLICY',
+  PAYSLIP: 'PAYSLIP',
+  MEDICAL: 'MEDICAL',
+  VACCINATION_RECORD: 'VACCINATION_RECORD',
+  HEALTH_CERTIFICATE: 'HEALTH_CERTIFICATE',
+  MEDICAL_REPORT: 'MEDICAL_REPORT',
+  PROFESSIONAL: 'PROFESSIONAL',
+  EMPLOYMENT_CONTRACT: 'EMPLOYMENT_CONTRACT',
+  REFERENCE_LETTER: 'REFERENCE_LETTER',
+  NON_DISCLOSURE_AGREEMENT: 'NON_DISCLOSURE_AGREEMENT',
+  WORK_PERMIT: 'WORK_PERMIT',
+  LEGAL: 'LEGAL',
+  POWER_OF_ATTORNEY: 'POWER_OF_ATTORNEY',
+  COURT_DOCUMENT: 'COURT_DOCUMENT',
+  PROPERTY_DOCUMENT: 'PROPERTY_DOCUMENT',
+  TECHNICAL: 'TECHNICAL',
+  API_KEY_DOCUMENT: 'API_KEY_DOCUMENT',
+  SSH_KEY_BACKUP: 'SSH_KEY_BACKUP',
+  SECURITY_CERTIFICATE: 'SECURITY_CERTIFICATE',
+  CUSTOM: 'CUSTOM'
+};
+
+export type VaultDocumentCategory = (typeof VaultDocumentCategory)[keyof typeof VaultDocumentCategory]
+
+
+export const VaultSecurityLevel: {
+  PUBLIC: 'PUBLIC',
+  INTERNAL: 'INTERNAL',
+  CONFIDENTIAL: 'CONFIDENTIAL',
+  SECRET: 'SECRET',
+  TOP_SECRET: 'TOP_SECRET'
+};
+
+export type VaultSecurityLevel = (typeof VaultSecurityLevel)[keyof typeof VaultSecurityLevel]
+
+
+export const VaultDocumentStatus: {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+  ARCHIVED: 'ARCHIVED',
+  PENDING_REVIEW: 'PENDING_REVIEW'
+};
+
+export type VaultDocumentStatus = (typeof VaultDocumentStatus)[keyof typeof VaultDocumentStatus]
+
+
+export const VaultAuditAction: {
+  DOCUMENT_CREATED: 'DOCUMENT_CREATED',
+  DOCUMENT_VIEWED: 'DOCUMENT_VIEWED',
+  DOCUMENT_DOWNLOADED: 'DOCUMENT_DOWNLOADED',
+  DOCUMENT_UPDATED: 'DOCUMENT_UPDATED',
+  DOCUMENT_DELETED: 'DOCUMENT_DELETED',
+  DOCUMENT_ARCHIVED: 'DOCUMENT_ARCHIVED',
+  DOCUMENT_RESTORED: 'DOCUMENT_RESTORED',
+  INTEGRITY_VERIFIED: 'INTEGRITY_VERIFIED',
+  INTEGRITY_FAILED: 'INTEGRITY_FAILED',
+  SECURITY_SCORE_COMPUTED: 'SECURITY_SCORE_COMPUTED',
+  EXPIRY_REMINDER_SENT: 'EXPIRY_REMINDER_SENT'
+};
+
+export type VaultAuditAction = (typeof VaultAuditAction)[keyof typeof VaultAuditAction]
+
 }
 
 export type EducationLevel = $Enums.EducationLevel
@@ -831,6 +922,22 @@ export const RecommendationType: typeof $Enums.RecommendationType
 export type InsightCategory = $Enums.InsightCategory
 
 export const InsightCategory: typeof $Enums.InsightCategory
+
+export type VaultDocumentCategory = $Enums.VaultDocumentCategory
+
+export const VaultDocumentCategory: typeof $Enums.VaultDocumentCategory
+
+export type VaultSecurityLevel = $Enums.VaultSecurityLevel
+
+export const VaultSecurityLevel: typeof $Enums.VaultSecurityLevel
+
+export type VaultDocumentStatus = $Enums.VaultDocumentStatus
+
+export const VaultDocumentStatus: typeof $Enums.VaultDocumentStatus
+
+export type VaultAuditAction = $Enums.VaultAuditAction
+
+export const VaultAuditAction: typeof $Enums.VaultAuditAction
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1289,6 +1396,26 @@ export class PrismaClient<
     * ```
     */
   get systemAuditLog(): Prisma.SystemAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.vaultDocument`: Exposes CRUD operations for the **VaultDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VaultDocuments
+    * const vaultDocuments = await prisma.vaultDocument.findMany()
+    * ```
+    */
+  get vaultDocument(): Prisma.VaultDocumentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.vaultAuditLog`: Exposes CRUD operations for the **VaultAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VaultAuditLogs
+    * const vaultAuditLogs = await prisma.vaultAuditLog.findMany()
+    * ```
+    */
+  get vaultAuditLog(): Prisma.VaultAuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1763,7 +1890,9 @@ export namespace Prisma {
     SystemNotification: 'SystemNotification',
     SystemApiKey: 'SystemApiKey',
     SystemWebhook: 'SystemWebhook',
-    SystemAuditLog: 'SystemAuditLog'
+    SystemAuditLog: 'SystemAuditLog',
+    VaultDocument: 'VaultDocument',
+    VaultAuditLog: 'VaultAuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1782,7 +1911,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight" | "systemAutomationRule" | "systemNotification" | "systemApiKey" | "systemWebhook" | "systemAuditLog"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight" | "systemAutomationRule" | "systemNotification" | "systemApiKey" | "systemWebhook" | "systemAuditLog" | "vaultDocument" | "vaultAuditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4302,6 +4431,154 @@ export namespace Prisma {
           }
         }
       }
+      VaultDocument: {
+        payload: Prisma.$VaultDocumentPayload<ExtArgs>
+        fields: Prisma.VaultDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VaultDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VaultDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.VaultDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VaultDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.VaultDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.VaultDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.VaultDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VaultDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.VaultDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          update: {
+            args: Prisma.VaultDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.VaultDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VaultDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VaultDocumentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>[]
+          }
+          upsert: {
+            args: Prisma.VaultDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.VaultDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVaultDocument>
+          }
+          groupBy: {
+            args: Prisma.VaultDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VaultDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VaultDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<VaultDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
+      VaultAuditLog: {
+        payload: Prisma.$VaultAuditLogPayload<ExtArgs>
+        fields: Prisma.VaultAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VaultAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VaultAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.VaultAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VaultAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.VaultAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.VaultAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.VaultAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VaultAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.VaultAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          update: {
+            args: Prisma.VaultAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.VaultAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VaultAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VaultAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.VaultAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VaultAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.VaultAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVaultAuditLog>
+          }
+          groupBy: {
+            args: Prisma.VaultAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VaultAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VaultAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<VaultAuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4432,6 +4709,8 @@ export namespace Prisma {
     systemApiKey?: SystemApiKeyOmit
     systemWebhook?: SystemWebhookOmit
     systemAuditLog?: SystemAuditLogOmit
+    vaultDocument?: VaultDocumentOmit
+    vaultAuditLog?: VaultAuditLogOmit
   }
 
   /* Types for Logging */
@@ -4536,6 +4815,8 @@ export namespace Prisma {
     apiKeys: number
     webhooks: number
     auditLogs: number
+    vaultDocuments: number
+    vaultAuditLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4563,6 +4844,8 @@ export namespace Prisma {
     apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
     webhooks?: boolean | UserCountOutputTypeCountWebhooksArgs
     auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+    vaultDocuments?: boolean | UserCountOutputTypeCountVaultDocumentsArgs
+    vaultAuditLogs?: boolean | UserCountOutputTypeCountVaultAuditLogsArgs
   }
 
   // Custom InputTypes
@@ -4742,6 +5025,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SystemAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountVaultDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VaultDocumentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountVaultAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VaultAuditLogWhereInput
   }
 
 
@@ -5008,6 +5305,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type VaultDocumentCountOutputType
+   */
+
+  export type VaultDocumentCountOutputType = {
+    auditLogs: number
+  }
+
+  export type VaultDocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auditLogs?: boolean | VaultDocumentCountOutputTypeCountAuditLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VaultDocumentCountOutputType without action
+   */
+  export type VaultDocumentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocumentCountOutputType
+     */
+    select?: VaultDocumentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VaultDocumentCountOutputType without action
+   */
+  export type VaultDocumentCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VaultAuditLogWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -5217,6 +5545,8 @@ export namespace Prisma {
     apiKeys?: boolean | User$apiKeysArgs<ExtArgs>
     webhooks?: boolean | User$webhooksArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    vaultDocuments?: boolean | User$vaultDocumentsArgs<ExtArgs>
+    vaultAuditLogs?: boolean | User$vaultAuditLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5278,6 +5608,8 @@ export namespace Prisma {
     apiKeys?: boolean | User$apiKeysArgs<ExtArgs>
     webhooks?: boolean | User$webhooksArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    vaultDocuments?: boolean | User$vaultDocumentsArgs<ExtArgs>
+    vaultAuditLogs?: boolean | User$vaultAuditLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5312,6 +5644,8 @@ export namespace Prisma {
       apiKeys: Prisma.$SystemApiKeyPayload<ExtArgs>[]
       webhooks: Prisma.$SystemWebhookPayload<ExtArgs>[]
       auditLogs: Prisma.$SystemAuditLogPayload<ExtArgs>[]
+      vaultDocuments: Prisma.$VaultDocumentPayload<ExtArgs>[]
+      vaultAuditLogs: Prisma.$VaultAuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5741,6 +6075,8 @@ export namespace Prisma {
     apiKeys<T extends User$apiKeysArgs<ExtArgs> = {}>(args?: Subset<T, User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     webhooks<T extends User$webhooksArgs<ExtArgs> = {}>(args?: Subset<T, User$webhooksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    vaultDocuments<T extends User$vaultDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, User$vaultDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    vaultAuditLogs<T extends User$vaultAuditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$vaultAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6776,6 +7112,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SystemAuditLogScalarFieldEnum | SystemAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.vaultDocuments
+   */
+  export type User$vaultDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    where?: VaultDocumentWhereInput
+    orderBy?: VaultDocumentOrderByWithRelationInput | VaultDocumentOrderByWithRelationInput[]
+    cursor?: VaultDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VaultDocumentScalarFieldEnum | VaultDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * User.vaultAuditLogs
+   */
+  export type User$vaultAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    where?: VaultAuditLogWhereInput
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    cursor?: VaultAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VaultAuditLogScalarFieldEnum | VaultAuditLogScalarFieldEnum[]
   }
 
   /**
@@ -47514,6 +47898,2970 @@ export namespace Prisma {
 
 
   /**
+   * Model VaultDocument
+   */
+
+  export type AggregateVaultDocument = {
+    _count: VaultDocumentCountAggregateOutputType | null
+    _avg: VaultDocumentAvgAggregateOutputType | null
+    _sum: VaultDocumentSumAggregateOutputType | null
+    _min: VaultDocumentMinAggregateOutputType | null
+    _max: VaultDocumentMaxAggregateOutputType | null
+  }
+
+  export type VaultDocumentAvgAggregateOutputType = {
+    fileSize: number | null
+    pageCount: number | null
+    reminderDaysBefore: number | null
+    accessCount: number | null
+    confidenceScore: number | null
+    sortOrder: number | null
+  }
+
+  export type VaultDocumentSumAggregateOutputType = {
+    fileSize: number | null
+    pageCount: number | null
+    reminderDaysBefore: number | null
+    accessCount: number | null
+    confidenceScore: number | null
+    sortOrder: number | null
+  }
+
+  export type VaultDocumentMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    category: $Enums.VaultDocumentCategory | null
+    subcategory: string | null
+    securityLevel: $Enums.VaultSecurityLevel | null
+    status: $Enums.VaultDocumentStatus | null
+    fileName: string | null
+    fileType: string | null
+    fileSize: number | null
+    fileUrl: string | null
+    thumbnailUrl: string | null
+    pageCount: number | null
+    mimeType: string | null
+    documentNumber: string | null
+    issuer: string | null
+    issuingCountry: string | null
+    issuingAuthority: string | null
+    language: string | null
+    ownerName: string | null
+    issueDate: Date | null
+    expiryDate: Date | null
+    hasExpiry: boolean | null
+    sha256Hash: string | null
+    integrityStatus: string | null
+    lastVerifiedAt: Date | null
+    encryptionStatus: string | null
+    encryptionAlgorithm: string | null
+    reminderEnabled: boolean | null
+    reminderDaysBefore: number | null
+    lastReminderSentAt: Date | null
+    isPasswordProtected: boolean | null
+    passwordHash: string | null
+    allowDownload: boolean | null
+    allowPrint: boolean | null
+    watermarkText: string | null
+    accessCount: number | null
+    lastAccessedAt: Date | null
+    version: string | null
+    previousVersionId: string | null
+    ocrProcessed: boolean | null
+    autoClassified: boolean | null
+    confidenceScore: number | null
+    notes: string | null
+    isFeatured: boolean | null
+    isPinned: boolean | null
+    sortOrder: number | null
+    visibility: $Enums.Visibility | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VaultDocumentMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    category: $Enums.VaultDocumentCategory | null
+    subcategory: string | null
+    securityLevel: $Enums.VaultSecurityLevel | null
+    status: $Enums.VaultDocumentStatus | null
+    fileName: string | null
+    fileType: string | null
+    fileSize: number | null
+    fileUrl: string | null
+    thumbnailUrl: string | null
+    pageCount: number | null
+    mimeType: string | null
+    documentNumber: string | null
+    issuer: string | null
+    issuingCountry: string | null
+    issuingAuthority: string | null
+    language: string | null
+    ownerName: string | null
+    issueDate: Date | null
+    expiryDate: Date | null
+    hasExpiry: boolean | null
+    sha256Hash: string | null
+    integrityStatus: string | null
+    lastVerifiedAt: Date | null
+    encryptionStatus: string | null
+    encryptionAlgorithm: string | null
+    reminderEnabled: boolean | null
+    reminderDaysBefore: number | null
+    lastReminderSentAt: Date | null
+    isPasswordProtected: boolean | null
+    passwordHash: string | null
+    allowDownload: boolean | null
+    allowPrint: boolean | null
+    watermarkText: string | null
+    accessCount: number | null
+    lastAccessedAt: Date | null
+    version: string | null
+    previousVersionId: string | null
+    ocrProcessed: boolean | null
+    autoClassified: boolean | null
+    confidenceScore: number | null
+    notes: string | null
+    isFeatured: boolean | null
+    isPinned: boolean | null
+    sortOrder: number | null
+    visibility: $Enums.Visibility | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VaultDocumentCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    description: number
+    category: number
+    subcategory: number
+    securityLevel: number
+    status: number
+    fileName: number
+    fileType: number
+    fileSize: number
+    fileUrl: number
+    thumbnailUrl: number
+    pageCount: number
+    mimeType: number
+    documentNumber: number
+    issuer: number
+    issuingCountry: number
+    issuingAuthority: number
+    language: number
+    ownerName: number
+    issueDate: number
+    expiryDate: number
+    hasExpiry: number
+    sha256Hash: number
+    integrityStatus: number
+    lastVerifiedAt: number
+    encryptionStatus: number
+    encryptionAlgorithm: number
+    reminderEnabled: number
+    reminderDaysBefore: number
+    lastReminderSentAt: number
+    isPasswordProtected: number
+    passwordHash: number
+    allowDownload: number
+    allowPrint: number
+    watermarkText: number
+    accessCount: number
+    lastAccessedAt: number
+    version: number
+    previousVersionId: number
+    aiExtractedMetadata: number
+    ocrProcessed: number
+    autoClassified: number
+    confidenceScore: number
+    tags: number
+    notes: number
+    isFeatured: number
+    isPinned: number
+    sortOrder: number
+    visibility: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VaultDocumentAvgAggregateInputType = {
+    fileSize?: true
+    pageCount?: true
+    reminderDaysBefore?: true
+    accessCount?: true
+    confidenceScore?: true
+    sortOrder?: true
+  }
+
+  export type VaultDocumentSumAggregateInputType = {
+    fileSize?: true
+    pageCount?: true
+    reminderDaysBefore?: true
+    accessCount?: true
+    confidenceScore?: true
+    sortOrder?: true
+  }
+
+  export type VaultDocumentMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    category?: true
+    subcategory?: true
+    securityLevel?: true
+    status?: true
+    fileName?: true
+    fileType?: true
+    fileSize?: true
+    fileUrl?: true
+    thumbnailUrl?: true
+    pageCount?: true
+    mimeType?: true
+    documentNumber?: true
+    issuer?: true
+    issuingCountry?: true
+    issuingAuthority?: true
+    language?: true
+    ownerName?: true
+    issueDate?: true
+    expiryDate?: true
+    hasExpiry?: true
+    sha256Hash?: true
+    integrityStatus?: true
+    lastVerifiedAt?: true
+    encryptionStatus?: true
+    encryptionAlgorithm?: true
+    reminderEnabled?: true
+    reminderDaysBefore?: true
+    lastReminderSentAt?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    allowDownload?: true
+    allowPrint?: true
+    watermarkText?: true
+    accessCount?: true
+    lastAccessedAt?: true
+    version?: true
+    previousVersionId?: true
+    ocrProcessed?: true
+    autoClassified?: true
+    confidenceScore?: true
+    notes?: true
+    isFeatured?: true
+    isPinned?: true
+    sortOrder?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VaultDocumentMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    category?: true
+    subcategory?: true
+    securityLevel?: true
+    status?: true
+    fileName?: true
+    fileType?: true
+    fileSize?: true
+    fileUrl?: true
+    thumbnailUrl?: true
+    pageCount?: true
+    mimeType?: true
+    documentNumber?: true
+    issuer?: true
+    issuingCountry?: true
+    issuingAuthority?: true
+    language?: true
+    ownerName?: true
+    issueDate?: true
+    expiryDate?: true
+    hasExpiry?: true
+    sha256Hash?: true
+    integrityStatus?: true
+    lastVerifiedAt?: true
+    encryptionStatus?: true
+    encryptionAlgorithm?: true
+    reminderEnabled?: true
+    reminderDaysBefore?: true
+    lastReminderSentAt?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    allowDownload?: true
+    allowPrint?: true
+    watermarkText?: true
+    accessCount?: true
+    lastAccessedAt?: true
+    version?: true
+    previousVersionId?: true
+    ocrProcessed?: true
+    autoClassified?: true
+    confidenceScore?: true
+    notes?: true
+    isFeatured?: true
+    isPinned?: true
+    sortOrder?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VaultDocumentCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    description?: true
+    category?: true
+    subcategory?: true
+    securityLevel?: true
+    status?: true
+    fileName?: true
+    fileType?: true
+    fileSize?: true
+    fileUrl?: true
+    thumbnailUrl?: true
+    pageCount?: true
+    mimeType?: true
+    documentNumber?: true
+    issuer?: true
+    issuingCountry?: true
+    issuingAuthority?: true
+    language?: true
+    ownerName?: true
+    issueDate?: true
+    expiryDate?: true
+    hasExpiry?: true
+    sha256Hash?: true
+    integrityStatus?: true
+    lastVerifiedAt?: true
+    encryptionStatus?: true
+    encryptionAlgorithm?: true
+    reminderEnabled?: true
+    reminderDaysBefore?: true
+    lastReminderSentAt?: true
+    isPasswordProtected?: true
+    passwordHash?: true
+    allowDownload?: true
+    allowPrint?: true
+    watermarkText?: true
+    accessCount?: true
+    lastAccessedAt?: true
+    version?: true
+    previousVersionId?: true
+    aiExtractedMetadata?: true
+    ocrProcessed?: true
+    autoClassified?: true
+    confidenceScore?: true
+    tags?: true
+    notes?: true
+    isFeatured?: true
+    isPinned?: true
+    sortOrder?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VaultDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VaultDocument to aggregate.
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultDocuments to fetch.
+     */
+    orderBy?: VaultDocumentOrderByWithRelationInput | VaultDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VaultDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VaultDocuments
+    **/
+    _count?: true | VaultDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VaultDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VaultDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VaultDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VaultDocumentMaxAggregateInputType
+  }
+
+  export type GetVaultDocumentAggregateType<T extends VaultDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateVaultDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVaultDocument[P]>
+      : GetScalarType<T[P], AggregateVaultDocument[P]>
+  }
+
+
+
+
+  export type VaultDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VaultDocumentWhereInput
+    orderBy?: VaultDocumentOrderByWithAggregationInput | VaultDocumentOrderByWithAggregationInput[]
+    by: VaultDocumentScalarFieldEnum[] | VaultDocumentScalarFieldEnum
+    having?: VaultDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VaultDocumentCountAggregateInputType | true
+    _avg?: VaultDocumentAvgAggregateInputType
+    _sum?: VaultDocumentSumAggregateInputType
+    _min?: VaultDocumentMinAggregateInputType
+    _max?: VaultDocumentMaxAggregateInputType
+  }
+
+  export type VaultDocumentGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    description: string | null
+    category: $Enums.VaultDocumentCategory
+    subcategory: string | null
+    securityLevel: $Enums.VaultSecurityLevel
+    status: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl: string | null
+    pageCount: number | null
+    mimeType: string | null
+    documentNumber: string | null
+    issuer: string | null
+    issuingCountry: string | null
+    issuingAuthority: string | null
+    language: string | null
+    ownerName: string | null
+    issueDate: Date | null
+    expiryDate: Date | null
+    hasExpiry: boolean
+    sha256Hash: string | null
+    integrityStatus: string
+    lastVerifiedAt: Date | null
+    encryptionStatus: string
+    encryptionAlgorithm: string | null
+    reminderEnabled: boolean
+    reminderDaysBefore: number
+    lastReminderSentAt: Date | null
+    isPasswordProtected: boolean
+    passwordHash: string | null
+    allowDownload: boolean
+    allowPrint: boolean
+    watermarkText: string | null
+    accessCount: number
+    lastAccessedAt: Date | null
+    version: string
+    previousVersionId: string | null
+    aiExtractedMetadata: JsonValue
+    ocrProcessed: boolean
+    autoClassified: boolean
+    confidenceScore: number
+    tags: string[]
+    notes: string | null
+    isFeatured: boolean
+    isPinned: boolean
+    sortOrder: number
+    visibility: $Enums.Visibility
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: VaultDocumentCountAggregateOutputType | null
+    _avg: VaultDocumentAvgAggregateOutputType | null
+    _sum: VaultDocumentSumAggregateOutputType | null
+    _min: VaultDocumentMinAggregateOutputType | null
+    _max: VaultDocumentMaxAggregateOutputType | null
+  }
+
+  type GetVaultDocumentGroupByPayload<T extends VaultDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VaultDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VaultDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VaultDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], VaultDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VaultDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    category?: boolean
+    subcategory?: boolean
+    securityLevel?: boolean
+    status?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    fileSize?: boolean
+    fileUrl?: boolean
+    thumbnailUrl?: boolean
+    pageCount?: boolean
+    mimeType?: boolean
+    documentNumber?: boolean
+    issuer?: boolean
+    issuingCountry?: boolean
+    issuingAuthority?: boolean
+    language?: boolean
+    ownerName?: boolean
+    issueDate?: boolean
+    expiryDate?: boolean
+    hasExpiry?: boolean
+    sha256Hash?: boolean
+    integrityStatus?: boolean
+    lastVerifiedAt?: boolean
+    encryptionStatus?: boolean
+    encryptionAlgorithm?: boolean
+    reminderEnabled?: boolean
+    reminderDaysBefore?: boolean
+    lastReminderSentAt?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: boolean
+    accessCount?: boolean
+    lastAccessedAt?: boolean
+    version?: boolean
+    previousVersionId?: boolean
+    aiExtractedMetadata?: boolean
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: boolean
+    tags?: boolean
+    notes?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    auditLogs?: boolean | VaultDocument$auditLogsArgs<ExtArgs>
+    _count?: boolean | VaultDocumentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultDocument"]>
+
+  export type VaultDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    category?: boolean
+    subcategory?: boolean
+    securityLevel?: boolean
+    status?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    fileSize?: boolean
+    fileUrl?: boolean
+    thumbnailUrl?: boolean
+    pageCount?: boolean
+    mimeType?: boolean
+    documentNumber?: boolean
+    issuer?: boolean
+    issuingCountry?: boolean
+    issuingAuthority?: boolean
+    language?: boolean
+    ownerName?: boolean
+    issueDate?: boolean
+    expiryDate?: boolean
+    hasExpiry?: boolean
+    sha256Hash?: boolean
+    integrityStatus?: boolean
+    lastVerifiedAt?: boolean
+    encryptionStatus?: boolean
+    encryptionAlgorithm?: boolean
+    reminderEnabled?: boolean
+    reminderDaysBefore?: boolean
+    lastReminderSentAt?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: boolean
+    accessCount?: boolean
+    lastAccessedAt?: boolean
+    version?: boolean
+    previousVersionId?: boolean
+    aiExtractedMetadata?: boolean
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: boolean
+    tags?: boolean
+    notes?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultDocument"]>
+
+  export type VaultDocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    category?: boolean
+    subcategory?: boolean
+    securityLevel?: boolean
+    status?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    fileSize?: boolean
+    fileUrl?: boolean
+    thumbnailUrl?: boolean
+    pageCount?: boolean
+    mimeType?: boolean
+    documentNumber?: boolean
+    issuer?: boolean
+    issuingCountry?: boolean
+    issuingAuthority?: boolean
+    language?: boolean
+    ownerName?: boolean
+    issueDate?: boolean
+    expiryDate?: boolean
+    hasExpiry?: boolean
+    sha256Hash?: boolean
+    integrityStatus?: boolean
+    lastVerifiedAt?: boolean
+    encryptionStatus?: boolean
+    encryptionAlgorithm?: boolean
+    reminderEnabled?: boolean
+    reminderDaysBefore?: boolean
+    lastReminderSentAt?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: boolean
+    accessCount?: boolean
+    lastAccessedAt?: boolean
+    version?: boolean
+    previousVersionId?: boolean
+    aiExtractedMetadata?: boolean
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: boolean
+    tags?: boolean
+    notes?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultDocument"]>
+
+  export type VaultDocumentSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    category?: boolean
+    subcategory?: boolean
+    securityLevel?: boolean
+    status?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    fileSize?: boolean
+    fileUrl?: boolean
+    thumbnailUrl?: boolean
+    pageCount?: boolean
+    mimeType?: boolean
+    documentNumber?: boolean
+    issuer?: boolean
+    issuingCountry?: boolean
+    issuingAuthority?: boolean
+    language?: boolean
+    ownerName?: boolean
+    issueDate?: boolean
+    expiryDate?: boolean
+    hasExpiry?: boolean
+    sha256Hash?: boolean
+    integrityStatus?: boolean
+    lastVerifiedAt?: boolean
+    encryptionStatus?: boolean
+    encryptionAlgorithm?: boolean
+    reminderEnabled?: boolean
+    reminderDaysBefore?: boolean
+    lastReminderSentAt?: boolean
+    isPasswordProtected?: boolean
+    passwordHash?: boolean
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: boolean
+    accessCount?: boolean
+    lastAccessedAt?: boolean
+    version?: boolean
+    previousVersionId?: boolean
+    aiExtractedMetadata?: boolean
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: boolean
+    tags?: boolean
+    notes?: boolean
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VaultDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "description" | "category" | "subcategory" | "securityLevel" | "status" | "fileName" | "fileType" | "fileSize" | "fileUrl" | "thumbnailUrl" | "pageCount" | "mimeType" | "documentNumber" | "issuer" | "issuingCountry" | "issuingAuthority" | "language" | "ownerName" | "issueDate" | "expiryDate" | "hasExpiry" | "sha256Hash" | "integrityStatus" | "lastVerifiedAt" | "encryptionStatus" | "encryptionAlgorithm" | "reminderEnabled" | "reminderDaysBefore" | "lastReminderSentAt" | "isPasswordProtected" | "passwordHash" | "allowDownload" | "allowPrint" | "watermarkText" | "accessCount" | "lastAccessedAt" | "version" | "previousVersionId" | "aiExtractedMetadata" | "ocrProcessed" | "autoClassified" | "confidenceScore" | "tags" | "notes" | "isFeatured" | "isPinned" | "sortOrder" | "visibility" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["vaultDocument"]>
+  export type VaultDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    auditLogs?: boolean | VaultDocument$auditLogsArgs<ExtArgs>
+    _count?: boolean | VaultDocumentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VaultDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type VaultDocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $VaultDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VaultDocument"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      auditLogs: Prisma.$VaultAuditLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      description: string | null
+      category: $Enums.VaultDocumentCategory
+      subcategory: string | null
+      securityLevel: $Enums.VaultSecurityLevel
+      status: $Enums.VaultDocumentStatus
+      fileName: string
+      fileType: string
+      fileSize: number
+      fileUrl: string
+      thumbnailUrl: string | null
+      pageCount: number | null
+      mimeType: string | null
+      documentNumber: string | null
+      issuer: string | null
+      issuingCountry: string | null
+      issuingAuthority: string | null
+      language: string | null
+      ownerName: string | null
+      issueDate: Date | null
+      expiryDate: Date | null
+      hasExpiry: boolean
+      sha256Hash: string | null
+      integrityStatus: string
+      lastVerifiedAt: Date | null
+      encryptionStatus: string
+      encryptionAlgorithm: string | null
+      reminderEnabled: boolean
+      reminderDaysBefore: number
+      lastReminderSentAt: Date | null
+      isPasswordProtected: boolean
+      passwordHash: string | null
+      allowDownload: boolean
+      allowPrint: boolean
+      watermarkText: string | null
+      accessCount: number
+      lastAccessedAt: Date | null
+      version: string
+      previousVersionId: string | null
+      aiExtractedMetadata: Prisma.JsonValue
+      ocrProcessed: boolean
+      autoClassified: boolean
+      confidenceScore: number
+      tags: string[]
+      notes: string | null
+      isFeatured: boolean
+      isPinned: boolean
+      sortOrder: number
+      visibility: $Enums.Visibility
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["vaultDocument"]>
+    composites: {}
+  }
+
+  type VaultDocumentGetPayload<S extends boolean | null | undefined | VaultDocumentDefaultArgs> = $Result.GetResult<Prisma.$VaultDocumentPayload, S>
+
+  type VaultDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VaultDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VaultDocumentCountAggregateInputType | true
+    }
+
+  export interface VaultDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VaultDocument'], meta: { name: 'VaultDocument' } }
+    /**
+     * Find zero or one VaultDocument that matches the filter.
+     * @param {VaultDocumentFindUniqueArgs} args - Arguments to find a VaultDocument
+     * @example
+     * // Get one VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VaultDocumentFindUniqueArgs>(args: SelectSubset<T, VaultDocumentFindUniqueArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VaultDocument that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VaultDocumentFindUniqueOrThrowArgs} args - Arguments to find a VaultDocument
+     * @example
+     * // Get one VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VaultDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, VaultDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VaultDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentFindFirstArgs} args - Arguments to find a VaultDocument
+     * @example
+     * // Get one VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VaultDocumentFindFirstArgs>(args?: SelectSubset<T, VaultDocumentFindFirstArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VaultDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentFindFirstOrThrowArgs} args - Arguments to find a VaultDocument
+     * @example
+     * // Get one VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VaultDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, VaultDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VaultDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VaultDocuments
+     * const vaultDocuments = await prisma.vaultDocument.findMany()
+     * 
+     * // Get first 10 VaultDocuments
+     * const vaultDocuments = await prisma.vaultDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const vaultDocumentWithIdOnly = await prisma.vaultDocument.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VaultDocumentFindManyArgs>(args?: SelectSubset<T, VaultDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VaultDocument.
+     * @param {VaultDocumentCreateArgs} args - Arguments to create a VaultDocument.
+     * @example
+     * // Create one VaultDocument
+     * const VaultDocument = await prisma.vaultDocument.create({
+     *   data: {
+     *     // ... data to create a VaultDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends VaultDocumentCreateArgs>(args: SelectSubset<T, VaultDocumentCreateArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VaultDocuments.
+     * @param {VaultDocumentCreateManyArgs} args - Arguments to create many VaultDocuments.
+     * @example
+     * // Create many VaultDocuments
+     * const vaultDocument = await prisma.vaultDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VaultDocumentCreateManyArgs>(args?: SelectSubset<T, VaultDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VaultDocuments and returns the data saved in the database.
+     * @param {VaultDocumentCreateManyAndReturnArgs} args - Arguments to create many VaultDocuments.
+     * @example
+     * // Create many VaultDocuments
+     * const vaultDocument = await prisma.vaultDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VaultDocuments and only return the `id`
+     * const vaultDocumentWithIdOnly = await prisma.vaultDocument.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VaultDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, VaultDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VaultDocument.
+     * @param {VaultDocumentDeleteArgs} args - Arguments to delete one VaultDocument.
+     * @example
+     * // Delete one VaultDocument
+     * const VaultDocument = await prisma.vaultDocument.delete({
+     *   where: {
+     *     // ... filter to delete one VaultDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VaultDocumentDeleteArgs>(args: SelectSubset<T, VaultDocumentDeleteArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VaultDocument.
+     * @param {VaultDocumentUpdateArgs} args - Arguments to update one VaultDocument.
+     * @example
+     * // Update one VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VaultDocumentUpdateArgs>(args: SelectSubset<T, VaultDocumentUpdateArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VaultDocuments.
+     * @param {VaultDocumentDeleteManyArgs} args - Arguments to filter VaultDocuments to delete.
+     * @example
+     * // Delete a few VaultDocuments
+     * const { count } = await prisma.vaultDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VaultDocumentDeleteManyArgs>(args?: SelectSubset<T, VaultDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VaultDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VaultDocuments
+     * const vaultDocument = await prisma.vaultDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VaultDocumentUpdateManyArgs>(args: SelectSubset<T, VaultDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VaultDocuments and returns the data updated in the database.
+     * @param {VaultDocumentUpdateManyAndReturnArgs} args - Arguments to update many VaultDocuments.
+     * @example
+     * // Update many VaultDocuments
+     * const vaultDocument = await prisma.vaultDocument.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VaultDocuments and only return the `id`
+     * const vaultDocumentWithIdOnly = await prisma.vaultDocument.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VaultDocumentUpdateManyAndReturnArgs>(args: SelectSubset<T, VaultDocumentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VaultDocument.
+     * @param {VaultDocumentUpsertArgs} args - Arguments to update or create a VaultDocument.
+     * @example
+     * // Update or create a VaultDocument
+     * const vaultDocument = await prisma.vaultDocument.upsert({
+     *   create: {
+     *     // ... data to create a VaultDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VaultDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VaultDocumentUpsertArgs>(args: SelectSubset<T, VaultDocumentUpsertArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VaultDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentCountArgs} args - Arguments to filter VaultDocuments to count.
+     * @example
+     * // Count the number of VaultDocuments
+     * const count = await prisma.vaultDocument.count({
+     *   where: {
+     *     // ... the filter for the VaultDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends VaultDocumentCountArgs>(
+      args?: Subset<T, VaultDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VaultDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VaultDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VaultDocumentAggregateArgs>(args: Subset<T, VaultDocumentAggregateArgs>): Prisma.PrismaPromise<GetVaultDocumentAggregateType<T>>
+
+    /**
+     * Group by VaultDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VaultDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VaultDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: VaultDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VaultDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVaultDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VaultDocument model
+   */
+  readonly fields: VaultDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VaultDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VaultDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    auditLogs<T extends VaultDocument$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, VaultDocument$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VaultDocument model
+   */
+  interface VaultDocumentFieldRefs {
+    readonly id: FieldRef<"VaultDocument", 'String'>
+    readonly userId: FieldRef<"VaultDocument", 'String'>
+    readonly title: FieldRef<"VaultDocument", 'String'>
+    readonly description: FieldRef<"VaultDocument", 'String'>
+    readonly category: FieldRef<"VaultDocument", 'VaultDocumentCategory'>
+    readonly subcategory: FieldRef<"VaultDocument", 'String'>
+    readonly securityLevel: FieldRef<"VaultDocument", 'VaultSecurityLevel'>
+    readonly status: FieldRef<"VaultDocument", 'VaultDocumentStatus'>
+    readonly fileName: FieldRef<"VaultDocument", 'String'>
+    readonly fileType: FieldRef<"VaultDocument", 'String'>
+    readonly fileSize: FieldRef<"VaultDocument", 'Int'>
+    readonly fileUrl: FieldRef<"VaultDocument", 'String'>
+    readonly thumbnailUrl: FieldRef<"VaultDocument", 'String'>
+    readonly pageCount: FieldRef<"VaultDocument", 'Int'>
+    readonly mimeType: FieldRef<"VaultDocument", 'String'>
+    readonly documentNumber: FieldRef<"VaultDocument", 'String'>
+    readonly issuer: FieldRef<"VaultDocument", 'String'>
+    readonly issuingCountry: FieldRef<"VaultDocument", 'String'>
+    readonly issuingAuthority: FieldRef<"VaultDocument", 'String'>
+    readonly language: FieldRef<"VaultDocument", 'String'>
+    readonly ownerName: FieldRef<"VaultDocument", 'String'>
+    readonly issueDate: FieldRef<"VaultDocument", 'DateTime'>
+    readonly expiryDate: FieldRef<"VaultDocument", 'DateTime'>
+    readonly hasExpiry: FieldRef<"VaultDocument", 'Boolean'>
+    readonly sha256Hash: FieldRef<"VaultDocument", 'String'>
+    readonly integrityStatus: FieldRef<"VaultDocument", 'String'>
+    readonly lastVerifiedAt: FieldRef<"VaultDocument", 'DateTime'>
+    readonly encryptionStatus: FieldRef<"VaultDocument", 'String'>
+    readonly encryptionAlgorithm: FieldRef<"VaultDocument", 'String'>
+    readonly reminderEnabled: FieldRef<"VaultDocument", 'Boolean'>
+    readonly reminderDaysBefore: FieldRef<"VaultDocument", 'Int'>
+    readonly lastReminderSentAt: FieldRef<"VaultDocument", 'DateTime'>
+    readonly isPasswordProtected: FieldRef<"VaultDocument", 'Boolean'>
+    readonly passwordHash: FieldRef<"VaultDocument", 'String'>
+    readonly allowDownload: FieldRef<"VaultDocument", 'Boolean'>
+    readonly allowPrint: FieldRef<"VaultDocument", 'Boolean'>
+    readonly watermarkText: FieldRef<"VaultDocument", 'String'>
+    readonly accessCount: FieldRef<"VaultDocument", 'Int'>
+    readonly lastAccessedAt: FieldRef<"VaultDocument", 'DateTime'>
+    readonly version: FieldRef<"VaultDocument", 'String'>
+    readonly previousVersionId: FieldRef<"VaultDocument", 'String'>
+    readonly aiExtractedMetadata: FieldRef<"VaultDocument", 'Json'>
+    readonly ocrProcessed: FieldRef<"VaultDocument", 'Boolean'>
+    readonly autoClassified: FieldRef<"VaultDocument", 'Boolean'>
+    readonly confidenceScore: FieldRef<"VaultDocument", 'Int'>
+    readonly tags: FieldRef<"VaultDocument", 'String[]'>
+    readonly notes: FieldRef<"VaultDocument", 'String'>
+    readonly isFeatured: FieldRef<"VaultDocument", 'Boolean'>
+    readonly isPinned: FieldRef<"VaultDocument", 'Boolean'>
+    readonly sortOrder: FieldRef<"VaultDocument", 'Int'>
+    readonly visibility: FieldRef<"VaultDocument", 'Visibility'>
+    readonly isArchived: FieldRef<"VaultDocument", 'Boolean'>
+    readonly deletedAt: FieldRef<"VaultDocument", 'DateTime'>
+    readonly createdAt: FieldRef<"VaultDocument", 'DateTime'>
+    readonly updatedAt: FieldRef<"VaultDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VaultDocument findUnique
+   */
+  export type VaultDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultDocument to fetch.
+     */
+    where: VaultDocumentWhereUniqueInput
+  }
+
+  /**
+   * VaultDocument findUniqueOrThrow
+   */
+  export type VaultDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultDocument to fetch.
+     */
+    where: VaultDocumentWhereUniqueInput
+  }
+
+  /**
+   * VaultDocument findFirst
+   */
+  export type VaultDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultDocument to fetch.
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultDocuments to fetch.
+     */
+    orderBy?: VaultDocumentOrderByWithRelationInput | VaultDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VaultDocuments.
+     */
+    cursor?: VaultDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VaultDocuments.
+     */
+    distinct?: VaultDocumentScalarFieldEnum | VaultDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * VaultDocument findFirstOrThrow
+   */
+  export type VaultDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultDocument to fetch.
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultDocuments to fetch.
+     */
+    orderBy?: VaultDocumentOrderByWithRelationInput | VaultDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VaultDocuments.
+     */
+    cursor?: VaultDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VaultDocuments.
+     */
+    distinct?: VaultDocumentScalarFieldEnum | VaultDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * VaultDocument findMany
+   */
+  export type VaultDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultDocuments to fetch.
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultDocuments to fetch.
+     */
+    orderBy?: VaultDocumentOrderByWithRelationInput | VaultDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VaultDocuments.
+     */
+    cursor?: VaultDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultDocuments.
+     */
+    skip?: number
+    distinct?: VaultDocumentScalarFieldEnum | VaultDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * VaultDocument create
+   */
+  export type VaultDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VaultDocument.
+     */
+    data: XOR<VaultDocumentCreateInput, VaultDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * VaultDocument createMany
+   */
+  export type VaultDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VaultDocuments.
+     */
+    data: VaultDocumentCreateManyInput | VaultDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VaultDocument createManyAndReturn
+   */
+  export type VaultDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to create many VaultDocuments.
+     */
+    data: VaultDocumentCreateManyInput | VaultDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VaultDocument update
+   */
+  export type VaultDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VaultDocument.
+     */
+    data: XOR<VaultDocumentUpdateInput, VaultDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which VaultDocument to update.
+     */
+    where: VaultDocumentWhereUniqueInput
+  }
+
+  /**
+   * VaultDocument updateMany
+   */
+  export type VaultDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VaultDocuments.
+     */
+    data: XOR<VaultDocumentUpdateManyMutationInput, VaultDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which VaultDocuments to update
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * Limit how many VaultDocuments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VaultDocument updateManyAndReturn
+   */
+  export type VaultDocumentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to update VaultDocuments.
+     */
+    data: XOR<VaultDocumentUpdateManyMutationInput, VaultDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which VaultDocuments to update
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * Limit how many VaultDocuments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VaultDocument upsert
+   */
+  export type VaultDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VaultDocument to update in case it exists.
+     */
+    where: VaultDocumentWhereUniqueInput
+    /**
+     * In case the VaultDocument found by the `where` argument doesn't exist, create a new VaultDocument with this data.
+     */
+    create: XOR<VaultDocumentCreateInput, VaultDocumentUncheckedCreateInput>
+    /**
+     * In case the VaultDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VaultDocumentUpdateInput, VaultDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * VaultDocument delete
+   */
+  export type VaultDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which VaultDocument to delete.
+     */
+    where: VaultDocumentWhereUniqueInput
+  }
+
+  /**
+   * VaultDocument deleteMany
+   */
+  export type VaultDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VaultDocuments to delete
+     */
+    where?: VaultDocumentWhereInput
+    /**
+     * Limit how many VaultDocuments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VaultDocument.auditLogs
+   */
+  export type VaultDocument$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    where?: VaultAuditLogWhereInput
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    cursor?: VaultAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VaultAuditLogScalarFieldEnum | VaultAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * VaultDocument without action
+   */
+  export type VaultDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VaultAuditLog
+   */
+
+  export type AggregateVaultAuditLog = {
+    _count: VaultAuditLogCountAggregateOutputType | null
+    _avg: VaultAuditLogAvgAggregateOutputType | null
+    _sum: VaultAuditLogSumAggregateOutputType | null
+    _min: VaultAuditLogMinAggregateOutputType | null
+    _max: VaultAuditLogMaxAggregateOutputType | null
+  }
+
+  export type VaultAuditLogAvgAggregateOutputType = {
+    riskScore: number | null
+  }
+
+  export type VaultAuditLogSumAggregateOutputType = {
+    riskScore: number | null
+  }
+
+  export type VaultAuditLogMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    documentId: string | null
+    action: $Enums.VaultAuditAction | null
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    riskScore: number | null
+    createdAt: Date | null
+  }
+
+  export type VaultAuditLogMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    documentId: string | null
+    action: $Enums.VaultAuditAction | null
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    riskScore: number | null
+    createdAt: Date | null
+  }
+
+  export type VaultAuditLogCountAggregateOutputType = {
+    id: number
+    userId: number
+    documentId: number
+    action: number
+    details: number
+    ipAddress: number
+    userAgent: number
+    riskScore: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type VaultAuditLogAvgAggregateInputType = {
+    riskScore?: true
+  }
+
+  export type VaultAuditLogSumAggregateInputType = {
+    riskScore?: true
+  }
+
+  export type VaultAuditLogMinAggregateInputType = {
+    id?: true
+    userId?: true
+    documentId?: true
+    action?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    riskScore?: true
+    createdAt?: true
+  }
+
+  export type VaultAuditLogMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    documentId?: true
+    action?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    riskScore?: true
+    createdAt?: true
+  }
+
+  export type VaultAuditLogCountAggregateInputType = {
+    id?: true
+    userId?: true
+    documentId?: true
+    action?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    riskScore?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type VaultAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VaultAuditLog to aggregate.
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultAuditLogs to fetch.
+     */
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VaultAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VaultAuditLogs
+    **/
+    _count?: true | VaultAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VaultAuditLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VaultAuditLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VaultAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VaultAuditLogMaxAggregateInputType
+  }
+
+  export type GetVaultAuditLogAggregateType<T extends VaultAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateVaultAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVaultAuditLog[P]>
+      : GetScalarType<T[P], AggregateVaultAuditLog[P]>
+  }
+
+
+
+
+  export type VaultAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VaultAuditLogWhereInput
+    orderBy?: VaultAuditLogOrderByWithAggregationInput | VaultAuditLogOrderByWithAggregationInput[]
+    by: VaultAuditLogScalarFieldEnum[] | VaultAuditLogScalarFieldEnum
+    having?: VaultAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VaultAuditLogCountAggregateInputType | true
+    _avg?: VaultAuditLogAvgAggregateInputType
+    _sum?: VaultAuditLogSumAggregateInputType
+    _min?: VaultAuditLogMinAggregateInputType
+    _max?: VaultAuditLogMaxAggregateInputType
+  }
+
+  export type VaultAuditLogGroupByOutputType = {
+    id: string
+    userId: string
+    documentId: string | null
+    action: $Enums.VaultAuditAction
+    details: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    riskScore: number
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: VaultAuditLogCountAggregateOutputType | null
+    _avg: VaultAuditLogAvgAggregateOutputType | null
+    _sum: VaultAuditLogSumAggregateOutputType | null
+    _min: VaultAuditLogMinAggregateOutputType | null
+    _max: VaultAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetVaultAuditLogGroupByPayload<T extends VaultAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VaultAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VaultAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VaultAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], VaultAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VaultAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    documentId?: boolean
+    action?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    riskScore?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultAuditLog"]>
+
+  export type VaultAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    documentId?: boolean
+    action?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    riskScore?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultAuditLog"]>
+
+  export type VaultAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    documentId?: boolean
+    action?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    riskScore?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["vaultAuditLog"]>
+
+  export type VaultAuditLogSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    documentId?: boolean
+    action?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    riskScore?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type VaultAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "documentId" | "action" | "details" | "ipAddress" | "userAgent" | "riskScore" | "metadata" | "createdAt", ExtArgs["result"]["vaultAuditLog"]>
+  export type VaultAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }
+  export type VaultAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }
+  export type VaultAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    document?: boolean | VaultAuditLog$documentArgs<ExtArgs>
+  }
+
+  export type $VaultAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VaultAuditLog"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      document: Prisma.$VaultDocumentPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      documentId: string | null
+      action: $Enums.VaultAuditAction
+      details: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      riskScore: number
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["vaultAuditLog"]>
+    composites: {}
+  }
+
+  type VaultAuditLogGetPayload<S extends boolean | null | undefined | VaultAuditLogDefaultArgs> = $Result.GetResult<Prisma.$VaultAuditLogPayload, S>
+
+  type VaultAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VaultAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VaultAuditLogCountAggregateInputType | true
+    }
+
+  export interface VaultAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VaultAuditLog'], meta: { name: 'VaultAuditLog' } }
+    /**
+     * Find zero or one VaultAuditLog that matches the filter.
+     * @param {VaultAuditLogFindUniqueArgs} args - Arguments to find a VaultAuditLog
+     * @example
+     * // Get one VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VaultAuditLogFindUniqueArgs>(args: SelectSubset<T, VaultAuditLogFindUniqueArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VaultAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VaultAuditLogFindUniqueOrThrowArgs} args - Arguments to find a VaultAuditLog
+     * @example
+     * // Get one VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VaultAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, VaultAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VaultAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogFindFirstArgs} args - Arguments to find a VaultAuditLog
+     * @example
+     * // Get one VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VaultAuditLogFindFirstArgs>(args?: SelectSubset<T, VaultAuditLogFindFirstArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VaultAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogFindFirstOrThrowArgs} args - Arguments to find a VaultAuditLog
+     * @example
+     * // Get one VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VaultAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, VaultAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VaultAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VaultAuditLogs
+     * const vaultAuditLogs = await prisma.vaultAuditLog.findMany()
+     * 
+     * // Get first 10 VaultAuditLogs
+     * const vaultAuditLogs = await prisma.vaultAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const vaultAuditLogWithIdOnly = await prisma.vaultAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VaultAuditLogFindManyArgs>(args?: SelectSubset<T, VaultAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VaultAuditLog.
+     * @param {VaultAuditLogCreateArgs} args - Arguments to create a VaultAuditLog.
+     * @example
+     * // Create one VaultAuditLog
+     * const VaultAuditLog = await prisma.vaultAuditLog.create({
+     *   data: {
+     *     // ... data to create a VaultAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends VaultAuditLogCreateArgs>(args: SelectSubset<T, VaultAuditLogCreateArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VaultAuditLogs.
+     * @param {VaultAuditLogCreateManyArgs} args - Arguments to create many VaultAuditLogs.
+     * @example
+     * // Create many VaultAuditLogs
+     * const vaultAuditLog = await prisma.vaultAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VaultAuditLogCreateManyArgs>(args?: SelectSubset<T, VaultAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VaultAuditLogs and returns the data saved in the database.
+     * @param {VaultAuditLogCreateManyAndReturnArgs} args - Arguments to create many VaultAuditLogs.
+     * @example
+     * // Create many VaultAuditLogs
+     * const vaultAuditLog = await prisma.vaultAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VaultAuditLogs and only return the `id`
+     * const vaultAuditLogWithIdOnly = await prisma.vaultAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VaultAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, VaultAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VaultAuditLog.
+     * @param {VaultAuditLogDeleteArgs} args - Arguments to delete one VaultAuditLog.
+     * @example
+     * // Delete one VaultAuditLog
+     * const VaultAuditLog = await prisma.vaultAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one VaultAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VaultAuditLogDeleteArgs>(args: SelectSubset<T, VaultAuditLogDeleteArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VaultAuditLog.
+     * @param {VaultAuditLogUpdateArgs} args - Arguments to update one VaultAuditLog.
+     * @example
+     * // Update one VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VaultAuditLogUpdateArgs>(args: SelectSubset<T, VaultAuditLogUpdateArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VaultAuditLogs.
+     * @param {VaultAuditLogDeleteManyArgs} args - Arguments to filter VaultAuditLogs to delete.
+     * @example
+     * // Delete a few VaultAuditLogs
+     * const { count } = await prisma.vaultAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VaultAuditLogDeleteManyArgs>(args?: SelectSubset<T, VaultAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VaultAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VaultAuditLogs
+     * const vaultAuditLog = await prisma.vaultAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VaultAuditLogUpdateManyArgs>(args: SelectSubset<T, VaultAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VaultAuditLogs and returns the data updated in the database.
+     * @param {VaultAuditLogUpdateManyAndReturnArgs} args - Arguments to update many VaultAuditLogs.
+     * @example
+     * // Update many VaultAuditLogs
+     * const vaultAuditLog = await prisma.vaultAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VaultAuditLogs and only return the `id`
+     * const vaultAuditLogWithIdOnly = await prisma.vaultAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VaultAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, VaultAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VaultAuditLog.
+     * @param {VaultAuditLogUpsertArgs} args - Arguments to update or create a VaultAuditLog.
+     * @example
+     * // Update or create a VaultAuditLog
+     * const vaultAuditLog = await prisma.vaultAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a VaultAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VaultAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VaultAuditLogUpsertArgs>(args: SelectSubset<T, VaultAuditLogUpsertArgs<ExtArgs>>): Prisma__VaultAuditLogClient<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VaultAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogCountArgs} args - Arguments to filter VaultAuditLogs to count.
+     * @example
+     * // Count the number of VaultAuditLogs
+     * const count = await prisma.vaultAuditLog.count({
+     *   where: {
+     *     // ... the filter for the VaultAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends VaultAuditLogCountArgs>(
+      args?: Subset<T, VaultAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VaultAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VaultAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VaultAuditLogAggregateArgs>(args: Subset<T, VaultAuditLogAggregateArgs>): Prisma.PrismaPromise<GetVaultAuditLogAggregateType<T>>
+
+    /**
+     * Group by VaultAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VaultAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VaultAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VaultAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: VaultAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VaultAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVaultAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VaultAuditLog model
+   */
+  readonly fields: VaultAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VaultAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VaultAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    document<T extends VaultAuditLog$documentArgs<ExtArgs> = {}>(args?: Subset<T, VaultAuditLog$documentArgs<ExtArgs>>): Prisma__VaultDocumentClient<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VaultAuditLog model
+   */
+  interface VaultAuditLogFieldRefs {
+    readonly id: FieldRef<"VaultAuditLog", 'String'>
+    readonly userId: FieldRef<"VaultAuditLog", 'String'>
+    readonly documentId: FieldRef<"VaultAuditLog", 'String'>
+    readonly action: FieldRef<"VaultAuditLog", 'VaultAuditAction'>
+    readonly details: FieldRef<"VaultAuditLog", 'String'>
+    readonly ipAddress: FieldRef<"VaultAuditLog", 'String'>
+    readonly userAgent: FieldRef<"VaultAuditLog", 'String'>
+    readonly riskScore: FieldRef<"VaultAuditLog", 'Int'>
+    readonly metadata: FieldRef<"VaultAuditLog", 'Json'>
+    readonly createdAt: FieldRef<"VaultAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VaultAuditLog findUnique
+   */
+  export type VaultAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultAuditLog to fetch.
+     */
+    where: VaultAuditLogWhereUniqueInput
+  }
+
+  /**
+   * VaultAuditLog findUniqueOrThrow
+   */
+  export type VaultAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultAuditLog to fetch.
+     */
+    where: VaultAuditLogWhereUniqueInput
+  }
+
+  /**
+   * VaultAuditLog findFirst
+   */
+  export type VaultAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultAuditLog to fetch.
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultAuditLogs to fetch.
+     */
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VaultAuditLogs.
+     */
+    cursor?: VaultAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VaultAuditLogs.
+     */
+    distinct?: VaultAuditLogScalarFieldEnum | VaultAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * VaultAuditLog findFirstOrThrow
+   */
+  export type VaultAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultAuditLog to fetch.
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultAuditLogs to fetch.
+     */
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VaultAuditLogs.
+     */
+    cursor?: VaultAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VaultAuditLogs.
+     */
+    distinct?: VaultAuditLogScalarFieldEnum | VaultAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * VaultAuditLog findMany
+   */
+  export type VaultAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VaultAuditLogs to fetch.
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VaultAuditLogs to fetch.
+     */
+    orderBy?: VaultAuditLogOrderByWithRelationInput | VaultAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VaultAuditLogs.
+     */
+    cursor?: VaultAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VaultAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VaultAuditLogs.
+     */
+    skip?: number
+    distinct?: VaultAuditLogScalarFieldEnum | VaultAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * VaultAuditLog create
+   */
+  export type VaultAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VaultAuditLog.
+     */
+    data: XOR<VaultAuditLogCreateInput, VaultAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * VaultAuditLog createMany
+   */
+  export type VaultAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VaultAuditLogs.
+     */
+    data: VaultAuditLogCreateManyInput | VaultAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VaultAuditLog createManyAndReturn
+   */
+  export type VaultAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many VaultAuditLogs.
+     */
+    data: VaultAuditLogCreateManyInput | VaultAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VaultAuditLog update
+   */
+  export type VaultAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VaultAuditLog.
+     */
+    data: XOR<VaultAuditLogUpdateInput, VaultAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which VaultAuditLog to update.
+     */
+    where: VaultAuditLogWhereUniqueInput
+  }
+
+  /**
+   * VaultAuditLog updateMany
+   */
+  export type VaultAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VaultAuditLogs.
+     */
+    data: XOR<VaultAuditLogUpdateManyMutationInput, VaultAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which VaultAuditLogs to update
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * Limit how many VaultAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VaultAuditLog updateManyAndReturn
+   */
+  export type VaultAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update VaultAuditLogs.
+     */
+    data: XOR<VaultAuditLogUpdateManyMutationInput, VaultAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which VaultAuditLogs to update
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * Limit how many VaultAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VaultAuditLog upsert
+   */
+  export type VaultAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VaultAuditLog to update in case it exists.
+     */
+    where: VaultAuditLogWhereUniqueInput
+    /**
+     * In case the VaultAuditLog found by the `where` argument doesn't exist, create a new VaultAuditLog with this data.
+     */
+    create: XOR<VaultAuditLogCreateInput, VaultAuditLogUncheckedCreateInput>
+    /**
+     * In case the VaultAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VaultAuditLogUpdateInput, VaultAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * VaultAuditLog delete
+   */
+  export type VaultAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which VaultAuditLog to delete.
+     */
+    where: VaultAuditLogWhereUniqueInput
+  }
+
+  /**
+   * VaultAuditLog deleteMany
+   */
+  export type VaultAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VaultAuditLogs to delete
+     */
+    where?: VaultAuditLogWhereInput
+    /**
+     * Limit how many VaultAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VaultAuditLog.document
+   */
+  export type VaultAuditLog$documentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultDocument
+     */
+    select?: VaultDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultDocument
+     */
+    omit?: VaultDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultDocumentInclude<ExtArgs> | null
+    where?: VaultDocumentWhereInput
+  }
+
+  /**
+   * VaultAuditLog without action
+   */
+  export type VaultAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VaultAuditLog
+     */
+    select?: VaultAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VaultAuditLog
+     */
+    omit?: VaultAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VaultAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -48287,6 +51635,83 @@ export namespace Prisma {
   export type SystemAuditLogScalarFieldEnum = (typeof SystemAuditLogScalarFieldEnum)[keyof typeof SystemAuditLogScalarFieldEnum]
 
 
+  export const VaultDocumentScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    description: 'description',
+    category: 'category',
+    subcategory: 'subcategory',
+    securityLevel: 'securityLevel',
+    status: 'status',
+    fileName: 'fileName',
+    fileType: 'fileType',
+    fileSize: 'fileSize',
+    fileUrl: 'fileUrl',
+    thumbnailUrl: 'thumbnailUrl',
+    pageCount: 'pageCount',
+    mimeType: 'mimeType',
+    documentNumber: 'documentNumber',
+    issuer: 'issuer',
+    issuingCountry: 'issuingCountry',
+    issuingAuthority: 'issuingAuthority',
+    language: 'language',
+    ownerName: 'ownerName',
+    issueDate: 'issueDate',
+    expiryDate: 'expiryDate',
+    hasExpiry: 'hasExpiry',
+    sha256Hash: 'sha256Hash',
+    integrityStatus: 'integrityStatus',
+    lastVerifiedAt: 'lastVerifiedAt',
+    encryptionStatus: 'encryptionStatus',
+    encryptionAlgorithm: 'encryptionAlgorithm',
+    reminderEnabled: 'reminderEnabled',
+    reminderDaysBefore: 'reminderDaysBefore',
+    lastReminderSentAt: 'lastReminderSentAt',
+    isPasswordProtected: 'isPasswordProtected',
+    passwordHash: 'passwordHash',
+    allowDownload: 'allowDownload',
+    allowPrint: 'allowPrint',
+    watermarkText: 'watermarkText',
+    accessCount: 'accessCount',
+    lastAccessedAt: 'lastAccessedAt',
+    version: 'version',
+    previousVersionId: 'previousVersionId',
+    aiExtractedMetadata: 'aiExtractedMetadata',
+    ocrProcessed: 'ocrProcessed',
+    autoClassified: 'autoClassified',
+    confidenceScore: 'confidenceScore',
+    tags: 'tags',
+    notes: 'notes',
+    isFeatured: 'isFeatured',
+    isPinned: 'isPinned',
+    sortOrder: 'sortOrder',
+    visibility: 'visibility',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VaultDocumentScalarFieldEnum = (typeof VaultDocumentScalarFieldEnum)[keyof typeof VaultDocumentScalarFieldEnum]
+
+
+  export const VaultAuditLogScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    documentId: 'documentId',
+    action: 'action',
+    details: 'details',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    riskScore: 'riskScore',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type VaultAuditLogScalarFieldEnum = (typeof VaultAuditLogScalarFieldEnum)[keyof typeof VaultAuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -48905,6 +52330,62 @@ export namespace Prisma {
    */
   export type ListEnumInsightCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InsightCategory[]'>
     
+
+
+  /**
+   * Reference to a field of type 'VaultDocumentCategory'
+   */
+  export type EnumVaultDocumentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultDocumentCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultDocumentCategory[]'
+   */
+  export type ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultDocumentCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultSecurityLevel'
+   */
+  export type EnumVaultSecurityLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultSecurityLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultSecurityLevel[]'
+   */
+  export type ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultSecurityLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultDocumentStatus'
+   */
+  export type EnumVaultDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultDocumentStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultDocumentStatus[]'
+   */
+  export type ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultDocumentStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultAuditAction'
+   */
+  export type EnumVaultAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultAuditAction'>
+    
+
+
+  /**
+   * Reference to a field of type 'VaultAuditAction[]'
+   */
+  export type ListEnumVaultAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaultAuditAction[]'>
+    
   /**
    * Deep Input Types
    */
@@ -48947,6 +52428,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyListRelationFilter
     webhooks?: SystemWebhookListRelationFilter
     auditLogs?: SystemAuditLogListRelationFilter
+    vaultDocuments?: VaultDocumentListRelationFilter
+    vaultAuditLogs?: VaultAuditLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -48983,6 +52466,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyOrderByRelationAggregateInput
     webhooks?: SystemWebhookOrderByRelationAggregateInput
     auditLogs?: SystemAuditLogOrderByRelationAggregateInput
+    vaultDocuments?: VaultDocumentOrderByRelationAggregateInput
+    vaultAuditLogs?: VaultAuditLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -49022,6 +52507,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyListRelationFilter
     webhooks?: SystemWebhookListRelationFilter
     auditLogs?: SystemAuditLogListRelationFilter
+    vaultDocuments?: VaultDocumentListRelationFilter
+    vaultAuditLogs?: VaultAuditLogListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -52867,6 +56354,401 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"SystemAuditLog"> | Date | string
   }
 
+  export type VaultDocumentWhereInput = {
+    AND?: VaultDocumentWhereInput | VaultDocumentWhereInput[]
+    OR?: VaultDocumentWhereInput[]
+    NOT?: VaultDocumentWhereInput | VaultDocumentWhereInput[]
+    id?: StringFilter<"VaultDocument"> | string
+    userId?: StringFilter<"VaultDocument"> | string
+    title?: StringFilter<"VaultDocument"> | string
+    description?: StringNullableFilter<"VaultDocument"> | string | null
+    category?: EnumVaultDocumentCategoryFilter<"VaultDocument"> | $Enums.VaultDocumentCategory
+    subcategory?: StringNullableFilter<"VaultDocument"> | string | null
+    securityLevel?: EnumVaultSecurityLevelFilter<"VaultDocument"> | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFilter<"VaultDocument"> | $Enums.VaultDocumentStatus
+    fileName?: StringFilter<"VaultDocument"> | string
+    fileType?: StringFilter<"VaultDocument"> | string
+    fileSize?: IntFilter<"VaultDocument"> | number
+    fileUrl?: StringFilter<"VaultDocument"> | string
+    thumbnailUrl?: StringNullableFilter<"VaultDocument"> | string | null
+    pageCount?: IntNullableFilter<"VaultDocument"> | number | null
+    mimeType?: StringNullableFilter<"VaultDocument"> | string | null
+    documentNumber?: StringNullableFilter<"VaultDocument"> | string | null
+    issuer?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingCountry?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingAuthority?: StringNullableFilter<"VaultDocument"> | string | null
+    language?: StringNullableFilter<"VaultDocument"> | string | null
+    ownerName?: StringNullableFilter<"VaultDocument"> | string | null
+    issueDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    expiryDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    hasExpiry?: BoolFilter<"VaultDocument"> | boolean
+    sha256Hash?: StringNullableFilter<"VaultDocument"> | string | null
+    integrityStatus?: StringFilter<"VaultDocument"> | string
+    lastVerifiedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    encryptionStatus?: StringFilter<"VaultDocument"> | string
+    encryptionAlgorithm?: StringNullableFilter<"VaultDocument"> | string | null
+    reminderEnabled?: BoolFilter<"VaultDocument"> | boolean
+    reminderDaysBefore?: IntFilter<"VaultDocument"> | number
+    lastReminderSentAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    isPasswordProtected?: BoolFilter<"VaultDocument"> | boolean
+    passwordHash?: StringNullableFilter<"VaultDocument"> | string | null
+    allowDownload?: BoolFilter<"VaultDocument"> | boolean
+    allowPrint?: BoolFilter<"VaultDocument"> | boolean
+    watermarkText?: StringNullableFilter<"VaultDocument"> | string | null
+    accessCount?: IntFilter<"VaultDocument"> | number
+    lastAccessedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    version?: StringFilter<"VaultDocument"> | string
+    previousVersionId?: StringNullableFilter<"VaultDocument"> | string | null
+    aiExtractedMetadata?: JsonFilter<"VaultDocument">
+    ocrProcessed?: BoolFilter<"VaultDocument"> | boolean
+    autoClassified?: BoolFilter<"VaultDocument"> | boolean
+    confidenceScore?: IntFilter<"VaultDocument"> | number
+    tags?: StringNullableListFilter<"VaultDocument">
+    notes?: StringNullableFilter<"VaultDocument"> | string | null
+    isFeatured?: BoolFilter<"VaultDocument"> | boolean
+    isPinned?: BoolFilter<"VaultDocument"> | boolean
+    sortOrder?: IntFilter<"VaultDocument"> | number
+    visibility?: EnumVisibilityFilter<"VaultDocument"> | $Enums.Visibility
+    isArchived?: BoolFilter<"VaultDocument"> | boolean
+    deletedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    createdAt?: DateTimeFilter<"VaultDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"VaultDocument"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    auditLogs?: VaultAuditLogListRelationFilter
+  }
+
+  export type VaultDocumentOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    subcategory?: SortOrderInput | SortOrder
+    securityLevel?: SortOrder
+    status?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    fileSize?: SortOrder
+    fileUrl?: SortOrder
+    thumbnailUrl?: SortOrderInput | SortOrder
+    pageCount?: SortOrderInput | SortOrder
+    mimeType?: SortOrderInput | SortOrder
+    documentNumber?: SortOrderInput | SortOrder
+    issuer?: SortOrderInput | SortOrder
+    issuingCountry?: SortOrderInput | SortOrder
+    issuingAuthority?: SortOrderInput | SortOrder
+    language?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    issueDate?: SortOrderInput | SortOrder
+    expiryDate?: SortOrderInput | SortOrder
+    hasExpiry?: SortOrder
+    sha256Hash?: SortOrderInput | SortOrder
+    integrityStatus?: SortOrder
+    lastVerifiedAt?: SortOrderInput | SortOrder
+    encryptionStatus?: SortOrder
+    encryptionAlgorithm?: SortOrderInput | SortOrder
+    reminderEnabled?: SortOrder
+    reminderDaysBefore?: SortOrder
+    lastReminderSentAt?: SortOrderInput | SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    watermarkText?: SortOrderInput | SortOrder
+    accessCount?: SortOrder
+    lastAccessedAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    previousVersionId?: SortOrderInput | SortOrder
+    aiExtractedMetadata?: SortOrder
+    ocrProcessed?: SortOrder
+    autoClassified?: SortOrder
+    confidenceScore?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    sortOrder?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    auditLogs?: VaultAuditLogOrderByRelationAggregateInput
+  }
+
+  export type VaultDocumentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: VaultDocumentWhereInput | VaultDocumentWhereInput[]
+    OR?: VaultDocumentWhereInput[]
+    NOT?: VaultDocumentWhereInput | VaultDocumentWhereInput[]
+    userId?: StringFilter<"VaultDocument"> | string
+    title?: StringFilter<"VaultDocument"> | string
+    description?: StringNullableFilter<"VaultDocument"> | string | null
+    category?: EnumVaultDocumentCategoryFilter<"VaultDocument"> | $Enums.VaultDocumentCategory
+    subcategory?: StringNullableFilter<"VaultDocument"> | string | null
+    securityLevel?: EnumVaultSecurityLevelFilter<"VaultDocument"> | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFilter<"VaultDocument"> | $Enums.VaultDocumentStatus
+    fileName?: StringFilter<"VaultDocument"> | string
+    fileType?: StringFilter<"VaultDocument"> | string
+    fileSize?: IntFilter<"VaultDocument"> | number
+    fileUrl?: StringFilter<"VaultDocument"> | string
+    thumbnailUrl?: StringNullableFilter<"VaultDocument"> | string | null
+    pageCount?: IntNullableFilter<"VaultDocument"> | number | null
+    mimeType?: StringNullableFilter<"VaultDocument"> | string | null
+    documentNumber?: StringNullableFilter<"VaultDocument"> | string | null
+    issuer?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingCountry?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingAuthority?: StringNullableFilter<"VaultDocument"> | string | null
+    language?: StringNullableFilter<"VaultDocument"> | string | null
+    ownerName?: StringNullableFilter<"VaultDocument"> | string | null
+    issueDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    expiryDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    hasExpiry?: BoolFilter<"VaultDocument"> | boolean
+    sha256Hash?: StringNullableFilter<"VaultDocument"> | string | null
+    integrityStatus?: StringFilter<"VaultDocument"> | string
+    lastVerifiedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    encryptionStatus?: StringFilter<"VaultDocument"> | string
+    encryptionAlgorithm?: StringNullableFilter<"VaultDocument"> | string | null
+    reminderEnabled?: BoolFilter<"VaultDocument"> | boolean
+    reminderDaysBefore?: IntFilter<"VaultDocument"> | number
+    lastReminderSentAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    isPasswordProtected?: BoolFilter<"VaultDocument"> | boolean
+    passwordHash?: StringNullableFilter<"VaultDocument"> | string | null
+    allowDownload?: BoolFilter<"VaultDocument"> | boolean
+    allowPrint?: BoolFilter<"VaultDocument"> | boolean
+    watermarkText?: StringNullableFilter<"VaultDocument"> | string | null
+    accessCount?: IntFilter<"VaultDocument"> | number
+    lastAccessedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    version?: StringFilter<"VaultDocument"> | string
+    previousVersionId?: StringNullableFilter<"VaultDocument"> | string | null
+    aiExtractedMetadata?: JsonFilter<"VaultDocument">
+    ocrProcessed?: BoolFilter<"VaultDocument"> | boolean
+    autoClassified?: BoolFilter<"VaultDocument"> | boolean
+    confidenceScore?: IntFilter<"VaultDocument"> | number
+    tags?: StringNullableListFilter<"VaultDocument">
+    notes?: StringNullableFilter<"VaultDocument"> | string | null
+    isFeatured?: BoolFilter<"VaultDocument"> | boolean
+    isPinned?: BoolFilter<"VaultDocument"> | boolean
+    sortOrder?: IntFilter<"VaultDocument"> | number
+    visibility?: EnumVisibilityFilter<"VaultDocument"> | $Enums.Visibility
+    isArchived?: BoolFilter<"VaultDocument"> | boolean
+    deletedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    createdAt?: DateTimeFilter<"VaultDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"VaultDocument"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    auditLogs?: VaultAuditLogListRelationFilter
+  }, "id">
+
+  export type VaultDocumentOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    subcategory?: SortOrderInput | SortOrder
+    securityLevel?: SortOrder
+    status?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    fileSize?: SortOrder
+    fileUrl?: SortOrder
+    thumbnailUrl?: SortOrderInput | SortOrder
+    pageCount?: SortOrderInput | SortOrder
+    mimeType?: SortOrderInput | SortOrder
+    documentNumber?: SortOrderInput | SortOrder
+    issuer?: SortOrderInput | SortOrder
+    issuingCountry?: SortOrderInput | SortOrder
+    issuingAuthority?: SortOrderInput | SortOrder
+    language?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    issueDate?: SortOrderInput | SortOrder
+    expiryDate?: SortOrderInput | SortOrder
+    hasExpiry?: SortOrder
+    sha256Hash?: SortOrderInput | SortOrder
+    integrityStatus?: SortOrder
+    lastVerifiedAt?: SortOrderInput | SortOrder
+    encryptionStatus?: SortOrder
+    encryptionAlgorithm?: SortOrderInput | SortOrder
+    reminderEnabled?: SortOrder
+    reminderDaysBefore?: SortOrder
+    lastReminderSentAt?: SortOrderInput | SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    watermarkText?: SortOrderInput | SortOrder
+    accessCount?: SortOrder
+    lastAccessedAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    previousVersionId?: SortOrderInput | SortOrder
+    aiExtractedMetadata?: SortOrder
+    ocrProcessed?: SortOrder
+    autoClassified?: SortOrder
+    confidenceScore?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    sortOrder?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VaultDocumentCountOrderByAggregateInput
+    _avg?: VaultDocumentAvgOrderByAggregateInput
+    _max?: VaultDocumentMaxOrderByAggregateInput
+    _min?: VaultDocumentMinOrderByAggregateInput
+    _sum?: VaultDocumentSumOrderByAggregateInput
+  }
+
+  export type VaultDocumentScalarWhereWithAggregatesInput = {
+    AND?: VaultDocumentScalarWhereWithAggregatesInput | VaultDocumentScalarWhereWithAggregatesInput[]
+    OR?: VaultDocumentScalarWhereWithAggregatesInput[]
+    NOT?: VaultDocumentScalarWhereWithAggregatesInput | VaultDocumentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"VaultDocument"> | string
+    userId?: StringWithAggregatesFilter<"VaultDocument"> | string
+    title?: StringWithAggregatesFilter<"VaultDocument"> | string
+    description?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    category?: EnumVaultDocumentCategoryWithAggregatesFilter<"VaultDocument"> | $Enums.VaultDocumentCategory
+    subcategory?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    securityLevel?: EnumVaultSecurityLevelWithAggregatesFilter<"VaultDocument"> | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusWithAggregatesFilter<"VaultDocument"> | $Enums.VaultDocumentStatus
+    fileName?: StringWithAggregatesFilter<"VaultDocument"> | string
+    fileType?: StringWithAggregatesFilter<"VaultDocument"> | string
+    fileSize?: IntWithAggregatesFilter<"VaultDocument"> | number
+    fileUrl?: StringWithAggregatesFilter<"VaultDocument"> | string
+    thumbnailUrl?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    pageCount?: IntNullableWithAggregatesFilter<"VaultDocument"> | number | null
+    mimeType?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    documentNumber?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    issuer?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    issuingCountry?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    issuingAuthority?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    language?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    ownerName?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    issueDate?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    expiryDate?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    hasExpiry?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    sha256Hash?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    integrityStatus?: StringWithAggregatesFilter<"VaultDocument"> | string
+    lastVerifiedAt?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    encryptionStatus?: StringWithAggregatesFilter<"VaultDocument"> | string
+    encryptionAlgorithm?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    reminderEnabled?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    reminderDaysBefore?: IntWithAggregatesFilter<"VaultDocument"> | number
+    lastReminderSentAt?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    isPasswordProtected?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    passwordHash?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    allowDownload?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    allowPrint?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    watermarkText?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    accessCount?: IntWithAggregatesFilter<"VaultDocument"> | number
+    lastAccessedAt?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    version?: StringWithAggregatesFilter<"VaultDocument"> | string
+    previousVersionId?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    aiExtractedMetadata?: JsonWithAggregatesFilter<"VaultDocument">
+    ocrProcessed?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    autoClassified?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    confidenceScore?: IntWithAggregatesFilter<"VaultDocument"> | number
+    tags?: StringNullableListFilter<"VaultDocument">
+    notes?: StringNullableWithAggregatesFilter<"VaultDocument"> | string | null
+    isFeatured?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    isPinned?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"VaultDocument"> | number
+    visibility?: EnumVisibilityWithAggregatesFilter<"VaultDocument"> | $Enums.Visibility
+    isArchived?: BoolWithAggregatesFilter<"VaultDocument"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"VaultDocument"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"VaultDocument"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"VaultDocument"> | Date | string
+  }
+
+  export type VaultAuditLogWhereInput = {
+    AND?: VaultAuditLogWhereInput | VaultAuditLogWhereInput[]
+    OR?: VaultAuditLogWhereInput[]
+    NOT?: VaultAuditLogWhereInput | VaultAuditLogWhereInput[]
+    id?: StringFilter<"VaultAuditLog"> | string
+    userId?: StringFilter<"VaultAuditLog"> | string
+    documentId?: StringNullableFilter<"VaultAuditLog"> | string | null
+    action?: EnumVaultAuditActionFilter<"VaultAuditLog"> | $Enums.VaultAuditAction
+    details?: StringNullableFilter<"VaultAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"VaultAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"VaultAuditLog"> | string | null
+    riskScore?: IntFilter<"VaultAuditLog"> | number
+    metadata?: JsonNullableFilter<"VaultAuditLog">
+    createdAt?: DateTimeFilter<"VaultAuditLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    document?: XOR<VaultDocumentNullableScalarRelationFilter, VaultDocumentWhereInput> | null
+  }
+
+  export type VaultAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    documentId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    riskScore?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    document?: VaultDocumentOrderByWithRelationInput
+  }
+
+  export type VaultAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: VaultAuditLogWhereInput | VaultAuditLogWhereInput[]
+    OR?: VaultAuditLogWhereInput[]
+    NOT?: VaultAuditLogWhereInput | VaultAuditLogWhereInput[]
+    userId?: StringFilter<"VaultAuditLog"> | string
+    documentId?: StringNullableFilter<"VaultAuditLog"> | string | null
+    action?: EnumVaultAuditActionFilter<"VaultAuditLog"> | $Enums.VaultAuditAction
+    details?: StringNullableFilter<"VaultAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"VaultAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"VaultAuditLog"> | string | null
+    riskScore?: IntFilter<"VaultAuditLog"> | number
+    metadata?: JsonNullableFilter<"VaultAuditLog">
+    createdAt?: DateTimeFilter<"VaultAuditLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    document?: XOR<VaultDocumentNullableScalarRelationFilter, VaultDocumentWhereInput> | null
+  }, "id">
+
+  export type VaultAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    documentId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    riskScore?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: VaultAuditLogCountOrderByAggregateInput
+    _avg?: VaultAuditLogAvgOrderByAggregateInput
+    _max?: VaultAuditLogMaxOrderByAggregateInput
+    _min?: VaultAuditLogMinOrderByAggregateInput
+    _sum?: VaultAuditLogSumOrderByAggregateInput
+  }
+
+  export type VaultAuditLogScalarWhereWithAggregatesInput = {
+    AND?: VaultAuditLogScalarWhereWithAggregatesInput | VaultAuditLogScalarWhereWithAggregatesInput[]
+    OR?: VaultAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: VaultAuditLogScalarWhereWithAggregatesInput | VaultAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"VaultAuditLog"> | string
+    userId?: StringWithAggregatesFilter<"VaultAuditLog"> | string
+    documentId?: StringNullableWithAggregatesFilter<"VaultAuditLog"> | string | null
+    action?: EnumVaultAuditActionWithAggregatesFilter<"VaultAuditLog"> | $Enums.VaultAuditAction
+    details?: StringNullableWithAggregatesFilter<"VaultAuditLog"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"VaultAuditLog"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"VaultAuditLog"> | string | null
+    riskScore?: IntWithAggregatesFilter<"VaultAuditLog"> | number
+    metadata?: JsonNullableWithAggregatesFilter<"VaultAuditLog">
+    createdAt?: DateTimeWithAggregatesFilter<"VaultAuditLog"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -52901,6 +56783,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -52937,6 +56821,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -52973,6 +56859,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -53009,6 +56897,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -57587,6 +61477,504 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VaultDocumentCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutVaultDocumentsInput
+    auditLogs?: VaultAuditLogCreateNestedManyWithoutDocumentInput
+  }
+
+  export type VaultDocumentUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type VaultDocumentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVaultDocumentsNestedInput
+    auditLogs?: VaultAuditLogUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type VaultDocumentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: VaultAuditLogUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type VaultDocumentCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VaultDocumentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultDocumentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogCreateInput = {
+    id?: string
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutVaultAuditLogsInput
+    document?: VaultDocumentCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type VaultAuditLogUncheckedCreateInput = {
+    id?: string
+    userId: string
+    documentId?: string | null
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type VaultAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVaultAuditLogsNestedInput
+    document?: VaultDocumentUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type VaultAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogCreateManyInput = {
+    id?: string
+    userId: string
+    documentId?: string | null
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type VaultAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -57787,6 +62175,18 @@ export namespace Prisma {
     none?: SystemAuditLogWhereInput
   }
 
+  export type VaultDocumentListRelationFilter = {
+    every?: VaultDocumentWhereInput
+    some?: VaultDocumentWhereInput
+    none?: VaultDocumentWhereInput
+  }
+
+  export type VaultAuditLogListRelationFilter = {
+    every?: VaultAuditLogWhereInput
+    some?: VaultAuditLogWhereInput
+    none?: VaultAuditLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -57885,6 +62285,14 @@ export namespace Prisma {
   }
 
   export type SystemAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VaultDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VaultAuditLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -60933,6 +65341,312 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumVaultDocumentCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentCategory | EnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel> | $Enums.VaultDocumentCategory
+  }
+
+  export type EnumVaultSecurityLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultSecurityLevel | EnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultSecurityLevelFilter<$PrismaModel> | $Enums.VaultSecurityLevel
+  }
+
+  export type EnumVaultDocumentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentStatus | EnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentStatusFilter<$PrismaModel> | $Enums.VaultDocumentStatus
+  }
+
+  export type VaultDocumentCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    securityLevel?: SortOrder
+    status?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    fileSize?: SortOrder
+    fileUrl?: SortOrder
+    thumbnailUrl?: SortOrder
+    pageCount?: SortOrder
+    mimeType?: SortOrder
+    documentNumber?: SortOrder
+    issuer?: SortOrder
+    issuingCountry?: SortOrder
+    issuingAuthority?: SortOrder
+    language?: SortOrder
+    ownerName?: SortOrder
+    issueDate?: SortOrder
+    expiryDate?: SortOrder
+    hasExpiry?: SortOrder
+    sha256Hash?: SortOrder
+    integrityStatus?: SortOrder
+    lastVerifiedAt?: SortOrder
+    encryptionStatus?: SortOrder
+    encryptionAlgorithm?: SortOrder
+    reminderEnabled?: SortOrder
+    reminderDaysBefore?: SortOrder
+    lastReminderSentAt?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    watermarkText?: SortOrder
+    accessCount?: SortOrder
+    lastAccessedAt?: SortOrder
+    version?: SortOrder
+    previousVersionId?: SortOrder
+    aiExtractedMetadata?: SortOrder
+    ocrProcessed?: SortOrder
+    autoClassified?: SortOrder
+    confidenceScore?: SortOrder
+    tags?: SortOrder
+    notes?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    sortOrder?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VaultDocumentAvgOrderByAggregateInput = {
+    fileSize?: SortOrder
+    pageCount?: SortOrder
+    reminderDaysBefore?: SortOrder
+    accessCount?: SortOrder
+    confidenceScore?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type VaultDocumentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    securityLevel?: SortOrder
+    status?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    fileSize?: SortOrder
+    fileUrl?: SortOrder
+    thumbnailUrl?: SortOrder
+    pageCount?: SortOrder
+    mimeType?: SortOrder
+    documentNumber?: SortOrder
+    issuer?: SortOrder
+    issuingCountry?: SortOrder
+    issuingAuthority?: SortOrder
+    language?: SortOrder
+    ownerName?: SortOrder
+    issueDate?: SortOrder
+    expiryDate?: SortOrder
+    hasExpiry?: SortOrder
+    sha256Hash?: SortOrder
+    integrityStatus?: SortOrder
+    lastVerifiedAt?: SortOrder
+    encryptionStatus?: SortOrder
+    encryptionAlgorithm?: SortOrder
+    reminderEnabled?: SortOrder
+    reminderDaysBefore?: SortOrder
+    lastReminderSentAt?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    watermarkText?: SortOrder
+    accessCount?: SortOrder
+    lastAccessedAt?: SortOrder
+    version?: SortOrder
+    previousVersionId?: SortOrder
+    ocrProcessed?: SortOrder
+    autoClassified?: SortOrder
+    confidenceScore?: SortOrder
+    notes?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    sortOrder?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VaultDocumentMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    subcategory?: SortOrder
+    securityLevel?: SortOrder
+    status?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    fileSize?: SortOrder
+    fileUrl?: SortOrder
+    thumbnailUrl?: SortOrder
+    pageCount?: SortOrder
+    mimeType?: SortOrder
+    documentNumber?: SortOrder
+    issuer?: SortOrder
+    issuingCountry?: SortOrder
+    issuingAuthority?: SortOrder
+    language?: SortOrder
+    ownerName?: SortOrder
+    issueDate?: SortOrder
+    expiryDate?: SortOrder
+    hasExpiry?: SortOrder
+    sha256Hash?: SortOrder
+    integrityStatus?: SortOrder
+    lastVerifiedAt?: SortOrder
+    encryptionStatus?: SortOrder
+    encryptionAlgorithm?: SortOrder
+    reminderEnabled?: SortOrder
+    reminderDaysBefore?: SortOrder
+    lastReminderSentAt?: SortOrder
+    isPasswordProtected?: SortOrder
+    passwordHash?: SortOrder
+    allowDownload?: SortOrder
+    allowPrint?: SortOrder
+    watermarkText?: SortOrder
+    accessCount?: SortOrder
+    lastAccessedAt?: SortOrder
+    version?: SortOrder
+    previousVersionId?: SortOrder
+    ocrProcessed?: SortOrder
+    autoClassified?: SortOrder
+    confidenceScore?: SortOrder
+    notes?: SortOrder
+    isFeatured?: SortOrder
+    isPinned?: SortOrder
+    sortOrder?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VaultDocumentSumOrderByAggregateInput = {
+    fileSize?: SortOrder
+    pageCount?: SortOrder
+    reminderDaysBefore?: SortOrder
+    accessCount?: SortOrder
+    confidenceScore?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type EnumVaultDocumentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentCategory | EnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.VaultDocumentCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel>
+    _max?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumVaultSecurityLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultSecurityLevel | EnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultSecurityLevelWithAggregatesFilter<$PrismaModel> | $Enums.VaultSecurityLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultSecurityLevelFilter<$PrismaModel>
+    _max?: NestedEnumVaultSecurityLevelFilter<$PrismaModel>
+  }
+
+  export type EnumVaultDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentStatus | EnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.VaultDocumentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultDocumentStatusFilter<$PrismaModel>
+    _max?: NestedEnumVaultDocumentStatusFilter<$PrismaModel>
+  }
+
+  export type EnumVaultAuditActionFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultAuditAction | EnumVaultAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultAuditActionFilter<$PrismaModel> | $Enums.VaultAuditAction
+  }
+
+  export type VaultDocumentNullableScalarRelationFilter = {
+    is?: VaultDocumentWhereInput | null
+    isNot?: VaultDocumentWhereInput | null
+  }
+
+  export type VaultAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    documentId?: SortOrder
+    action?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    riskScore?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VaultAuditLogAvgOrderByAggregateInput = {
+    riskScore?: SortOrder
+  }
+
+  export type VaultAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    documentId?: SortOrder
+    action?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    riskScore?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VaultAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    documentId?: SortOrder
+    action?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    riskScore?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VaultAuditLogSumOrderByAggregateInput = {
+    riskScore?: SortOrder
+  }
+
+  export type EnumVaultAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultAuditAction | EnumVaultAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.VaultAuditAction
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultAuditActionFilter<$PrismaModel>
+    _max?: NestedEnumVaultAuditActionFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -61113,6 +65827,20 @@ export namespace Prisma {
     connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
   }
 
+  export type VaultDocumentCreateNestedManyWithoutUserInput = {
+    create?: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput> | VaultDocumentCreateWithoutUserInput[] | VaultDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutUserInput | VaultDocumentCreateOrConnectWithoutUserInput[]
+    createMany?: VaultDocumentCreateManyUserInputEnvelope
+    connect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+  }
+
+  export type VaultAuditLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput> | VaultAuditLogCreateWithoutUserInput[] | VaultAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutUserInput | VaultAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: VaultAuditLogCreateManyUserInputEnvelope
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -61291,6 +66019,20 @@ export namespace Prisma {
     connectOrCreate?: SystemAuditLogCreateOrConnectWithoutUserInput | SystemAuditLogCreateOrConnectWithoutUserInput[]
     createMany?: SystemAuditLogCreateManyUserInputEnvelope
     connect?: SystemAuditLogWhereUniqueInput | SystemAuditLogWhereUniqueInput[]
+  }
+
+  export type VaultDocumentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput> | VaultDocumentCreateWithoutUserInput[] | VaultDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutUserInput | VaultDocumentCreateOrConnectWithoutUserInput[]
+    createMany?: VaultDocumentCreateManyUserInputEnvelope
+    connect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+  }
+
+  export type VaultAuditLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput> | VaultAuditLogCreateWithoutUserInput[] | VaultAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutUserInput | VaultAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: VaultAuditLogCreateManyUserInputEnvelope
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -61665,6 +66407,34 @@ export namespace Prisma {
     deleteMany?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
   }
 
+  export type VaultDocumentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput> | VaultDocumentCreateWithoutUserInput[] | VaultDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutUserInput | VaultDocumentCreateOrConnectWithoutUserInput[]
+    upsert?: VaultDocumentUpsertWithWhereUniqueWithoutUserInput | VaultDocumentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VaultDocumentCreateManyUserInputEnvelope
+    set?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    disconnect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    delete?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    connect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    update?: VaultDocumentUpdateWithWhereUniqueWithoutUserInput | VaultDocumentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VaultDocumentUpdateManyWithWhereWithoutUserInput | VaultDocumentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VaultDocumentScalarWhereInput | VaultDocumentScalarWhereInput[]
+  }
+
+  export type VaultAuditLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput> | VaultAuditLogCreateWithoutUserInput[] | VaultAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutUserInput | VaultAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: VaultAuditLogUpsertWithWhereUniqueWithoutUserInput | VaultAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VaultAuditLogCreateManyUserInputEnvelope
+    set?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    disconnect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    delete?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    update?: VaultAuditLogUpdateWithWhereUniqueWithoutUserInput | VaultAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VaultAuditLogUpdateManyWithWhereWithoutUserInput | VaultAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -62019,6 +66789,34 @@ export namespace Prisma {
     update?: SystemAuditLogUpdateWithWhereUniqueWithoutUserInput | SystemAuditLogUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SystemAuditLogUpdateManyWithWhereWithoutUserInput | SystemAuditLogUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SystemAuditLogScalarWhereInput | SystemAuditLogScalarWhereInput[]
+  }
+
+  export type VaultDocumentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput> | VaultDocumentCreateWithoutUserInput[] | VaultDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutUserInput | VaultDocumentCreateOrConnectWithoutUserInput[]
+    upsert?: VaultDocumentUpsertWithWhereUniqueWithoutUserInput | VaultDocumentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VaultDocumentCreateManyUserInputEnvelope
+    set?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    disconnect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    delete?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    connect?: VaultDocumentWhereUniqueInput | VaultDocumentWhereUniqueInput[]
+    update?: VaultDocumentUpdateWithWhereUniqueWithoutUserInput | VaultDocumentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VaultDocumentUpdateManyWithWhereWithoutUserInput | VaultDocumentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VaultDocumentScalarWhereInput | VaultDocumentScalarWhereInput[]
+  }
+
+  export type VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput> | VaultAuditLogCreateWithoutUserInput[] | VaultAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutUserInput | VaultAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: VaultAuditLogUpsertWithWhereUniqueWithoutUserInput | VaultAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VaultAuditLogCreateManyUserInputEnvelope
+    set?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    disconnect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    delete?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    update?: VaultAuditLogUpdateWithWhereUniqueWithoutUserInput | VaultAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VaultAuditLogUpdateManyWithWhereWithoutUserInput | VaultAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -63518,6 +68316,117 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
   }
 
+  export type VaultDocumentCreatetagsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutVaultDocumentsInput = {
+    create?: XOR<UserCreateWithoutVaultDocumentsInput, UserUncheckedCreateWithoutVaultDocumentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVaultDocumentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type VaultAuditLogCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput> | VaultAuditLogCreateWithoutDocumentInput[] | VaultAuditLogUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutDocumentInput | VaultAuditLogCreateOrConnectWithoutDocumentInput[]
+    createMany?: VaultAuditLogCreateManyDocumentInputEnvelope
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+  }
+
+  export type VaultAuditLogUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput> | VaultAuditLogCreateWithoutDocumentInput[] | VaultAuditLogUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutDocumentInput | VaultAuditLogCreateOrConnectWithoutDocumentInput[]
+    createMany?: VaultAuditLogCreateManyDocumentInputEnvelope
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+  }
+
+  export type EnumVaultDocumentCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.VaultDocumentCategory
+  }
+
+  export type EnumVaultSecurityLevelFieldUpdateOperationsInput = {
+    set?: $Enums.VaultSecurityLevel
+  }
+
+  export type EnumVaultDocumentStatusFieldUpdateOperationsInput = {
+    set?: $Enums.VaultDocumentStatus
+  }
+
+  export type VaultDocumentUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutVaultDocumentsNestedInput = {
+    create?: XOR<UserCreateWithoutVaultDocumentsInput, UserUncheckedCreateWithoutVaultDocumentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVaultDocumentsInput
+    upsert?: UserUpsertWithoutVaultDocumentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutVaultDocumentsInput, UserUpdateWithoutVaultDocumentsInput>, UserUncheckedUpdateWithoutVaultDocumentsInput>
+  }
+
+  export type VaultAuditLogUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput> | VaultAuditLogCreateWithoutDocumentInput[] | VaultAuditLogUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutDocumentInput | VaultAuditLogCreateOrConnectWithoutDocumentInput[]
+    upsert?: VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput | VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: VaultAuditLogCreateManyDocumentInputEnvelope
+    set?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    disconnect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    delete?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    update?: VaultAuditLogUpdateWithWhereUniqueWithoutDocumentInput | VaultAuditLogUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: VaultAuditLogUpdateManyWithWhereWithoutDocumentInput | VaultAuditLogUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
+  }
+
+  export type VaultAuditLogUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput> | VaultAuditLogCreateWithoutDocumentInput[] | VaultAuditLogUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: VaultAuditLogCreateOrConnectWithoutDocumentInput | VaultAuditLogCreateOrConnectWithoutDocumentInput[]
+    upsert?: VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput | VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: VaultAuditLogCreateManyDocumentInputEnvelope
+    set?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    disconnect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    delete?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    connect?: VaultAuditLogWhereUniqueInput | VaultAuditLogWhereUniqueInput[]
+    update?: VaultAuditLogUpdateWithWhereUniqueWithoutDocumentInput | VaultAuditLogUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: VaultAuditLogUpdateManyWithWhereWithoutDocumentInput | VaultAuditLogUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutVaultAuditLogsInput = {
+    create?: XOR<UserCreateWithoutVaultAuditLogsInput, UserUncheckedCreateWithoutVaultAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVaultAuditLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type VaultDocumentCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<VaultDocumentCreateWithoutAuditLogsInput, VaultDocumentUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutAuditLogsInput
+    connect?: VaultDocumentWhereUniqueInput
+  }
+
+  export type EnumVaultAuditActionFieldUpdateOperationsInput = {
+    set?: $Enums.VaultAuditAction
+  }
+
+  export type UserUpdateOneRequiredWithoutVaultAuditLogsNestedInput = {
+    create?: XOR<UserCreateWithoutVaultAuditLogsInput, UserUncheckedCreateWithoutVaultAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVaultAuditLogsInput
+    upsert?: UserUpsertWithoutVaultAuditLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutVaultAuditLogsInput, UserUpdateWithoutVaultAuditLogsInput>, UserUncheckedUpdateWithoutVaultAuditLogsInput>
+  }
+
+  export type VaultDocumentUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<VaultDocumentCreateWithoutAuditLogsInput, VaultDocumentUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: VaultDocumentCreateOrConnectWithoutAuditLogsInput
+    upsert?: VaultDocumentUpsertWithoutAuditLogsInput
+    disconnect?: VaultDocumentWhereInput | boolean
+    delete?: VaultDocumentWhereInput | boolean
+    connect?: VaultDocumentWhereUniqueInput
+    update?: XOR<XOR<VaultDocumentUpdateToOneWithWhereWithoutAuditLogsInput, VaultDocumentUpdateWithoutAuditLogsInput>, VaultDocumentUncheckedUpdateWithoutAuditLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -64390,6 +69299,74 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumInsightCategoryFilter<$PrismaModel>
     _max?: NestedEnumInsightCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVaultDocumentCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentCategory | EnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel> | $Enums.VaultDocumentCategory
+  }
+
+  export type NestedEnumVaultSecurityLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultSecurityLevel | EnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultSecurityLevelFilter<$PrismaModel> | $Enums.VaultSecurityLevel
+  }
+
+  export type NestedEnumVaultDocumentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentStatus | EnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentStatusFilter<$PrismaModel> | $Enums.VaultDocumentStatus
+  }
+
+  export type NestedEnumVaultDocumentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentCategory | EnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentCategory[] | ListEnumVaultDocumentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.VaultDocumentCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel>
+    _max?: NestedEnumVaultDocumentCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVaultSecurityLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultSecurityLevel | EnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultSecurityLevel[] | ListEnumVaultSecurityLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultSecurityLevelWithAggregatesFilter<$PrismaModel> | $Enums.VaultSecurityLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultSecurityLevelFilter<$PrismaModel>
+    _max?: NestedEnumVaultSecurityLevelFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVaultDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultDocumentStatus | EnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultDocumentStatus[] | ListEnumVaultDocumentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.VaultDocumentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultDocumentStatusFilter<$PrismaModel>
+    _max?: NestedEnumVaultDocumentStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVaultAuditActionFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultAuditAction | EnumVaultAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultAuditActionFilter<$PrismaModel> | $Enums.VaultAuditAction
+  }
+
+  export type NestedEnumVaultAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VaultAuditAction | EnumVaultAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VaultAuditAction[] | ListEnumVaultAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumVaultAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.VaultAuditAction
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVaultAuditActionFilter<$PrismaModel>
+    _max?: NestedEnumVaultAuditActionFilter<$PrismaModel>
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -65704,6 +70681,166 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type VaultDocumentCreateWithoutUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: VaultAuditLogCreateNestedManyWithoutDocumentInput
+  }
+
+  export type VaultDocumentUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type VaultDocumentCreateOrConnectWithoutUserInput = {
+    where: VaultDocumentWhereUniqueInput
+    create: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput>
+  }
+
+  export type VaultDocumentCreateManyUserInputEnvelope = {
+    data: VaultDocumentCreateManyUserInput | VaultDocumentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VaultAuditLogCreateWithoutUserInput = {
+    id?: string
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    document?: VaultDocumentCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type VaultAuditLogUncheckedCreateWithoutUserInput = {
+    id?: string
+    documentId?: string | null
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type VaultAuditLogCreateOrConnectWithoutUserInput = {
+    where: VaultAuditLogWhereUniqueInput
+    create: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type VaultAuditLogCreateManyUserInputEnvelope = {
+    data: VaultAuditLogCreateManyUserInput | VaultAuditLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -66749,6 +71886,115 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"SystemAuditLog"> | Date | string
   }
 
+  export type VaultDocumentUpsertWithWhereUniqueWithoutUserInput = {
+    where: VaultDocumentWhereUniqueInput
+    update: XOR<VaultDocumentUpdateWithoutUserInput, VaultDocumentUncheckedUpdateWithoutUserInput>
+    create: XOR<VaultDocumentCreateWithoutUserInput, VaultDocumentUncheckedCreateWithoutUserInput>
+  }
+
+  export type VaultDocumentUpdateWithWhereUniqueWithoutUserInput = {
+    where: VaultDocumentWhereUniqueInput
+    data: XOR<VaultDocumentUpdateWithoutUserInput, VaultDocumentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type VaultDocumentUpdateManyWithWhereWithoutUserInput = {
+    where: VaultDocumentScalarWhereInput
+    data: XOR<VaultDocumentUpdateManyMutationInput, VaultDocumentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type VaultDocumentScalarWhereInput = {
+    AND?: VaultDocumentScalarWhereInput | VaultDocumentScalarWhereInput[]
+    OR?: VaultDocumentScalarWhereInput[]
+    NOT?: VaultDocumentScalarWhereInput | VaultDocumentScalarWhereInput[]
+    id?: StringFilter<"VaultDocument"> | string
+    userId?: StringFilter<"VaultDocument"> | string
+    title?: StringFilter<"VaultDocument"> | string
+    description?: StringNullableFilter<"VaultDocument"> | string | null
+    category?: EnumVaultDocumentCategoryFilter<"VaultDocument"> | $Enums.VaultDocumentCategory
+    subcategory?: StringNullableFilter<"VaultDocument"> | string | null
+    securityLevel?: EnumVaultSecurityLevelFilter<"VaultDocument"> | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFilter<"VaultDocument"> | $Enums.VaultDocumentStatus
+    fileName?: StringFilter<"VaultDocument"> | string
+    fileType?: StringFilter<"VaultDocument"> | string
+    fileSize?: IntFilter<"VaultDocument"> | number
+    fileUrl?: StringFilter<"VaultDocument"> | string
+    thumbnailUrl?: StringNullableFilter<"VaultDocument"> | string | null
+    pageCount?: IntNullableFilter<"VaultDocument"> | number | null
+    mimeType?: StringNullableFilter<"VaultDocument"> | string | null
+    documentNumber?: StringNullableFilter<"VaultDocument"> | string | null
+    issuer?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingCountry?: StringNullableFilter<"VaultDocument"> | string | null
+    issuingAuthority?: StringNullableFilter<"VaultDocument"> | string | null
+    language?: StringNullableFilter<"VaultDocument"> | string | null
+    ownerName?: StringNullableFilter<"VaultDocument"> | string | null
+    issueDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    expiryDate?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    hasExpiry?: BoolFilter<"VaultDocument"> | boolean
+    sha256Hash?: StringNullableFilter<"VaultDocument"> | string | null
+    integrityStatus?: StringFilter<"VaultDocument"> | string
+    lastVerifiedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    encryptionStatus?: StringFilter<"VaultDocument"> | string
+    encryptionAlgorithm?: StringNullableFilter<"VaultDocument"> | string | null
+    reminderEnabled?: BoolFilter<"VaultDocument"> | boolean
+    reminderDaysBefore?: IntFilter<"VaultDocument"> | number
+    lastReminderSentAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    isPasswordProtected?: BoolFilter<"VaultDocument"> | boolean
+    passwordHash?: StringNullableFilter<"VaultDocument"> | string | null
+    allowDownload?: BoolFilter<"VaultDocument"> | boolean
+    allowPrint?: BoolFilter<"VaultDocument"> | boolean
+    watermarkText?: StringNullableFilter<"VaultDocument"> | string | null
+    accessCount?: IntFilter<"VaultDocument"> | number
+    lastAccessedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    version?: StringFilter<"VaultDocument"> | string
+    previousVersionId?: StringNullableFilter<"VaultDocument"> | string | null
+    aiExtractedMetadata?: JsonFilter<"VaultDocument">
+    ocrProcessed?: BoolFilter<"VaultDocument"> | boolean
+    autoClassified?: BoolFilter<"VaultDocument"> | boolean
+    confidenceScore?: IntFilter<"VaultDocument"> | number
+    tags?: StringNullableListFilter<"VaultDocument">
+    notes?: StringNullableFilter<"VaultDocument"> | string | null
+    isFeatured?: BoolFilter<"VaultDocument"> | boolean
+    isPinned?: BoolFilter<"VaultDocument"> | boolean
+    sortOrder?: IntFilter<"VaultDocument"> | number
+    visibility?: EnumVisibilityFilter<"VaultDocument"> | $Enums.Visibility
+    isArchived?: BoolFilter<"VaultDocument"> | boolean
+    deletedAt?: DateTimeNullableFilter<"VaultDocument"> | Date | string | null
+    createdAt?: DateTimeFilter<"VaultDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"VaultDocument"> | Date | string
+  }
+
+  export type VaultAuditLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: VaultAuditLogWhereUniqueInput
+    update: XOR<VaultAuditLogUpdateWithoutUserInput, VaultAuditLogUncheckedUpdateWithoutUserInput>
+    create: XOR<VaultAuditLogCreateWithoutUserInput, VaultAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type VaultAuditLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: VaultAuditLogWhereUniqueInput
+    data: XOR<VaultAuditLogUpdateWithoutUserInput, VaultAuditLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type VaultAuditLogUpdateManyWithWhereWithoutUserInput = {
+    where: VaultAuditLogScalarWhereInput
+    data: XOR<VaultAuditLogUpdateManyMutationInput, VaultAuditLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type VaultAuditLogScalarWhereInput = {
+    AND?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
+    OR?: VaultAuditLogScalarWhereInput[]
+    NOT?: VaultAuditLogScalarWhereInput | VaultAuditLogScalarWhereInput[]
+    id?: StringFilter<"VaultAuditLog"> | string
+    userId?: StringFilter<"VaultAuditLog"> | string
+    documentId?: StringNullableFilter<"VaultAuditLog"> | string | null
+    action?: EnumVaultAuditActionFilter<"VaultAuditLog"> | $Enums.VaultAuditAction
+    details?: StringNullableFilter<"VaultAuditLog"> | string | null
+    ipAddress?: StringNullableFilter<"VaultAuditLog"> | string | null
+    userAgent?: StringNullableFilter<"VaultAuditLog"> | string | null
+    riskScore?: IntFilter<"VaultAuditLog"> | number
+    metadata?: JsonNullableFilter<"VaultAuditLog">
+    createdAt?: DateTimeFilter<"VaultAuditLog"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -66782,6 +72028,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -66817,6 +72065,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -66868,6 +72118,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -66903,6 +72155,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -66938,6 +72192,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -66973,6 +72229,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -67024,6 +72282,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -67059,6 +72319,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -67094,6 +72356,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -67129,6 +72393,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -67180,6 +72446,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -67215,6 +72483,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -67250,6 +72520,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -67285,6 +72557,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -67336,6 +72610,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -67371,6 +72647,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -67406,6 +72684,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -67441,6 +72721,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -67658,6 +72940,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -67693,6 +72977,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -68907,6 +74193,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -68942,6 +74230,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -68993,6 +74283,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -69028,6 +74320,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -69063,6 +74357,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -69098,6 +74394,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -69149,6 +74447,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -69184,6 +74484,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -69219,6 +74521,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -69254,6 +74558,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -69305,6 +74611,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -69340,6 +74648,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -69375,6 +74685,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -69410,6 +74722,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -69461,6 +74775,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -69496,6 +74812,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -69573,6 +74891,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -69608,6 +74928,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -69695,6 +75017,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -69730,6 +75054,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -69869,6 +75195,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerExperiencesInput = {
@@ -69904,6 +75232,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerExperiencesInput = {
@@ -69955,6 +75285,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
@@ -69990,6 +75322,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCareerReferencesInput = {
@@ -70025,6 +75359,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerReferencesInput = {
@@ -70060,6 +75396,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerReferencesInput = {
@@ -70111,6 +75449,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerReferencesInput = {
@@ -70146,6 +75486,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumesInput = {
@@ -70181,6 +75523,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumesInput = {
@@ -70216,6 +75560,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumesInput = {
@@ -70267,6 +75613,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumesInput = {
@@ -70302,6 +75650,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLettersInput = {
@@ -70337,6 +75687,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLettersInput = {
@@ -70372,6 +75724,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLettersInput = {
@@ -70423,6 +75777,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLettersInput = {
@@ -70458,6 +75814,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutShareLinksInput = {
@@ -70493,6 +75851,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareLinksInput = {
@@ -70528,6 +75888,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareLinksInput = {
@@ -70682,6 +76044,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareLinksInput = {
@@ -70717,6 +76081,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SharePackageUpsertWithoutShareLinksInput = {
@@ -70838,6 +76204,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharePackagesInput = {
@@ -70873,6 +76241,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharePackagesInput = {
@@ -71000,6 +76370,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharePackagesInput = {
@@ -71035,6 +76407,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkUpsertWithWhereUniqueWithoutPackageInput = {
@@ -71157,6 +76531,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareAccessLogsInput = {
@@ -71192,6 +76568,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareAccessLogsInput = {
@@ -71320,6 +76698,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareAccessLogsInput = {
@@ -71355,6 +76735,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkCreateWithoutVerificationLogsInput = {
@@ -71538,6 +76920,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeNodesInput = {
@@ -71573,6 +76957,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeNodesInput = {
@@ -71688,6 +77074,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeNodesInput = {
@@ -71723,6 +77111,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput = {
@@ -71790,6 +77180,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeEdgesInput = {
@@ -71825,6 +77217,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeEdgesInput = {
@@ -71946,6 +77340,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeEdgesInput = {
@@ -71981,6 +77377,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeNodeUpsertWithoutOutgoingEdgesInput = {
@@ -72098,6 +77496,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiRecommendationsInput = {
@@ -72133,6 +77533,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiRecommendationsInput = {
@@ -72184,6 +77586,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiRecommendationsInput = {
@@ -72219,6 +77623,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAiInsightsInput = {
@@ -72254,6 +77660,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiInsightsInput = {
@@ -72289,6 +77697,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiInsightsInput = {
@@ -72340,6 +77750,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiInsightsInput = {
@@ -72375,6 +77787,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAutomationRulesInput = {
@@ -72410,6 +77824,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAutomationRulesInput = {
@@ -72445,6 +77861,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAutomationRulesInput = {
@@ -72496,6 +77914,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutomationRulesInput = {
@@ -72531,6 +77951,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -72566,6 +77988,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -72601,6 +78025,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -72652,6 +78078,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -72687,6 +78115,8 @@ export namespace Prisma {
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutApiKeysInput = {
@@ -72722,6 +78152,8 @@ export namespace Prisma {
     notifications?: SystemNotificationCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutApiKeysInput = {
@@ -72757,6 +78189,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutApiKeysInput = {
@@ -72808,6 +78242,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutApiKeysInput = {
@@ -72843,6 +78279,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutWebhooksInput = {
@@ -72878,6 +78316,8 @@ export namespace Prisma {
     notifications?: SystemNotificationCreateNestedManyWithoutUserInput
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWebhooksInput = {
@@ -72913,6 +78353,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWebhooksInput = {
@@ -72964,6 +78406,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWebhooksInput = {
@@ -72999,6 +78443,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAuditLogsInput = {
@@ -73034,6 +78480,8 @@ export namespace Prisma {
     notifications?: SystemNotificationCreateNestedManyWithoutUserInput
     apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -73069,6 +78517,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
     apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
     webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -73120,6 +78570,8 @@ export namespace Prisma {
     notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
     apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -73155,6 +78607,634 @@ export namespace Prisma {
     notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
     apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
     webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutVaultDocumentsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutVaultDocumentsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutVaultDocumentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutVaultDocumentsInput, UserUncheckedCreateWithoutVaultDocumentsInput>
+  }
+
+  export type VaultAuditLogCreateWithoutDocumentInput = {
+    id?: string
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutVaultAuditLogsInput
+  }
+
+  export type VaultAuditLogUncheckedCreateWithoutDocumentInput = {
+    id?: string
+    userId: string
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type VaultAuditLogCreateOrConnectWithoutDocumentInput = {
+    where: VaultAuditLogWhereUniqueInput
+    create: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type VaultAuditLogCreateManyDocumentInputEnvelope = {
+    data: VaultAuditLogCreateManyDocumentInput | VaultAuditLogCreateManyDocumentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutVaultDocumentsInput = {
+    update: XOR<UserUpdateWithoutVaultDocumentsInput, UserUncheckedUpdateWithoutVaultDocumentsInput>
+    create: XOR<UserCreateWithoutVaultDocumentsInput, UserUncheckedCreateWithoutVaultDocumentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutVaultDocumentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutVaultDocumentsInput, UserUncheckedUpdateWithoutVaultDocumentsInput>
+  }
+
+  export type UserUpdateWithoutVaultDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutVaultDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: VaultAuditLogWhereUniqueInput
+    update: XOR<VaultAuditLogUpdateWithoutDocumentInput, VaultAuditLogUncheckedUpdateWithoutDocumentInput>
+    create: XOR<VaultAuditLogCreateWithoutDocumentInput, VaultAuditLogUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type VaultAuditLogUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: VaultAuditLogWhereUniqueInput
+    data: XOR<VaultAuditLogUpdateWithoutDocumentInput, VaultAuditLogUncheckedUpdateWithoutDocumentInput>
+  }
+
+  export type VaultAuditLogUpdateManyWithWhereWithoutDocumentInput = {
+    where: VaultAuditLogScalarWhereInput
+    data: XOR<VaultAuditLogUpdateManyMutationInput, VaultAuditLogUncheckedUpdateManyWithoutDocumentInput>
+  }
+
+  export type UserCreateWithoutVaultAuditLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutVaultAuditLogsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutVaultAuditLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutVaultAuditLogsInput, UserUncheckedCreateWithoutVaultAuditLogsInput>
+  }
+
+  export type VaultDocumentCreateWithoutAuditLogsInput = {
+    id?: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutVaultDocumentsInput
+  }
+
+  export type VaultDocumentUncheckedCreateWithoutAuditLogsInput = {
+    id?: string
+    userId: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VaultDocumentCreateOrConnectWithoutAuditLogsInput = {
+    where: VaultDocumentWhereUniqueInput
+    create: XOR<VaultDocumentCreateWithoutAuditLogsInput, VaultDocumentUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type UserUpsertWithoutVaultAuditLogsInput = {
+    update: XOR<UserUpdateWithoutVaultAuditLogsInput, UserUncheckedUpdateWithoutVaultAuditLogsInput>
+    create: XOR<UserCreateWithoutVaultAuditLogsInput, UserUncheckedCreateWithoutVaultAuditLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutVaultAuditLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutVaultAuditLogsInput, UserUncheckedUpdateWithoutVaultAuditLogsInput>
+  }
+
+  export type UserUpdateWithoutVaultAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutVaultAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type VaultDocumentUpsertWithoutAuditLogsInput = {
+    update: XOR<VaultDocumentUpdateWithoutAuditLogsInput, VaultDocumentUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<VaultDocumentCreateWithoutAuditLogsInput, VaultDocumentUncheckedCreateWithoutAuditLogsInput>
+    where?: VaultDocumentWhereInput
+  }
+
+  export type VaultDocumentUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: VaultDocumentWhereInput
+    data: XOR<VaultDocumentUpdateWithoutAuditLogsInput, VaultDocumentUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type VaultDocumentUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVaultDocumentsNestedInput
+  }
+
+  export type VaultDocumentUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateManyUserInput = {
@@ -73653,6 +79733,75 @@ export namespace Prisma {
     details?: string | null
     ipAddress?: string | null
     userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type VaultDocumentCreateManyUserInput = {
+    id?: string
+    title: string
+    description?: string | null
+    category?: $Enums.VaultDocumentCategory
+    subcategory?: string | null
+    securityLevel?: $Enums.VaultSecurityLevel
+    status?: $Enums.VaultDocumentStatus
+    fileName: string
+    fileType: string
+    fileSize: number
+    fileUrl: string
+    thumbnailUrl?: string | null
+    pageCount?: number | null
+    mimeType?: string | null
+    documentNumber?: string | null
+    issuer?: string | null
+    issuingCountry?: string | null
+    issuingAuthority?: string | null
+    language?: string | null
+    ownerName?: string | null
+    issueDate?: Date | string | null
+    expiryDate?: Date | string | null
+    hasExpiry?: boolean
+    sha256Hash?: string | null
+    integrityStatus?: string
+    lastVerifiedAt?: Date | string | null
+    encryptionStatus?: string
+    encryptionAlgorithm?: string | null
+    reminderEnabled?: boolean
+    reminderDaysBefore?: number
+    lastReminderSentAt?: Date | string | null
+    isPasswordProtected?: boolean
+    passwordHash?: string | null
+    allowDownload?: boolean
+    allowPrint?: boolean
+    watermarkText?: string | null
+    accessCount?: number
+    lastAccessedAt?: Date | string | null
+    version?: string
+    previousVersionId?: string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: boolean
+    autoClassified?: boolean
+    confidenceScore?: number
+    tags?: VaultDocumentCreatetagsInput | string[]
+    notes?: string | null
+    isFeatured?: boolean
+    isPinned?: boolean
+    sortOrder?: number
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VaultAuditLogCreateManyUserInput = {
+    id?: string
+    documentId?: string | null
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -75173,6 +81322,215 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VaultDocumentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: VaultAuditLogUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type VaultDocumentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: VaultAuditLogUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type VaultDocumentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumVaultDocumentCategoryFieldUpdateOperationsInput | $Enums.VaultDocumentCategory
+    subcategory?: NullableStringFieldUpdateOperationsInput | string | null
+    securityLevel?: EnumVaultSecurityLevelFieldUpdateOperationsInput | $Enums.VaultSecurityLevel
+    status?: EnumVaultDocumentStatusFieldUpdateOperationsInput | $Enums.VaultDocumentStatus
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    thumbnailUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    pageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasExpiry?: BoolFieldUpdateOperationsInput | boolean
+    sha256Hash?: NullableStringFieldUpdateOperationsInput | string | null
+    integrityStatus?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    encryptionStatus?: StringFieldUpdateOperationsInput | string
+    encryptionAlgorithm?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderDaysBefore?: IntFieldUpdateOperationsInput | number
+    lastReminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isPasswordProtected?: BoolFieldUpdateOperationsInput | boolean
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    allowDownload?: BoolFieldUpdateOperationsInput | boolean
+    allowPrint?: BoolFieldUpdateOperationsInput | boolean
+    watermarkText?: NullableStringFieldUpdateOperationsInput | string | null
+    accessCount?: IntFieldUpdateOperationsInput | number
+    lastAccessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
+    aiExtractedMetadata?: JsonNullValueInput | InputJsonValue
+    ocrProcessed?: BoolFieldUpdateOperationsInput | boolean
+    autoClassified?: BoolFieldUpdateOperationsInput | boolean
+    confidenceScore?: IntFieldUpdateOperationsInput | number
+    tags?: VaultDocumentUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: VaultDocumentUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type VaultAuditLogUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AcademicTranscriptCreateManyAcademicRecordInput = {
     id?: string
     title: string
@@ -75917,6 +82275,54 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogCreateManyDocumentInput = {
+    id?: string
+    userId: string
+    action?: $Enums.VaultAuditAction
+    details?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    riskScore?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type VaultAuditLogUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVaultAuditLogsNestedInput
+  }
+
+  export type VaultAuditLogUncheckedUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VaultAuditLogUncheckedUpdateManyWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    action?: EnumVaultAuditActionFieldUpdateOperationsInput | $Enums.VaultAuditAction
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

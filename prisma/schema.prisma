@@ -43,6 +43,8 @@ model User {
   apiKeys           SystemApiKey[]
   webhooks          SystemWebhook[]
   auditLogs         SystemAuditLog[]
+  vaultDocuments    VaultDocument[]
+  vaultAuditLogs    VaultAuditLog[]
 
   @@map("users")
 }
@@ -1367,9 +1369,187 @@ model SystemAuditLog {
   @@map("system_audit_logs")
 }
 
+enum VaultDocumentCategory {
+  IDENTITY
+  PASSPORT
+  NATIONAL_ID
+  DRIVING_LICENSE
+  VISA
+  RESIDENCE_PERMIT
+  BIRTH_CERTIFICATE
+  MARRIAGE_CERTIFICATE
+  EDUCATION
+  DEGREE_CERTIFICATE
+  TRANSCRIPT
+  LETTER_OF_ADMISSION
+  SCHOLARSHIP_LETTER
+  FINANCIAL
+  BANK_STATEMENT
+  TAX_DOCUMENT
+  INSURANCE_POLICY
+  PAYSLIP
+  MEDICAL
+  VACCINATION_RECORD
+  HEALTH_CERTIFICATE
+  MEDICAL_REPORT
+  PROFESSIONAL
+  EMPLOYMENT_CONTRACT
+  REFERENCE_LETTER
+  NON_DISCLOSURE_AGREEMENT
+  WORK_PERMIT
+  LEGAL
+  POWER_OF_ATTORNEY
+  COURT_DOCUMENT
+  PROPERTY_DOCUMENT
+  TECHNICAL
+  API_KEY_DOCUMENT
+  SSH_KEY_BACKUP
+  SECURITY_CERTIFICATE
+  CUSTOM
+}
 
+enum VaultSecurityLevel {
+  PUBLIC
+  INTERNAL
+  CONFIDENTIAL
+  SECRET
+  TOP_SECRET
+}
 
+enum VaultDocumentStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  ARCHIVED
+  PENDING_REVIEW
+}
 
+enum VaultAuditAction {
+  DOCUMENT_CREATED
+  DOCUMENT_VIEWED
+  DOCUMENT_DOWNLOADED
+  DOCUMENT_UPDATED
+  DOCUMENT_DELETED
+  DOCUMENT_ARCHIVED
+  DOCUMENT_RESTORED
+  INTEGRITY_VERIFIED
+  INTEGRITY_FAILED
+  SECURITY_SCORE_COMPUTED
+  EXPIRY_REMINDER_SENT
+}
+
+model VaultDocument {
+  id                  String              @id @default(uuid())
+  userId              String              @map("user_id")
+
+  // Core Identity
+  title               String
+  description         String?
+  category            VaultDocumentCategory @default(CUSTOM)
+  subcategory         String?
+  securityLevel       VaultSecurityLevel  @default(CONFIDENTIAL) @map("security_level")
+  status              VaultDocumentStatus @default(ACTIVE)
+
+  // File Information
+  fileName            String              @map("file_name")
+  fileType            String              @map("file_type")
+  fileSize            Int                 @map("file_size")
+  fileUrl             String              @map("file_url")
+  thumbnailUrl        String?             @map("thumbnail_url")
+  pageCount           Int?                @map("page_count")
+  mimeType            String?             @map("mime_type")
+
+  // Document Intelligence
+  documentNumber      String?             @map("document_number")
+  issuer              String?
+  issuingCountry      String?             @map("issuing_country")
+  issuingAuthority    String?             @map("issuing_authority")
+  language            String?             @default("English")
+  ownerName           String?             @map("owner_name")
+  issueDate           DateTime?           @map("issue_date")
+  expiryDate          DateTime?           @map("expiry_date")
+  hasExpiry           Boolean             @default(false) @map("has_expiry")
+
+  // Integrity & Security
+  sha256Hash          String?             @map("sha256_hash")
+  integrityStatus     String              @default("UNVERIFIED") @map("integrity_status")
+  lastVerifiedAt      DateTime?           @map("last_verified_at")
+  encryptionStatus    String              @default("NONE") @map("encryption_status")
+  encryptionAlgorithm String?             @map("encryption_algorithm")
+
+  // Smart Reminders
+  reminderEnabled     Boolean             @default(false) @map("reminder_enabled")
+  reminderDaysBefore  Int                 @default(30) @map("reminder_days_before")
+  lastReminderSentAt  DateTime?           @map("last_reminder_sent_at")
+
+  // Access Control
+  isPasswordProtected Boolean             @default(false) @map("is_password_protected")
+  passwordHash        String?             @map("password_hash")
+  allowDownload       Boolean             @default(true) @map("allow_download")
+  allowPrint          Boolean             @default(false) @map("allow_print")
+  watermarkText       String?             @map("watermark_text")
+  accessCount         Int                 @default(0) @map("access_count")
+  lastAccessedAt      DateTime?           @map("last_accessed_at")
+
+  // Version Control
+  version             String              @default("1.0")
+  previousVersionId   String?             @map("previous_version_id")
+
+  // AI Metadata
+  aiExtractedMetadata Json                @default("{}") @map("ai_extracted_metadata")
+  ocrProcessed        Boolean             @default(false) @map("ocr_processed")
+  autoClassified      Boolean             @default(false) @map("auto_classified")
+  confidenceScore     Int                 @default(0) @map("confidence_score")
+
+  // Organization
+  tags                String[]            @default([])
+  notes               String?
+  isFeatured          Boolean             @default(false) @map("is_featured")
+  isPinned            Boolean             @default(false) @map("is_pinned")
+  sortOrder           Int                 @default(0) @map("sort_order")
+  visibility          Visibility          @default(PRIVATE)
+
+  // Soft Delete & Audit
+  isArchived          Boolean             @default(false) @map("is_archived")
+  deletedAt           DateTime?           @map("deleted_at")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  auditLogs           VaultAuditLog[]
+
+  @@index([userId])
+  @@index([category])
+  @@index([securityLevel])
+  @@index([status])
+  @@index([expiryDate])
+  @@index([integrityStatus])
+  @@index([isArchived])
+  @@index([deletedAt])
+  @@map("vault_documents")
+}
+
+model VaultAuditLog {
+  id             String           @id @default(uuid())
+  userId         String           @map("user_id")
+  documentId     String?          @map("document_id")
+  action         VaultAuditAction @default(DOCUMENT_VIEWED)
+  details        String?
+  ipAddress      String?          @map("ip_address")
+  userAgent      String?          @map("user_agent")
+  riskScore      Int              @default(0) @map("risk_score")
+  metadata       Json?
+
+  createdAt      DateTime         @default(now()) @map("created_at")
+
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document       VaultDocument?   @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([documentId])
+  @@index([action])
+  @@map("vault_audit_logs")
+}
 
 
 

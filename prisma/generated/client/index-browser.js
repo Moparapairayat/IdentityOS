@@ -779,6 +779,77 @@ exports.Prisma.SystemAuditLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.VaultDocumentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  subcategory: 'subcategory',
+  securityLevel: 'securityLevel',
+  status: 'status',
+  fileName: 'fileName',
+  fileType: 'fileType',
+  fileSize: 'fileSize',
+  fileUrl: 'fileUrl',
+  thumbnailUrl: 'thumbnailUrl',
+  pageCount: 'pageCount',
+  mimeType: 'mimeType',
+  documentNumber: 'documentNumber',
+  issuer: 'issuer',
+  issuingCountry: 'issuingCountry',
+  issuingAuthority: 'issuingAuthority',
+  language: 'language',
+  ownerName: 'ownerName',
+  issueDate: 'issueDate',
+  expiryDate: 'expiryDate',
+  hasExpiry: 'hasExpiry',
+  sha256Hash: 'sha256Hash',
+  integrityStatus: 'integrityStatus',
+  lastVerifiedAt: 'lastVerifiedAt',
+  encryptionStatus: 'encryptionStatus',
+  encryptionAlgorithm: 'encryptionAlgorithm',
+  reminderEnabled: 'reminderEnabled',
+  reminderDaysBefore: 'reminderDaysBefore',
+  lastReminderSentAt: 'lastReminderSentAt',
+  isPasswordProtected: 'isPasswordProtected',
+  passwordHash: 'passwordHash',
+  allowDownload: 'allowDownload',
+  allowPrint: 'allowPrint',
+  watermarkText: 'watermarkText',
+  accessCount: 'accessCount',
+  lastAccessedAt: 'lastAccessedAt',
+  version: 'version',
+  previousVersionId: 'previousVersionId',
+  aiExtractedMetadata: 'aiExtractedMetadata',
+  ocrProcessed: 'ocrProcessed',
+  autoClassified: 'autoClassified',
+  confidenceScore: 'confidenceScore',
+  tags: 'tags',
+  notes: 'notes',
+  isFeatured: 'isFeatured',
+  isPinned: 'isPinned',
+  sortOrder: 'sortOrder',
+  visibility: 'visibility',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VaultAuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  documentId: 'documentId',
+  action: 'action',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  riskScore: 'riskScore',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1206,6 +1277,75 @@ exports.InsightCategory = exports.$Enums.InsightCategory = {
   GROWTH: 'GROWTH'
 };
 
+exports.VaultDocumentCategory = exports.$Enums.VaultDocumentCategory = {
+  IDENTITY: 'IDENTITY',
+  PASSPORT: 'PASSPORT',
+  NATIONAL_ID: 'NATIONAL_ID',
+  DRIVING_LICENSE: 'DRIVING_LICENSE',
+  VISA: 'VISA',
+  RESIDENCE_PERMIT: 'RESIDENCE_PERMIT',
+  BIRTH_CERTIFICATE: 'BIRTH_CERTIFICATE',
+  MARRIAGE_CERTIFICATE: 'MARRIAGE_CERTIFICATE',
+  EDUCATION: 'EDUCATION',
+  DEGREE_CERTIFICATE: 'DEGREE_CERTIFICATE',
+  TRANSCRIPT: 'TRANSCRIPT',
+  LETTER_OF_ADMISSION: 'LETTER_OF_ADMISSION',
+  SCHOLARSHIP_LETTER: 'SCHOLARSHIP_LETTER',
+  FINANCIAL: 'FINANCIAL',
+  BANK_STATEMENT: 'BANK_STATEMENT',
+  TAX_DOCUMENT: 'TAX_DOCUMENT',
+  INSURANCE_POLICY: 'INSURANCE_POLICY',
+  PAYSLIP: 'PAYSLIP',
+  MEDICAL: 'MEDICAL',
+  VACCINATION_RECORD: 'VACCINATION_RECORD',
+  HEALTH_CERTIFICATE: 'HEALTH_CERTIFICATE',
+  MEDICAL_REPORT: 'MEDICAL_REPORT',
+  PROFESSIONAL: 'PROFESSIONAL',
+  EMPLOYMENT_CONTRACT: 'EMPLOYMENT_CONTRACT',
+  REFERENCE_LETTER: 'REFERENCE_LETTER',
+  NON_DISCLOSURE_AGREEMENT: 'NON_DISCLOSURE_AGREEMENT',
+  WORK_PERMIT: 'WORK_PERMIT',
+  LEGAL: 'LEGAL',
+  POWER_OF_ATTORNEY: 'POWER_OF_ATTORNEY',
+  COURT_DOCUMENT: 'COURT_DOCUMENT',
+  PROPERTY_DOCUMENT: 'PROPERTY_DOCUMENT',
+  TECHNICAL: 'TECHNICAL',
+  API_KEY_DOCUMENT: 'API_KEY_DOCUMENT',
+  SSH_KEY_BACKUP: 'SSH_KEY_BACKUP',
+  SECURITY_CERTIFICATE: 'SECURITY_CERTIFICATE',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.VaultSecurityLevel = exports.$Enums.VaultSecurityLevel = {
+  PUBLIC: 'PUBLIC',
+  INTERNAL: 'INTERNAL',
+  CONFIDENTIAL: 'CONFIDENTIAL',
+  SECRET: 'SECRET',
+  TOP_SECRET: 'TOP_SECRET'
+};
+
+exports.VaultDocumentStatus = exports.$Enums.VaultDocumentStatus = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+  ARCHIVED: 'ARCHIVED',
+  PENDING_REVIEW: 'PENDING_REVIEW'
+};
+
+exports.VaultAuditAction = exports.$Enums.VaultAuditAction = {
+  DOCUMENT_CREATED: 'DOCUMENT_CREATED',
+  DOCUMENT_VIEWED: 'DOCUMENT_VIEWED',
+  DOCUMENT_DOWNLOADED: 'DOCUMENT_DOWNLOADED',
+  DOCUMENT_UPDATED: 'DOCUMENT_UPDATED',
+  DOCUMENT_DELETED: 'DOCUMENT_DELETED',
+  DOCUMENT_ARCHIVED: 'DOCUMENT_ARCHIVED',
+  DOCUMENT_RESTORED: 'DOCUMENT_RESTORED',
+  INTEGRITY_VERIFIED: 'INTEGRITY_VERIFIED',
+  INTEGRITY_FAILED: 'INTEGRITY_FAILED',
+  SECURITY_SCORE_COMPUTED: 'SECURITY_SCORE_COMPUTED',
+  EXPIRY_REMINDER_SENT: 'EXPIRY_REMINDER_SENT'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -1240,7 +1380,9 @@ exports.Prisma.ModelName = {
   SystemNotification: 'SystemNotification',
   SystemApiKey: 'SystemApiKey',
   SystemWebhook: 'SystemWebhook',
-  SystemAuditLog: 'SystemAuditLog'
+  SystemAuditLog: 'SystemAuditLog',
+  VaultDocument: 'VaultDocument',
+  VaultAuditLog: 'VaultAuditLog'
 };
 
 /**

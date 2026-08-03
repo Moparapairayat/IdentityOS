@@ -1,11 +1,5 @@
-import { LockKeyhole } from "lucide-react";
-import { IdentityModulePage } from "@/features/identity/components/identity-module-page";
-export default function Page() {
-  return (
-    <IdentityModulePage
-      title="Vault"
-      description="Keep sensitive identity evidence protected and organized."
-      icon={LockKeyhole}
-    />
-  );
+import { VaultDashboard } from "@/features/vault/components/vault-dashboard";
+
+export default function VaultPage() {
+  return <VaultDashboard />;
 }
