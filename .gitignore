@@ -1,0 +1,21 @@
+# dependencies and Next.js artifacts
+node_modules/
+.next/
+out/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+
+# generated and local tooling files
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
