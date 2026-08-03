@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 
-export type ResearchViewType = "grid" | "table" | "timeline" | "analytics" | "ai";
+export type ResearchViewType = "grid" | "table" | "timeline" | "analytics" | "ai" | "intelligence";
 
 interface ResearchFiltersProps {
   search: string;
@@ -166,6 +166,15 @@ export function ResearchFilters({
           >
             <Bot className="size-3.5" />
             AI Workspace
+          </Button>
+          <Button
+            variant={activeView === "intelligence" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("intelligence")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-amber-500 font-semibold"
+          >
+            <BarChart3 className="size-3.5 text-amber-500" />
+            Literature Intelligence
           </Button>
         </div>
       </div>

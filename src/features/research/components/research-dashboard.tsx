@@ -23,6 +23,7 @@ import { ResearchTableView } from "./research-table-view";
 import { ResearchTimelineView } from "./research-timeline-view";
 import { ResearchAnalyticsView } from "./research-analytics-view";
 import { ResearchAiAssistantView } from "./research-ai-assistant-view";
+import { ResearchIntelligenceView } from "./research-intelligence-view";
 import { ResearchRecordFormDialog } from "./research-record-form-dialog";
 import { ResearchDetailModal } from "./research-detail-modal";
 
@@ -249,8 +250,10 @@ export function ResearchDashboard() {
         <ResearchTimelineView timelineItems={timelineItems} onView={handleViewClick} />
       ) : activeView === "analytics" ? (
         <ResearchAnalyticsView data={analyticsData} />
-      ) : (
+      ) : activeView === "ai" ? (
         <ResearchAiAssistantView papers={paperOptionsForAi} />
+      ) : (
+        <ResearchIntelligenceView />
       )}
 
       {/* Form Modal */}

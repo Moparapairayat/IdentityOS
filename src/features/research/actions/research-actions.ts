@@ -114,6 +114,25 @@ export async function generateAiResearchSummaryAction(paperId: string) {
   return generateAiResearchSummary(paperId, session.user.id);
 }
 
+export async function analyzeResearchImpactAction() {
+  const session = await requireOwner();
+  const { analyzeResearchImpact } = await import("../services/research-service");
+  return analyzeResearchImpact(session.user.id);
+}
+
+export async function generateAiLiteratureReviewAction() {
+  const session = await requireOwner();
+  const { generateAiLiteratureReview } = await import("../services/research-service");
+  return generateAiLiteratureReview(session.user.id);
+}
+
+export async function parseResearchMetadataByDoiAction(doi: string) {
+  const session = await requireOwner();
+  const { parseResearchMetadataByDoi } = await import("../services/research-service");
+  return parseResearchMetadataByDoi(session.user.id, doi);
+}
+
+
 export async function detectDuplicatePapersAction(title: string, doi?: string | null) {
   const session = await requireOwner();
   return detectDuplicatePapers(session.user.id, title, doi);
