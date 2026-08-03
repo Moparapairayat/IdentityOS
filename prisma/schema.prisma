@@ -27,6 +27,13 @@ model User {
   projects        Project[]
   professionalProfiles ProfessionalProfile[]
   skills        Skill[]
+  careerExperiences CareerExperience[]
+  careerReferences  CareerReference[]
+  resumes           Resume[]
+  coverLetters      CoverLetter[]
+  shareLinks        ShareLink[]
+  sharePackages     SharePackage[]
+  shareAccessLogs   ShareAccessLog[]
 
   @@map("users")
 }
@@ -815,6 +822,300 @@ model SkillEvidence {
   @@index([evidenceType])
   @@map("skill_evidences")
 }
+
+enum ResumeType {
+  ATS_RESUME
+  ACADEMIC_RESUME
+  RESEARCH_RESUME
+  INDUSTRY_RESUME
+  SCHOLARSHIP_RESUME
+  INTERNSHIP_RESUME
+  CUSTOM_RESUME
+}
+
+enum ResumeTemplate {
+  MODERN
+  MINIMAL
+  PROFESSIONAL
+  ACADEMIC
+  RESEARCH
+  CORPORATE
+  CREATIVE
+}
+
+enum ExperienceType {
+  EMPLOYMENT
+  INTERNSHIP
+  FREELANCE
+  RESEARCH_ASSISTANT
+  TEACHING_ASSISTANT
+  VOLUNTEER
+  LEADERSHIP
+  CUSTOM
+}
+
+enum ReferenceType {
+  ACADEMIC
+  PROFESSIONAL
+  RESEARCH
+  CUSTOM
+}
+
+enum CoverLetterType {
+  JOB_SPECIFIC
+  SCHOLARSHIP
+  UNIVERSITY_APPLICATION
+  RESEARCH_POSITION
+  INTERNSHIP
+  CUSTOM
+}
+
+model CareerExperience {
+  id                String         @id @default(uuid())
+  userId            String         @map("user_id")
+  company           String
+  role              String
+  experienceType    ExperienceType @default(EMPLOYMENT) @map("experience_type")
+  location          String?
+  startDate         DateTime       @map("start_date")
+  endDate           DateTime?      @map("end_date")
+  isCurrent         Boolean        @default(false) @map("is_current")
+  description       String
+  highlights        String[]       @default([])
+  skillsUsed        String[]       @default([]) @map("skills_used")
+  projectsLinked    String[]       @default([]) @map("projects_linked")
+  verificationBadge String?        @map("verification_badge")
+  notes             String?
+
+  isArchived        Boolean        @default(false) @map("is_archived")
+  deletedAt         DateTime?      @map("deleted_at")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+
+  user              User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([experienceType])
+  @@index([deletedAt])
+  @@map("career_experiences")
+}
+
+model CareerReference {
+  id            String        @id @default(uuid())
+  userId        String        @map("user_id")
+  name          String
+  title         String
+  organization  String
+  email         String?
+  phone         String?
+  relationship  String
+  referenceType ReferenceType @default(PROFESSIONAL) @map("reference_type")
+  notes         String?
+
+  isArchived    Boolean       @default(false) @map("is_archived")
+  deletedAt     DateTime?     @map("deleted_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([referenceType])
+  @@map("career_references")
+}
+
+model Resume {
+  id              String         @id @default(uuid())
+  userId          String         @map("user_id")
+  title           String
+  targetRole      String?        @map("target_role")
+  targetCompany   String?        @map("target_company")
+  resumeType      ResumeType     @default(ATS_RESUME) @map("resume_type")
+  template        ResumeTemplate @default(MODERN)
+  summary         String?
+  skills          String[]       @default([])
+  atsScore        Int            @default(88) @map("ats_score")
+  contentJson     Json           @default("{}") @map("content_json")
+  markdownContent String?        @map("markdown_content")
+  version         String         @default("1.0")
+  isPrimary       Boolean        @default(false) @map("is_primary")
+  isFeatured      Boolean        @default(false) @map("is_featured")
+  visibility      Visibility     @default(PUBLIC)
+
+  isArchived      Boolean        @default(false) @map("is_archived")
+  deletedAt       DateTime?      @map("deleted_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([resumeType])
+  @@index([template])
+  @@index([isPrimary])
+  @@map("resumes")
+}
+
+model CoverLetter {
+  id              String          @id @default(uuid())
+  userId          String          @map("user_id")
+  title           String
+  recipientName   String?         @map("recipient_name")
+  recipientRole   String?         @map("recipient_role")
+  companyName     String?         @map("company_name")
+  jobTitle        String?         @map("job_title")
+  coverLetterType CoverLetterType @default(JOB_SPECIFIC) @map("cover_letter_type")
+  body            String
+  markdownContent String?         @map("markdown_content")
+
+  isArchived      Boolean         @default(false) @map("is_archived")
+  deletedAt       DateTime?       @map("deleted_at")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([coverLetterType])
+  @@map("cover_letters")
+}
+
+enum RecipientType {
+  UNIVERSITY
+  SCHOLARSHIP_COMMITTEE
+  EMPLOYER
+  RECRUITER
+  RESEARCH_SUPERVISOR
+  GOVERNMENT
+  IMMIGRATION
+  CLIENT
+  FRIEND
+  FAMILY
+  CUSTOM
+}
+
+enum PermissionType {
+  VIEW_ONLY
+  DOWNLOAD
+  PRINT
+  WATERMARKED_VIEW
+  PASSWORD_PROTECTED
+  TEMPORARY_ACCESS
+  PERMANENT_ACCESS
+}
+
+enum PackageType {
+  JOB_PACKAGE
+  UNIVERSITY_PACKAGE
+  SCHOLARSHIP_PACKAGE
+  RESEARCH_PACKAGE
+  CUSTOM_PACKAGE
+}
+
+enum ShareEventType {
+  VIEW
+  DOWNLOAD
+  FAILED_PASSWORD
+  EXPIRED_ATTEMPT
+  REVOKED_ATTEMPT
+}
+
+model ShareLink {
+  id                  String         @id @default(uuid())
+  userId              String         @map("user_id")
+  token               String         @unique @default(uuid())
+  slug                String?        @unique
+  title               String
+  description         String?
+  targetRecipient     String?        @map("target_recipient")
+  recipientType       RecipientType  @default(EMPLOYER) @map("recipient_type")
+  permissionType      PermissionType @default(VIEW_ONLY) @map("permission_type")
+
+  isPasswordProtected Boolean        @default(false) @map("is_password_protected")
+  passwordHash        String?        @map("password_hash")
+  accessPin           String?        @map("access_pin")
+
+  expiresAt           DateTime?      @map("expires_at")
+  maxViews            Int?           @map("max_views")
+  currentViews        Int            @default(0) @map("current_views")
+
+  allowDownload       Boolean        @default(true) @map("allow_download")
+  allowPrint          Boolean        @default(true) @map("allow_print")
+  isWatermarked       Boolean        @default(false) @map("is_watermarked")
+  watermarkText       String?        @map("watermark_text")
+  customMessage       String?        @map("custom_message")
+
+  allowedModules      String[]       @default([]) @map("allowed_modules")
+  packageId           String?        @map("package_id")
+  qrCodeUrl           String?        @map("qr_code_url")
+  verificationId      String?        @map("verification_id")
+
+  isActive            Boolean        @default(true) @map("is_active")
+  isArchived          Boolean        @default(false) @map("is_archived")
+  deletedAt           DateTime?      @map("deleted_at")
+  createdAt           DateTime       @default(now()) @map("created_at")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package             SharePackage?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  accessLogs          ShareAccessLog[]
+
+  @@index([userId])
+  @@index([token])
+  @@index([slug])
+  @@index([recipientType])
+  @@index([isActive])
+  @@map("share_links")
+}
+
+model SharePackage {
+  id               String      @id @default(uuid())
+  userId           String      @map("user_id")
+  title            String
+  description      String?
+  packageType      PackageType @default(JOB_PACKAGE) @map("package_type")
+  includedModules  String[]    @default([]) @map("included_modules")
+  itemReferences   Json        @default("{}") @map("item_references")
+  tags             String[]    @default([])
+
+  isArchived       Boolean     @default(false) @map("is_archived")
+  deletedAt        DateTime?   @map("deleted_at")
+  createdAt        DateTime    @default(now()) @map("created_at")
+  updatedAt        DateTime    @updatedAt @map("updated_at")
+
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shareLinks       ShareLink[]
+
+  @@index([userId])
+  @@index([packageType])
+  @@map("share_packages")
+}
+
+model ShareAccessLog {
+  id             String         @id @default(uuid())
+  shareLinkId    String         @map("share_link_id")
+  userId         String         @map("user_id")
+  eventType      ShareEventType @default(VIEW) @map("event_type")
+  visitorIp      String?        @map("visitor_ip")
+  country        String?
+  city           String?
+  userAgent      String?        @map("user_agent")
+  browser        String?
+  device         String?
+  accessedModule String?        @map("accessed_module")
+  metadata       Json?
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  shareLink      ShareLink      @relation(fields: [shareLinkId], references: [id], onDelete: Cascade)
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([shareLinkId])
+  @@index([userId])
+  @@index([eventType])
+  @@map("share_access_logs")
+}
+
+
 
 
 

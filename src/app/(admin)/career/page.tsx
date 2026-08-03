@@ -1,11 +1,5 @@
-import { ChartNoAxesCombined } from "lucide-react";
-import { IdentityModulePage } from "@/features/identity/components/identity-module-page";
-export default function Page() {
-  return (
-    <IdentityModulePage
-      title="Career"
-      description="Use verified experience to guide thoughtful career decisions."
-      icon={ChartNoAxesCombined}
-    />
-  );
+import { CareerDashboard } from "@/features/career/components/career-dashboard";
+
+export default function CareerPage() {
+  return <CareerDashboard initialViewMode="grid" />;
 }

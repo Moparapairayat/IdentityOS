@@ -514,6 +514,85 @@ exports.Prisma.SkillEvidenceScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.CareerExperienceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  company: 'company',
+  role: 'role',
+  experienceType: 'experienceType',
+  location: 'location',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isCurrent: 'isCurrent',
+  description: 'description',
+  highlights: 'highlights',
+  skillsUsed: 'skillsUsed',
+  projectsLinked: 'projectsLinked',
+  verificationBadge: 'verificationBadge',
+  notes: 'notes',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CareerReferenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  title: 'title',
+  organization: 'organization',
+  email: 'email',
+  phone: 'phone',
+  relationship: 'relationship',
+  referenceType: 'referenceType',
+  notes: 'notes',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ResumeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  targetRole: 'targetRole',
+  targetCompany: 'targetCompany',
+  resumeType: 'resumeType',
+  template: 'template',
+  summary: 'summary',
+  skills: 'skills',
+  atsScore: 'atsScore',
+  contentJson: 'contentJson',
+  markdownContent: 'markdownContent',
+  version: 'version',
+  isPrimary: 'isPrimary',
+  isFeatured: 'isFeatured',
+  visibility: 'visibility',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CoverLetterScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  recipientName: 'recipientName',
+  recipientRole: 'recipientRole',
+  companyName: 'companyName',
+  jobTitle: 'jobTitle',
+  coverLetterType: 'coverLetterType',
+  body: 'body',
+  markdownContent: 'markdownContent',
+  isArchived: 'isArchived',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -804,6 +883,53 @@ exports.EvidenceType = exports.$Enums.EvidenceType = {
   CUSTOM_EVIDENCE: 'CUSTOM_EVIDENCE'
 };
 
+exports.ExperienceType = exports.$Enums.ExperienceType = {
+  EMPLOYMENT: 'EMPLOYMENT',
+  INTERNSHIP: 'INTERNSHIP',
+  FREELANCE: 'FREELANCE',
+  RESEARCH_ASSISTANT: 'RESEARCH_ASSISTANT',
+  TEACHING_ASSISTANT: 'TEACHING_ASSISTANT',
+  VOLUNTEER: 'VOLUNTEER',
+  LEADERSHIP: 'LEADERSHIP',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.ReferenceType = exports.$Enums.ReferenceType = {
+  ACADEMIC: 'ACADEMIC',
+  PROFESSIONAL: 'PROFESSIONAL',
+  RESEARCH: 'RESEARCH',
+  CUSTOM: 'CUSTOM'
+};
+
+exports.ResumeType = exports.$Enums.ResumeType = {
+  ATS_RESUME: 'ATS_RESUME',
+  ACADEMIC_RESUME: 'ACADEMIC_RESUME',
+  RESEARCH_RESUME: 'RESEARCH_RESUME',
+  INDUSTRY_RESUME: 'INDUSTRY_RESUME',
+  SCHOLARSHIP_RESUME: 'SCHOLARSHIP_RESUME',
+  INTERNSHIP_RESUME: 'INTERNSHIP_RESUME',
+  CUSTOM_RESUME: 'CUSTOM_RESUME'
+};
+
+exports.ResumeTemplate = exports.$Enums.ResumeTemplate = {
+  MODERN: 'MODERN',
+  MINIMAL: 'MINIMAL',
+  PROFESSIONAL: 'PROFESSIONAL',
+  ACADEMIC: 'ACADEMIC',
+  RESEARCH: 'RESEARCH',
+  CORPORATE: 'CORPORATE',
+  CREATIVE: 'CREATIVE'
+};
+
+exports.CoverLetterType = exports.$Enums.CoverLetterType = {
+  JOB_SPECIFIC: 'JOB_SPECIFIC',
+  SCHOLARSHIP: 'SCHOLARSHIP',
+  UNIVERSITY_APPLICATION: 'UNIVERSITY_APPLICATION',
+  RESEARCH_POSITION: 'RESEARCH_POSITION',
+  INTERNSHIP: 'INTERNSHIP',
+  CUSTOM: 'CUSTOM'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -821,7 +947,11 @@ exports.Prisma.ModelName = {
   Project: 'Project',
   ProfessionalProfile: 'ProfessionalProfile',
   Skill: 'Skill',
-  SkillEvidence: 'SkillEvidence'
+  SkillEvidence: 'SkillEvidence',
+  CareerExperience: 'CareerExperience',
+  CareerReference: 'CareerReference',
+  Resume: 'Resume',
+  CoverLetter: 'CoverLetter'
 };
 
 /**

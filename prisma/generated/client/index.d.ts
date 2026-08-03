@@ -98,6 +98,26 @@ export type Skill = $Result.DefaultSelection<Prisma.$SkillPayload>
  * 
  */
 export type SkillEvidence = $Result.DefaultSelection<Prisma.$SkillEvidencePayload>
+/**
+ * Model CareerExperience
+ * 
+ */
+export type CareerExperience = $Result.DefaultSelection<Prisma.$CareerExperiencePayload>
+/**
+ * Model CareerReference
+ * 
+ */
+export type CareerReference = $Result.DefaultSelection<Prisma.$CareerReferencePayload>
+/**
+ * Model Resume
+ * 
+ */
+export type Resume = $Result.DefaultSelection<Prisma.$ResumePayload>
+/**
+ * Model CoverLetter
+ * 
+ */
+export type CoverLetter = $Result.DefaultSelection<Prisma.$CoverLetterPayload>
 
 /**
  * Enums
@@ -434,6 +454,68 @@ export const EvidenceType: {
 
 export type EvidenceType = (typeof EvidenceType)[keyof typeof EvidenceType]
 
+
+export const ResumeType: {
+  ATS_RESUME: 'ATS_RESUME',
+  ACADEMIC_RESUME: 'ACADEMIC_RESUME',
+  RESEARCH_RESUME: 'RESEARCH_RESUME',
+  INDUSTRY_RESUME: 'INDUSTRY_RESUME',
+  SCHOLARSHIP_RESUME: 'SCHOLARSHIP_RESUME',
+  INTERNSHIP_RESUME: 'INTERNSHIP_RESUME',
+  CUSTOM_RESUME: 'CUSTOM_RESUME'
+};
+
+export type ResumeType = (typeof ResumeType)[keyof typeof ResumeType]
+
+
+export const ResumeTemplate: {
+  MODERN: 'MODERN',
+  MINIMAL: 'MINIMAL',
+  PROFESSIONAL: 'PROFESSIONAL',
+  ACADEMIC: 'ACADEMIC',
+  RESEARCH: 'RESEARCH',
+  CORPORATE: 'CORPORATE',
+  CREATIVE: 'CREATIVE'
+};
+
+export type ResumeTemplate = (typeof ResumeTemplate)[keyof typeof ResumeTemplate]
+
+
+export const ExperienceType: {
+  EMPLOYMENT: 'EMPLOYMENT',
+  INTERNSHIP: 'INTERNSHIP',
+  FREELANCE: 'FREELANCE',
+  RESEARCH_ASSISTANT: 'RESEARCH_ASSISTANT',
+  TEACHING_ASSISTANT: 'TEACHING_ASSISTANT',
+  VOLUNTEER: 'VOLUNTEER',
+  LEADERSHIP: 'LEADERSHIP',
+  CUSTOM: 'CUSTOM'
+};
+
+export type ExperienceType = (typeof ExperienceType)[keyof typeof ExperienceType]
+
+
+export const ReferenceType: {
+  ACADEMIC: 'ACADEMIC',
+  PROFESSIONAL: 'PROFESSIONAL',
+  RESEARCH: 'RESEARCH',
+  CUSTOM: 'CUSTOM'
+};
+
+export type ReferenceType = (typeof ReferenceType)[keyof typeof ReferenceType]
+
+
+export const CoverLetterType: {
+  JOB_SPECIFIC: 'JOB_SPECIFIC',
+  SCHOLARSHIP: 'SCHOLARSHIP',
+  UNIVERSITY_APPLICATION: 'UNIVERSITY_APPLICATION',
+  RESEARCH_POSITION: 'RESEARCH_POSITION',
+  INTERNSHIP: 'INTERNSHIP',
+  CUSTOM: 'CUSTOM'
+};
+
+export type CoverLetterType = (typeof CoverLetterType)[keyof typeof CoverLetterType]
+
 }
 
 export type EducationLevel = $Enums.EducationLevel
@@ -523,6 +605,26 @@ export const SkillLevel: typeof $Enums.SkillLevel
 export type EvidenceType = $Enums.EvidenceType
 
 export const EvidenceType: typeof $Enums.EvidenceType
+
+export type ResumeType = $Enums.ResumeType
+
+export const ResumeType: typeof $Enums.ResumeType
+
+export type ResumeTemplate = $Enums.ResumeTemplate
+
+export const ResumeTemplate: typeof $Enums.ResumeTemplate
+
+export type ExperienceType = $Enums.ExperienceType
+
+export const ExperienceType: typeof $Enums.ExperienceType
+
+export type ReferenceType = $Enums.ReferenceType
+
+export const ReferenceType: typeof $Enums.ReferenceType
+
+export type CoverLetterType = $Enums.CoverLetterType
+
+export const CoverLetterType: typeof $Enums.CoverLetterType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -811,6 +913,46 @@ export class PrismaClient<
     * ```
     */
   get skillEvidence(): Prisma.SkillEvidenceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.careerExperience`: Exposes CRUD operations for the **CareerExperience** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CareerExperiences
+    * const careerExperiences = await prisma.careerExperience.findMany()
+    * ```
+    */
+  get careerExperience(): Prisma.CareerExperienceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.careerReference`: Exposes CRUD operations for the **CareerReference** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CareerReferences
+    * const careerReferences = await prisma.careerReference.findMany()
+    * ```
+    */
+  get careerReference(): Prisma.CareerReferenceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.resume`: Exposes CRUD operations for the **Resume** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Resumes
+    * const resumes = await prisma.resume.findMany()
+    * ```
+    */
+  get resume(): Prisma.ResumeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.coverLetter`: Exposes CRUD operations for the **CoverLetter** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CoverLetters
+    * const coverLetters = await prisma.coverLetter.findMany()
+    * ```
+    */
+  get coverLetter(): Prisma.CoverLetterDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1268,7 +1410,11 @@ export namespace Prisma {
     Project: 'Project',
     ProfessionalProfile: 'ProfessionalProfile',
     Skill: 'Skill',
-    SkillEvidence: 'SkillEvidence'
+    SkillEvidence: 'SkillEvidence',
+    CareerExperience: 'CareerExperience',
+    CareerReference: 'CareerReference',
+    Resume: 'Resume',
+    CoverLetter: 'CoverLetter'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1287,7 +1433,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2549,6 +2695,302 @@ export namespace Prisma {
           }
         }
       }
+      CareerExperience: {
+        payload: Prisma.$CareerExperiencePayload<ExtArgs>
+        fields: Prisma.CareerExperienceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CareerExperienceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CareerExperienceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          findFirst: {
+            args: Prisma.CareerExperienceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CareerExperienceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          findMany: {
+            args: Prisma.CareerExperienceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+          }
+          create: {
+            args: Prisma.CareerExperienceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          createMany: {
+            args: Prisma.CareerExperienceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CareerExperienceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+          }
+          delete: {
+            args: Prisma.CareerExperienceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          update: {
+            args: Prisma.CareerExperienceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          deleteMany: {
+            args: Prisma.CareerExperienceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CareerExperienceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CareerExperienceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+          }
+          upsert: {
+            args: Prisma.CareerExperienceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+          }
+          aggregate: {
+            args: Prisma.CareerExperienceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCareerExperience>
+          }
+          groupBy: {
+            args: Prisma.CareerExperienceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CareerExperienceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CareerExperienceCountArgs<ExtArgs>
+            result: $Utils.Optional<CareerExperienceCountAggregateOutputType> | number
+          }
+        }
+      }
+      CareerReference: {
+        payload: Prisma.$CareerReferencePayload<ExtArgs>
+        fields: Prisma.CareerReferenceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CareerReferenceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CareerReferenceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          findFirst: {
+            args: Prisma.CareerReferenceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CareerReferenceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          findMany: {
+            args: Prisma.CareerReferenceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>[]
+          }
+          create: {
+            args: Prisma.CareerReferenceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          createMany: {
+            args: Prisma.CareerReferenceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CareerReferenceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>[]
+          }
+          delete: {
+            args: Prisma.CareerReferenceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          update: {
+            args: Prisma.CareerReferenceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          deleteMany: {
+            args: Prisma.CareerReferenceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CareerReferenceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CareerReferenceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>[]
+          }
+          upsert: {
+            args: Prisma.CareerReferenceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerReferencePayload>
+          }
+          aggregate: {
+            args: Prisma.CareerReferenceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCareerReference>
+          }
+          groupBy: {
+            args: Prisma.CareerReferenceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CareerReferenceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CareerReferenceCountArgs<ExtArgs>
+            result: $Utils.Optional<CareerReferenceCountAggregateOutputType> | number
+          }
+        }
+      }
+      Resume: {
+        payload: Prisma.$ResumePayload<ExtArgs>
+        fields: Prisma.ResumeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ResumeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ResumeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          findFirst: {
+            args: Prisma.ResumeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ResumeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          findMany: {
+            args: Prisma.ResumeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>[]
+          }
+          create: {
+            args: Prisma.ResumeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          createMany: {
+            args: Prisma.ResumeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ResumeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>[]
+          }
+          delete: {
+            args: Prisma.ResumeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          update: {
+            args: Prisma.ResumeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          deleteMany: {
+            args: Prisma.ResumeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ResumeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ResumeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>[]
+          }
+          upsert: {
+            args: Prisma.ResumeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResumePayload>
+          }
+          aggregate: {
+            args: Prisma.ResumeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateResume>
+          }
+          groupBy: {
+            args: Prisma.ResumeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ResumeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ResumeCountArgs<ExtArgs>
+            result: $Utils.Optional<ResumeCountAggregateOutputType> | number
+          }
+        }
+      }
+      CoverLetter: {
+        payload: Prisma.$CoverLetterPayload<ExtArgs>
+        fields: Prisma.CoverLetterFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CoverLetterFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CoverLetterFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          findFirst: {
+            args: Prisma.CoverLetterFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CoverLetterFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          findMany: {
+            args: Prisma.CoverLetterFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>[]
+          }
+          create: {
+            args: Prisma.CoverLetterCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          createMany: {
+            args: Prisma.CoverLetterCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CoverLetterCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>[]
+          }
+          delete: {
+            args: Prisma.CoverLetterDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          update: {
+            args: Prisma.CoverLetterUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          deleteMany: {
+            args: Prisma.CoverLetterDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CoverLetterUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CoverLetterUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>[]
+          }
+          upsert: {
+            args: Prisma.CoverLetterUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CoverLetterPayload>
+          }
+          aggregate: {
+            args: Prisma.CoverLetterAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCoverLetter>
+          }
+          groupBy: {
+            args: Prisma.CoverLetterGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CoverLetterGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CoverLetterCountArgs<ExtArgs>
+            result: $Utils.Optional<CoverLetterCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2662,6 +3104,10 @@ export namespace Prisma {
     professionalProfile?: ProfessionalProfileOmit
     skill?: SkillOmit
     skillEvidence?: SkillEvidenceOmit
+    careerExperience?: CareerExperienceOmit
+    careerReference?: CareerReferenceOmit
+    resume?: ResumeOmit
+    coverLetter?: CoverLetterOmit
   }
 
   /* Types for Logging */
@@ -2750,6 +3196,10 @@ export namespace Prisma {
     projects: number
     professionalProfiles: number
     skills: number
+    careerExperiences: number
+    careerReferences: number
+    resumes: number
+    coverLetters: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2761,6 +3211,10 @@ export namespace Prisma {
     projects?: boolean | UserCountOutputTypeCountProjectsArgs
     professionalProfiles?: boolean | UserCountOutputTypeCountProfessionalProfilesArgs
     skills?: boolean | UserCountOutputTypeCountSkillsArgs
+    careerExperiences?: boolean | UserCountOutputTypeCountCareerExperiencesArgs
+    careerReferences?: boolean | UserCountOutputTypeCountCareerReferencesArgs
+    resumes?: boolean | UserCountOutputTypeCountResumesArgs
+    coverLetters?: boolean | UserCountOutputTypeCountCoverLettersArgs
   }
 
   // Custom InputTypes
@@ -2828,6 +3282,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountSkillsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SkillWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCareerExperiencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CareerExperienceWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCareerReferencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CareerReferenceWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountResumesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResumeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCoverLettersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CoverLetterWhereInput
   }
 
 
@@ -3176,6 +3658,10 @@ export namespace Prisma {
     projects?: boolean | User$projectsArgs<ExtArgs>
     professionalProfiles?: boolean | User$professionalProfilesArgs<ExtArgs>
     skills?: boolean | User$skillsArgs<ExtArgs>
+    careerExperiences?: boolean | User$careerExperiencesArgs<ExtArgs>
+    careerReferences?: boolean | User$careerReferencesArgs<ExtArgs>
+    resumes?: boolean | User$resumesArgs<ExtArgs>
+    coverLetters?: boolean | User$coverLettersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3221,6 +3707,10 @@ export namespace Prisma {
     projects?: boolean | User$projectsArgs<ExtArgs>
     professionalProfiles?: boolean | User$professionalProfilesArgs<ExtArgs>
     skills?: boolean | User$skillsArgs<ExtArgs>
+    careerExperiences?: boolean | User$careerExperiencesArgs<ExtArgs>
+    careerReferences?: boolean | User$careerReferencesArgs<ExtArgs>
+    resumes?: boolean | User$resumesArgs<ExtArgs>
+    coverLetters?: boolean | User$coverLettersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3239,6 +3729,10 @@ export namespace Prisma {
       projects: Prisma.$ProjectPayload<ExtArgs>[]
       professionalProfiles: Prisma.$ProfessionalProfilePayload<ExtArgs>[]
       skills: Prisma.$SkillPayload<ExtArgs>[]
+      careerExperiences: Prisma.$CareerExperiencePayload<ExtArgs>[]
+      careerReferences: Prisma.$CareerReferencePayload<ExtArgs>[]
+      resumes: Prisma.$ResumePayload<ExtArgs>[]
+      coverLetters: Prisma.$CoverLetterPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3652,6 +4146,10 @@ export namespace Prisma {
     projects<T extends User$projectsArgs<ExtArgs> = {}>(args?: Subset<T, User$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     professionalProfiles<T extends User$professionalProfilesArgs<ExtArgs> = {}>(args?: Subset<T, User$professionalProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProfessionalProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     skills<T extends User$skillsArgs<ExtArgs> = {}>(args?: Subset<T, User$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    careerExperiences<T extends User$careerExperiencesArgs<ExtArgs> = {}>(args?: Subset<T, User$careerExperiencesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    careerReferences<T extends User$careerReferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$careerReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    resumes<T extends User$resumesArgs<ExtArgs> = {}>(args?: Subset<T, User$resumesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    coverLetters<T extends User$coverLettersArgs<ExtArgs> = {}>(args?: Subset<T, User$coverLettersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4303,6 +4801,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SkillScalarFieldEnum | SkillScalarFieldEnum[]
+  }
+
+  /**
+   * User.careerExperiences
+   */
+  export type User$careerExperiencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    where?: CareerExperienceWhereInput
+    orderBy?: CareerExperienceOrderByWithRelationInput | CareerExperienceOrderByWithRelationInput[]
+    cursor?: CareerExperienceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CareerExperienceScalarFieldEnum | CareerExperienceScalarFieldEnum[]
+  }
+
+  /**
+   * User.careerReferences
+   */
+  export type User$careerReferencesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    where?: CareerReferenceWhereInput
+    orderBy?: CareerReferenceOrderByWithRelationInput | CareerReferenceOrderByWithRelationInput[]
+    cursor?: CareerReferenceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CareerReferenceScalarFieldEnum | CareerReferenceScalarFieldEnum[]
+  }
+
+  /**
+   * User.resumes
+   */
+  export type User$resumesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    where?: ResumeWhereInput
+    orderBy?: ResumeOrderByWithRelationInput | ResumeOrderByWithRelationInput[]
+    cursor?: ResumeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ResumeScalarFieldEnum | ResumeScalarFieldEnum[]
+  }
+
+  /**
+   * User.coverLetters
+   */
+  export type User$coverLettersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    where?: CoverLetterWhereInput
+    orderBy?: CoverLetterOrderByWithRelationInput | CoverLetterOrderByWithRelationInput[]
+    cursor?: CoverLetterWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CoverLetterScalarFieldEnum | CoverLetterScalarFieldEnum[]
   }
 
   /**
@@ -25067,6 +25661,4863 @@ export namespace Prisma {
 
 
   /**
+   * Model CareerExperience
+   */
+
+  export type AggregateCareerExperience = {
+    _count: CareerExperienceCountAggregateOutputType | null
+    _min: CareerExperienceMinAggregateOutputType | null
+    _max: CareerExperienceMaxAggregateOutputType | null
+  }
+
+  export type CareerExperienceMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    company: string | null
+    role: string | null
+    experienceType: $Enums.ExperienceType | null
+    location: string | null
+    startDate: Date | null
+    endDate: Date | null
+    isCurrent: boolean | null
+    description: string | null
+    verificationBadge: string | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerExperienceMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    company: string | null
+    role: string | null
+    experienceType: $Enums.ExperienceType | null
+    location: string | null
+    startDate: Date | null
+    endDate: Date | null
+    isCurrent: boolean | null
+    description: string | null
+    verificationBadge: string | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerExperienceCountAggregateOutputType = {
+    id: number
+    userId: number
+    company: number
+    role: number
+    experienceType: number
+    location: number
+    startDate: number
+    endDate: number
+    isCurrent: number
+    description: number
+    highlights: number
+    skillsUsed: number
+    projectsLinked: number
+    verificationBadge: number
+    notes: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CareerExperienceMinAggregateInputType = {
+    id?: true
+    userId?: true
+    company?: true
+    role?: true
+    experienceType?: true
+    location?: true
+    startDate?: true
+    endDate?: true
+    isCurrent?: true
+    description?: true
+    verificationBadge?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerExperienceMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    company?: true
+    role?: true
+    experienceType?: true
+    location?: true
+    startDate?: true
+    endDate?: true
+    isCurrent?: true
+    description?: true
+    verificationBadge?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerExperienceCountAggregateInputType = {
+    id?: true
+    userId?: true
+    company?: true
+    role?: true
+    experienceType?: true
+    location?: true
+    startDate?: true
+    endDate?: true
+    isCurrent?: true
+    description?: true
+    highlights?: true
+    skillsUsed?: true
+    projectsLinked?: true
+    verificationBadge?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CareerExperienceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerExperience to aggregate.
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerExperiences to fetch.
+     */
+    orderBy?: CareerExperienceOrderByWithRelationInput | CareerExperienceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CareerExperienceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerExperiences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerExperiences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CareerExperiences
+    **/
+    _count?: true | CareerExperienceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CareerExperienceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CareerExperienceMaxAggregateInputType
+  }
+
+  export type GetCareerExperienceAggregateType<T extends CareerExperienceAggregateArgs> = {
+        [P in keyof T & keyof AggregateCareerExperience]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCareerExperience[P]>
+      : GetScalarType<T[P], AggregateCareerExperience[P]>
+  }
+
+
+
+
+  export type CareerExperienceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CareerExperienceWhereInput
+    orderBy?: CareerExperienceOrderByWithAggregationInput | CareerExperienceOrderByWithAggregationInput[]
+    by: CareerExperienceScalarFieldEnum[] | CareerExperienceScalarFieldEnum
+    having?: CareerExperienceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CareerExperienceCountAggregateInputType | true
+    _min?: CareerExperienceMinAggregateInputType
+    _max?: CareerExperienceMaxAggregateInputType
+  }
+
+  export type CareerExperienceGroupByOutputType = {
+    id: string
+    userId: string
+    company: string
+    role: string
+    experienceType: $Enums.ExperienceType
+    location: string | null
+    startDate: Date
+    endDate: Date | null
+    isCurrent: boolean
+    description: string
+    highlights: string[]
+    skillsUsed: string[]
+    projectsLinked: string[]
+    verificationBadge: string | null
+    notes: string | null
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CareerExperienceCountAggregateOutputType | null
+    _min: CareerExperienceMinAggregateOutputType | null
+    _max: CareerExperienceMaxAggregateOutputType | null
+  }
+
+  type GetCareerExperienceGroupByPayload<T extends CareerExperienceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CareerExperienceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CareerExperienceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CareerExperienceGroupByOutputType[P]>
+            : GetScalarType<T[P], CareerExperienceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CareerExperienceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    company?: boolean
+    role?: boolean
+    experienceType?: boolean
+    location?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isCurrent?: boolean
+    description?: boolean
+    highlights?: boolean
+    skillsUsed?: boolean
+    projectsLinked?: boolean
+    verificationBadge?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerExperience"]>
+
+  export type CareerExperienceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    company?: boolean
+    role?: boolean
+    experienceType?: boolean
+    location?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isCurrent?: boolean
+    description?: boolean
+    highlights?: boolean
+    skillsUsed?: boolean
+    projectsLinked?: boolean
+    verificationBadge?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerExperience"]>
+
+  export type CareerExperienceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    company?: boolean
+    role?: boolean
+    experienceType?: boolean
+    location?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isCurrent?: boolean
+    description?: boolean
+    highlights?: boolean
+    skillsUsed?: boolean
+    projectsLinked?: boolean
+    verificationBadge?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerExperience"]>
+
+  export type CareerExperienceSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    company?: boolean
+    role?: boolean
+    experienceType?: boolean
+    location?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isCurrent?: boolean
+    description?: boolean
+    highlights?: boolean
+    skillsUsed?: boolean
+    projectsLinked?: boolean
+    verificationBadge?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CareerExperienceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "company" | "role" | "experienceType" | "location" | "startDate" | "endDate" | "isCurrent" | "description" | "highlights" | "skillsUsed" | "projectsLinked" | "verificationBadge" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["careerExperience"]>
+  export type CareerExperienceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerExperienceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerExperienceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CareerExperiencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CareerExperience"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      company: string
+      role: string
+      experienceType: $Enums.ExperienceType
+      location: string | null
+      startDate: Date
+      endDate: Date | null
+      isCurrent: boolean
+      description: string
+      highlights: string[]
+      skillsUsed: string[]
+      projectsLinked: string[]
+      verificationBadge: string | null
+      notes: string | null
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["careerExperience"]>
+    composites: {}
+  }
+
+  type CareerExperienceGetPayload<S extends boolean | null | undefined | CareerExperienceDefaultArgs> = $Result.GetResult<Prisma.$CareerExperiencePayload, S>
+
+  type CareerExperienceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CareerExperienceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CareerExperienceCountAggregateInputType | true
+    }
+
+  export interface CareerExperienceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CareerExperience'], meta: { name: 'CareerExperience' } }
+    /**
+     * Find zero or one CareerExperience that matches the filter.
+     * @param {CareerExperienceFindUniqueArgs} args - Arguments to find a CareerExperience
+     * @example
+     * // Get one CareerExperience
+     * const careerExperience = await prisma.careerExperience.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CareerExperienceFindUniqueArgs>(args: SelectSubset<T, CareerExperienceFindUniqueArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CareerExperience that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CareerExperienceFindUniqueOrThrowArgs} args - Arguments to find a CareerExperience
+     * @example
+     * // Get one CareerExperience
+     * const careerExperience = await prisma.careerExperience.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CareerExperienceFindUniqueOrThrowArgs>(args: SelectSubset<T, CareerExperienceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerExperience that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceFindFirstArgs} args - Arguments to find a CareerExperience
+     * @example
+     * // Get one CareerExperience
+     * const careerExperience = await prisma.careerExperience.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CareerExperienceFindFirstArgs>(args?: SelectSubset<T, CareerExperienceFindFirstArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerExperience that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceFindFirstOrThrowArgs} args - Arguments to find a CareerExperience
+     * @example
+     * // Get one CareerExperience
+     * const careerExperience = await prisma.careerExperience.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CareerExperienceFindFirstOrThrowArgs>(args?: SelectSubset<T, CareerExperienceFindFirstOrThrowArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CareerExperiences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CareerExperiences
+     * const careerExperiences = await prisma.careerExperience.findMany()
+     * 
+     * // Get first 10 CareerExperiences
+     * const careerExperiences = await prisma.careerExperience.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const careerExperienceWithIdOnly = await prisma.careerExperience.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CareerExperienceFindManyArgs>(args?: SelectSubset<T, CareerExperienceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CareerExperience.
+     * @param {CareerExperienceCreateArgs} args - Arguments to create a CareerExperience.
+     * @example
+     * // Create one CareerExperience
+     * const CareerExperience = await prisma.careerExperience.create({
+     *   data: {
+     *     // ... data to create a CareerExperience
+     *   }
+     * })
+     * 
+     */
+    create<T extends CareerExperienceCreateArgs>(args: SelectSubset<T, CareerExperienceCreateArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CareerExperiences.
+     * @param {CareerExperienceCreateManyArgs} args - Arguments to create many CareerExperiences.
+     * @example
+     * // Create many CareerExperiences
+     * const careerExperience = await prisma.careerExperience.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CareerExperienceCreateManyArgs>(args?: SelectSubset<T, CareerExperienceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CareerExperiences and returns the data saved in the database.
+     * @param {CareerExperienceCreateManyAndReturnArgs} args - Arguments to create many CareerExperiences.
+     * @example
+     * // Create many CareerExperiences
+     * const careerExperience = await prisma.careerExperience.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CareerExperiences and only return the `id`
+     * const careerExperienceWithIdOnly = await prisma.careerExperience.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CareerExperienceCreateManyAndReturnArgs>(args?: SelectSubset<T, CareerExperienceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CareerExperience.
+     * @param {CareerExperienceDeleteArgs} args - Arguments to delete one CareerExperience.
+     * @example
+     * // Delete one CareerExperience
+     * const CareerExperience = await prisma.careerExperience.delete({
+     *   where: {
+     *     // ... filter to delete one CareerExperience
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CareerExperienceDeleteArgs>(args: SelectSubset<T, CareerExperienceDeleteArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CareerExperience.
+     * @param {CareerExperienceUpdateArgs} args - Arguments to update one CareerExperience.
+     * @example
+     * // Update one CareerExperience
+     * const careerExperience = await prisma.careerExperience.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CareerExperienceUpdateArgs>(args: SelectSubset<T, CareerExperienceUpdateArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CareerExperiences.
+     * @param {CareerExperienceDeleteManyArgs} args - Arguments to filter CareerExperiences to delete.
+     * @example
+     * // Delete a few CareerExperiences
+     * const { count } = await prisma.careerExperience.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CareerExperienceDeleteManyArgs>(args?: SelectSubset<T, CareerExperienceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerExperiences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CareerExperiences
+     * const careerExperience = await prisma.careerExperience.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CareerExperienceUpdateManyArgs>(args: SelectSubset<T, CareerExperienceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerExperiences and returns the data updated in the database.
+     * @param {CareerExperienceUpdateManyAndReturnArgs} args - Arguments to update many CareerExperiences.
+     * @example
+     * // Update many CareerExperiences
+     * const careerExperience = await prisma.careerExperience.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CareerExperiences and only return the `id`
+     * const careerExperienceWithIdOnly = await prisma.careerExperience.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CareerExperienceUpdateManyAndReturnArgs>(args: SelectSubset<T, CareerExperienceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CareerExperience.
+     * @param {CareerExperienceUpsertArgs} args - Arguments to update or create a CareerExperience.
+     * @example
+     * // Update or create a CareerExperience
+     * const careerExperience = await prisma.careerExperience.upsert({
+     *   create: {
+     *     // ... data to create a CareerExperience
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CareerExperience we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CareerExperienceUpsertArgs>(args: SelectSubset<T, CareerExperienceUpsertArgs<ExtArgs>>): Prisma__CareerExperienceClient<$Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CareerExperiences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceCountArgs} args - Arguments to filter CareerExperiences to count.
+     * @example
+     * // Count the number of CareerExperiences
+     * const count = await prisma.careerExperience.count({
+     *   where: {
+     *     // ... the filter for the CareerExperiences we want to count
+     *   }
+     * })
+    **/
+    count<T extends CareerExperienceCountArgs>(
+      args?: Subset<T, CareerExperienceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CareerExperienceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CareerExperience.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CareerExperienceAggregateArgs>(args: Subset<T, CareerExperienceAggregateArgs>): Prisma.PrismaPromise<GetCareerExperienceAggregateType<T>>
+
+    /**
+     * Group by CareerExperience.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerExperienceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CareerExperienceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CareerExperienceGroupByArgs['orderBy'] }
+        : { orderBy?: CareerExperienceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CareerExperienceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCareerExperienceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CareerExperience model
+   */
+  readonly fields: CareerExperienceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CareerExperience.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CareerExperienceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CareerExperience model
+   */
+  interface CareerExperienceFieldRefs {
+    readonly id: FieldRef<"CareerExperience", 'String'>
+    readonly userId: FieldRef<"CareerExperience", 'String'>
+    readonly company: FieldRef<"CareerExperience", 'String'>
+    readonly role: FieldRef<"CareerExperience", 'String'>
+    readonly experienceType: FieldRef<"CareerExperience", 'ExperienceType'>
+    readonly location: FieldRef<"CareerExperience", 'String'>
+    readonly startDate: FieldRef<"CareerExperience", 'DateTime'>
+    readonly endDate: FieldRef<"CareerExperience", 'DateTime'>
+    readonly isCurrent: FieldRef<"CareerExperience", 'Boolean'>
+    readonly description: FieldRef<"CareerExperience", 'String'>
+    readonly highlights: FieldRef<"CareerExperience", 'String[]'>
+    readonly skillsUsed: FieldRef<"CareerExperience", 'String[]'>
+    readonly projectsLinked: FieldRef<"CareerExperience", 'String[]'>
+    readonly verificationBadge: FieldRef<"CareerExperience", 'String'>
+    readonly notes: FieldRef<"CareerExperience", 'String'>
+    readonly isArchived: FieldRef<"CareerExperience", 'Boolean'>
+    readonly deletedAt: FieldRef<"CareerExperience", 'DateTime'>
+    readonly createdAt: FieldRef<"CareerExperience", 'DateTime'>
+    readonly updatedAt: FieldRef<"CareerExperience", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CareerExperience findUnique
+   */
+  export type CareerExperienceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerExperience to fetch.
+     */
+    where: CareerExperienceWhereUniqueInput
+  }
+
+  /**
+   * CareerExperience findUniqueOrThrow
+   */
+  export type CareerExperienceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerExperience to fetch.
+     */
+    where: CareerExperienceWhereUniqueInput
+  }
+
+  /**
+   * CareerExperience findFirst
+   */
+  export type CareerExperienceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerExperience to fetch.
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerExperiences to fetch.
+     */
+    orderBy?: CareerExperienceOrderByWithRelationInput | CareerExperienceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerExperiences.
+     */
+    cursor?: CareerExperienceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerExperiences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerExperiences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerExperiences.
+     */
+    distinct?: CareerExperienceScalarFieldEnum | CareerExperienceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerExperience findFirstOrThrow
+   */
+  export type CareerExperienceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerExperience to fetch.
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerExperiences to fetch.
+     */
+    orderBy?: CareerExperienceOrderByWithRelationInput | CareerExperienceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerExperiences.
+     */
+    cursor?: CareerExperienceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerExperiences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerExperiences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerExperiences.
+     */
+    distinct?: CareerExperienceScalarFieldEnum | CareerExperienceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerExperience findMany
+   */
+  export type CareerExperienceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerExperiences to fetch.
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerExperiences to fetch.
+     */
+    orderBy?: CareerExperienceOrderByWithRelationInput | CareerExperienceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CareerExperiences.
+     */
+    cursor?: CareerExperienceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerExperiences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerExperiences.
+     */
+    skip?: number
+    distinct?: CareerExperienceScalarFieldEnum | CareerExperienceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerExperience create
+   */
+  export type CareerExperienceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CareerExperience.
+     */
+    data: XOR<CareerExperienceCreateInput, CareerExperienceUncheckedCreateInput>
+  }
+
+  /**
+   * CareerExperience createMany
+   */
+  export type CareerExperienceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CareerExperiences.
+     */
+    data: CareerExperienceCreateManyInput | CareerExperienceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CareerExperience createManyAndReturn
+   */
+  export type CareerExperienceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * The data used to create many CareerExperiences.
+     */
+    data: CareerExperienceCreateManyInput | CareerExperienceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerExperience update
+   */
+  export type CareerExperienceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CareerExperience.
+     */
+    data: XOR<CareerExperienceUpdateInput, CareerExperienceUncheckedUpdateInput>
+    /**
+     * Choose, which CareerExperience to update.
+     */
+    where: CareerExperienceWhereUniqueInput
+  }
+
+  /**
+   * CareerExperience updateMany
+   */
+  export type CareerExperienceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CareerExperiences.
+     */
+    data: XOR<CareerExperienceUpdateManyMutationInput, CareerExperienceUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerExperiences to update
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * Limit how many CareerExperiences to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerExperience updateManyAndReturn
+   */
+  export type CareerExperienceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * The data used to update CareerExperiences.
+     */
+    data: XOR<CareerExperienceUpdateManyMutationInput, CareerExperienceUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerExperiences to update
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * Limit how many CareerExperiences to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerExperience upsert
+   */
+  export type CareerExperienceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CareerExperience to update in case it exists.
+     */
+    where: CareerExperienceWhereUniqueInput
+    /**
+     * In case the CareerExperience found by the `where` argument doesn't exist, create a new CareerExperience with this data.
+     */
+    create: XOR<CareerExperienceCreateInput, CareerExperienceUncheckedCreateInput>
+    /**
+     * In case the CareerExperience was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CareerExperienceUpdateInput, CareerExperienceUncheckedUpdateInput>
+  }
+
+  /**
+   * CareerExperience delete
+   */
+  export type CareerExperienceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+    /**
+     * Filter which CareerExperience to delete.
+     */
+    where: CareerExperienceWhereUniqueInput
+  }
+
+  /**
+   * CareerExperience deleteMany
+   */
+  export type CareerExperienceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerExperiences to delete
+     */
+    where?: CareerExperienceWhereInput
+    /**
+     * Limit how many CareerExperiences to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerExperience without action
+   */
+  export type CareerExperienceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerExperience
+     */
+    select?: CareerExperienceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerExperience
+     */
+    omit?: CareerExperienceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerExperienceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CareerReference
+   */
+
+  export type AggregateCareerReference = {
+    _count: CareerReferenceCountAggregateOutputType | null
+    _min: CareerReferenceMinAggregateOutputType | null
+    _max: CareerReferenceMaxAggregateOutputType | null
+  }
+
+  export type CareerReferenceMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    title: string | null
+    organization: string | null
+    email: string | null
+    phone: string | null
+    relationship: string | null
+    referenceType: $Enums.ReferenceType | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerReferenceMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    title: string | null
+    organization: string | null
+    email: string | null
+    phone: string | null
+    relationship: string | null
+    referenceType: $Enums.ReferenceType | null
+    notes: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerReferenceCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    title: number
+    organization: number
+    email: number
+    phone: number
+    relationship: number
+    referenceType: number
+    notes: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CareerReferenceMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    title?: true
+    organization?: true
+    email?: true
+    phone?: true
+    relationship?: true
+    referenceType?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerReferenceMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    title?: true
+    organization?: true
+    email?: true
+    phone?: true
+    relationship?: true
+    referenceType?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerReferenceCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    title?: true
+    organization?: true
+    email?: true
+    phone?: true
+    relationship?: true
+    referenceType?: true
+    notes?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CareerReferenceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerReference to aggregate.
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerReferences to fetch.
+     */
+    orderBy?: CareerReferenceOrderByWithRelationInput | CareerReferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CareerReferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerReferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerReferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CareerReferences
+    **/
+    _count?: true | CareerReferenceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CareerReferenceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CareerReferenceMaxAggregateInputType
+  }
+
+  export type GetCareerReferenceAggregateType<T extends CareerReferenceAggregateArgs> = {
+        [P in keyof T & keyof AggregateCareerReference]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCareerReference[P]>
+      : GetScalarType<T[P], AggregateCareerReference[P]>
+  }
+
+
+
+
+  export type CareerReferenceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CareerReferenceWhereInput
+    orderBy?: CareerReferenceOrderByWithAggregationInput | CareerReferenceOrderByWithAggregationInput[]
+    by: CareerReferenceScalarFieldEnum[] | CareerReferenceScalarFieldEnum
+    having?: CareerReferenceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CareerReferenceCountAggregateInputType | true
+    _min?: CareerReferenceMinAggregateInputType
+    _max?: CareerReferenceMaxAggregateInputType
+  }
+
+  export type CareerReferenceGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    title: string
+    organization: string
+    email: string | null
+    phone: string | null
+    relationship: string
+    referenceType: $Enums.ReferenceType
+    notes: string | null
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CareerReferenceCountAggregateOutputType | null
+    _min: CareerReferenceMinAggregateOutputType | null
+    _max: CareerReferenceMaxAggregateOutputType | null
+  }
+
+  type GetCareerReferenceGroupByPayload<T extends CareerReferenceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CareerReferenceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CareerReferenceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CareerReferenceGroupByOutputType[P]>
+            : GetScalarType<T[P], CareerReferenceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CareerReferenceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    title?: boolean
+    organization?: boolean
+    email?: boolean
+    phone?: boolean
+    relationship?: boolean
+    referenceType?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerReference"]>
+
+  export type CareerReferenceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    title?: boolean
+    organization?: boolean
+    email?: boolean
+    phone?: boolean
+    relationship?: boolean
+    referenceType?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerReference"]>
+
+  export type CareerReferenceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    title?: boolean
+    organization?: boolean
+    email?: boolean
+    phone?: boolean
+    relationship?: boolean
+    referenceType?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerReference"]>
+
+  export type CareerReferenceSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    title?: boolean
+    organization?: boolean
+    email?: boolean
+    phone?: boolean
+    relationship?: boolean
+    referenceType?: boolean
+    notes?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CareerReferenceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "title" | "organization" | "email" | "phone" | "relationship" | "referenceType" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["careerReference"]>
+  export type CareerReferenceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerReferenceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerReferenceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CareerReferencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CareerReference"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      title: string
+      organization: string
+      email: string | null
+      phone: string | null
+      relationship: string
+      referenceType: $Enums.ReferenceType
+      notes: string | null
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["careerReference"]>
+    composites: {}
+  }
+
+  type CareerReferenceGetPayload<S extends boolean | null | undefined | CareerReferenceDefaultArgs> = $Result.GetResult<Prisma.$CareerReferencePayload, S>
+
+  type CareerReferenceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CareerReferenceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CareerReferenceCountAggregateInputType | true
+    }
+
+  export interface CareerReferenceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CareerReference'], meta: { name: 'CareerReference' } }
+    /**
+     * Find zero or one CareerReference that matches the filter.
+     * @param {CareerReferenceFindUniqueArgs} args - Arguments to find a CareerReference
+     * @example
+     * // Get one CareerReference
+     * const careerReference = await prisma.careerReference.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CareerReferenceFindUniqueArgs>(args: SelectSubset<T, CareerReferenceFindUniqueArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CareerReference that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CareerReferenceFindUniqueOrThrowArgs} args - Arguments to find a CareerReference
+     * @example
+     * // Get one CareerReference
+     * const careerReference = await prisma.careerReference.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CareerReferenceFindUniqueOrThrowArgs>(args: SelectSubset<T, CareerReferenceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerReference that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceFindFirstArgs} args - Arguments to find a CareerReference
+     * @example
+     * // Get one CareerReference
+     * const careerReference = await prisma.careerReference.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CareerReferenceFindFirstArgs>(args?: SelectSubset<T, CareerReferenceFindFirstArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerReference that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceFindFirstOrThrowArgs} args - Arguments to find a CareerReference
+     * @example
+     * // Get one CareerReference
+     * const careerReference = await prisma.careerReference.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CareerReferenceFindFirstOrThrowArgs>(args?: SelectSubset<T, CareerReferenceFindFirstOrThrowArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CareerReferences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CareerReferences
+     * const careerReferences = await prisma.careerReference.findMany()
+     * 
+     * // Get first 10 CareerReferences
+     * const careerReferences = await prisma.careerReference.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const careerReferenceWithIdOnly = await prisma.careerReference.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CareerReferenceFindManyArgs>(args?: SelectSubset<T, CareerReferenceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CareerReference.
+     * @param {CareerReferenceCreateArgs} args - Arguments to create a CareerReference.
+     * @example
+     * // Create one CareerReference
+     * const CareerReference = await prisma.careerReference.create({
+     *   data: {
+     *     // ... data to create a CareerReference
+     *   }
+     * })
+     * 
+     */
+    create<T extends CareerReferenceCreateArgs>(args: SelectSubset<T, CareerReferenceCreateArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CareerReferences.
+     * @param {CareerReferenceCreateManyArgs} args - Arguments to create many CareerReferences.
+     * @example
+     * // Create many CareerReferences
+     * const careerReference = await prisma.careerReference.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CareerReferenceCreateManyArgs>(args?: SelectSubset<T, CareerReferenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CareerReferences and returns the data saved in the database.
+     * @param {CareerReferenceCreateManyAndReturnArgs} args - Arguments to create many CareerReferences.
+     * @example
+     * // Create many CareerReferences
+     * const careerReference = await prisma.careerReference.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CareerReferences and only return the `id`
+     * const careerReferenceWithIdOnly = await prisma.careerReference.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CareerReferenceCreateManyAndReturnArgs>(args?: SelectSubset<T, CareerReferenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CareerReference.
+     * @param {CareerReferenceDeleteArgs} args - Arguments to delete one CareerReference.
+     * @example
+     * // Delete one CareerReference
+     * const CareerReference = await prisma.careerReference.delete({
+     *   where: {
+     *     // ... filter to delete one CareerReference
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CareerReferenceDeleteArgs>(args: SelectSubset<T, CareerReferenceDeleteArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CareerReference.
+     * @param {CareerReferenceUpdateArgs} args - Arguments to update one CareerReference.
+     * @example
+     * // Update one CareerReference
+     * const careerReference = await prisma.careerReference.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CareerReferenceUpdateArgs>(args: SelectSubset<T, CareerReferenceUpdateArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CareerReferences.
+     * @param {CareerReferenceDeleteManyArgs} args - Arguments to filter CareerReferences to delete.
+     * @example
+     * // Delete a few CareerReferences
+     * const { count } = await prisma.careerReference.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CareerReferenceDeleteManyArgs>(args?: SelectSubset<T, CareerReferenceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerReferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CareerReferences
+     * const careerReference = await prisma.careerReference.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CareerReferenceUpdateManyArgs>(args: SelectSubset<T, CareerReferenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerReferences and returns the data updated in the database.
+     * @param {CareerReferenceUpdateManyAndReturnArgs} args - Arguments to update many CareerReferences.
+     * @example
+     * // Update many CareerReferences
+     * const careerReference = await prisma.careerReference.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CareerReferences and only return the `id`
+     * const careerReferenceWithIdOnly = await prisma.careerReference.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CareerReferenceUpdateManyAndReturnArgs>(args: SelectSubset<T, CareerReferenceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CareerReference.
+     * @param {CareerReferenceUpsertArgs} args - Arguments to update or create a CareerReference.
+     * @example
+     * // Update or create a CareerReference
+     * const careerReference = await prisma.careerReference.upsert({
+     *   create: {
+     *     // ... data to create a CareerReference
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CareerReference we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CareerReferenceUpsertArgs>(args: SelectSubset<T, CareerReferenceUpsertArgs<ExtArgs>>): Prisma__CareerReferenceClient<$Result.GetResult<Prisma.$CareerReferencePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CareerReferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceCountArgs} args - Arguments to filter CareerReferences to count.
+     * @example
+     * // Count the number of CareerReferences
+     * const count = await prisma.careerReference.count({
+     *   where: {
+     *     // ... the filter for the CareerReferences we want to count
+     *   }
+     * })
+    **/
+    count<T extends CareerReferenceCountArgs>(
+      args?: Subset<T, CareerReferenceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CareerReferenceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CareerReference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CareerReferenceAggregateArgs>(args: Subset<T, CareerReferenceAggregateArgs>): Prisma.PrismaPromise<GetCareerReferenceAggregateType<T>>
+
+    /**
+     * Group by CareerReference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerReferenceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CareerReferenceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CareerReferenceGroupByArgs['orderBy'] }
+        : { orderBy?: CareerReferenceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CareerReferenceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCareerReferenceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CareerReference model
+   */
+  readonly fields: CareerReferenceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CareerReference.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CareerReferenceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CareerReference model
+   */
+  interface CareerReferenceFieldRefs {
+    readonly id: FieldRef<"CareerReference", 'String'>
+    readonly userId: FieldRef<"CareerReference", 'String'>
+    readonly name: FieldRef<"CareerReference", 'String'>
+    readonly title: FieldRef<"CareerReference", 'String'>
+    readonly organization: FieldRef<"CareerReference", 'String'>
+    readonly email: FieldRef<"CareerReference", 'String'>
+    readonly phone: FieldRef<"CareerReference", 'String'>
+    readonly relationship: FieldRef<"CareerReference", 'String'>
+    readonly referenceType: FieldRef<"CareerReference", 'ReferenceType'>
+    readonly notes: FieldRef<"CareerReference", 'String'>
+    readonly isArchived: FieldRef<"CareerReference", 'Boolean'>
+    readonly deletedAt: FieldRef<"CareerReference", 'DateTime'>
+    readonly createdAt: FieldRef<"CareerReference", 'DateTime'>
+    readonly updatedAt: FieldRef<"CareerReference", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CareerReference findUnique
+   */
+  export type CareerReferenceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerReference to fetch.
+     */
+    where: CareerReferenceWhereUniqueInput
+  }
+
+  /**
+   * CareerReference findUniqueOrThrow
+   */
+  export type CareerReferenceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerReference to fetch.
+     */
+    where: CareerReferenceWhereUniqueInput
+  }
+
+  /**
+   * CareerReference findFirst
+   */
+  export type CareerReferenceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerReference to fetch.
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerReferences to fetch.
+     */
+    orderBy?: CareerReferenceOrderByWithRelationInput | CareerReferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerReferences.
+     */
+    cursor?: CareerReferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerReferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerReferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerReferences.
+     */
+    distinct?: CareerReferenceScalarFieldEnum | CareerReferenceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerReference findFirstOrThrow
+   */
+  export type CareerReferenceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerReference to fetch.
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerReferences to fetch.
+     */
+    orderBy?: CareerReferenceOrderByWithRelationInput | CareerReferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerReferences.
+     */
+    cursor?: CareerReferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerReferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerReferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerReferences.
+     */
+    distinct?: CareerReferenceScalarFieldEnum | CareerReferenceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerReference findMany
+   */
+  export type CareerReferenceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerReferences to fetch.
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerReferences to fetch.
+     */
+    orderBy?: CareerReferenceOrderByWithRelationInput | CareerReferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CareerReferences.
+     */
+    cursor?: CareerReferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerReferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerReferences.
+     */
+    skip?: number
+    distinct?: CareerReferenceScalarFieldEnum | CareerReferenceScalarFieldEnum[]
+  }
+
+  /**
+   * CareerReference create
+   */
+  export type CareerReferenceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CareerReference.
+     */
+    data: XOR<CareerReferenceCreateInput, CareerReferenceUncheckedCreateInput>
+  }
+
+  /**
+   * CareerReference createMany
+   */
+  export type CareerReferenceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CareerReferences.
+     */
+    data: CareerReferenceCreateManyInput | CareerReferenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CareerReference createManyAndReturn
+   */
+  export type CareerReferenceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * The data used to create many CareerReferences.
+     */
+    data: CareerReferenceCreateManyInput | CareerReferenceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerReference update
+   */
+  export type CareerReferenceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CareerReference.
+     */
+    data: XOR<CareerReferenceUpdateInput, CareerReferenceUncheckedUpdateInput>
+    /**
+     * Choose, which CareerReference to update.
+     */
+    where: CareerReferenceWhereUniqueInput
+  }
+
+  /**
+   * CareerReference updateMany
+   */
+  export type CareerReferenceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CareerReferences.
+     */
+    data: XOR<CareerReferenceUpdateManyMutationInput, CareerReferenceUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerReferences to update
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * Limit how many CareerReferences to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerReference updateManyAndReturn
+   */
+  export type CareerReferenceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * The data used to update CareerReferences.
+     */
+    data: XOR<CareerReferenceUpdateManyMutationInput, CareerReferenceUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerReferences to update
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * Limit how many CareerReferences to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerReference upsert
+   */
+  export type CareerReferenceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CareerReference to update in case it exists.
+     */
+    where: CareerReferenceWhereUniqueInput
+    /**
+     * In case the CareerReference found by the `where` argument doesn't exist, create a new CareerReference with this data.
+     */
+    create: XOR<CareerReferenceCreateInput, CareerReferenceUncheckedCreateInput>
+    /**
+     * In case the CareerReference was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CareerReferenceUpdateInput, CareerReferenceUncheckedUpdateInput>
+  }
+
+  /**
+   * CareerReference delete
+   */
+  export type CareerReferenceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+    /**
+     * Filter which CareerReference to delete.
+     */
+    where: CareerReferenceWhereUniqueInput
+  }
+
+  /**
+   * CareerReference deleteMany
+   */
+  export type CareerReferenceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerReferences to delete
+     */
+    where?: CareerReferenceWhereInput
+    /**
+     * Limit how many CareerReferences to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerReference without action
+   */
+  export type CareerReferenceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerReference
+     */
+    select?: CareerReferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerReference
+     */
+    omit?: CareerReferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerReferenceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Resume
+   */
+
+  export type AggregateResume = {
+    _count: ResumeCountAggregateOutputType | null
+    _avg: ResumeAvgAggregateOutputType | null
+    _sum: ResumeSumAggregateOutputType | null
+    _min: ResumeMinAggregateOutputType | null
+    _max: ResumeMaxAggregateOutputType | null
+  }
+
+  export type ResumeAvgAggregateOutputType = {
+    atsScore: number | null
+  }
+
+  export type ResumeSumAggregateOutputType = {
+    atsScore: number | null
+  }
+
+  export type ResumeMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    targetRole: string | null
+    targetCompany: string | null
+    resumeType: $Enums.ResumeType | null
+    template: $Enums.ResumeTemplate | null
+    summary: string | null
+    atsScore: number | null
+    markdownContent: string | null
+    version: string | null
+    isPrimary: boolean | null
+    isFeatured: boolean | null
+    visibility: $Enums.Visibility | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ResumeMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    targetRole: string | null
+    targetCompany: string | null
+    resumeType: $Enums.ResumeType | null
+    template: $Enums.ResumeTemplate | null
+    summary: string | null
+    atsScore: number | null
+    markdownContent: string | null
+    version: string | null
+    isPrimary: boolean | null
+    isFeatured: boolean | null
+    visibility: $Enums.Visibility | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ResumeCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    targetRole: number
+    targetCompany: number
+    resumeType: number
+    template: number
+    summary: number
+    skills: number
+    atsScore: number
+    contentJson: number
+    markdownContent: number
+    version: number
+    isPrimary: number
+    isFeatured: number
+    visibility: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ResumeAvgAggregateInputType = {
+    atsScore?: true
+  }
+
+  export type ResumeSumAggregateInputType = {
+    atsScore?: true
+  }
+
+  export type ResumeMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    targetRole?: true
+    targetCompany?: true
+    resumeType?: true
+    template?: true
+    summary?: true
+    atsScore?: true
+    markdownContent?: true
+    version?: true
+    isPrimary?: true
+    isFeatured?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ResumeMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    targetRole?: true
+    targetCompany?: true
+    resumeType?: true
+    template?: true
+    summary?: true
+    atsScore?: true
+    markdownContent?: true
+    version?: true
+    isPrimary?: true
+    isFeatured?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ResumeCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    targetRole?: true
+    targetCompany?: true
+    resumeType?: true
+    template?: true
+    summary?: true
+    skills?: true
+    atsScore?: true
+    contentJson?: true
+    markdownContent?: true
+    version?: true
+    isPrimary?: true
+    isFeatured?: true
+    visibility?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ResumeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Resume to aggregate.
+     */
+    where?: ResumeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Resumes to fetch.
+     */
+    orderBy?: ResumeOrderByWithRelationInput | ResumeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ResumeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Resumes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Resumes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Resumes
+    **/
+    _count?: true | ResumeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ResumeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ResumeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ResumeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ResumeMaxAggregateInputType
+  }
+
+  export type GetResumeAggregateType<T extends ResumeAggregateArgs> = {
+        [P in keyof T & keyof AggregateResume]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateResume[P]>
+      : GetScalarType<T[P], AggregateResume[P]>
+  }
+
+
+
+
+  export type ResumeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResumeWhereInput
+    orderBy?: ResumeOrderByWithAggregationInput | ResumeOrderByWithAggregationInput[]
+    by: ResumeScalarFieldEnum[] | ResumeScalarFieldEnum
+    having?: ResumeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ResumeCountAggregateInputType | true
+    _avg?: ResumeAvgAggregateInputType
+    _sum?: ResumeSumAggregateInputType
+    _min?: ResumeMinAggregateInputType
+    _max?: ResumeMaxAggregateInputType
+  }
+
+  export type ResumeGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    targetRole: string | null
+    targetCompany: string | null
+    resumeType: $Enums.ResumeType
+    template: $Enums.ResumeTemplate
+    summary: string | null
+    skills: string[]
+    atsScore: number
+    contentJson: JsonValue
+    markdownContent: string | null
+    version: string
+    isPrimary: boolean
+    isFeatured: boolean
+    visibility: $Enums.Visibility
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ResumeCountAggregateOutputType | null
+    _avg: ResumeAvgAggregateOutputType | null
+    _sum: ResumeSumAggregateOutputType | null
+    _min: ResumeMinAggregateOutputType | null
+    _max: ResumeMaxAggregateOutputType | null
+  }
+
+  type GetResumeGroupByPayload<T extends ResumeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ResumeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ResumeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ResumeGroupByOutputType[P]>
+            : GetScalarType<T[P], ResumeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ResumeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    targetRole?: boolean
+    targetCompany?: boolean
+    resumeType?: boolean
+    template?: boolean
+    summary?: boolean
+    skills?: boolean
+    atsScore?: boolean
+    contentJson?: boolean
+    markdownContent?: boolean
+    version?: boolean
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["resume"]>
+
+  export type ResumeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    targetRole?: boolean
+    targetCompany?: boolean
+    resumeType?: boolean
+    template?: boolean
+    summary?: boolean
+    skills?: boolean
+    atsScore?: boolean
+    contentJson?: boolean
+    markdownContent?: boolean
+    version?: boolean
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["resume"]>
+
+  export type ResumeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    targetRole?: boolean
+    targetCompany?: boolean
+    resumeType?: boolean
+    template?: boolean
+    summary?: boolean
+    skills?: boolean
+    atsScore?: boolean
+    contentJson?: boolean
+    markdownContent?: boolean
+    version?: boolean
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["resume"]>
+
+  export type ResumeSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    targetRole?: boolean
+    targetCompany?: boolean
+    resumeType?: boolean
+    template?: boolean
+    summary?: boolean
+    skills?: boolean
+    atsScore?: boolean
+    contentJson?: boolean
+    markdownContent?: boolean
+    version?: boolean
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ResumeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "targetRole" | "targetCompany" | "resumeType" | "template" | "summary" | "skills" | "atsScore" | "contentJson" | "markdownContent" | "version" | "isPrimary" | "isFeatured" | "visibility" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["resume"]>
+  export type ResumeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ResumeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ResumeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ResumePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Resume"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      targetRole: string | null
+      targetCompany: string | null
+      resumeType: $Enums.ResumeType
+      template: $Enums.ResumeTemplate
+      summary: string | null
+      skills: string[]
+      atsScore: number
+      contentJson: Prisma.JsonValue
+      markdownContent: string | null
+      version: string
+      isPrimary: boolean
+      isFeatured: boolean
+      visibility: $Enums.Visibility
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["resume"]>
+    composites: {}
+  }
+
+  type ResumeGetPayload<S extends boolean | null | undefined | ResumeDefaultArgs> = $Result.GetResult<Prisma.$ResumePayload, S>
+
+  type ResumeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ResumeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ResumeCountAggregateInputType | true
+    }
+
+  export interface ResumeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Resume'], meta: { name: 'Resume' } }
+    /**
+     * Find zero or one Resume that matches the filter.
+     * @param {ResumeFindUniqueArgs} args - Arguments to find a Resume
+     * @example
+     * // Get one Resume
+     * const resume = await prisma.resume.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ResumeFindUniqueArgs>(args: SelectSubset<T, ResumeFindUniqueArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Resume that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ResumeFindUniqueOrThrowArgs} args - Arguments to find a Resume
+     * @example
+     * // Get one Resume
+     * const resume = await prisma.resume.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ResumeFindUniqueOrThrowArgs>(args: SelectSubset<T, ResumeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Resume that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeFindFirstArgs} args - Arguments to find a Resume
+     * @example
+     * // Get one Resume
+     * const resume = await prisma.resume.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ResumeFindFirstArgs>(args?: SelectSubset<T, ResumeFindFirstArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Resume that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeFindFirstOrThrowArgs} args - Arguments to find a Resume
+     * @example
+     * // Get one Resume
+     * const resume = await prisma.resume.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ResumeFindFirstOrThrowArgs>(args?: SelectSubset<T, ResumeFindFirstOrThrowArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Resumes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Resumes
+     * const resumes = await prisma.resume.findMany()
+     * 
+     * // Get first 10 Resumes
+     * const resumes = await prisma.resume.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const resumeWithIdOnly = await prisma.resume.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ResumeFindManyArgs>(args?: SelectSubset<T, ResumeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Resume.
+     * @param {ResumeCreateArgs} args - Arguments to create a Resume.
+     * @example
+     * // Create one Resume
+     * const Resume = await prisma.resume.create({
+     *   data: {
+     *     // ... data to create a Resume
+     *   }
+     * })
+     * 
+     */
+    create<T extends ResumeCreateArgs>(args: SelectSubset<T, ResumeCreateArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Resumes.
+     * @param {ResumeCreateManyArgs} args - Arguments to create many Resumes.
+     * @example
+     * // Create many Resumes
+     * const resume = await prisma.resume.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ResumeCreateManyArgs>(args?: SelectSubset<T, ResumeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Resumes and returns the data saved in the database.
+     * @param {ResumeCreateManyAndReturnArgs} args - Arguments to create many Resumes.
+     * @example
+     * // Create many Resumes
+     * const resume = await prisma.resume.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Resumes and only return the `id`
+     * const resumeWithIdOnly = await prisma.resume.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ResumeCreateManyAndReturnArgs>(args?: SelectSubset<T, ResumeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Resume.
+     * @param {ResumeDeleteArgs} args - Arguments to delete one Resume.
+     * @example
+     * // Delete one Resume
+     * const Resume = await prisma.resume.delete({
+     *   where: {
+     *     // ... filter to delete one Resume
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ResumeDeleteArgs>(args: SelectSubset<T, ResumeDeleteArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Resume.
+     * @param {ResumeUpdateArgs} args - Arguments to update one Resume.
+     * @example
+     * // Update one Resume
+     * const resume = await prisma.resume.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ResumeUpdateArgs>(args: SelectSubset<T, ResumeUpdateArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Resumes.
+     * @param {ResumeDeleteManyArgs} args - Arguments to filter Resumes to delete.
+     * @example
+     * // Delete a few Resumes
+     * const { count } = await prisma.resume.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ResumeDeleteManyArgs>(args?: SelectSubset<T, ResumeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Resumes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Resumes
+     * const resume = await prisma.resume.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ResumeUpdateManyArgs>(args: SelectSubset<T, ResumeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Resumes and returns the data updated in the database.
+     * @param {ResumeUpdateManyAndReturnArgs} args - Arguments to update many Resumes.
+     * @example
+     * // Update many Resumes
+     * const resume = await prisma.resume.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Resumes and only return the `id`
+     * const resumeWithIdOnly = await prisma.resume.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ResumeUpdateManyAndReturnArgs>(args: SelectSubset<T, ResumeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Resume.
+     * @param {ResumeUpsertArgs} args - Arguments to update or create a Resume.
+     * @example
+     * // Update or create a Resume
+     * const resume = await prisma.resume.upsert({
+     *   create: {
+     *     // ... data to create a Resume
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Resume we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ResumeUpsertArgs>(args: SelectSubset<T, ResumeUpsertArgs<ExtArgs>>): Prisma__ResumeClient<$Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Resumes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeCountArgs} args - Arguments to filter Resumes to count.
+     * @example
+     * // Count the number of Resumes
+     * const count = await prisma.resume.count({
+     *   where: {
+     *     // ... the filter for the Resumes we want to count
+     *   }
+     * })
+    **/
+    count<T extends ResumeCountArgs>(
+      args?: Subset<T, ResumeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ResumeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Resume.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ResumeAggregateArgs>(args: Subset<T, ResumeAggregateArgs>): Prisma.PrismaPromise<GetResumeAggregateType<T>>
+
+    /**
+     * Group by Resume.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResumeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ResumeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ResumeGroupByArgs['orderBy'] }
+        : { orderBy?: ResumeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ResumeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetResumeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Resume model
+   */
+  readonly fields: ResumeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Resume.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ResumeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Resume model
+   */
+  interface ResumeFieldRefs {
+    readonly id: FieldRef<"Resume", 'String'>
+    readonly userId: FieldRef<"Resume", 'String'>
+    readonly title: FieldRef<"Resume", 'String'>
+    readonly targetRole: FieldRef<"Resume", 'String'>
+    readonly targetCompany: FieldRef<"Resume", 'String'>
+    readonly resumeType: FieldRef<"Resume", 'ResumeType'>
+    readonly template: FieldRef<"Resume", 'ResumeTemplate'>
+    readonly summary: FieldRef<"Resume", 'String'>
+    readonly skills: FieldRef<"Resume", 'String[]'>
+    readonly atsScore: FieldRef<"Resume", 'Int'>
+    readonly contentJson: FieldRef<"Resume", 'Json'>
+    readonly markdownContent: FieldRef<"Resume", 'String'>
+    readonly version: FieldRef<"Resume", 'String'>
+    readonly isPrimary: FieldRef<"Resume", 'Boolean'>
+    readonly isFeatured: FieldRef<"Resume", 'Boolean'>
+    readonly visibility: FieldRef<"Resume", 'Visibility'>
+    readonly isArchived: FieldRef<"Resume", 'Boolean'>
+    readonly deletedAt: FieldRef<"Resume", 'DateTime'>
+    readonly createdAt: FieldRef<"Resume", 'DateTime'>
+    readonly updatedAt: FieldRef<"Resume", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Resume findUnique
+   */
+  export type ResumeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter, which Resume to fetch.
+     */
+    where: ResumeWhereUniqueInput
+  }
+
+  /**
+   * Resume findUniqueOrThrow
+   */
+  export type ResumeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter, which Resume to fetch.
+     */
+    where: ResumeWhereUniqueInput
+  }
+
+  /**
+   * Resume findFirst
+   */
+  export type ResumeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter, which Resume to fetch.
+     */
+    where?: ResumeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Resumes to fetch.
+     */
+    orderBy?: ResumeOrderByWithRelationInput | ResumeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Resumes.
+     */
+    cursor?: ResumeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Resumes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Resumes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Resumes.
+     */
+    distinct?: ResumeScalarFieldEnum | ResumeScalarFieldEnum[]
+  }
+
+  /**
+   * Resume findFirstOrThrow
+   */
+  export type ResumeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter, which Resume to fetch.
+     */
+    where?: ResumeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Resumes to fetch.
+     */
+    orderBy?: ResumeOrderByWithRelationInput | ResumeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Resumes.
+     */
+    cursor?: ResumeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Resumes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Resumes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Resumes.
+     */
+    distinct?: ResumeScalarFieldEnum | ResumeScalarFieldEnum[]
+  }
+
+  /**
+   * Resume findMany
+   */
+  export type ResumeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter, which Resumes to fetch.
+     */
+    where?: ResumeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Resumes to fetch.
+     */
+    orderBy?: ResumeOrderByWithRelationInput | ResumeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Resumes.
+     */
+    cursor?: ResumeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Resumes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Resumes.
+     */
+    skip?: number
+    distinct?: ResumeScalarFieldEnum | ResumeScalarFieldEnum[]
+  }
+
+  /**
+   * Resume create
+   */
+  export type ResumeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Resume.
+     */
+    data: XOR<ResumeCreateInput, ResumeUncheckedCreateInput>
+  }
+
+  /**
+   * Resume createMany
+   */
+  export type ResumeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Resumes.
+     */
+    data: ResumeCreateManyInput | ResumeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Resume createManyAndReturn
+   */
+  export type ResumeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * The data used to create many Resumes.
+     */
+    data: ResumeCreateManyInput | ResumeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Resume update
+   */
+  export type ResumeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Resume.
+     */
+    data: XOR<ResumeUpdateInput, ResumeUncheckedUpdateInput>
+    /**
+     * Choose, which Resume to update.
+     */
+    where: ResumeWhereUniqueInput
+  }
+
+  /**
+   * Resume updateMany
+   */
+  export type ResumeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Resumes.
+     */
+    data: XOR<ResumeUpdateManyMutationInput, ResumeUncheckedUpdateManyInput>
+    /**
+     * Filter which Resumes to update
+     */
+    where?: ResumeWhereInput
+    /**
+     * Limit how many Resumes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Resume updateManyAndReturn
+   */
+  export type ResumeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * The data used to update Resumes.
+     */
+    data: XOR<ResumeUpdateManyMutationInput, ResumeUncheckedUpdateManyInput>
+    /**
+     * Filter which Resumes to update
+     */
+    where?: ResumeWhereInput
+    /**
+     * Limit how many Resumes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Resume upsert
+   */
+  export type ResumeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Resume to update in case it exists.
+     */
+    where: ResumeWhereUniqueInput
+    /**
+     * In case the Resume found by the `where` argument doesn't exist, create a new Resume with this data.
+     */
+    create: XOR<ResumeCreateInput, ResumeUncheckedCreateInput>
+    /**
+     * In case the Resume was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ResumeUpdateInput, ResumeUncheckedUpdateInput>
+  }
+
+  /**
+   * Resume delete
+   */
+  export type ResumeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+    /**
+     * Filter which Resume to delete.
+     */
+    where: ResumeWhereUniqueInput
+  }
+
+  /**
+   * Resume deleteMany
+   */
+  export type ResumeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Resumes to delete
+     */
+    where?: ResumeWhereInput
+    /**
+     * Limit how many Resumes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Resume without action
+   */
+  export type ResumeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Resume
+     */
+    select?: ResumeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Resume
+     */
+    omit?: ResumeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResumeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CoverLetter
+   */
+
+  export type AggregateCoverLetter = {
+    _count: CoverLetterCountAggregateOutputType | null
+    _min: CoverLetterMinAggregateOutputType | null
+    _max: CoverLetterMaxAggregateOutputType | null
+  }
+
+  export type CoverLetterMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    recipientName: string | null
+    recipientRole: string | null
+    companyName: string | null
+    jobTitle: string | null
+    coverLetterType: $Enums.CoverLetterType | null
+    body: string | null
+    markdownContent: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CoverLetterMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    recipientName: string | null
+    recipientRole: string | null
+    companyName: string | null
+    jobTitle: string | null
+    coverLetterType: $Enums.CoverLetterType | null
+    body: string | null
+    markdownContent: string | null
+    isArchived: boolean | null
+    deletedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CoverLetterCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    recipientName: number
+    recipientRole: number
+    companyName: number
+    jobTitle: number
+    coverLetterType: number
+    body: number
+    markdownContent: number
+    isArchived: number
+    deletedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CoverLetterMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    recipientName?: true
+    recipientRole?: true
+    companyName?: true
+    jobTitle?: true
+    coverLetterType?: true
+    body?: true
+    markdownContent?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CoverLetterMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    recipientName?: true
+    recipientRole?: true
+    companyName?: true
+    jobTitle?: true
+    coverLetterType?: true
+    body?: true
+    markdownContent?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CoverLetterCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    recipientName?: true
+    recipientRole?: true
+    companyName?: true
+    jobTitle?: true
+    coverLetterType?: true
+    body?: true
+    markdownContent?: true
+    isArchived?: true
+    deletedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CoverLetterAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CoverLetter to aggregate.
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CoverLetters to fetch.
+     */
+    orderBy?: CoverLetterOrderByWithRelationInput | CoverLetterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CoverLetterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CoverLetters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CoverLetters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CoverLetters
+    **/
+    _count?: true | CoverLetterCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CoverLetterMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CoverLetterMaxAggregateInputType
+  }
+
+  export type GetCoverLetterAggregateType<T extends CoverLetterAggregateArgs> = {
+        [P in keyof T & keyof AggregateCoverLetter]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCoverLetter[P]>
+      : GetScalarType<T[P], AggregateCoverLetter[P]>
+  }
+
+
+
+
+  export type CoverLetterGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CoverLetterWhereInput
+    orderBy?: CoverLetterOrderByWithAggregationInput | CoverLetterOrderByWithAggregationInput[]
+    by: CoverLetterScalarFieldEnum[] | CoverLetterScalarFieldEnum
+    having?: CoverLetterScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CoverLetterCountAggregateInputType | true
+    _min?: CoverLetterMinAggregateInputType
+    _max?: CoverLetterMaxAggregateInputType
+  }
+
+  export type CoverLetterGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    recipientName: string | null
+    recipientRole: string | null
+    companyName: string | null
+    jobTitle: string | null
+    coverLetterType: $Enums.CoverLetterType
+    body: string
+    markdownContent: string | null
+    isArchived: boolean
+    deletedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CoverLetterCountAggregateOutputType | null
+    _min: CoverLetterMinAggregateOutputType | null
+    _max: CoverLetterMaxAggregateOutputType | null
+  }
+
+  type GetCoverLetterGroupByPayload<T extends CoverLetterGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CoverLetterGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CoverLetterGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CoverLetterGroupByOutputType[P]>
+            : GetScalarType<T[P], CoverLetterGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CoverLetterSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    recipientName?: boolean
+    recipientRole?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    coverLetterType?: boolean
+    body?: boolean
+    markdownContent?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["coverLetter"]>
+
+  export type CoverLetterSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    recipientName?: boolean
+    recipientRole?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    coverLetterType?: boolean
+    body?: boolean
+    markdownContent?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["coverLetter"]>
+
+  export type CoverLetterSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    recipientName?: boolean
+    recipientRole?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    coverLetterType?: boolean
+    body?: boolean
+    markdownContent?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["coverLetter"]>
+
+  export type CoverLetterSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    recipientName?: boolean
+    recipientRole?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    coverLetterType?: boolean
+    body?: boolean
+    markdownContent?: boolean
+    isArchived?: boolean
+    deletedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CoverLetterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "recipientName" | "recipientRole" | "companyName" | "jobTitle" | "coverLetterType" | "body" | "markdownContent" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["coverLetter"]>
+  export type CoverLetterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CoverLetterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CoverLetterIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CoverLetterPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CoverLetter"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      recipientName: string | null
+      recipientRole: string | null
+      companyName: string | null
+      jobTitle: string | null
+      coverLetterType: $Enums.CoverLetterType
+      body: string
+      markdownContent: string | null
+      isArchived: boolean
+      deletedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["coverLetter"]>
+    composites: {}
+  }
+
+  type CoverLetterGetPayload<S extends boolean | null | undefined | CoverLetterDefaultArgs> = $Result.GetResult<Prisma.$CoverLetterPayload, S>
+
+  type CoverLetterCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CoverLetterFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CoverLetterCountAggregateInputType | true
+    }
+
+  export interface CoverLetterDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CoverLetter'], meta: { name: 'CoverLetter' } }
+    /**
+     * Find zero or one CoverLetter that matches the filter.
+     * @param {CoverLetterFindUniqueArgs} args - Arguments to find a CoverLetter
+     * @example
+     * // Get one CoverLetter
+     * const coverLetter = await prisma.coverLetter.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CoverLetterFindUniqueArgs>(args: SelectSubset<T, CoverLetterFindUniqueArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CoverLetter that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CoverLetterFindUniqueOrThrowArgs} args - Arguments to find a CoverLetter
+     * @example
+     * // Get one CoverLetter
+     * const coverLetter = await prisma.coverLetter.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CoverLetterFindUniqueOrThrowArgs>(args: SelectSubset<T, CoverLetterFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CoverLetter that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterFindFirstArgs} args - Arguments to find a CoverLetter
+     * @example
+     * // Get one CoverLetter
+     * const coverLetter = await prisma.coverLetter.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CoverLetterFindFirstArgs>(args?: SelectSubset<T, CoverLetterFindFirstArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CoverLetter that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterFindFirstOrThrowArgs} args - Arguments to find a CoverLetter
+     * @example
+     * // Get one CoverLetter
+     * const coverLetter = await prisma.coverLetter.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CoverLetterFindFirstOrThrowArgs>(args?: SelectSubset<T, CoverLetterFindFirstOrThrowArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CoverLetters that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CoverLetters
+     * const coverLetters = await prisma.coverLetter.findMany()
+     * 
+     * // Get first 10 CoverLetters
+     * const coverLetters = await prisma.coverLetter.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const coverLetterWithIdOnly = await prisma.coverLetter.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CoverLetterFindManyArgs>(args?: SelectSubset<T, CoverLetterFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CoverLetter.
+     * @param {CoverLetterCreateArgs} args - Arguments to create a CoverLetter.
+     * @example
+     * // Create one CoverLetter
+     * const CoverLetter = await prisma.coverLetter.create({
+     *   data: {
+     *     // ... data to create a CoverLetter
+     *   }
+     * })
+     * 
+     */
+    create<T extends CoverLetterCreateArgs>(args: SelectSubset<T, CoverLetterCreateArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CoverLetters.
+     * @param {CoverLetterCreateManyArgs} args - Arguments to create many CoverLetters.
+     * @example
+     * // Create many CoverLetters
+     * const coverLetter = await prisma.coverLetter.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CoverLetterCreateManyArgs>(args?: SelectSubset<T, CoverLetterCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CoverLetters and returns the data saved in the database.
+     * @param {CoverLetterCreateManyAndReturnArgs} args - Arguments to create many CoverLetters.
+     * @example
+     * // Create many CoverLetters
+     * const coverLetter = await prisma.coverLetter.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CoverLetters and only return the `id`
+     * const coverLetterWithIdOnly = await prisma.coverLetter.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CoverLetterCreateManyAndReturnArgs>(args?: SelectSubset<T, CoverLetterCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CoverLetter.
+     * @param {CoverLetterDeleteArgs} args - Arguments to delete one CoverLetter.
+     * @example
+     * // Delete one CoverLetter
+     * const CoverLetter = await prisma.coverLetter.delete({
+     *   where: {
+     *     // ... filter to delete one CoverLetter
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CoverLetterDeleteArgs>(args: SelectSubset<T, CoverLetterDeleteArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CoverLetter.
+     * @param {CoverLetterUpdateArgs} args - Arguments to update one CoverLetter.
+     * @example
+     * // Update one CoverLetter
+     * const coverLetter = await prisma.coverLetter.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CoverLetterUpdateArgs>(args: SelectSubset<T, CoverLetterUpdateArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CoverLetters.
+     * @param {CoverLetterDeleteManyArgs} args - Arguments to filter CoverLetters to delete.
+     * @example
+     * // Delete a few CoverLetters
+     * const { count } = await prisma.coverLetter.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CoverLetterDeleteManyArgs>(args?: SelectSubset<T, CoverLetterDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CoverLetters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CoverLetters
+     * const coverLetter = await prisma.coverLetter.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CoverLetterUpdateManyArgs>(args: SelectSubset<T, CoverLetterUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CoverLetters and returns the data updated in the database.
+     * @param {CoverLetterUpdateManyAndReturnArgs} args - Arguments to update many CoverLetters.
+     * @example
+     * // Update many CoverLetters
+     * const coverLetter = await prisma.coverLetter.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CoverLetters and only return the `id`
+     * const coverLetterWithIdOnly = await prisma.coverLetter.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CoverLetterUpdateManyAndReturnArgs>(args: SelectSubset<T, CoverLetterUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CoverLetter.
+     * @param {CoverLetterUpsertArgs} args - Arguments to update or create a CoverLetter.
+     * @example
+     * // Update or create a CoverLetter
+     * const coverLetter = await prisma.coverLetter.upsert({
+     *   create: {
+     *     // ... data to create a CoverLetter
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CoverLetter we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CoverLetterUpsertArgs>(args: SelectSubset<T, CoverLetterUpsertArgs<ExtArgs>>): Prisma__CoverLetterClient<$Result.GetResult<Prisma.$CoverLetterPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CoverLetters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterCountArgs} args - Arguments to filter CoverLetters to count.
+     * @example
+     * // Count the number of CoverLetters
+     * const count = await prisma.coverLetter.count({
+     *   where: {
+     *     // ... the filter for the CoverLetters we want to count
+     *   }
+     * })
+    **/
+    count<T extends CoverLetterCountArgs>(
+      args?: Subset<T, CoverLetterCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CoverLetterCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CoverLetter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CoverLetterAggregateArgs>(args: Subset<T, CoverLetterAggregateArgs>): Prisma.PrismaPromise<GetCoverLetterAggregateType<T>>
+
+    /**
+     * Group by CoverLetter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CoverLetterGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CoverLetterGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CoverLetterGroupByArgs['orderBy'] }
+        : { orderBy?: CoverLetterGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CoverLetterGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCoverLetterGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CoverLetter model
+   */
+  readonly fields: CoverLetterFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CoverLetter.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CoverLetterClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CoverLetter model
+   */
+  interface CoverLetterFieldRefs {
+    readonly id: FieldRef<"CoverLetter", 'String'>
+    readonly userId: FieldRef<"CoverLetter", 'String'>
+    readonly title: FieldRef<"CoverLetter", 'String'>
+    readonly recipientName: FieldRef<"CoverLetter", 'String'>
+    readonly recipientRole: FieldRef<"CoverLetter", 'String'>
+    readonly companyName: FieldRef<"CoverLetter", 'String'>
+    readonly jobTitle: FieldRef<"CoverLetter", 'String'>
+    readonly coverLetterType: FieldRef<"CoverLetter", 'CoverLetterType'>
+    readonly body: FieldRef<"CoverLetter", 'String'>
+    readonly markdownContent: FieldRef<"CoverLetter", 'String'>
+    readonly isArchived: FieldRef<"CoverLetter", 'Boolean'>
+    readonly deletedAt: FieldRef<"CoverLetter", 'DateTime'>
+    readonly createdAt: FieldRef<"CoverLetter", 'DateTime'>
+    readonly updatedAt: FieldRef<"CoverLetter", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CoverLetter findUnique
+   */
+  export type CoverLetterFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter, which CoverLetter to fetch.
+     */
+    where: CoverLetterWhereUniqueInput
+  }
+
+  /**
+   * CoverLetter findUniqueOrThrow
+   */
+  export type CoverLetterFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter, which CoverLetter to fetch.
+     */
+    where: CoverLetterWhereUniqueInput
+  }
+
+  /**
+   * CoverLetter findFirst
+   */
+  export type CoverLetterFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter, which CoverLetter to fetch.
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CoverLetters to fetch.
+     */
+    orderBy?: CoverLetterOrderByWithRelationInput | CoverLetterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CoverLetters.
+     */
+    cursor?: CoverLetterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CoverLetters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CoverLetters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CoverLetters.
+     */
+    distinct?: CoverLetterScalarFieldEnum | CoverLetterScalarFieldEnum[]
+  }
+
+  /**
+   * CoverLetter findFirstOrThrow
+   */
+  export type CoverLetterFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter, which CoverLetter to fetch.
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CoverLetters to fetch.
+     */
+    orderBy?: CoverLetterOrderByWithRelationInput | CoverLetterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CoverLetters.
+     */
+    cursor?: CoverLetterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CoverLetters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CoverLetters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CoverLetters.
+     */
+    distinct?: CoverLetterScalarFieldEnum | CoverLetterScalarFieldEnum[]
+  }
+
+  /**
+   * CoverLetter findMany
+   */
+  export type CoverLetterFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter, which CoverLetters to fetch.
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CoverLetters to fetch.
+     */
+    orderBy?: CoverLetterOrderByWithRelationInput | CoverLetterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CoverLetters.
+     */
+    cursor?: CoverLetterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CoverLetters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CoverLetters.
+     */
+    skip?: number
+    distinct?: CoverLetterScalarFieldEnum | CoverLetterScalarFieldEnum[]
+  }
+
+  /**
+   * CoverLetter create
+   */
+  export type CoverLetterCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CoverLetter.
+     */
+    data: XOR<CoverLetterCreateInput, CoverLetterUncheckedCreateInput>
+  }
+
+  /**
+   * CoverLetter createMany
+   */
+  export type CoverLetterCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CoverLetters.
+     */
+    data: CoverLetterCreateManyInput | CoverLetterCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CoverLetter createManyAndReturn
+   */
+  export type CoverLetterCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * The data used to create many CoverLetters.
+     */
+    data: CoverLetterCreateManyInput | CoverLetterCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CoverLetter update
+   */
+  export type CoverLetterUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CoverLetter.
+     */
+    data: XOR<CoverLetterUpdateInput, CoverLetterUncheckedUpdateInput>
+    /**
+     * Choose, which CoverLetter to update.
+     */
+    where: CoverLetterWhereUniqueInput
+  }
+
+  /**
+   * CoverLetter updateMany
+   */
+  export type CoverLetterUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CoverLetters.
+     */
+    data: XOR<CoverLetterUpdateManyMutationInput, CoverLetterUncheckedUpdateManyInput>
+    /**
+     * Filter which CoverLetters to update
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * Limit how many CoverLetters to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CoverLetter updateManyAndReturn
+   */
+  export type CoverLetterUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * The data used to update CoverLetters.
+     */
+    data: XOR<CoverLetterUpdateManyMutationInput, CoverLetterUncheckedUpdateManyInput>
+    /**
+     * Filter which CoverLetters to update
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * Limit how many CoverLetters to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CoverLetter upsert
+   */
+  export type CoverLetterUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CoverLetter to update in case it exists.
+     */
+    where: CoverLetterWhereUniqueInput
+    /**
+     * In case the CoverLetter found by the `where` argument doesn't exist, create a new CoverLetter with this data.
+     */
+    create: XOR<CoverLetterCreateInput, CoverLetterUncheckedCreateInput>
+    /**
+     * In case the CoverLetter was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CoverLetterUpdateInput, CoverLetterUncheckedUpdateInput>
+  }
+
+  /**
+   * CoverLetter delete
+   */
+  export type CoverLetterDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+    /**
+     * Filter which CoverLetter to delete.
+     */
+    where: CoverLetterWhereUniqueInput
+  }
+
+  /**
+   * CoverLetter deleteMany
+   */
+  export type CoverLetterDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CoverLetters to delete
+     */
+    where?: CoverLetterWhereInput
+    /**
+     * Limit how many CoverLetters to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CoverLetter without action
+   */
+  export type CoverLetterDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CoverLetter
+     */
+    select?: CoverLetterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CoverLetter
+     */
+    omit?: CoverLetterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CoverLetterInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -25524,6 +30975,97 @@ export namespace Prisma {
   export type SkillEvidenceScalarFieldEnum = (typeof SkillEvidenceScalarFieldEnum)[keyof typeof SkillEvidenceScalarFieldEnum]
 
 
+  export const CareerExperienceScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    company: 'company',
+    role: 'role',
+    experienceType: 'experienceType',
+    location: 'location',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    isCurrent: 'isCurrent',
+    description: 'description',
+    highlights: 'highlights',
+    skillsUsed: 'skillsUsed',
+    projectsLinked: 'projectsLinked',
+    verificationBadge: 'verificationBadge',
+    notes: 'notes',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CareerExperienceScalarFieldEnum = (typeof CareerExperienceScalarFieldEnum)[keyof typeof CareerExperienceScalarFieldEnum]
+
+
+  export const CareerReferenceScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    title: 'title',
+    organization: 'organization',
+    email: 'email',
+    phone: 'phone',
+    relationship: 'relationship',
+    referenceType: 'referenceType',
+    notes: 'notes',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CareerReferenceScalarFieldEnum = (typeof CareerReferenceScalarFieldEnum)[keyof typeof CareerReferenceScalarFieldEnum]
+
+
+  export const ResumeScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    targetRole: 'targetRole',
+    targetCompany: 'targetCompany',
+    resumeType: 'resumeType',
+    template: 'template',
+    summary: 'summary',
+    skills: 'skills',
+    atsScore: 'atsScore',
+    contentJson: 'contentJson',
+    markdownContent: 'markdownContent',
+    version: 'version',
+    isPrimary: 'isPrimary',
+    isFeatured: 'isFeatured',
+    visibility: 'visibility',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ResumeScalarFieldEnum = (typeof ResumeScalarFieldEnum)[keyof typeof ResumeScalarFieldEnum]
+
+
+  export const CoverLetterScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    recipientName: 'recipientName',
+    recipientRole: 'recipientRole',
+    companyName: 'companyName',
+    jobTitle: 'jobTitle',
+    coverLetterType: 'coverLetterType',
+    body: 'body',
+    markdownContent: 'markdownContent',
+    isArchived: 'isArchived',
+    deletedAt: 'deletedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CoverLetterScalarFieldEnum = (typeof CoverLetterScalarFieldEnum)[keyof typeof CoverLetterScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -25952,6 +31494,76 @@ export namespace Prisma {
    */
   export type ListEnumEvidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'ExperienceType'
+   */
+  export type EnumExperienceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExperienceType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ExperienceType[]'
+   */
+  export type ListEnumExperienceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExperienceType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReferenceType'
+   */
+  export type EnumReferenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferenceType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReferenceType[]'
+   */
+  export type ListEnumReferenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferenceType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ResumeType'
+   */
+  export type EnumResumeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResumeType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ResumeType[]'
+   */
+  export type ListEnumResumeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResumeType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ResumeTemplate'
+   */
+  export type EnumResumeTemplateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResumeTemplate'>
+    
+
+
+  /**
+   * Reference to a field of type 'ResumeTemplate[]'
+   */
+  export type ListEnumResumeTemplateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResumeTemplate[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CoverLetterType'
+   */
+  export type EnumCoverLetterTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CoverLetterType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CoverLetterType[]'
+   */
+  export type ListEnumCoverLetterTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CoverLetterType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -25978,6 +31590,10 @@ export namespace Prisma {
     projects?: ProjectListRelationFilter
     professionalProfiles?: ProfessionalProfileListRelationFilter
     skills?: SkillListRelationFilter
+    careerExperiences?: CareerExperienceListRelationFilter
+    careerReferences?: CareerReferenceListRelationFilter
+    resumes?: ResumeListRelationFilter
+    coverLetters?: CoverLetterListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -25998,6 +31614,10 @@ export namespace Prisma {
     projects?: ProjectOrderByRelationAggregateInput
     professionalProfiles?: ProfessionalProfileOrderByRelationAggregateInput
     skills?: SkillOrderByRelationAggregateInput
+    careerExperiences?: CareerExperienceOrderByRelationAggregateInput
+    careerReferences?: CareerReferenceOrderByRelationAggregateInput
+    resumes?: ResumeOrderByRelationAggregateInput
+    coverLetters?: CoverLetterOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -26021,6 +31641,10 @@ export namespace Prisma {
     projects?: ProjectListRelationFilter
     professionalProfiles?: ProfessionalProfileListRelationFilter
     skills?: SkillListRelationFilter
+    careerExperiences?: CareerExperienceListRelationFilter
+    careerReferences?: CareerReferenceListRelationFilter
+    resumes?: ResumeListRelationFilter
+    coverLetters?: CoverLetterListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -28248,6 +33872,463 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"SkillEvidence"> | Date | string
   }
 
+  export type CareerExperienceWhereInput = {
+    AND?: CareerExperienceWhereInput | CareerExperienceWhereInput[]
+    OR?: CareerExperienceWhereInput[]
+    NOT?: CareerExperienceWhereInput | CareerExperienceWhereInput[]
+    id?: StringFilter<"CareerExperience"> | string
+    userId?: StringFilter<"CareerExperience"> | string
+    company?: StringFilter<"CareerExperience"> | string
+    role?: StringFilter<"CareerExperience"> | string
+    experienceType?: EnumExperienceTypeFilter<"CareerExperience"> | $Enums.ExperienceType
+    location?: StringNullableFilter<"CareerExperience"> | string | null
+    startDate?: DateTimeFilter<"CareerExperience"> | Date | string
+    endDate?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    isCurrent?: BoolFilter<"CareerExperience"> | boolean
+    description?: StringFilter<"CareerExperience"> | string
+    highlights?: StringNullableListFilter<"CareerExperience">
+    skillsUsed?: StringNullableListFilter<"CareerExperience">
+    projectsLinked?: StringNullableListFilter<"CareerExperience">
+    verificationBadge?: StringNullableFilter<"CareerExperience"> | string | null
+    notes?: StringNullableFilter<"CareerExperience"> | string | null
+    isArchived?: BoolFilter<"CareerExperience"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerExperience"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerExperience"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CareerExperienceOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    company?: SortOrder
+    role?: SortOrder
+    experienceType?: SortOrder
+    location?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    isCurrent?: SortOrder
+    description?: SortOrder
+    highlights?: SortOrder
+    skillsUsed?: SortOrder
+    projectsLinked?: SortOrder
+    verificationBadge?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CareerExperienceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CareerExperienceWhereInput | CareerExperienceWhereInput[]
+    OR?: CareerExperienceWhereInput[]
+    NOT?: CareerExperienceWhereInput | CareerExperienceWhereInput[]
+    userId?: StringFilter<"CareerExperience"> | string
+    company?: StringFilter<"CareerExperience"> | string
+    role?: StringFilter<"CareerExperience"> | string
+    experienceType?: EnumExperienceTypeFilter<"CareerExperience"> | $Enums.ExperienceType
+    location?: StringNullableFilter<"CareerExperience"> | string | null
+    startDate?: DateTimeFilter<"CareerExperience"> | Date | string
+    endDate?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    isCurrent?: BoolFilter<"CareerExperience"> | boolean
+    description?: StringFilter<"CareerExperience"> | string
+    highlights?: StringNullableListFilter<"CareerExperience">
+    skillsUsed?: StringNullableListFilter<"CareerExperience">
+    projectsLinked?: StringNullableListFilter<"CareerExperience">
+    verificationBadge?: StringNullableFilter<"CareerExperience"> | string | null
+    notes?: StringNullableFilter<"CareerExperience"> | string | null
+    isArchived?: BoolFilter<"CareerExperience"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerExperience"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerExperience"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CareerExperienceOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    company?: SortOrder
+    role?: SortOrder
+    experienceType?: SortOrder
+    location?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    isCurrent?: SortOrder
+    description?: SortOrder
+    highlights?: SortOrder
+    skillsUsed?: SortOrder
+    projectsLinked?: SortOrder
+    verificationBadge?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CareerExperienceCountOrderByAggregateInput
+    _max?: CareerExperienceMaxOrderByAggregateInput
+    _min?: CareerExperienceMinOrderByAggregateInput
+  }
+
+  export type CareerExperienceScalarWhereWithAggregatesInput = {
+    AND?: CareerExperienceScalarWhereWithAggregatesInput | CareerExperienceScalarWhereWithAggregatesInput[]
+    OR?: CareerExperienceScalarWhereWithAggregatesInput[]
+    NOT?: CareerExperienceScalarWhereWithAggregatesInput | CareerExperienceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CareerExperience"> | string
+    userId?: StringWithAggregatesFilter<"CareerExperience"> | string
+    company?: StringWithAggregatesFilter<"CareerExperience"> | string
+    role?: StringWithAggregatesFilter<"CareerExperience"> | string
+    experienceType?: EnumExperienceTypeWithAggregatesFilter<"CareerExperience"> | $Enums.ExperienceType
+    location?: StringNullableWithAggregatesFilter<"CareerExperience"> | string | null
+    startDate?: DateTimeWithAggregatesFilter<"CareerExperience"> | Date | string
+    endDate?: DateTimeNullableWithAggregatesFilter<"CareerExperience"> | Date | string | null
+    isCurrent?: BoolWithAggregatesFilter<"CareerExperience"> | boolean
+    description?: StringWithAggregatesFilter<"CareerExperience"> | string
+    highlights?: StringNullableListFilter<"CareerExperience">
+    skillsUsed?: StringNullableListFilter<"CareerExperience">
+    projectsLinked?: StringNullableListFilter<"CareerExperience">
+    verificationBadge?: StringNullableWithAggregatesFilter<"CareerExperience"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"CareerExperience"> | string | null
+    isArchived?: BoolWithAggregatesFilter<"CareerExperience"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"CareerExperience"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CareerExperience"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CareerExperience"> | Date | string
+  }
+
+  export type CareerReferenceWhereInput = {
+    AND?: CareerReferenceWhereInput | CareerReferenceWhereInput[]
+    OR?: CareerReferenceWhereInput[]
+    NOT?: CareerReferenceWhereInput | CareerReferenceWhereInput[]
+    id?: StringFilter<"CareerReference"> | string
+    userId?: StringFilter<"CareerReference"> | string
+    name?: StringFilter<"CareerReference"> | string
+    title?: StringFilter<"CareerReference"> | string
+    organization?: StringFilter<"CareerReference"> | string
+    email?: StringNullableFilter<"CareerReference"> | string | null
+    phone?: StringNullableFilter<"CareerReference"> | string | null
+    relationship?: StringFilter<"CareerReference"> | string
+    referenceType?: EnumReferenceTypeFilter<"CareerReference"> | $Enums.ReferenceType
+    notes?: StringNullableFilter<"CareerReference"> | string | null
+    isArchived?: BoolFilter<"CareerReference"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerReference"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerReference"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerReference"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CareerReferenceOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    title?: SortOrder
+    organization?: SortOrder
+    email?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    relationship?: SortOrder
+    referenceType?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CareerReferenceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CareerReferenceWhereInput | CareerReferenceWhereInput[]
+    OR?: CareerReferenceWhereInput[]
+    NOT?: CareerReferenceWhereInput | CareerReferenceWhereInput[]
+    userId?: StringFilter<"CareerReference"> | string
+    name?: StringFilter<"CareerReference"> | string
+    title?: StringFilter<"CareerReference"> | string
+    organization?: StringFilter<"CareerReference"> | string
+    email?: StringNullableFilter<"CareerReference"> | string | null
+    phone?: StringNullableFilter<"CareerReference"> | string | null
+    relationship?: StringFilter<"CareerReference"> | string
+    referenceType?: EnumReferenceTypeFilter<"CareerReference"> | $Enums.ReferenceType
+    notes?: StringNullableFilter<"CareerReference"> | string | null
+    isArchived?: BoolFilter<"CareerReference"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerReference"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerReference"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerReference"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CareerReferenceOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    title?: SortOrder
+    organization?: SortOrder
+    email?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    relationship?: SortOrder
+    referenceType?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CareerReferenceCountOrderByAggregateInput
+    _max?: CareerReferenceMaxOrderByAggregateInput
+    _min?: CareerReferenceMinOrderByAggregateInput
+  }
+
+  export type CareerReferenceScalarWhereWithAggregatesInput = {
+    AND?: CareerReferenceScalarWhereWithAggregatesInput | CareerReferenceScalarWhereWithAggregatesInput[]
+    OR?: CareerReferenceScalarWhereWithAggregatesInput[]
+    NOT?: CareerReferenceScalarWhereWithAggregatesInput | CareerReferenceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CareerReference"> | string
+    userId?: StringWithAggregatesFilter<"CareerReference"> | string
+    name?: StringWithAggregatesFilter<"CareerReference"> | string
+    title?: StringWithAggregatesFilter<"CareerReference"> | string
+    organization?: StringWithAggregatesFilter<"CareerReference"> | string
+    email?: StringNullableWithAggregatesFilter<"CareerReference"> | string | null
+    phone?: StringNullableWithAggregatesFilter<"CareerReference"> | string | null
+    relationship?: StringWithAggregatesFilter<"CareerReference"> | string
+    referenceType?: EnumReferenceTypeWithAggregatesFilter<"CareerReference"> | $Enums.ReferenceType
+    notes?: StringNullableWithAggregatesFilter<"CareerReference"> | string | null
+    isArchived?: BoolWithAggregatesFilter<"CareerReference"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"CareerReference"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CareerReference"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CareerReference"> | Date | string
+  }
+
+  export type ResumeWhereInput = {
+    AND?: ResumeWhereInput | ResumeWhereInput[]
+    OR?: ResumeWhereInput[]
+    NOT?: ResumeWhereInput | ResumeWhereInput[]
+    id?: StringFilter<"Resume"> | string
+    userId?: StringFilter<"Resume"> | string
+    title?: StringFilter<"Resume"> | string
+    targetRole?: StringNullableFilter<"Resume"> | string | null
+    targetCompany?: StringNullableFilter<"Resume"> | string | null
+    resumeType?: EnumResumeTypeFilter<"Resume"> | $Enums.ResumeType
+    template?: EnumResumeTemplateFilter<"Resume"> | $Enums.ResumeTemplate
+    summary?: StringNullableFilter<"Resume"> | string | null
+    skills?: StringNullableListFilter<"Resume">
+    atsScore?: IntFilter<"Resume"> | number
+    contentJson?: JsonFilter<"Resume">
+    markdownContent?: StringNullableFilter<"Resume"> | string | null
+    version?: StringFilter<"Resume"> | string
+    isPrimary?: BoolFilter<"Resume"> | boolean
+    isFeatured?: BoolFilter<"Resume"> | boolean
+    visibility?: EnumVisibilityFilter<"Resume"> | $Enums.Visibility
+    isArchived?: BoolFilter<"Resume"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Resume"> | Date | string | null
+    createdAt?: DateTimeFilter<"Resume"> | Date | string
+    updatedAt?: DateTimeFilter<"Resume"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ResumeOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    targetRole?: SortOrderInput | SortOrder
+    targetCompany?: SortOrderInput | SortOrder
+    resumeType?: SortOrder
+    template?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    skills?: SortOrder
+    atsScore?: SortOrder
+    contentJson?: SortOrder
+    markdownContent?: SortOrderInput | SortOrder
+    version?: SortOrder
+    isPrimary?: SortOrder
+    isFeatured?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ResumeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ResumeWhereInput | ResumeWhereInput[]
+    OR?: ResumeWhereInput[]
+    NOT?: ResumeWhereInput | ResumeWhereInput[]
+    userId?: StringFilter<"Resume"> | string
+    title?: StringFilter<"Resume"> | string
+    targetRole?: StringNullableFilter<"Resume"> | string | null
+    targetCompany?: StringNullableFilter<"Resume"> | string | null
+    resumeType?: EnumResumeTypeFilter<"Resume"> | $Enums.ResumeType
+    template?: EnumResumeTemplateFilter<"Resume"> | $Enums.ResumeTemplate
+    summary?: StringNullableFilter<"Resume"> | string | null
+    skills?: StringNullableListFilter<"Resume">
+    atsScore?: IntFilter<"Resume"> | number
+    contentJson?: JsonFilter<"Resume">
+    markdownContent?: StringNullableFilter<"Resume"> | string | null
+    version?: StringFilter<"Resume"> | string
+    isPrimary?: BoolFilter<"Resume"> | boolean
+    isFeatured?: BoolFilter<"Resume"> | boolean
+    visibility?: EnumVisibilityFilter<"Resume"> | $Enums.Visibility
+    isArchived?: BoolFilter<"Resume"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Resume"> | Date | string | null
+    createdAt?: DateTimeFilter<"Resume"> | Date | string
+    updatedAt?: DateTimeFilter<"Resume"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ResumeOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    targetRole?: SortOrderInput | SortOrder
+    targetCompany?: SortOrderInput | SortOrder
+    resumeType?: SortOrder
+    template?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    skills?: SortOrder
+    atsScore?: SortOrder
+    contentJson?: SortOrder
+    markdownContent?: SortOrderInput | SortOrder
+    version?: SortOrder
+    isPrimary?: SortOrder
+    isFeatured?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ResumeCountOrderByAggregateInput
+    _avg?: ResumeAvgOrderByAggregateInput
+    _max?: ResumeMaxOrderByAggregateInput
+    _min?: ResumeMinOrderByAggregateInput
+    _sum?: ResumeSumOrderByAggregateInput
+  }
+
+  export type ResumeScalarWhereWithAggregatesInput = {
+    AND?: ResumeScalarWhereWithAggregatesInput | ResumeScalarWhereWithAggregatesInput[]
+    OR?: ResumeScalarWhereWithAggregatesInput[]
+    NOT?: ResumeScalarWhereWithAggregatesInput | ResumeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Resume"> | string
+    userId?: StringWithAggregatesFilter<"Resume"> | string
+    title?: StringWithAggregatesFilter<"Resume"> | string
+    targetRole?: StringNullableWithAggregatesFilter<"Resume"> | string | null
+    targetCompany?: StringNullableWithAggregatesFilter<"Resume"> | string | null
+    resumeType?: EnumResumeTypeWithAggregatesFilter<"Resume"> | $Enums.ResumeType
+    template?: EnumResumeTemplateWithAggregatesFilter<"Resume"> | $Enums.ResumeTemplate
+    summary?: StringNullableWithAggregatesFilter<"Resume"> | string | null
+    skills?: StringNullableListFilter<"Resume">
+    atsScore?: IntWithAggregatesFilter<"Resume"> | number
+    contentJson?: JsonWithAggregatesFilter<"Resume">
+    markdownContent?: StringNullableWithAggregatesFilter<"Resume"> | string | null
+    version?: StringWithAggregatesFilter<"Resume"> | string
+    isPrimary?: BoolWithAggregatesFilter<"Resume"> | boolean
+    isFeatured?: BoolWithAggregatesFilter<"Resume"> | boolean
+    visibility?: EnumVisibilityWithAggregatesFilter<"Resume"> | $Enums.Visibility
+    isArchived?: BoolWithAggregatesFilter<"Resume"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Resume"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Resume"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Resume"> | Date | string
+  }
+
+  export type CoverLetterWhereInput = {
+    AND?: CoverLetterWhereInput | CoverLetterWhereInput[]
+    OR?: CoverLetterWhereInput[]
+    NOT?: CoverLetterWhereInput | CoverLetterWhereInput[]
+    id?: StringFilter<"CoverLetter"> | string
+    userId?: StringFilter<"CoverLetter"> | string
+    title?: StringFilter<"CoverLetter"> | string
+    recipientName?: StringNullableFilter<"CoverLetter"> | string | null
+    recipientRole?: StringNullableFilter<"CoverLetter"> | string | null
+    companyName?: StringNullableFilter<"CoverLetter"> | string | null
+    jobTitle?: StringNullableFilter<"CoverLetter"> | string | null
+    coverLetterType?: EnumCoverLetterTypeFilter<"CoverLetter"> | $Enums.CoverLetterType
+    body?: StringFilter<"CoverLetter"> | string
+    markdownContent?: StringNullableFilter<"CoverLetter"> | string | null
+    isArchived?: BoolFilter<"CoverLetter"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CoverLetter"> | Date | string | null
+    createdAt?: DateTimeFilter<"CoverLetter"> | Date | string
+    updatedAt?: DateTimeFilter<"CoverLetter"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CoverLetterOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    recipientRole?: SortOrderInput | SortOrder
+    companyName?: SortOrderInput | SortOrder
+    jobTitle?: SortOrderInput | SortOrder
+    coverLetterType?: SortOrder
+    body?: SortOrder
+    markdownContent?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CoverLetterWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CoverLetterWhereInput | CoverLetterWhereInput[]
+    OR?: CoverLetterWhereInput[]
+    NOT?: CoverLetterWhereInput | CoverLetterWhereInput[]
+    userId?: StringFilter<"CoverLetter"> | string
+    title?: StringFilter<"CoverLetter"> | string
+    recipientName?: StringNullableFilter<"CoverLetter"> | string | null
+    recipientRole?: StringNullableFilter<"CoverLetter"> | string | null
+    companyName?: StringNullableFilter<"CoverLetter"> | string | null
+    jobTitle?: StringNullableFilter<"CoverLetter"> | string | null
+    coverLetterType?: EnumCoverLetterTypeFilter<"CoverLetter"> | $Enums.CoverLetterType
+    body?: StringFilter<"CoverLetter"> | string
+    markdownContent?: StringNullableFilter<"CoverLetter"> | string | null
+    isArchived?: BoolFilter<"CoverLetter"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CoverLetter"> | Date | string | null
+    createdAt?: DateTimeFilter<"CoverLetter"> | Date | string
+    updatedAt?: DateTimeFilter<"CoverLetter"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CoverLetterOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    recipientRole?: SortOrderInput | SortOrder
+    companyName?: SortOrderInput | SortOrder
+    jobTitle?: SortOrderInput | SortOrder
+    coverLetterType?: SortOrder
+    body?: SortOrder
+    markdownContent?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CoverLetterCountOrderByAggregateInput
+    _max?: CoverLetterMaxOrderByAggregateInput
+    _min?: CoverLetterMinOrderByAggregateInput
+  }
+
+  export type CoverLetterScalarWhereWithAggregatesInput = {
+    AND?: CoverLetterScalarWhereWithAggregatesInput | CoverLetterScalarWhereWithAggregatesInput[]
+    OR?: CoverLetterScalarWhereWithAggregatesInput[]
+    NOT?: CoverLetterScalarWhereWithAggregatesInput | CoverLetterScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CoverLetter"> | string
+    userId?: StringWithAggregatesFilter<"CoverLetter"> | string
+    title?: StringWithAggregatesFilter<"CoverLetter"> | string
+    recipientName?: StringNullableWithAggregatesFilter<"CoverLetter"> | string | null
+    recipientRole?: StringNullableWithAggregatesFilter<"CoverLetter"> | string | null
+    companyName?: StringNullableWithAggregatesFilter<"CoverLetter"> | string | null
+    jobTitle?: StringNullableWithAggregatesFilter<"CoverLetter"> | string | null
+    coverLetterType?: EnumCoverLetterTypeWithAggregatesFilter<"CoverLetter"> | $Enums.CoverLetterType
+    body?: StringWithAggregatesFilter<"CoverLetter"> | string
+    markdownContent?: StringNullableWithAggregatesFilter<"CoverLetter"> | string | null
+    isArchived?: BoolWithAggregatesFilter<"CoverLetter"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"CoverLetter"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CoverLetter"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CoverLetter"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -28266,6 +34347,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -28286,6 +34371,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -28306,6 +34395,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -28326,6 +34419,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -31050,6 +37147,555 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CareerExperienceCreateInput = {
+    id?: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCareerExperiencesInput
+  }
+
+  export type CareerExperienceUncheckedCreateInput = {
+    id?: string
+    userId: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerExperienceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCareerExperiencesNestedInput
+  }
+
+  export type CareerExperienceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerExperienceCreateManyInput = {
+    id?: string
+    userId: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerExperienceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerExperienceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceCreateInput = {
+    id?: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCareerReferencesInput
+  }
+
+  export type CareerReferenceUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerReferenceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCareerReferencesNestedInput
+  }
+
+  export type CareerReferenceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerReferenceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeCreateInput = {
+    id?: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutResumesInput
+  }
+
+  export type ResumeUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ResumeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutResumesNestedInput
+  }
+
+  export type ResumeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ResumeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterCreateInput = {
+    id?: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCoverLettersInput
+  }
+
+  export type CoverLetterUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CoverLetterUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCoverLettersNestedInput
+  }
+
+  export type CoverLetterUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CoverLetterUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -31154,6 +37800,30 @@ export namespace Prisma {
     none?: SkillWhereInput
   }
 
+  export type CareerExperienceListRelationFilter = {
+    every?: CareerExperienceWhereInput
+    some?: CareerExperienceWhereInput
+    none?: CareerExperienceWhereInput
+  }
+
+  export type CareerReferenceListRelationFilter = {
+    every?: CareerReferenceWhereInput
+    some?: CareerReferenceWhereInput
+    none?: CareerReferenceWhereInput
+  }
+
+  export type ResumeListRelationFilter = {
+    every?: ResumeWhereInput
+    some?: ResumeWhereInput
+    none?: ResumeWhereInput
+  }
+
+  export type CoverLetterListRelationFilter = {
+    every?: CoverLetterWhereInput
+    some?: CoverLetterWhereInput
+    none?: CoverLetterWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -31188,6 +37858,22 @@ export namespace Prisma {
   }
 
   export type SkillOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CareerExperienceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CareerReferenceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ResumeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CoverLetterOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -33102,6 +39788,326 @@ export namespace Prisma {
     _max?: NestedEnumEvidenceTypeFilter<$PrismaModel>
   }
 
+  export type EnumExperienceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExperienceType | EnumExperienceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumExperienceTypeFilter<$PrismaModel> | $Enums.ExperienceType
+  }
+
+  export type CareerExperienceCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    company?: SortOrder
+    role?: SortOrder
+    experienceType?: SortOrder
+    location?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isCurrent?: SortOrder
+    description?: SortOrder
+    highlights?: SortOrder
+    skillsUsed?: SortOrder
+    projectsLinked?: SortOrder
+    verificationBadge?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerExperienceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    company?: SortOrder
+    role?: SortOrder
+    experienceType?: SortOrder
+    location?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isCurrent?: SortOrder
+    description?: SortOrder
+    verificationBadge?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerExperienceMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    company?: SortOrder
+    role?: SortOrder
+    experienceType?: SortOrder
+    location?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isCurrent?: SortOrder
+    description?: SortOrder
+    verificationBadge?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumExperienceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExperienceType | EnumExperienceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumExperienceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ExperienceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExperienceTypeFilter<$PrismaModel>
+    _max?: NestedEnumExperienceTypeFilter<$PrismaModel>
+  }
+
+  export type EnumReferenceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReferenceType | EnumReferenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReferenceTypeFilter<$PrismaModel> | $Enums.ReferenceType
+  }
+
+  export type CareerReferenceCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    title?: SortOrder
+    organization?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    relationship?: SortOrder
+    referenceType?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerReferenceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    title?: SortOrder
+    organization?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    relationship?: SortOrder
+    referenceType?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerReferenceMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    title?: SortOrder
+    organization?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    relationship?: SortOrder
+    referenceType?: SortOrder
+    notes?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumReferenceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReferenceType | EnumReferenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReferenceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReferenceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReferenceTypeFilter<$PrismaModel>
+    _max?: NestedEnumReferenceTypeFilter<$PrismaModel>
+  }
+
+  export type EnumResumeTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeType | EnumResumeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTypeFilter<$PrismaModel> | $Enums.ResumeType
+  }
+
+  export type EnumResumeTemplateFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeTemplate | EnumResumeTemplateFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTemplateFilter<$PrismaModel> | $Enums.ResumeTemplate
+  }
+
+  export type ResumeCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    targetRole?: SortOrder
+    targetCompany?: SortOrder
+    resumeType?: SortOrder
+    template?: SortOrder
+    summary?: SortOrder
+    skills?: SortOrder
+    atsScore?: SortOrder
+    contentJson?: SortOrder
+    markdownContent?: SortOrder
+    version?: SortOrder
+    isPrimary?: SortOrder
+    isFeatured?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ResumeAvgOrderByAggregateInput = {
+    atsScore?: SortOrder
+  }
+
+  export type ResumeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    targetRole?: SortOrder
+    targetCompany?: SortOrder
+    resumeType?: SortOrder
+    template?: SortOrder
+    summary?: SortOrder
+    atsScore?: SortOrder
+    markdownContent?: SortOrder
+    version?: SortOrder
+    isPrimary?: SortOrder
+    isFeatured?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ResumeMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    targetRole?: SortOrder
+    targetCompany?: SortOrder
+    resumeType?: SortOrder
+    template?: SortOrder
+    summary?: SortOrder
+    atsScore?: SortOrder
+    markdownContent?: SortOrder
+    version?: SortOrder
+    isPrimary?: SortOrder
+    isFeatured?: SortOrder
+    visibility?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ResumeSumOrderByAggregateInput = {
+    atsScore?: SortOrder
+  }
+
+  export type EnumResumeTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeType | EnumResumeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ResumeType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumResumeTypeFilter<$PrismaModel>
+    _max?: NestedEnumResumeTypeFilter<$PrismaModel>
+  }
+
+  export type EnumResumeTemplateWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeTemplate | EnumResumeTemplateFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTemplateWithAggregatesFilter<$PrismaModel> | $Enums.ResumeTemplate
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumResumeTemplateFilter<$PrismaModel>
+    _max?: NestedEnumResumeTemplateFilter<$PrismaModel>
+  }
+
+  export type EnumCoverLetterTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoverLetterType | EnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoverLetterTypeFilter<$PrismaModel> | $Enums.CoverLetterType
+  }
+
+  export type CoverLetterCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    recipientName?: SortOrder
+    recipientRole?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    coverLetterType?: SortOrder
+    body?: SortOrder
+    markdownContent?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CoverLetterMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    recipientName?: SortOrder
+    recipientRole?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    coverLetterType?: SortOrder
+    body?: SortOrder
+    markdownContent?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CoverLetterMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    recipientName?: SortOrder
+    recipientRole?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    coverLetterType?: SortOrder
+    body?: SortOrder
+    markdownContent?: SortOrder
+    isArchived?: SortOrder
+    deletedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumCoverLetterTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoverLetterType | EnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoverLetterTypeWithAggregatesFilter<$PrismaModel> | $Enums.CoverLetterType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
+    _max?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -33170,6 +40176,34 @@ export namespace Prisma {
     connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
   }
 
+  export type CareerExperienceCreateNestedManyWithoutUserInput = {
+    create?: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput> | CareerExperienceCreateWithoutUserInput[] | CareerExperienceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerExperienceCreateOrConnectWithoutUserInput | CareerExperienceCreateOrConnectWithoutUserInput[]
+    createMany?: CareerExperienceCreateManyUserInputEnvelope
+    connect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+  }
+
+  export type CareerReferenceCreateNestedManyWithoutUserInput = {
+    create?: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput> | CareerReferenceCreateWithoutUserInput[] | CareerReferenceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerReferenceCreateOrConnectWithoutUserInput | CareerReferenceCreateOrConnectWithoutUserInput[]
+    createMany?: CareerReferenceCreateManyUserInputEnvelope
+    connect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+  }
+
+  export type ResumeCreateNestedManyWithoutUserInput = {
+    create?: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput> | ResumeCreateWithoutUserInput[] | ResumeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResumeCreateOrConnectWithoutUserInput | ResumeCreateOrConnectWithoutUserInput[]
+    createMany?: ResumeCreateManyUserInputEnvelope
+    connect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+  }
+
+  export type CoverLetterCreateNestedManyWithoutUserInput = {
+    create?: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput> | CoverLetterCreateWithoutUserInput[] | CoverLetterUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CoverLetterCreateOrConnectWithoutUserInput | CoverLetterCreateOrConnectWithoutUserInput[]
+    createMany?: CoverLetterCreateManyUserInputEnvelope
+    connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -33236,6 +40270,34 @@ export namespace Prisma {
     connectOrCreate?: SkillCreateOrConnectWithoutUserInput | SkillCreateOrConnectWithoutUserInput[]
     createMany?: SkillCreateManyUserInputEnvelope
     connect?: SkillWhereUniqueInput | SkillWhereUniqueInput[]
+  }
+
+  export type CareerExperienceUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput> | CareerExperienceCreateWithoutUserInput[] | CareerExperienceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerExperienceCreateOrConnectWithoutUserInput | CareerExperienceCreateOrConnectWithoutUserInput[]
+    createMany?: CareerExperienceCreateManyUserInputEnvelope
+    connect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+  }
+
+  export type CareerReferenceUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput> | CareerReferenceCreateWithoutUserInput[] | CareerReferenceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerReferenceCreateOrConnectWithoutUserInput | CareerReferenceCreateOrConnectWithoutUserInput[]
+    createMany?: CareerReferenceCreateManyUserInputEnvelope
+    connect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+  }
+
+  export type ResumeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput> | ResumeCreateWithoutUserInput[] | ResumeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResumeCreateOrConnectWithoutUserInput | ResumeCreateOrConnectWithoutUserInput[]
+    createMany?: ResumeCreateManyUserInputEnvelope
+    connect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+  }
+
+  export type CoverLetterUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput> | CoverLetterCreateWithoutUserInput[] | CoverLetterUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CoverLetterCreateOrConnectWithoutUserInput | CoverLetterCreateOrConnectWithoutUserInput[]
+    createMany?: CoverLetterCreateManyUserInputEnvelope
+    connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -33386,6 +40448,62 @@ export namespace Prisma {
     deleteMany?: SkillScalarWhereInput | SkillScalarWhereInput[]
   }
 
+  export type CareerExperienceUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput> | CareerExperienceCreateWithoutUserInput[] | CareerExperienceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerExperienceCreateOrConnectWithoutUserInput | CareerExperienceCreateOrConnectWithoutUserInput[]
+    upsert?: CareerExperienceUpsertWithWhereUniqueWithoutUserInput | CareerExperienceUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CareerExperienceCreateManyUserInputEnvelope
+    set?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    disconnect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    delete?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    connect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    update?: CareerExperienceUpdateWithWhereUniqueWithoutUserInput | CareerExperienceUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CareerExperienceUpdateManyWithWhereWithoutUserInput | CareerExperienceUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CareerExperienceScalarWhereInput | CareerExperienceScalarWhereInput[]
+  }
+
+  export type CareerReferenceUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput> | CareerReferenceCreateWithoutUserInput[] | CareerReferenceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerReferenceCreateOrConnectWithoutUserInput | CareerReferenceCreateOrConnectWithoutUserInput[]
+    upsert?: CareerReferenceUpsertWithWhereUniqueWithoutUserInput | CareerReferenceUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CareerReferenceCreateManyUserInputEnvelope
+    set?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    disconnect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    delete?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    connect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    update?: CareerReferenceUpdateWithWhereUniqueWithoutUserInput | CareerReferenceUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CareerReferenceUpdateManyWithWhereWithoutUserInput | CareerReferenceUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CareerReferenceScalarWhereInput | CareerReferenceScalarWhereInput[]
+  }
+
+  export type ResumeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput> | ResumeCreateWithoutUserInput[] | ResumeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResumeCreateOrConnectWithoutUserInput | ResumeCreateOrConnectWithoutUserInput[]
+    upsert?: ResumeUpsertWithWhereUniqueWithoutUserInput | ResumeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ResumeCreateManyUserInputEnvelope
+    set?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    disconnect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    delete?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    connect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    update?: ResumeUpdateWithWhereUniqueWithoutUserInput | ResumeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ResumeUpdateManyWithWhereWithoutUserInput | ResumeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ResumeScalarWhereInput | ResumeScalarWhereInput[]
+  }
+
+  export type CoverLetterUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput> | CoverLetterCreateWithoutUserInput[] | CoverLetterUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CoverLetterCreateOrConnectWithoutUserInput | CoverLetterCreateOrConnectWithoutUserInput[]
+    upsert?: CoverLetterUpsertWithWhereUniqueWithoutUserInput | CoverLetterUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CoverLetterCreateManyUserInputEnvelope
+    set?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    disconnect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    delete?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    update?: CoverLetterUpdateWithWhereUniqueWithoutUserInput | CoverLetterUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CoverLetterUpdateManyWithWhereWithoutUserInput | CoverLetterUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -33516,6 +40634,62 @@ export namespace Prisma {
     update?: SkillUpdateWithWhereUniqueWithoutUserInput | SkillUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SkillUpdateManyWithWhereWithoutUserInput | SkillUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SkillScalarWhereInput | SkillScalarWhereInput[]
+  }
+
+  export type CareerExperienceUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput> | CareerExperienceCreateWithoutUserInput[] | CareerExperienceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerExperienceCreateOrConnectWithoutUserInput | CareerExperienceCreateOrConnectWithoutUserInput[]
+    upsert?: CareerExperienceUpsertWithWhereUniqueWithoutUserInput | CareerExperienceUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CareerExperienceCreateManyUserInputEnvelope
+    set?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    disconnect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    delete?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    connect?: CareerExperienceWhereUniqueInput | CareerExperienceWhereUniqueInput[]
+    update?: CareerExperienceUpdateWithWhereUniqueWithoutUserInput | CareerExperienceUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CareerExperienceUpdateManyWithWhereWithoutUserInput | CareerExperienceUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CareerExperienceScalarWhereInput | CareerExperienceScalarWhereInput[]
+  }
+
+  export type CareerReferenceUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput> | CareerReferenceCreateWithoutUserInput[] | CareerReferenceUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CareerReferenceCreateOrConnectWithoutUserInput | CareerReferenceCreateOrConnectWithoutUserInput[]
+    upsert?: CareerReferenceUpsertWithWhereUniqueWithoutUserInput | CareerReferenceUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CareerReferenceCreateManyUserInputEnvelope
+    set?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    disconnect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    delete?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    connect?: CareerReferenceWhereUniqueInput | CareerReferenceWhereUniqueInput[]
+    update?: CareerReferenceUpdateWithWhereUniqueWithoutUserInput | CareerReferenceUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CareerReferenceUpdateManyWithWhereWithoutUserInput | CareerReferenceUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CareerReferenceScalarWhereInput | CareerReferenceScalarWhereInput[]
+  }
+
+  export type ResumeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput> | ResumeCreateWithoutUserInput[] | ResumeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResumeCreateOrConnectWithoutUserInput | ResumeCreateOrConnectWithoutUserInput[]
+    upsert?: ResumeUpsertWithWhereUniqueWithoutUserInput | ResumeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ResumeCreateManyUserInputEnvelope
+    set?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    disconnect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    delete?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    connect?: ResumeWhereUniqueInput | ResumeWhereUniqueInput[]
+    update?: ResumeUpdateWithWhereUniqueWithoutUserInput | ResumeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ResumeUpdateManyWithWhereWithoutUserInput | ResumeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ResumeScalarWhereInput | ResumeScalarWhereInput[]
+  }
+
+  export type CoverLetterUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput> | CoverLetterCreateWithoutUserInput[] | CoverLetterUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CoverLetterCreateOrConnectWithoutUserInput | CoverLetterCreateOrConnectWithoutUserInput[]
+    upsert?: CoverLetterUpsertWithWhereUniqueWithoutUserInput | CoverLetterUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CoverLetterCreateManyUserInputEnvelope
+    set?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    disconnect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    delete?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    connect?: CoverLetterWhereUniqueInput | CoverLetterWhereUniqueInput[]
+    update?: CoverLetterUpdateWithWhereUniqueWithoutUserInput | CoverLetterUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CoverLetterUpdateManyWithWhereWithoutUserInput | CoverLetterUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -34359,6 +41533,118 @@ export namespace Prisma {
     update?: XOR<XOR<SkillUpdateToOneWithWhereWithoutEvidencesInput, SkillUpdateWithoutEvidencesInput>, SkillUncheckedUpdateWithoutEvidencesInput>
   }
 
+  export type CareerExperienceCreatehighlightsInput = {
+    set: string[]
+  }
+
+  export type CareerExperienceCreateskillsUsedInput = {
+    set: string[]
+  }
+
+  export type CareerExperienceCreateprojectsLinkedInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutCareerExperiencesInput = {
+    create?: XOR<UserCreateWithoutCareerExperiencesInput, UserUncheckedCreateWithoutCareerExperiencesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerExperiencesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumExperienceTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ExperienceType
+  }
+
+  export type CareerExperienceUpdatehighlightsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type CareerExperienceUpdateskillsUsedInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type CareerExperienceUpdateprojectsLinkedInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutCareerExperiencesNestedInput = {
+    create?: XOR<UserCreateWithoutCareerExperiencesInput, UserUncheckedCreateWithoutCareerExperiencesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerExperiencesInput
+    upsert?: UserUpsertWithoutCareerExperiencesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCareerExperiencesInput, UserUpdateWithoutCareerExperiencesInput>, UserUncheckedUpdateWithoutCareerExperiencesInput>
+  }
+
+  export type UserCreateNestedOneWithoutCareerReferencesInput = {
+    create?: XOR<UserCreateWithoutCareerReferencesInput, UserUncheckedCreateWithoutCareerReferencesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerReferencesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumReferenceTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ReferenceType
+  }
+
+  export type UserUpdateOneRequiredWithoutCareerReferencesNestedInput = {
+    create?: XOR<UserCreateWithoutCareerReferencesInput, UserUncheckedCreateWithoutCareerReferencesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerReferencesInput
+    upsert?: UserUpsertWithoutCareerReferencesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCareerReferencesInput, UserUpdateWithoutCareerReferencesInput>, UserUncheckedUpdateWithoutCareerReferencesInput>
+  }
+
+  export type ResumeCreateskillsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutResumesInput = {
+    create?: XOR<UserCreateWithoutResumesInput, UserUncheckedCreateWithoutResumesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutResumesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumResumeTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ResumeType
+  }
+
+  export type EnumResumeTemplateFieldUpdateOperationsInput = {
+    set?: $Enums.ResumeTemplate
+  }
+
+  export type ResumeUpdateskillsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutResumesNestedInput = {
+    create?: XOR<UserCreateWithoutResumesInput, UserUncheckedCreateWithoutResumesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutResumesInput
+    upsert?: UserUpsertWithoutResumesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutResumesInput, UserUpdateWithoutResumesInput>, UserUncheckedUpdateWithoutResumesInput>
+  }
+
+  export type UserCreateNestedOneWithoutCoverLettersInput = {
+    create?: XOR<UserCreateWithoutCoverLettersInput, UserUncheckedCreateWithoutCoverLettersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCoverLettersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCoverLetterTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CoverLetterType
+  }
+
+  export type UserUpdateOneRequiredWithoutCoverLettersNestedInput = {
+    create?: XOR<UserCreateWithoutCoverLettersInput, UserUncheckedCreateWithoutCoverLettersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCoverLettersInput
+    upsert?: UserUpsertWithoutCoverLettersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCoverLettersInput, UserUpdateWithoutCoverLettersInput>, UserUncheckedUpdateWithoutCoverLettersInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -34971,6 +42257,91 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEvidenceTypeFilter<$PrismaModel>
     _max?: NestedEnumEvidenceTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumExperienceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExperienceType | EnumExperienceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumExperienceTypeFilter<$PrismaModel> | $Enums.ExperienceType
+  }
+
+  export type NestedEnumExperienceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExperienceType | EnumExperienceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExperienceType[] | ListEnumExperienceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumExperienceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ExperienceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExperienceTypeFilter<$PrismaModel>
+    _max?: NestedEnumExperienceTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReferenceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReferenceType | EnumReferenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReferenceTypeFilter<$PrismaModel> | $Enums.ReferenceType
+  }
+
+  export type NestedEnumReferenceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReferenceType | EnumReferenceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferenceType[] | ListEnumReferenceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReferenceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReferenceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReferenceTypeFilter<$PrismaModel>
+    _max?: NestedEnumReferenceTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumResumeTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeType | EnumResumeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTypeFilter<$PrismaModel> | $Enums.ResumeType
+  }
+
+  export type NestedEnumResumeTemplateFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeTemplate | EnumResumeTemplateFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTemplateFilter<$PrismaModel> | $Enums.ResumeTemplate
+  }
+
+  export type NestedEnumResumeTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeType | EnumResumeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeType[] | ListEnumResumeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ResumeType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumResumeTypeFilter<$PrismaModel>
+    _max?: NestedEnumResumeTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumResumeTemplateWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ResumeTemplate | EnumResumeTemplateFieldRefInput<$PrismaModel>
+    in?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ResumeTemplate[] | ListEnumResumeTemplateFieldRefInput<$PrismaModel>
+    not?: NestedEnumResumeTemplateWithAggregatesFilter<$PrismaModel> | $Enums.ResumeTemplate
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumResumeTemplateFilter<$PrismaModel>
+    _max?: NestedEnumResumeTemplateFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCoverLetterTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoverLetterType | EnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoverLetterTypeFilter<$PrismaModel> | $Enums.CoverLetterType
+  }
+
+  export type NestedEnumCoverLetterTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoverLetterType | EnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoverLetterType[] | ListEnumCoverLetterTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoverLetterTypeWithAggregatesFilter<$PrismaModel> | $Enums.CoverLetterType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
+    _max?: NestedEnumCoverLetterTypeFilter<$PrismaModel>
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -35637,6 +43008,196 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CareerExperienceCreateWithoutUserInput = {
+    id?: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerExperienceUncheckedCreateWithoutUserInput = {
+    id?: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerExperienceCreateOrConnectWithoutUserInput = {
+    where: CareerExperienceWhereUniqueInput
+    create: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput>
+  }
+
+  export type CareerExperienceCreateManyUserInputEnvelope = {
+    data: CareerExperienceCreateManyUserInput | CareerExperienceCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CareerReferenceCreateWithoutUserInput = {
+    id?: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerReferenceUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerReferenceCreateOrConnectWithoutUserInput = {
+    where: CareerReferenceWhereUniqueInput
+    create: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput>
+  }
+
+  export type CareerReferenceCreateManyUserInputEnvelope = {
+    data: CareerReferenceCreateManyUserInput | CareerReferenceCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ResumeCreateWithoutUserInput = {
+    id?: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ResumeUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ResumeCreateOrConnectWithoutUserInput = {
+    where: ResumeWhereUniqueInput
+    create: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput>
+  }
+
+  export type ResumeCreateManyUserInputEnvelope = {
+    data: ResumeCreateManyUserInput | ResumeCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CoverLetterCreateWithoutUserInput = {
+    id?: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CoverLetterUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CoverLetterCreateOrConnectWithoutUserInput = {
+    where: CoverLetterWhereUniqueInput
+    create: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput>
+  }
+
+  export type CoverLetterCreateManyUserInputEnvelope = {
+    data: CoverLetterCreateManyUserInput | CoverLetterCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -36123,6 +43684,161 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Skill"> | Date | string
   }
 
+  export type CareerExperienceUpsertWithWhereUniqueWithoutUserInput = {
+    where: CareerExperienceWhereUniqueInput
+    update: XOR<CareerExperienceUpdateWithoutUserInput, CareerExperienceUncheckedUpdateWithoutUserInput>
+    create: XOR<CareerExperienceCreateWithoutUserInput, CareerExperienceUncheckedCreateWithoutUserInput>
+  }
+
+  export type CareerExperienceUpdateWithWhereUniqueWithoutUserInput = {
+    where: CareerExperienceWhereUniqueInput
+    data: XOR<CareerExperienceUpdateWithoutUserInput, CareerExperienceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CareerExperienceUpdateManyWithWhereWithoutUserInput = {
+    where: CareerExperienceScalarWhereInput
+    data: XOR<CareerExperienceUpdateManyMutationInput, CareerExperienceUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CareerExperienceScalarWhereInput = {
+    AND?: CareerExperienceScalarWhereInput | CareerExperienceScalarWhereInput[]
+    OR?: CareerExperienceScalarWhereInput[]
+    NOT?: CareerExperienceScalarWhereInput | CareerExperienceScalarWhereInput[]
+    id?: StringFilter<"CareerExperience"> | string
+    userId?: StringFilter<"CareerExperience"> | string
+    company?: StringFilter<"CareerExperience"> | string
+    role?: StringFilter<"CareerExperience"> | string
+    experienceType?: EnumExperienceTypeFilter<"CareerExperience"> | $Enums.ExperienceType
+    location?: StringNullableFilter<"CareerExperience"> | string | null
+    startDate?: DateTimeFilter<"CareerExperience"> | Date | string
+    endDate?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    isCurrent?: BoolFilter<"CareerExperience"> | boolean
+    description?: StringFilter<"CareerExperience"> | string
+    highlights?: StringNullableListFilter<"CareerExperience">
+    skillsUsed?: StringNullableListFilter<"CareerExperience">
+    projectsLinked?: StringNullableListFilter<"CareerExperience">
+    verificationBadge?: StringNullableFilter<"CareerExperience"> | string | null
+    notes?: StringNullableFilter<"CareerExperience"> | string | null
+    isArchived?: BoolFilter<"CareerExperience"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerExperience"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerExperience"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerExperience"> | Date | string
+  }
+
+  export type CareerReferenceUpsertWithWhereUniqueWithoutUserInput = {
+    where: CareerReferenceWhereUniqueInput
+    update: XOR<CareerReferenceUpdateWithoutUserInput, CareerReferenceUncheckedUpdateWithoutUserInput>
+    create: XOR<CareerReferenceCreateWithoutUserInput, CareerReferenceUncheckedCreateWithoutUserInput>
+  }
+
+  export type CareerReferenceUpdateWithWhereUniqueWithoutUserInput = {
+    where: CareerReferenceWhereUniqueInput
+    data: XOR<CareerReferenceUpdateWithoutUserInput, CareerReferenceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CareerReferenceUpdateManyWithWhereWithoutUserInput = {
+    where: CareerReferenceScalarWhereInput
+    data: XOR<CareerReferenceUpdateManyMutationInput, CareerReferenceUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CareerReferenceScalarWhereInput = {
+    AND?: CareerReferenceScalarWhereInput | CareerReferenceScalarWhereInput[]
+    OR?: CareerReferenceScalarWhereInput[]
+    NOT?: CareerReferenceScalarWhereInput | CareerReferenceScalarWhereInput[]
+    id?: StringFilter<"CareerReference"> | string
+    userId?: StringFilter<"CareerReference"> | string
+    name?: StringFilter<"CareerReference"> | string
+    title?: StringFilter<"CareerReference"> | string
+    organization?: StringFilter<"CareerReference"> | string
+    email?: StringNullableFilter<"CareerReference"> | string | null
+    phone?: StringNullableFilter<"CareerReference"> | string | null
+    relationship?: StringFilter<"CareerReference"> | string
+    referenceType?: EnumReferenceTypeFilter<"CareerReference"> | $Enums.ReferenceType
+    notes?: StringNullableFilter<"CareerReference"> | string | null
+    isArchived?: BoolFilter<"CareerReference"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CareerReference"> | Date | string | null
+    createdAt?: DateTimeFilter<"CareerReference"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerReference"> | Date | string
+  }
+
+  export type ResumeUpsertWithWhereUniqueWithoutUserInput = {
+    where: ResumeWhereUniqueInput
+    update: XOR<ResumeUpdateWithoutUserInput, ResumeUncheckedUpdateWithoutUserInput>
+    create: XOR<ResumeCreateWithoutUserInput, ResumeUncheckedCreateWithoutUserInput>
+  }
+
+  export type ResumeUpdateWithWhereUniqueWithoutUserInput = {
+    where: ResumeWhereUniqueInput
+    data: XOR<ResumeUpdateWithoutUserInput, ResumeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ResumeUpdateManyWithWhereWithoutUserInput = {
+    where: ResumeScalarWhereInput
+    data: XOR<ResumeUpdateManyMutationInput, ResumeUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ResumeScalarWhereInput = {
+    AND?: ResumeScalarWhereInput | ResumeScalarWhereInput[]
+    OR?: ResumeScalarWhereInput[]
+    NOT?: ResumeScalarWhereInput | ResumeScalarWhereInput[]
+    id?: StringFilter<"Resume"> | string
+    userId?: StringFilter<"Resume"> | string
+    title?: StringFilter<"Resume"> | string
+    targetRole?: StringNullableFilter<"Resume"> | string | null
+    targetCompany?: StringNullableFilter<"Resume"> | string | null
+    resumeType?: EnumResumeTypeFilter<"Resume"> | $Enums.ResumeType
+    template?: EnumResumeTemplateFilter<"Resume"> | $Enums.ResumeTemplate
+    summary?: StringNullableFilter<"Resume"> | string | null
+    skills?: StringNullableListFilter<"Resume">
+    atsScore?: IntFilter<"Resume"> | number
+    contentJson?: JsonFilter<"Resume">
+    markdownContent?: StringNullableFilter<"Resume"> | string | null
+    version?: StringFilter<"Resume"> | string
+    isPrimary?: BoolFilter<"Resume"> | boolean
+    isFeatured?: BoolFilter<"Resume"> | boolean
+    visibility?: EnumVisibilityFilter<"Resume"> | $Enums.Visibility
+    isArchived?: BoolFilter<"Resume"> | boolean
+    deletedAt?: DateTimeNullableFilter<"Resume"> | Date | string | null
+    createdAt?: DateTimeFilter<"Resume"> | Date | string
+    updatedAt?: DateTimeFilter<"Resume"> | Date | string
+  }
+
+  export type CoverLetterUpsertWithWhereUniqueWithoutUserInput = {
+    where: CoverLetterWhereUniqueInput
+    update: XOR<CoverLetterUpdateWithoutUserInput, CoverLetterUncheckedUpdateWithoutUserInput>
+    create: XOR<CoverLetterCreateWithoutUserInput, CoverLetterUncheckedCreateWithoutUserInput>
+  }
+
+  export type CoverLetterUpdateWithWhereUniqueWithoutUserInput = {
+    where: CoverLetterWhereUniqueInput
+    data: XOR<CoverLetterUpdateWithoutUserInput, CoverLetterUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CoverLetterUpdateManyWithWhereWithoutUserInput = {
+    where: CoverLetterScalarWhereInput
+    data: XOR<CoverLetterUpdateManyMutationInput, CoverLetterUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CoverLetterScalarWhereInput = {
+    AND?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
+    OR?: CoverLetterScalarWhereInput[]
+    NOT?: CoverLetterScalarWhereInput | CoverLetterScalarWhereInput[]
+    id?: StringFilter<"CoverLetter"> | string
+    userId?: StringFilter<"CoverLetter"> | string
+    title?: StringFilter<"CoverLetter"> | string
+    recipientName?: StringNullableFilter<"CoverLetter"> | string | null
+    recipientRole?: StringNullableFilter<"CoverLetter"> | string | null
+    companyName?: StringNullableFilter<"CoverLetter"> | string | null
+    jobTitle?: StringNullableFilter<"CoverLetter"> | string | null
+    coverLetterType?: EnumCoverLetterTypeFilter<"CoverLetter"> | $Enums.CoverLetterType
+    body?: StringFilter<"CoverLetter"> | string
+    markdownContent?: StringNullableFilter<"CoverLetter"> | string | null
+    isArchived?: BoolFilter<"CoverLetter"> | boolean
+    deletedAt?: DateTimeNullableFilter<"CoverLetter"> | Date | string | null
+    createdAt?: DateTimeFilter<"CoverLetter"> | Date | string
+    updatedAt?: DateTimeFilter<"CoverLetter"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -36140,6 +43856,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -36159,6 +43879,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -36194,6 +43918,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -36213,6 +43941,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -36232,6 +43964,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -36251,6 +43987,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -36286,6 +44026,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -36305,6 +44049,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -36324,6 +44072,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -36343,6 +44095,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -36378,6 +44134,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -36397,6 +44157,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -36416,6 +44180,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -36435,6 +44203,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -36470,6 +44242,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -36489,6 +44265,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -36508,6 +44288,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -36527,6 +44311,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -36728,6 +44516,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -36747,6 +44539,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -37945,6 +45741,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -37964,6 +45764,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -37999,6 +45803,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -38018,6 +45826,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -38037,6 +45849,10 @@ export namespace Prisma {
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -38056,6 +45872,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -38091,6 +45911,10 @@ export namespace Prisma {
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -38110,6 +45934,10 @@ export namespace Prisma {
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -38129,6 +45957,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -38148,6 +45980,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -38183,6 +46019,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -38202,6 +46042,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -38221,6 +46065,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -38240,6 +46088,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -38275,6 +46127,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -38294,6 +46150,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -38355,6 +46215,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
     projects?: ProjectCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -38374,6 +46238,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
     projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
     professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -38445,6 +46313,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
     projects?: ProjectUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -38464,6 +46336,10 @@ export namespace Prisma {
     researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
     professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -38568,6 +46444,438 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutCareerExperiencesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCareerExperiencesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCareerExperiencesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCareerExperiencesInput, UserUncheckedCreateWithoutCareerExperiencesInput>
+  }
+
+  export type UserUpsertWithoutCareerExperiencesInput = {
+    update: XOR<UserUpdateWithoutCareerExperiencesInput, UserUncheckedUpdateWithoutCareerExperiencesInput>
+    create: XOR<UserCreateWithoutCareerExperiencesInput, UserUncheckedCreateWithoutCareerExperiencesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCareerExperiencesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCareerExperiencesInput, UserUncheckedUpdateWithoutCareerExperiencesInput>
+  }
+
+  export type UserUpdateWithoutCareerExperiencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutCareerReferencesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCareerReferencesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCareerReferencesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCareerReferencesInput, UserUncheckedCreateWithoutCareerReferencesInput>
+  }
+
+  export type UserUpsertWithoutCareerReferencesInput = {
+    update: XOR<UserUpdateWithoutCareerReferencesInput, UserUncheckedUpdateWithoutCareerReferencesInput>
+    create: XOR<UserCreateWithoutCareerReferencesInput, UserUncheckedCreateWithoutCareerReferencesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCareerReferencesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCareerReferencesInput, UserUncheckedUpdateWithoutCareerReferencesInput>
+  }
+
+  export type UserUpdateWithoutCareerReferencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCareerReferencesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutResumesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutResumesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutResumesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutResumesInput, UserUncheckedCreateWithoutResumesInput>
+  }
+
+  export type UserUpsertWithoutResumesInput = {
+    update: XOR<UserUpdateWithoutResumesInput, UserUncheckedUpdateWithoutResumesInput>
+    create: XOR<UserCreateWithoutResumesInput, UserUncheckedCreateWithoutResumesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutResumesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutResumesInput, UserUncheckedUpdateWithoutResumesInput>
+  }
+
+  export type UserUpdateWithoutResumesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutResumesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutCoverLettersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCoverLettersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCoverLettersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCoverLettersInput, UserUncheckedCreateWithoutCoverLettersInput>
+  }
+
+  export type UserUpsertWithoutCoverLettersInput = {
+    update: XOR<UserUpdateWithoutCoverLettersInput, UserUncheckedUpdateWithoutCoverLettersInput>
+    create: XOR<UserCreateWithoutCoverLettersInput, UserUncheckedCreateWithoutCoverLettersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCoverLettersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCoverLettersInput, UserUncheckedUpdateWithoutCoverLettersInput>
+  }
+
+  export type UserUpdateWithoutCoverLettersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCoverLettersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -38824,6 +47132,81 @@ export namespace Prisma {
     visibility?: $Enums.Visibility
     tags?: SkillCreatetagsInput | string[]
     notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerExperienceCreateManyUserInput = {
+    id?: string
+    company: string
+    role: string
+    experienceType?: $Enums.ExperienceType
+    location?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    isCurrent?: boolean
+    description: string
+    highlights?: CareerExperienceCreatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceCreateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceCreateprojectsLinkedInput | string[]
+    verificationBadge?: string | null
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerReferenceCreateManyUserInput = {
+    id?: string
+    name: string
+    title: string
+    organization: string
+    email?: string | null
+    phone?: string | null
+    relationship: string
+    referenceType?: $Enums.ReferenceType
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ResumeCreateManyUserInput = {
+    id?: string
+    title: string
+    targetRole?: string | null
+    targetCompany?: string | null
+    resumeType?: $Enums.ResumeType
+    template?: $Enums.ResumeTemplate
+    summary?: string | null
+    skills?: ResumeCreateskillsInput | string[]
+    atsScore?: number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: string | null
+    version?: string
+    isPrimary?: boolean
+    isFeatured?: boolean
+    visibility?: $Enums.Visibility
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CoverLetterCreateManyUserInput = {
+    id?: string
+    title: string
+    recipientName?: string | null
+    recipientRole?: string | null
+    companyName?: string | null
+    jobTitle?: string | null
+    coverLetterType?: $Enums.CoverLetterType
+    body: string
+    markdownContent?: string | null
     isArchived?: boolean
     deletedAt?: Date | string | null
     createdAt?: Date | string
@@ -39614,6 +47997,231 @@ export namespace Prisma {
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: SkillUpdatetagsInput | string[]
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerExperienceUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerExperienceUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerExperienceUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    company?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experienceType?: EnumExperienceTypeFieldUpdateOperationsInput | $Enums.ExperienceType
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    description?: StringFieldUpdateOperationsInput | string
+    highlights?: CareerExperienceUpdatehighlightsInput | string[]
+    skillsUsed?: CareerExperienceUpdateskillsUsedInput | string[]
+    projectsLinked?: CareerExperienceUpdateprojectsLinkedInput | string[]
+    verificationBadge?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerReferenceUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    organization?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    relationship?: StringFieldUpdateOperationsInput | string
+    referenceType?: EnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResumeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    targetRole?: NullableStringFieldUpdateOperationsInput | string | null
+    targetCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeType?: EnumResumeTypeFieldUpdateOperationsInput | $Enums.ResumeType
+    template?: EnumResumeTemplateFieldUpdateOperationsInput | $Enums.ResumeTemplate
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    skills?: ResumeUpdateskillsInput | string[]
+    atsScore?: IntFieldUpdateOperationsInput | number
+    contentJson?: JsonNullValueInput | InputJsonValue
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isFeatured?: BoolFieldUpdateOperationsInput | boolean
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CoverLetterUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientRole?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterType?: EnumCoverLetterTypeFieldUpdateOperationsInput | $Enums.CoverLetterType
+    body?: StringFieldUpdateOperationsInput | string
+    markdownContent?: NullableStringFieldUpdateOperationsInput | string | null
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
