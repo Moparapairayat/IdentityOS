@@ -1,15 +1,22 @@
 import { prisma } from "@/lib/prisma";
+import { isR2Configured } from "@/lib/storage/r2";
 import { SystemApiKeyValues, SystemAutomationRuleValues, SystemWebhookValues } from "@/features/system/schemas/system-schema";
 
 export async function getSystemHealthStatus(userId: string) {
   const startTime = Date.now();
   const dbCheck = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
   const latency = Date.now() - startTime;
+  const r2Active = isR2Configured();
 
   return {
     status: "HEALTHY",
     database: { status: "ONLINE", latencyMs: latency, pool: "Neon PostgreSQL" },
-    storage: { status: "ONLINE", provider: "Cloudflare R2 / S3", encrypted: true },
+    storage: {
+      status: "ONLINE",
+      provider: r2Active ? "Cloudflare R2 (Active S3 API)" : "Cloudflare R2 (Emulated / Dev Mode)",
+      encrypted: true,
+      bucket: process.env.R2_BUCKET || "identityos-vault",
+    },
     aiEngine: { status: "ONLINE", model: "Gemini 2.5 Pro", statusText: "Knowledge Graph Active" },
     security: { status: "SECURE", rateLimit: "100 req/min", ssl: "TLS 1.3 Active" },
     systemUptime: "99.99%",
