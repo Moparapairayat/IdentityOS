@@ -201,7 +201,8 @@ export async function performSemanticSearch(userId: string, searchTerm: string) 
   });
 
   projects.forEach((p) => {
-    if (p.name.toLowerCase().includes(term) || p.description.toLowerCase().includes(term)) {
+    const desc = p.description ?? "";
+    if (p.name.toLowerCase().includes(term) || desc.toLowerCase().includes(term)) {
       results.push({ type: "PROJECT", title: p.name, category: p.category, score: 95 });
     }
   });
@@ -284,6 +285,7 @@ export async function getTimelineIntelligence(userId: string) {
   const items: any[] = [];
 
   academics.forEach((a) => {
+    if (!a.startDate) return; // BUG-003 FIX: guard null date
     items.push({
       id: a.id,
       title: `${a.program} at ${a.institution}`,
@@ -294,6 +296,7 @@ export async function getTimelineIntelligence(userId: string) {
   });
 
   certs.forEach((c) => {
+    if (!c.issueDate) return; // BUG-003 FIX: guard null date
     items.push({
       id: c.id,
       title: `Certified ${c.title} (${c.issuer})`,
@@ -304,6 +307,7 @@ export async function getTimelineIntelligence(userId: string) {
   });
 
   experiences.forEach((e) => {
+    if (!e.startDate) return; // BUG-003 FIX: guard null date
     items.push({
       id: e.id,
       title: `${e.role} at ${e.company}`,

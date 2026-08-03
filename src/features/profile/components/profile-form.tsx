@@ -100,12 +100,22 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
             <Input
               placeholder="English, Turkish"
               {...register("languages", {
-                setValueAs: (value: string) =>
-                  value
+                setValueAs: (value: string | string[]) => {
+                  // value arrives as string[] on initial hydration (from defaultValues)
+                  // and as a plain string after user types — coerce to string first
+                  if (Array.isArray(value)) return value;
+                  return String(value ?? "")
                     .split(",")
                     .map((item) => item.trim())
-                    .filter(Boolean),
+                    .filter(Boolean);
+                },
               })}
+              // Display the array as a comma-separated string for editing
+              defaultValue={
+                Array.isArray(initialValues.languages)
+                  ? initialValues.languages.join(", ")
+                  : initialValues.languages
+              }
             />
           </Field>
         </CardContent>

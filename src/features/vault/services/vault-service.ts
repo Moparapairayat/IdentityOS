@@ -261,7 +261,7 @@ export async function getVaultAnalytics(userId: string) {
   const expiring30  = docs.filter((d) => d.hasExpiry && d.expiryDate && d.expiryDate > now && d.expiryDate <= in30Days).length;
   const expiring90  = docs.filter((d) => d.hasExpiry && d.expiryDate && d.expiryDate > now && d.expiryDate <= in90Days).length;
 
-  const totalStorage = docs.reduce((acc) => acc + 0, 0); // no fileSize in this select — computed differently
+  const totalStorage = docs.reduce((acc, d) => acc + (d.fileSize ?? 0), 0);
   const verifiedCount = docs.filter((d) => d.integrityStatus === "VERIFIED").length;
   const unverifiedCount = docs.filter((d) => d.integrityStatus === "UNVERIFIED").length;
 
@@ -302,7 +302,6 @@ export async function analyzeVaultIntelligence(userId: string) {
     where: { userId, deletedAt: null, isArchived: false },
   });
 
-  const now = new Date();
   const expiringDocs = docs
     .filter((d) => d.hasExpiry && d.expiryDate)
     .map((d) => ({ ...d, daysUntil: daysUntilExpiry(d.expiryDate)! }))
@@ -358,6 +357,7 @@ export async function getVaultAuditLog(userId: string, limit = 50) {
 }
 
 export async function getExpiringDocuments(userId: string, dayThreshold = 90) {
+  const now = new Date();
   const thresholdDate = new Date();
   thresholdDate.setDate(thresholdDate.getDate() + dayThreshold);
 
@@ -367,7 +367,8 @@ export async function getExpiringDocuments(userId: string, dayThreshold = 90) {
       deletedAt: null,
       isArchived: false,
       hasExpiry: true,
-      expiryDate: { lte: thresholdDate },
+      // BUG-002 FIX: Both bounds required — only docs expiring in the FUTURE within threshold
+      expiryDate: { gte: now, lte: thresholdDate },
       status: { not: "EXPIRED" as any },
     },
     orderBy: { expiryDate: "asc" },

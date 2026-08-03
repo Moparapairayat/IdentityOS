@@ -21,6 +21,9 @@ import {
   getSystemHealthStatus,
   getSystemWebhooks,
   recordAuditLog,
+  generateEnterpriseSecurityReport,
+  getSystemObservabilityMetrics,
+  triggerAiAutomationWorkflow,
 } from "@/features/system/services/system-service";
 
 export async function getSystemHealthStatusAction() {
@@ -105,19 +108,16 @@ export async function exportFullIdentityOSPackageAction() {
 
 export async function generateEnterpriseSecurityReportAction() {
   const session = await requireOwner();
-  const { generateEnterpriseSecurityReport } = await import("../services/system-service");
   return generateEnterpriseSecurityReport(session.user.id);
 }
 
 export async function getSystemObservabilityMetricsAction() {
   const session = await requireOwner();
-  const { getSystemObservabilityMetrics } = await import("../services/system-service");
   return getSystemObservabilityMetrics(session.user.id);
 }
 
 export async function triggerAiAutomationWorkflowAction(workflowType: string) {
   const session = await requireOwner();
-  const { triggerAiAutomationWorkflow } = await import("../services/system-service");
   return triggerAiAutomationWorkflow(session.user.id, workflowType);
 }
 

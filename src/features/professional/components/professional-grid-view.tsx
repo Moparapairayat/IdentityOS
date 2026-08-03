@@ -171,7 +171,19 @@ export function ProfessionalGridView({
               <div className="flex items-center gap-3 my-2">
                 <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary font-bold text-base shrink-0 overflow-hidden border border-primary/20">
                   {record.avatarUrl ? (
-                    <img src={record.avatarUrl} alt={record.username} className="w-full h-full object-cover" />
+                    <img
+                      src={record.avatarUrl}
+                      alt={record.username}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        // BUG-009 FIX: Graceful fallback on broken avatar image
+                        const target = e.currentTarget;
+                        target.style.display = "none";
+                        if (target.parentElement) {
+                          target.parentElement.textContent = record.username.charAt(0).toUpperCase();
+                        }
+                      }}
+                    />
                   ) : (
                     record.username.charAt(0).toUpperCase()
                   )}

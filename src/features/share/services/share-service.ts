@@ -1,5 +1,6 @@
 import { Prisma } from "../../../../prisma/generated/client";
 import { prisma } from "@/lib/prisma";
+import * as crypto from "crypto";
 import {
   ShareQueryValues,
   ShareLinkValues,
@@ -111,10 +112,15 @@ export async function createShareLink(userId: string, data: ShareLinkValues) {
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://identityos.org/access/${token}`;
   const verificationId = `IDV-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
 
+  // BUG-006 FIX: Hash password before storage — never store plaintext
+  const passwordHash = data.password
+    ? crypto.createHash("sha256").update(data.password).digest("hex")
+    : undefined;
+
   return prisma.shareLink.create({
     data: {
       ...data,
-      passwordHash: data.password || undefined,
+      passwordHash,
       token,
       qrCodeUrl,
       verificationId,
@@ -355,7 +361,9 @@ export async function unlockPublicShareWithPassword(
     return { status: "NOT_FOUND", message: "Share link not found" };
   }
 
-  if (link.passwordHash !== passwordAttempt && link.accessPin !== passwordAttempt) {
+  // BUG-007 FIX: Hash the attempt for comparison against stored hash
+  const hashedAttempt = crypto.createHash("sha256").update(passwordAttempt).digest("hex");
+  if (link.passwordHash !== hashedAttempt && link.accessPin !== passwordAttempt) {
     await prisma.shareAccessLog.create({
       data: {
         shareLinkId: link.id,

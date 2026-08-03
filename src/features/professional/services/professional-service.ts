@@ -295,6 +295,13 @@ export async function updateVerificationStatus(
   status: "UNVERIFIED" | "PENDING" | "VERIFIED" | "REJECTED",
   badge?: string
 ) {
+  // BUG-005 FIX: Always verify ownership before updating
+  const existing = await prisma.professionalProfile.findFirst({
+    where: { id, userId, deletedAt: null },
+    select: { id: true },
+  });
+  if (!existing) throw new Error("Profile not found or access denied");
+
   return prisma.professionalProfile.update({
     where: { id },
     data: {

@@ -109,6 +109,41 @@ export function VaultRecordFormDialog({
     }
   }, [initialData]);
 
+  // BUG-010 FIX: Reset form to blank defaults when dialog opens without initialData (new record)
+  useEffect(() => {
+    if (isOpen && !initialData) {
+      setFormData({
+        title: "",
+        description: "",
+        category: "CUSTOM",
+        status: "ACTIVE",
+        securityLevel: "CONFIDENTIAL",
+        fileName: "",
+        fileType: "pdf",
+        fileSize: 1024 * 500,
+        fileUrl: "https://vault.identityos.dev/docs/sample.pdf",
+        language: "English",
+        issuer: "",
+        issuingCountry: "",
+        documentNumber: "",
+        expiryDate: "",
+        hasExpiry: false,
+        reminderEnabled: false,
+        reminderDaysBefore: 30,
+        isPasswordProtected: false,
+        allowDownload: true,
+        allowPrint: false,
+        watermarkText: "",
+        tags: [],
+        notes: "",
+        isFeatured: false,
+        isPinned: false,
+        visibility: "PRIVATE",
+      });
+    }
+  }, [isOpen, initialData]);
+
+  // Do not render dialog when closed
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
