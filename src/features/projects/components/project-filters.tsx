@@ -4,6 +4,7 @@ import {
   Archive,
   BarChart3,
   Bot,
+  Cpu,
   Grid,
   History,
   Image as ImageIcon,
@@ -25,7 +26,8 @@ export type ProjectViewType =
   | "gallery"
   | "timeline"
   | "analytics"
-  | "ai";
+  | "ai"
+  | "engineering";
 
 interface ProjectFiltersProps {
   search: string;
@@ -200,6 +202,15 @@ export function ProjectFilters({
           >
             <Bot className="size-3.5" />
             AI Workspace
+          </Button>
+          <Button
+            variant={activeView === "engineering" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("engineering")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-blue-500 font-semibold"
+          >
+            <Cpu className="size-3.5 text-blue-500" />
+            AI Engineering
           </Button>
         </div>
       </div>

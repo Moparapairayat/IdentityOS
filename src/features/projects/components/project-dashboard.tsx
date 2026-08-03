@@ -30,6 +30,7 @@ import { ProjectTechLibrary } from "./project-tech-library";
 import { ProjectGalleryView } from "./project-gallery-view";
 import { ProjectAnalyticsView } from "./project-analytics-view";
 import { ProjectAiAssistantView } from "./project-ai-assistant-view";
+import { ProjectEngineeringView } from "./project-engineering-view";
 import { ProjectRecordFormDialog } from "./project-record-form-dialog";
 import { ProjectDetailModal } from "./project-detail-modal";
 
@@ -301,8 +302,10 @@ export function ProjectDashboard({ initialViewMode = "grid" }: ProjectDashboardP
         <ProjectTimelineView timelineItems={timelineItems} onView={handleViewClick} />
       ) : activeView === "analytics" ? (
         <ProjectAnalyticsView data={analyticsData} />
-      ) : (
+      ) : activeView === "ai" ? (
         <ProjectAiAssistantView projects={projectOptionsForAi} />
+      ) : (
+        <ProjectEngineeringView />
       )}
 
       {/* Form Modal */}

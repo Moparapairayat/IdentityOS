@@ -150,3 +150,22 @@ export async function generateAiProjectSummaryAction(projectId: string) {
   const session = await requireOwner();
   return generateAiProjectSummary(projectId, session.user.id);
 }
+
+export async function analyzeProjectEngineeringHealthAction() {
+  const session = await requireOwner();
+  const { analyzeProjectEngineeringHealth } = await import("../services/project-service");
+  return analyzeProjectEngineeringHealth(session.user.id);
+}
+
+export async function generateAiProjectDocumentationAction(projectId: string) {
+  const session = await requireOwner();
+  const { generateAiProjectDocumentation } = await import("../services/project-service");
+  return generateAiProjectDocumentation(session.user.id, projectId);
+}
+
+export async function fetchRepositoryMetadataAction(repoUrl: string) {
+  const session = await requireOwner();
+  const { fetchRepositoryMetadata } = await import("../services/project-service");
+  return fetchRepositoryMetadata(session.user.id, repoUrl);
+}
+
