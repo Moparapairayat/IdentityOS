@@ -4,12 +4,19 @@ export type DashboardMetricKey =
   "degrees" | "certificates" | "research" | "projects" | "skills" | "achievements";
 
 export async function getDashboardData(userId: string) {
-  const profile = await prisma.ownerProfile.findUnique({
-    where: { userId },
-    select: { handle: true, isPublic: true },
-  });
+  const [profile, user] = await Promise.all([
+    prisma.ownerProfile.findUnique({
+      where: { userId },
+      select: { handle: true, isPublic: true, headline: true },
+    }),
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { image: true },
+    }),
+  ]);
+
   return {
-    profile,
+    profile: profile ? { ...profile, image: user?.image || undefined } : null,
     metrics: [
       { key: "degrees", value: 0, detail: "Academic records will appear here" },
       { key: "certificates", value: 0, detail: "No certificates stored yet" },

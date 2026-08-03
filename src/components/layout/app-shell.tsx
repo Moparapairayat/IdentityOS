@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { CommandPalette } from "@/components/layout/command-palette";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AiCopilotDock } from "@/components/layout/ai-copilot-dock";
 
 export function AppShell({
   children,
@@ -19,6 +20,7 @@ export function AppShell({
         <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
       <CommandPalette />
+      <AiCopilotDock />
     </div>
   );
 }

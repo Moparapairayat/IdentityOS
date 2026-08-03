@@ -38,11 +38,11 @@ export function AppHeader({ user }: AppHeaderProps) {
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
-          className="bg-muted/30 text-muted-foreground hover:bg-muted hidden h-9 w-56 items-center gap-2 rounded-lg border px-3 text-left text-sm transition-colors sm:flex"
+          className="bg-card text-muted-foreground hover:bg-muted/40 hidden h-9.5 w-64 items-center gap-2 rounded-full border border-border/80 px-3.5 text-left text-xs font-medium transition-all shadow-2xs sm:flex"
         >
-          <Search className="size-4" aria-hidden="true" />
-          <span className="flex-1">Search</span>
-          <kbd className="bg-background rounded border px-1.5 py-0.5 text-[10px]">
+          <Search className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span className="flex-1">Search task or module...</span>
+          <kbd className="bg-muted text-muted-foreground rounded-md border border-border px-1.5 py-0.5 text-[9px] font-mono font-bold">
             ⌘ K
           </kbd>
         </button>
@@ -57,13 +57,13 @@ export function AppHeader({ user }: AppHeaderProps) {
         </Button>
         <details className="relative">
           <summary className="list-none">
-            <Button variant="ghost" size="icon" aria-label="Open notifications">
+            <Button variant="ghost" size="icon" className="rounded-full" aria-label="Open notifications">
               <Bell className="size-4" />
             </Button>
           </summary>
-          <div className="bg-popover absolute right-0 mt-2 w-80 rounded-xl border p-4 shadow-xl">
-            <p className="text-sm font-semibold">Notifications</p>
-            <p className="text-muted-foreground py-8 text-center text-sm">
+          <div className="bg-popover absolute right-0 mt-2 w-80 rounded-2xl border p-4 shadow-xl">
+            <p className="text-xs font-bold">Notifications</p>
+            <p className="text-muted-foreground py-8 text-center text-xs">
               You are all caught up.
             </p>
           </div>
@@ -73,31 +73,31 @@ export function AppHeader({ user }: AppHeaderProps) {
           <summary className="list-none">
             <Button
               variant="ghost"
-              className="h-9 gap-2 px-1.5"
+              className="h-9.5 gap-2.5 px-2 rounded-full border border-border/60 hover:bg-muted/50"
               aria-label="Open profile menu"
             >
               <Avatar src={user.image} alt={user.name} className="size-7" />
-              <span className="hidden max-w-28 truncate text-sm sm:inline">
+              <span className="hidden max-w-28 truncate text-xs font-bold sm:inline">
                 {user.name}
               </span>
             </Button>
           </summary>
-          <div className="bg-popover absolute right-0 mt-2 w-56 rounded-xl border p-1 shadow-xl">
+          <div className="bg-popover absolute right-0 mt-2 w-56 rounded-2xl border p-1.5 shadow-xl">
             <div className="border-b px-3 py-2">
-              <p className="truncate text-sm font-medium">{user.name}</p>
-              <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+              <p className="truncate text-xs font-bold">{user.name}</p>
+              <p className="text-muted-foreground truncate text-[11px] font-mono">{user.email}</p>
             </div>
             <button
               type="button"
               onClick={() => router.push("/profile")}
-              className="hover:bg-accent mt-1 flex w-full rounded-lg px-3 py-2 text-left text-sm"
+              className="hover:bg-accent mt-1 flex w-full rounded-xl px-3 py-2 text-left text-xs font-semibold"
             >
-              Profile
+              Profile Settings
             </button>
             <button
               type="button"
               onClick={signOut}
-              className="text-destructive hover:bg-destructive/10 flex w-full rounded-lg px-3 py-2 text-left text-sm"
+              className="text-destructive hover:bg-destructive/10 flex w-full rounded-xl px-3 py-2 text-left text-xs font-semibold"
             >
               Sign out
             </button>
@@ -105,10 +105,10 @@ export function AppHeader({ user }: AppHeaderProps) {
         </details>
         <Button
           size="sm"
-          className="hidden sm:inline-flex"
+          className="hidden sm:inline-flex h-9 rounded-full px-4 font-bold text-xs bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0 gap-1.5"
           onClick={() => setCommandPaletteOpen(true)}
         >
-          <Plus className="size-4" aria-hidden="true" /> Quick action
+          <Plus className="size-3.5" aria-hidden="true" /> Quick action
         </Button>
       </div>
     </header>

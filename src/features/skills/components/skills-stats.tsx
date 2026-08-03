@@ -1,7 +1,6 @@
 "use client";
 
-import { Sparkles, ShieldCheck, FileCheck, Brain, Layers, Activity } from "lucide-react";
-import { StatCard } from "@/components/ui/stat-card";
+import { Sparkles, ShieldCheck, FileCheck, Brain, Layers, Activity, ArrowUpRight } from "lucide-react";
 
 interface SkillsStatsProps {
   stats: {
@@ -16,43 +15,82 @@ interface SkillsStatsProps {
 
 export function SkillsStats({ stats }: SkillsStatsProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      <StatCard
-        label="Total Skills"
-        value={stats.totalSkills}
-        detail="Cataloged capabilities"
-        icon={Sparkles}
-      />
-      <StatCard
-        label="Verified Skills"
-        value={stats.verifiedSkills}
-        detail="Substantiated by evidence"
-        icon={ShieldCheck}
-      />
-      <StatCard
-        label="Evidence Links"
-        value={stats.totalEvidenceCount}
-        detail="Projects, certs & papers"
-        icon={FileCheck}
-      />
-      <StatCard
-        label="AI Confidence"
-        value={`${stats.avgConfidence}%`}
-        detail="Average evidence score"
-        icon={Brain}
-      />
-      <StatCard
-        label="Primary Domain"
-        value={stats.topCategory}
-        detail="Highest concentration"
-        icon={Layers}
-      />
-      <StatCard
-        label="Learning Progress"
-        value={`${stats.learningProgress}%`}
-        detail="Evidence-backed completion"
-        icon={Activity}
-      />
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Donezo Highlight Card 1 */}
+      <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-5 shadow-lg flex flex-col justify-between space-y-4 relative overflow-hidden group">
+        <div className="flex items-start justify-between">
+          <span className="text-xs font-semibold text-emerald-100/80">Total Skills Cataloged</span>
+          <div className="flex size-8 items-center justify-center rounded-full bg-white/10 text-white group-hover:scale-110 transition-transform">
+            <ArrowUpRight className="size-4" />
+          </div>
+        </div>
+        <div>
+          <span className="text-4xl font-extrabold text-white tracking-tight">{stats.totalSkills}</span>
+          <div className="flex items-center gap-1.5 mt-2 text-[10px] text-emerald-200">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-700/80 px-2 py-0.5 font-bold text-white">
+              AI Mapped
+            </span>
+            <span>Evidence Engine Active</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Card 2 */}
+      <div className="rounded-3xl border border-border/80 bg-card p-5 shadow-sm flex flex-col justify-between space-y-4 relative group hover:border-emerald-600/40 transition-colors">
+        <div className="flex items-start justify-between">
+          <span className="text-xs font-semibold text-muted-foreground">Verified Proofs</span>
+          <div className="flex size-8 items-center justify-center rounded-full bg-muted text-foreground group-hover:scale-110 transition-transform">
+            <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+          </div>
+        </div>
+        <div>
+          <span className="text-4xl font-extrabold text-foreground tracking-tight">{stats.verifiedSkills}</span>
+          <div className="flex items-center gap-1.5 mt-2 text-[10px] text-muted-foreground">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 font-bold">
+              {stats.totalEvidenceCount} Links
+            </span>
+            <span>Backed by Repo & Certs</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Card 3 */}
+      <div className="rounded-3xl border border-border/80 bg-card p-5 shadow-sm flex flex-col justify-between space-y-4 relative group hover:border-emerald-600/40 transition-colors">
+        <div className="flex items-start justify-between">
+          <span className="text-xs font-semibold text-muted-foreground">AI Confidence Score</span>
+          <div className="flex size-8 items-center justify-center rounded-full bg-muted text-foreground group-hover:scale-110 transition-transform">
+            <Brain className="size-4 text-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <span className="text-4xl font-extrabold text-foreground tracking-tight">{stats.avgConfidence}%</span>
+          <div className="flex items-center gap-1.5 mt-2 text-[10px] text-muted-foreground">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 font-bold">
+              Gemini 2.5
+            </span>
+            <span>Evaluated Score</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Card 4 */}
+      <div className="rounded-3xl border border-border/80 bg-card p-5 shadow-sm flex flex-col justify-between space-y-4 relative group hover:border-emerald-600/40 transition-colors">
+        <div className="flex items-start justify-between">
+          <span className="text-xs font-semibold text-muted-foreground">Learning Velocity</span>
+          <div className="flex size-8 items-center justify-center rounded-full bg-muted text-foreground group-hover:scale-110 transition-transform">
+            <Activity className="size-4 text-emerald-600 dark:text-emerald-400" />
+          </div>
+        </div>
+        <div>
+          <span className="text-4xl font-extrabold text-foreground tracking-tight">{stats.learningProgress}%</span>
+          <div className="flex items-center gap-1.5 mt-2 text-[10px] text-muted-foreground">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 font-bold">
+              High Growth
+            </span>
+            <span>Top Domain: {stats.topCategory}</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

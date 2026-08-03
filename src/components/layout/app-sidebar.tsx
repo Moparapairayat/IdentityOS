@@ -45,12 +45,12 @@ export function AppSidebar() {
                   onClick={() => setMobileNavigationOpen(false)}
                   title={isSidebarCollapsed ? item.label : undefined}
                   className={cn(
-                    "group text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none",
-                    isActive && "bg-secondary text-secondary-foreground font-medium",
-                    isSidebarCollapsed && "justify-center px-0",
+                    "group text-muted-foreground hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-400 focus-visible:ring-ring flex h-10 items-center gap-3 rounded-2xl px-3.5 text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:outline-none",
+                    isActive && "bg-emerald-700 text-white dark:bg-emerald-800 dark:text-white font-bold shadow-md hover:bg-emerald-700 hover:text-white",
+                    isSidebarCollapsed && "justify-center px-0 rounded-xl",
                   )}
                 >
-                  <Icon className="size-4 shrink-0" aria-hidden="true" />
+                  <Icon className={cn("size-4 shrink-0", isActive && "text-white")} aria-hidden="true" />
                   <span className={cn("truncate", isSidebarCollapsed && "sr-only")}>
                     {item.label}
                   </span>
@@ -60,6 +60,28 @@ export function AppSidebar() {
           </div>
         </div>
       ))}
+
+      {/* Donezo-style Bottom Dark Promo Box */}
+      {!isSidebarCollapsed && (
+        <div className="mt-auto pt-4">
+          <div className="rounded-3xl bg-slate-950 text-white p-4 space-y-3 border border-emerald-900/50 shadow-lg relative overflow-hidden">
+            <div className="absolute -right-6 -top-6 size-20 rounded-full bg-emerald-500/20 blur-xl pointer-events-none" />
+            <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-xs">
+              🔒
+            </div>
+            <div>
+              <span className="font-bold text-xs text-white block">IdentityOS Vault</span>
+              <span className="text-[10px] text-emerald-300/80 block">Zero-Trust & R2 Active</span>
+            </div>
+            <Link
+              href="/vault"
+              className="inline-flex w-full items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white transition-colors"
+            >
+              Open Vault
+            </Link>
+          </div>
+        </div>
+      )}
     </nav>
   );
 

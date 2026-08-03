@@ -208,10 +208,20 @@ export function CareerDashboard({ initialViewMode = "grid" }: CareerDashboardPro
         description="Build job-ready ATS resumes, academic CVs, research profiles, cover letters, and references populated automatically from IdentityOS."
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => loadData()} disabled={isLoading}>
-              <RefreshCw className={`size-4 ${isLoading ? "animate-spin" : ""}`} />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => loadData()}
+              disabled={isLoading}
+              className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+            >
+              <RefreshCw className={`size-3.5 ${isLoading ? "animate-spin" : ""}`} /> Refresh
             </Button>
-            <Button onClick={handleAddClick} size="sm" className="gap-1.5 font-semibold">
+            <Button
+              onClick={handleAddClick}
+              size="sm"
+              className="h-10 rounded-full px-5 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0"
+            >
               <Plus className="size-4" /> Create Resume Version
             </Button>
           </div>

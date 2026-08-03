@@ -178,13 +178,16 @@ export function AcademicDashboard() {
             size="sm"
             onClick={fetchData}
             disabled={isPending}
-            className="h-9 gap-1.5 text-xs"
+            className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
           >
-            <RefreshCw className={`size-3.5 ${isPending ? "animate-spin" : ""}`} />
-            Refresh
+            <RefreshCw className={`size-3.5 ${isPending ? "animate-spin" : ""}`} /> Refresh
           </Button>
 
-          <Button size="sm" onClick={handleCreateNew} className="h-9 gap-1.5 text-xs font-semibold">
+          <Button
+            size="sm"
+            onClick={handleCreateNew}
+            className="h-10 rounded-full px-5 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0"
+          >
             <Plus className="size-4" /> Add Qualification
           </Button>
         </div>

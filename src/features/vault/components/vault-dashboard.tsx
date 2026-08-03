@@ -116,14 +116,25 @@ export function VaultDashboard() {
     <section className="space-y-6">
       {/* Page Header */}
       <PageHeader
+        eyebrow="Zero Trust Storage & Evidence Registry"
         title="Zero Trust Digital Vault"
-        description="Encrypted, auditable, versioned & zero-trust protected digital identity evidence."
+        description="Encrypted, auditable, versioned & zero-trust protected digital identity evidence stored directly in Cloudflare R2."
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={loadData} disabled={isLoading} className="gap-1.5 text-xs">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={loadData}
+              disabled={isLoading}
+              className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+            >
               <RefreshCw className={`size-3.5 ${isLoading ? "animate-spin" : ""}`} /> Refresh
             </Button>
-            <Button size="sm" onClick={handleOpenNewForm} className="gap-1.5 font-semibold text-xs bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Button
+              size="sm"
+              onClick={handleOpenNewForm}
+              className="h-10 rounded-full px-5 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0"
+            >
               <Plus className="size-4" /> Add Vault Document
             </Button>
           </div>
