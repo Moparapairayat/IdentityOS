@@ -4,6 +4,7 @@ import {
   Archive,
   BarChart3,
   Bot,
+  Brain,
   Briefcase,
   FileCheck,
   FileText,
@@ -24,7 +25,8 @@ export type CareerViewType =
   | "experience"
   | "reference"
   | "analytics"
-  | "ai";
+  | "ai"
+  | "intelligence";
 
 interface CareerFiltersProps {
   search: string;
@@ -165,6 +167,15 @@ export function CareerFilters({
           >
             <Bot className="size-3.5" />
             AI Career Suite
+          </Button>
+          <Button
+            variant={activeView === "intelligence" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("intelligence")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-indigo-500 font-semibold"
+          >
+            <Brain className="size-3.5 text-indigo-500" />
+            AI Intelligence
           </Button>
         </div>
       </div>

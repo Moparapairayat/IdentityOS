@@ -220,3 +220,28 @@ export async function generateAiResumeSummaryAction(targetRole?: string) {
   const session = await requireOwner();
   return generateAiResumeSummary(session.user.id, targetRole);
 }
+
+export async function analyzeCareerIntelligenceAction() {
+  const session = await requireOwner();
+  const { analyzeCareerIntelligence } = await import("../services/career-service");
+  return analyzeCareerIntelligence(session.user.id);
+}
+
+export async function analyzeJobDescriptionMatchAction(jobDescription: string) {
+  const session = await requireOwner();
+  const { analyzeJobDescriptionMatch } = await import("../services/career-service");
+  return analyzeJobDescriptionMatch(session.user.id, jobDescription);
+}
+
+export async function generateInterviewPrepAction(targetRole?: string) {
+  const session = await requireOwner();
+  const { generateInterviewPrep } = await import("../services/career-service");
+  return generateInterviewPrep(session.user.id, targetRole);
+}
+
+export async function buildCareerTimelineAction() {
+  const session = await requireOwner();
+  const { buildCareerTimeline } = await import("../services/career-service");
+  return buildCareerTimeline(session.user.id);
+}
+

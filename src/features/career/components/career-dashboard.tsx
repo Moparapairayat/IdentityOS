@@ -32,6 +32,7 @@ import { CareerExperienceManager } from "./career-experience-manager";
 import { CareerReferenceManager } from "./career-reference-manager";
 import { CareerAnalyticsView } from "./career-analytics-view";
 import { CareerAiAssistantView } from "./career-ai-assistant-view";
+import { CareerIntelligenceView } from "./career-intelligence-view";
 import { CareerRecordFormDialog } from "./career-record-form-dialog";
 import { CareerDetailModal } from "./career-detail-modal";
 
@@ -260,8 +261,10 @@ export function CareerDashboard({ initialViewMode = "grid" }: CareerDashboardPro
         <CareerReferenceManager references={references} onRefresh={loadData} onDelete={handleDeleteReference} />
       ) : activeView === "analytics" ? (
         <CareerAnalyticsView data={analyticsData} />
-      ) : (
+      ) : activeView === "ai" ? (
         <CareerAiAssistantView />
+      ) : (
+        <CareerIntelligenceView />
       )}
 
       {/* Form Modal */}
