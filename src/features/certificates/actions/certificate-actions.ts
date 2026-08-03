@@ -105,3 +105,16 @@ export async function getCertificateTimelineAction() {
   const session = await requireOwner();
   return getCertificateTimeline(session.user.id);
 }
+
+export async function analyzeCertificateTrustScoreAction() {
+  const session = await requireOwner();
+  const { analyzeCertificateTrustScore } = await import("../services/certificate-service");
+  return analyzeCertificateTrustScore(session.user.id);
+}
+
+export async function parseCertificateDocumentAction(rawText: string) {
+  const session = await requireOwner();
+  const { parseCertificateDocument } = await import("../services/certificate-service");
+  return parseCertificateDocument(session.user.id, rawText);
+}
+

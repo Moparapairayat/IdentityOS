@@ -167,3 +167,15 @@ export async function deleteAcademicAttachmentAction(id: string) {
   revalidatePath("/academic");
   return { success: true };
 }
+
+export async function analyzeTranscriptDataAction() {
+  const session = await requireOwner();
+  const { analyzeTranscriptData } = await import("../services/academic-service");
+  return analyzeTranscriptData(session.user.id);
+}
+
+export async function parseTranscriptDocumentAction(rawText: string) {
+  const session = await requireOwner();
+  const { parseTranscriptDocument } = await import("../services/academic-service");
+  return parseTranscriptDocument(session.user.id, rawText);
+}

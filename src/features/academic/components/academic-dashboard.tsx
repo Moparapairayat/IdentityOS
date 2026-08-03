@@ -9,6 +9,7 @@ import { AcademicGridView } from "./academic-grid-view";
 import { AcademicTableView } from "./academic-table-view";
 import { AcademicTimelineView } from "./academic-timeline-view";
 import { AcademicAnalyticsView } from "./academic-analytics-view";
+import { AcademicTranscriptAnalyzerView } from "./academic-transcript-analyzer-view";
 import { AcademicRecordFormDialog } from "./academic-record-form-dialog";
 import { AcademicRecordDetailModal } from "./academic-record-detail-modal";
 import { AcademicTranscriptGeneratorModal } from "./academic-transcript-generator-modal";
@@ -248,6 +249,8 @@ export function AcademicDashboard() {
           )}
 
           {activeView === "analytics" && <AcademicAnalyticsView data={analyticsData} />}
+
+          {activeView === "analyzer" && <AcademicTranscriptAnalyzerView />}
         </>
       )}
 

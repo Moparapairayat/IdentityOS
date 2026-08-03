@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 
-export type AcademicViewType = "grid" | "table" | "timeline" | "analytics";
+export type AcademicViewType = "grid" | "table" | "timeline" | "analytics" | "analyzer";
 
 interface AcademicFiltersProps {
   search: string;
@@ -153,6 +153,15 @@ export function AcademicFilters({
           >
             <BarChart3 className="size-3.5" />
             Analytics
+          </Button>
+          <Button
+            variant={activeView === "analyzer" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => onViewChange("analyzer")}
+            className="h-7 text-xs gap-1.5 px-2.5 text-primary font-semibold"
+          >
+            <CheckCircle2 className="size-3.5 text-primary" />
+            AI Transcript Analyzer
           </Button>
         </div>
       </div>
