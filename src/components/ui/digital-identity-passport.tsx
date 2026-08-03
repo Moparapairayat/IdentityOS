@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ShieldCheck, QrCode, Check, Copy } from "lucide-react";
 
 interface DigitalIdentityPassportProps {
@@ -28,11 +28,15 @@ export function DigitalIdentityPassport({
   className = "",
 }: DigitalIdentityPassportProps) {
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("https://identityos.io");
 
-  const verifyUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/access/${verificationToken}`
-      : `https://identityos.io/access/${verificationToken}`;
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setOrigin(window.location.origin);
+    }
+  }, []);
+
+  const verifyUrl = `${origin}/access/${verificationToken}`;
 
   const handleCopyToken = () => {
     navigator.clipboard.writeText(verificationToken);

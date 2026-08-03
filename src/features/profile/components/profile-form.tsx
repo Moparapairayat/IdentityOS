@@ -88,29 +88,96 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
       ? { label: "⚡ Silver Verified Scholar", color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30" }
       : { label: "🌱 Bronze Starter Identity", color: "text-blue-500 bg-blue-500/10 border-blue-500/30" };
 
+function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const canvas = document.createElement("canvas");
+      let width = img.width;
+      let height = img.height;
+
+      if (width > maxWidth || height > maxWidth) {
+        if (width > height) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        } else {
+          width = Math.round((width * maxWidth) / height);
+          height = maxWidth;
+        }
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      ctx.drawImage(img, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      resolve(dataUrl);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsDataURL(file);
+    };
+    img.src = url;
+  });
+}
+
   const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setIsUploadingImage(true);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("category", "avatars");
+      // 1. Instant client-side compression (< 80KB) for crisp avatar and fast payload
+      const localDataUrl = await compressImage(file);
 
-      const res = await fetch("/api/storage/upload", {
-        method: "POST",
-        body: formData,
-      });
+      setValue("image", localDataUrl, { shouldValidate: true, shouldDirty: true });
 
-      const data = await res.json();
-      if (data.url) {
-        setValue("image", data.url, { shouldValidate: true, shouldDirty: true });
+      // 2. Upload original image file to Storage API
+      let finalImageUrl = localDataUrl;
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("category", "avatars");
+
+        const res = await fetch("/api/storage/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+        // Use R2 public URL if configured, otherwise fallback to compressed Data URL
+        if (data.url && !data.url.includes("vault.identityos.dev")) {
+          finalImageUrl = data.url;
+          setValue("image", finalImageUrl, { shouldValidate: true, shouldDirty: true });
+        }
+      } catch (uploadErr) {
+        console.warn("Storage upload failed, falling back to local compressed image data", uploadErr);
       }
+
+      // 3. Auto-save profile so DB is updated with new image immediately
+      const currentValues = watch();
+      await updateProfile({
+        ...currentValues,
+        image: finalImageUrl,
+      });
+      setStatus("saved");
+      setTimeout(() => setStatus("idle"), 3000);
     } catch (err) {
-      console.error("Failed to upload avatar image to storage", err);
+      console.error("Failed to update profile photo", err);
     } finally {
       setIsUploadingImage(false);
+      e.target.value = "";
     }
   };
 
@@ -207,86 +274,89 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
       <div className="grid grid-cols-12 gap-6 items-start">
         {/* Left Column: Tabbed Form Studio */}
         <div className="col-span-12 lg:col-span-7 space-y-4">
-          {/* Profile Setup & Completion Score Card Widget (Dark Emerald Theme like Dashboard Stat Card 1) */}
-          <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-5 shadow-md relative overflow-hidden group">
-            {/* Wavy Ribbon Swirl Background SVG */}
-            <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 pointer-events-none" preserveAspectRatio="none">
-              {[...Array(14)].map((_, i) => (
-                <path
-                  key={i}
-                  d={`M -30 ${20 + i * 6} C 50 ${-15 + i * 2.5}, 120 ${100 + i * 3}, 230 ${10 + i * 7}`}
-                  fill="none"
-                  stroke={`rgba(255, 255, 255, ${0.05 + (i % 6) * 0.035})`}
-                  strokeWidth={1.4 + i * 0.25}
-                />
-              ))}
-            </svg>
+          {/* Profile Setup & Completion Score Card Widget (Modern Sleek Card) */}
+          <div className="rounded-2xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white p-4.5 border border-emerald-800/40 shadow-sm relative overflow-hidden group">
+            {/* Subtle background ambient glow */}
+            <div className="absolute -top-12 -right-12 size-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="relative z-10 space-y-3.5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-2xl bg-white/15 text-white font-black text-base border border-white/20 shadow-xs">
-                    {completionScore}%
+            <div className="relative z-10 space-y-3">
+              {/* Top Row: Title, Badge & Percentage */}
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <ShieldCheck className="size-4" />
                   </div>
-                  <div>
-                    <h3 className="text-sm font-extrabold text-white tracking-tight leading-none">Profile Setup Score</h3>
-                    <span className="inline-block text-[10px] font-bold px-2 py-0.5 mt-1 rounded-full bg-white/20 text-emerald-100 border border-white/25">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm font-bold text-white tracking-tight">Profile Strength</h3>
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
                       {identityLevel.label}
                     </span>
                   </div>
                 </div>
 
-                <span className="text-xs font-bold text-emerald-100">
-                  {completionScore === 100 ? "🎉 100% Fully Verified" : `${100 - completionScore}% remaining`}
-                </span>
+                <div className="text-right shrink-0">
+                  <span className="text-sm font-extrabold text-emerald-300">{completionScore}%</span>
+                  {completionScore < 100 ? (
+                    <span className="text-xs text-emerald-200/70 font-medium ml-1.5">
+                      ({100 - completionScore}% remaining)
+                    </span>
+                  ) : (
+                    <span className="text-xs text-emerald-300 font-semibold ml-1.5">
+                      🎉 Fully Verified
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-black/25 h-2.5 rounded-full overflow-hidden p-0.5 border border-white/15">
+              <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden p-0.5 border border-emerald-500/20">
                 <div
-                  className="bg-gradient-to-r from-emerald-300 to-emerald-100 h-full rounded-full transition-all duration-500 shadow-xs"
+                  className="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200 h-full rounded-full transition-all duration-500 shadow-xs"
                   style={{ width: `${completionScore}%` }}
                 />
               </div>
 
-              {/* Quick Action Item Suggestions */}
+              {/* Quick Action Suggestions */}
               {completionScore < 100 && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[10px] font-bold text-emerald-200/80 mr-1">Quick Suggestions:</span>
+                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-emerald-800/30">
+                  <div className="flex items-center gap-1 text-xs font-semibold text-emerald-200/80 mr-1">
+                    <Sparkles className="size-3 text-emerald-400" />
+                    <span>Suggestions:</span>
+                  </div>
                   {!imageValid && (
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer border border-white/20"
+                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
                     >
-                      + Add Photo (+15%)
+                      + Add Photo <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
                     </button>
                   )}
                   {!headlineValid && (
                     <button
                       type="button"
                       onClick={() => setActiveTab("professional")}
-                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer border border-white/20"
+                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
                     >
-                      + Add Headline (+15%)
+                      + Add Headline <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
                     </button>
                   )}
                   {!bioValid && (
                     <button
                       type="button"
                       onClick={() => setActiveTab("professional")}
-                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer border border-white/20"
+                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
                     >
-                      + Write Bio (+15%)
+                      + Write Bio <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
                     </button>
                   )}
                   {!linksValid && (
                     <button
                       type="button"
                       onClick={() => setActiveTab("links")}
-                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer border border-white/20"
+                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
                     >
-                      + Connect Social Links (+10%)
+                      + Connect Social Links <span className="text-emerald-300 text-[10px] font-bold">(+10%)</span>
                     </button>
                   )}
                 </div>

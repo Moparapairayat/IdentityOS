@@ -4,6 +4,10 @@ export interface GeminiGenerateOptions {
   prompt: string;
   systemInstruction?: string;
   modelName?: string;
+  inlineData?: {
+    mimeType: string;
+    data: string;
+  };
 }
 
 /**
@@ -25,7 +29,7 @@ function getGeminiClient(): GoogleGenAI {
 }
 
 /**
- * Executes a real live Gemini 2.5 model generation call.
+ * Executes a real live Gemini 2.5 model generation call (supports Vision & Text).
  */
 export async function generateGeminiContent(options: GeminiGenerateOptions): Promise<string | null> {
   if (!isGeminiConfigured()) {
@@ -36,9 +40,24 @@ export async function generateGeminiContent(options: GeminiGenerateOptions): Pro
     const ai = getGeminiClient();
     const model = options.modelName || "gemini-2.5-flash";
 
+    let contents: any = options.prompt;
+    if (options.inlineData) {
+      contents = [
+        {
+          inlineData: {
+            mimeType: options.inlineData.mimeType,
+            data: options.inlineData.data,
+          },
+        },
+        {
+          text: options.prompt,
+        },
+      ];
+    }
+
     const response = await ai.models.generateContent({
       model,
-      contents: options.prompt,
+      contents,
       config: options.systemInstruction
         ? { systemInstruction: options.systemInstruction }
         : undefined,

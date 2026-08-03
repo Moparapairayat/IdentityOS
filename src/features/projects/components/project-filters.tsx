@@ -14,9 +14,6 @@ import {
   Search,
   Star,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 
 export type ProjectViewType =
   | "grid"
@@ -47,7 +44,7 @@ interface ProjectFiltersProps {
   onResetFilters: () => void;
 }
 
-const projectTypeOptions = [
+const PROJECT_TYPE_OPTIONS = [
   { value: "ALL", label: "All Project Types" },
   { value: "SOFTWARE", label: "Software Projects" },
   { value: "ACADEMIC", label: "Academic Projects" },
@@ -58,38 +55,29 @@ const projectTypeOptions = [
   { value: "PERSONAL", label: "Personal Projects" },
 ];
 
-const categoryOptions = [
-  { value: "ALL", label: "All Categories" },
-  { value: "WEB_APPLICATION", label: "Web Application" },
-  { value: "MOBILE_APPLICATION", label: "Mobile Application" },
-  { value: "DESKTOP_APPLICATION", label: "Desktop Application" },
-  { value: "AI_PROJECT", label: "AI & Machine Learning" },
-  { value: "DATA_SCIENCE", label: "Data Science" },
-  { value: "CYBER_SECURITY", label: "Cyber Security" },
-  { value: "CLOUD", label: "Cloud & Infrastructure" },
-  { value: "DEVOPS", label: "DevOps & Automation" },
-  { value: "IOT", label: "IoT & Embedded" },
-  { value: "BLOCKCHAIN", label: "Blockchain" },
-  { value: "GAME_DEVELOPMENT", label: "Game Development" },
+const CATEGORY_OPTIONS = [
+  { value: "ALL", label: "All Tech Categories" },
+  { value: "WEB", label: "Web Development" },
+  { value: "MOBILE", label: "Mobile Apps" },
+  { value: "AI_ML", label: "AI / Machine Learning" },
+  { value: "SYSTEMS", label: "Systems & Cloud" },
+  { value: "CYBERSECURITY", label: "Cybersecurity" },
+  { value: "DATA", label: "Data Engineering" },
 ];
 
-const statusOptions = [
+const STATUS_OPTIONS = [
   { value: "ALL", label: "All Statuses" },
   { value: "COMPLETED", label: "Completed" },
-  { value: "DEVELOPMENT", label: "In Development" },
-  { value: "TESTING", label: "In Testing" },
-  { value: "DEPLOYMENT", label: "Deployed" },
-  { value: "MAINTENANCE", label: "In Maintenance" },
-  { value: "PLANNING", label: "Planning" },
-  { value: "ON_HOLD", label: "On Hold" },
+  { value: "IN_PROGRESS", label: "In Progress" },
+  { value: "MAINTENANCE", label: "Maintenance" },
+  { value: "PLANNED", label: "Planned" },
 ];
 
-const sortOptions = [
+const SORT_OPTIONS = [
   { value: "newest", label: "Newest First" },
   { value: "oldest", label: "Oldest First" },
-  { value: "recentlyUpdated", label: "Recently Updated" },
-  { value: "name", label: "Alphabetical (A-Z)" },
-  { value: "complexity", label: "Team Size / Complexity" },
+  { value: "title", label: "Project Title (A-Z)" },
+  { value: "stars", label: "Most Starred" },
 ];
 
 export function ProjectFilters({
@@ -117,141 +105,182 @@ export function ProjectFilters({
     isArchived;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border/80 bg-card p-4 shadow-sm">
-      {/* Search & View Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-          <Input
-            placeholder="Search projects by name, technology, category, status, repository, tags..."
+    <div className="flex flex-col gap-2.5">
+      {/* Primary Toolbar Row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        {/* Natural Search Input */}
+        <div className="relative flex-1 min-w-[240px]">
+          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/70" />
+          <input
+            type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-9 h-9 text-sm"
+            placeholder="Search projects by title, tech stack, repository..."
+            className="w-full h-9 pl-9 pr-4 text-xs rounded-xl border border-border/70 bg-card hover:border-border focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/50 transition-all shadow-2xs text-foreground placeholder:text-muted-foreground/60"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-muted/60 p-1 border border-border/60">
-          <Button
-            variant={activeView === "grid" ? "secondary" : "ghost"}
-            size="sm"
+        {/* View Mode Segmented Control */}
+        <div className="flex flex-wrap items-center gap-0.5 rounded-xl bg-muted/40 p-1 border border-border/40 shrink-0">
+          <button
             onClick={() => onViewChange("grid")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "grid"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Grid className="size-3.5" />
-            Grid
-          </Button>
-          <Button
-            variant={activeView === "table" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("table")}
-            className="h-7 text-xs gap-1.5 px-2.5"
-          >
-            <List className="size-3.5" />
-            Table
-          </Button>
-          <Button
-            variant={activeView === "portfolio" ? "secondary" : "ghost"}
-            size="sm"
+            <Grid className="size-3.5" /> Grid
+          </button>
+
+          <button
             onClick={() => onViewChange("portfolio")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-amber-500 font-semibold"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "portfolio"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Star className="size-3.5 fill-amber-500/20" />
-            Portfolio Showcase
-          </Button>
-          <Button
-            variant={activeView === "tech" ? "secondary" : "ghost"}
-            size="sm"
+            <Star className="size-3.5" /> Portfolio
+          </button>
+
+          <button
+            onClick={() => onViewChange("table")}
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "table"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <List className="size-3.5" /> Table
+          </button>
+
+          <button
             onClick={() => onViewChange("tech")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "tech"
+                ? "bg-card text-teal-600 dark:text-teal-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Layers className="size-3.5" />
-            Tech Library
-          </Button>
-          <Button
-            variant={activeView === "gallery" ? "secondary" : "ghost"}
-            size="sm"
+            <Cpu className="size-3.5" /> Tech Stack
+          </button>
+
+          <button
             onClick={() => onViewChange("gallery")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "gallery"
+                ? "bg-card text-indigo-600 dark:text-indigo-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <ImageIcon className="size-3.5" />
-            Gallery
-          </Button>
-          <Button
-            variant={activeView === "timeline" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("timeline")}
-            className="h-7 text-xs gap-1.5 px-2.5"
-          >
-            <History className="size-3.5" />
-            Timeline
-          </Button>
-          <Button
-            variant={activeView === "analytics" ? "secondary" : "ghost"}
-            size="sm"
+            <ImageIcon className="size-3.5" /> Gallery
+          </button>
+
+          <button
             onClick={() => onViewChange("analytics")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "analytics"
+                ? "bg-card text-indigo-600 dark:text-indigo-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <BarChart3 className="size-3.5" />
-            Analytics
-          </Button>
-          <Button
-            variant={activeView === "ai" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("ai")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-primary"
-          >
-            <Bot className="size-3.5" />
-            AI Workspace
-          </Button>
-          <Button
-            variant={activeView === "engineering" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("engineering")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-blue-500 font-semibold"
-          >
-            <Cpu className="size-3.5 text-blue-500" />
-            AI Engineering
-          </Button>
+            <BarChart3 className="size-3.5" /> Analytics
+          </button>
         </div>
       </div>
 
-      {/* Select Filter Row */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Select value={projectType} onChange={(e) => onProjectTypeChange(e.target.value)} options={projectTypeOptions} />
-        </div>
-        <div>
-          <Select value={category} onChange={(e) => onCategoryChange(e.target.value)} options={categoryOptions} />
-        </div>
-        <div>
-          <Select value={status} onChange={(e) => onStatusChange(e.target.value)} options={statusOptions} />
-        </div>
-        <div>
-          <Select value={sortBy} onChange={(e) => onSortByChange(e.target.value)} options={sortOptions} />
-        </div>
-      </div>
+      {/* Secondary Natural Filter Pills Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 flex-1">
+          {/* Project Type Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={projectType}
+              onChange={(e) => onProjectTypeChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {PROJECT_TYPE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
 
-      <div className="flex items-center justify-between pt-1">
-        <Button
-          variant={isArchived ? "secondary" : "outline"}
-          size="sm"
-          onClick={() => onIsArchivedChange(!isArchived)}
-          className="h-8 text-xs gap-1.5"
-        >
-          <Archive className="size-3.5" />
-          {isArchived ? "Archived Projects" : "Active Portfolio"}
-        </Button>
+          {/* Tech Category Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={category}
+              onChange={(e) => onCategoryChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {CATEGORY_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
 
-        {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onResetFilters}
-            className="h-8 text-xs text-muted-foreground hover:text-foreground gap-1"
+          {/* Status Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={status}
+              onChange={(e) => onStatusChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {STATUS_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+
+          {/* Sort Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={sortBy}
+              onChange={(e) => onSortByChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+        </div>
+
+        {/* Action Toggle Pills */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => onIsArchivedChange(!isArchived)}
+            className={`h-8 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer ${
+              isArchived
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400"
+                : "bg-card border-border/60 text-foreground hover:bg-muted/30"
+            }`}
           >
-            <RotateCcw className="size-3.5" /> Reset Filters
-          </Button>
-        )}
+            <Archive className="size-3.5" />
+            {isArchived ? "Archived Projects" : "Active Portfolio Catalog"}
+          </button>
+
+          {hasActiveFilters && (
+            <button
+              onClick={onResetFilters}
+              className="h-8 px-2.5 rounded-xl border border-border/50 bg-card text-muted-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-all shadow-2xs cursor-pointer"
+            >
+              <RotateCcw className="size-3.5" /> Reset
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

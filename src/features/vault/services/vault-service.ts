@@ -124,6 +124,7 @@ export async function createVaultDocument(userId: string, values: VaultDocumentV
       reminderEnabled:    values.reminderEnabled ?? false,
       reminderDaysBefore: values.reminderDaysBefore ?? 30,
       isPasswordProtected: values.isPasswordProtected ?? false,
+      passwordHash:       values.password || values.passwordHash || null,
       allowDownload:      values.allowDownload ?? true,
       allowPrint:         values.allowPrint ?? false,
       watermarkText:      values.watermarkText,

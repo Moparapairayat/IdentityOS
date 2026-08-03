@@ -51,6 +51,19 @@ export async function POST(request: NextRequest) {
     const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const fileKey = `${category}/${session.user.id}/${Date.now()}-${safeFileName}`;
 
+    if (!isR2Configured()) {
+      const base64Data = `data:${file.type || "image/png"};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({
+        fileKey,
+        fileName: file.name,
+        fileType: file.name.split(".").pop() || "bin",
+        fileSize: file.size,
+        mimeType: file.type || "image/png",
+        url: base64Data,
+        fileUrl: base64Data,
+      });
+    }
+
     const uploadResult = await uploadFileToR2({
       key: fileKey,
       fileBuffer: buffer,

@@ -14,9 +14,6 @@ import {
   Search,
   Users,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 
 export type CareerViewType =
   | "grid"
@@ -44,32 +41,28 @@ interface CareerFiltersProps {
   onResetFilters: () => void;
 }
 
-const resumeTypeOptions = [
+const RESUME_TYPE_OPTIONS = [
   { value: "ALL", label: "All Resume Versions" },
   { value: "ATS_RESUME", label: "ATS-Optimized Resume" },
-  { value: "ACADEMIC_RESUME", label: "Academic Curriculum Vitae" },
-  { value: "RESEARCH_RESUME", label: "Research & Publication CV" },
+  { value: "ACADEMIC_RESUME", label: "Academic CV" },
+  { value: "RESEARCH_RESUME", label: "Research CV" },
   { value: "INDUSTRY_RESUME", label: "Industry & Tech Resume" },
-  { value: "SCHOLARSHIP_RESUME", label: "Scholarship & Fellowship" },
-  { value: "INTERNSHIP_RESUME", label: "Internship Resume" },
+  { value: "SCHOLARSHIP_RESUME", label: "Scholarship CV" },
 ];
 
-const templateOptions = [
+const TEMPLATE_OPTIONS = [
   { value: "ALL", label: "All Templates" },
   { value: "MODERN", label: "Modern Clean" },
   { value: "MINIMAL", label: "Minimalist Executive" },
-  { value: "PROFESSIONAL", label: "Professional Corporate" },
-  { value: "ACADEMIC", label: "Academic CV Template" },
-  { value: "RESEARCH", label: "Research Paper Template" },
-  { value: "CORPORATE", label: "Enterprise Corporate" },
+  { value: "ACADEMIC", label: "Academic Classic" },
   { value: "CREATIVE", label: "Creative Showcase" },
 ];
 
-const sortOptions = [
+const SORT_OPTIONS = [
   { value: "newest", label: "Newest First" },
-  { value: "atsScore", label: "Highest ATS Score" },
-  { value: "title", label: "Title (A-Z)" },
   { value: "oldest", label: "Oldest First" },
+  { value: "title", label: "Title (A-Z)" },
+  { value: "atsScore", label: "Highest ATS Score" },
 ];
 
 export function CareerFilters({
@@ -91,129 +84,166 @@ export function CareerFilters({
     search !== "" || resumeType !== "ALL" || template !== "ALL" || isArchived;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border/80 bg-card p-4 shadow-sm">
-      {/* Search & View Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-          <Input
-            placeholder="Search resumes by title, target role, target company, skills..."
+    <div className="flex flex-col gap-2.5">
+      {/* Primary Toolbar Row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        {/* Natural Search Input */}
+        <div className="relative flex-1 min-w-[240px]">
+          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/70" />
+          <input
+            type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-9 h-9 text-sm"
+            placeholder="Search resumes, target roles, companies, keywords..."
+            className="w-full h-9 pl-9 pr-4 text-xs rounded-xl border border-border/70 bg-card hover:border-border focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/50 transition-all shadow-2xs text-foreground placeholder:text-muted-foreground/60"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-muted/60 p-1 border border-border/60">
-          <Button
-            variant={activeView === "grid" ? "secondary" : "ghost"}
-            size="sm"
+        {/* View Mode Segmented Control */}
+        <div className="flex flex-wrap items-center gap-0.5 rounded-xl bg-muted/40 p-1 border border-border/40 shrink-0">
+          <button
             onClick={() => onViewChange("grid")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "grid"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Grid className="size-3.5" />
-            Library
-          </Button>
-          <Button
-            variant={activeView === "builder" ? "secondary" : "ghost"}
-            size="sm"
+            <Grid className="size-3.5" /> All Resumes
+          </button>
+
+          <button
             onClick={() => onViewChange("builder")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-primary font-semibold"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "builder"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <PenTool className="size-3.5" />
-            Resume Builder
-          </Button>
-          <Button
-            variant={activeView === "cover" ? "secondary" : "ghost"}
-            size="sm"
+            <FileText className="size-3.5" /> CV Builder
+          </button>
+
+          <button
             onClick={() => onViewChange("cover")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "cover"
+                ? "bg-card text-teal-600 dark:text-teal-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <FileText className="size-3.5" />
-            Cover Letters
-          </Button>
-          <Button
-            variant={activeView === "experience" ? "secondary" : "ghost"}
-            size="sm"
+            <PenTool className="size-3.5" /> Cover Letters
+          </button>
+
+          <button
             onClick={() => onViewChange("experience")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "experience"
+                ? "bg-card text-indigo-600 dark:text-indigo-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Briefcase className="size-3.5" />
-            Experiences
-          </Button>
-          <Button
-            variant={activeView === "reference" ? "secondary" : "ghost"}
-            size="sm"
+            <Briefcase className="size-3.5" /> Work History
+          </button>
+
+          <button
             onClick={() => onViewChange("reference")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "reference"
+                ? "bg-card text-purple-600 dark:text-purple-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Users className="size-3.5" />
-            References
-          </Button>
-          <Button
-            variant={activeView === "analytics" ? "secondary" : "ghost"}
-            size="sm"
+            <Users className="size-3.5" /> References
+          </button>
+
+          <button
             onClick={() => onViewChange("analytics")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "analytics"
+                ? "bg-card text-indigo-600 dark:text-indigo-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <BarChart3 className="size-3.5" />
-            Analytics
-          </Button>
-          <Button
-            variant={activeView === "ai" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("ai")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-primary font-semibold"
-          >
-            <Bot className="size-3.5" />
-            AI Career Suite
-          </Button>
-          <Button
-            variant={activeView === "intelligence" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("intelligence")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-indigo-500 font-semibold"
-          >
-            <Brain className="size-3.5 text-indigo-500" />
-            AI Intelligence
-          </Button>
+            <BarChart3 className="size-3.5" /> ATS Analytics
+          </button>
         </div>
       </div>
 
-      {/* Select Filter Row */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        <div>
-          <Select value={resumeType} onChange={(e) => onResumeTypeChange(e.target.value)} options={resumeTypeOptions} />
-        </div>
-        <div>
-          <Select value={template} onChange={(e) => onTemplateChange(e.target.value)} options={templateOptions} />
-        </div>
-        <div>
-          <Select value={sortBy} onChange={(e) => onSortByChange(e.target.value)} options={sortOptions} />
-        </div>
-      </div>
+      {/* Secondary Natural Filter Pills Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 flex-1">
+          {/* Resume Type Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={resumeType}
+              onChange={(e) => onResumeTypeChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {RESUME_TYPE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
 
-      <div className="flex items-center justify-between pt-1">
-        <Button
-          variant={isArchived ? "secondary" : "outline"}
-          size="sm"
-          onClick={() => onIsArchivedChange(!isArchived)}
-          className="h-8 text-xs gap-1.5"
-        >
-          <Archive className="size-3.5" />
-          {isArchived ? "Archived Resumes" : "Active Resume Library"}
-        </Button>
+          {/* Template Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={template}
+              onChange={(e) => onTemplateChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {TEMPLATE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
 
-        {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onResetFilters}
-            className="h-8 text-xs text-muted-foreground hover:text-foreground gap-1"
+          {/* Sort Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={sortBy}
+              onChange={(e) => onSortByChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+        </div>
+
+        {/* Action Toggle Pills */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => onIsArchivedChange(!isArchived)}
+            className={`h-8 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer ${
+              isArchived
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400"
+                : "bg-card border-border/60 text-foreground hover:bg-muted/30"
+            }`}
           >
-            <RotateCcw className="size-3.5" /> Reset Filters
-          </Button>
-        )}
+            <Archive className="size-3.5" />
+            {isArchived ? "Archived Resumes" : "Active Career Catalog"}
+          </button>
+
+          {hasActiveFilters && (
+            <button
+              onClick={onResetFilters}
+              className="h-8 px-2.5 rounded-xl border border-border/50 bg-card text-muted-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-all shadow-2xs cursor-pointer"
+            >
+              <RotateCcw className="size-3.5" /> Reset
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

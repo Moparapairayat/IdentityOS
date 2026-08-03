@@ -189,8 +189,12 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
       {/* ── Row 0: Title + Actions ── */}
       <div className="flex items-center justify-between shrink-0">
         <div>
-          <h1 className="text-2xl font-extrabold text-foreground tracking-tight leading-none">Identity Overview</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Manage, audit, and showcase your digital identity & cryptographic proofs with ease.</p>
+          <h1 className="text-2xl font-extrabold text-foreground tracking-tight leading-none">
+            Welcome back, {name ? name.split(" ")[0] : "there"} 👋
+          </h1>
+          <p className="text-xs text-muted-foreground mt-1">
+            Manage, audit, and share your verified credentials in one place.
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Button asChild className="h-9 rounded-full px-4 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0">

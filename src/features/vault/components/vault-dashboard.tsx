@@ -116,9 +116,8 @@ export function VaultDashboard() {
     <section className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        eyebrow="Zero Trust Storage & Evidence Registry"
-        title="Zero Trust Digital Vault"
-        description="Encrypted, auditable, versioned & zero-trust protected digital identity evidence stored directly in Cloudflare R2."
+        title="Digital Vault"
+        description="Encrypted, verifiable identity evidence & credentials stored securely."
         actions={
           <div className="flex items-center gap-2">
             <Button

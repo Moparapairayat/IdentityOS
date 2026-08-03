@@ -43,6 +43,8 @@ export const vaultDocumentSchema = z.object({
   reminderDaysBefore: z.number().int().optional().default(30),
 
   isPasswordProtected: z.boolean().optional().default(false),
+  password:           z.string().optional(),
+  passwordHash:       z.string().optional(),
   allowDownload:      z.boolean().optional().default(true),
   allowPrint:         z.boolean().optional().default(false),
   watermarkText:      z.string().optional(),

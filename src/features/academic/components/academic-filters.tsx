@@ -3,20 +3,23 @@
 import {
   Archive,
   BarChart3,
-  CheckCircle2,
-  Filter,
+  BookOpen,
+  FileCheck,
   Grid,
   History,
   List,
   RotateCcw,
   Search,
-  SlidersHorizontal,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 
-export type AcademicViewType = "grid" | "table" | "timeline" | "analytics" | "analyzer";
+export type AcademicViewType =
+  | "grid"
+  | "table"
+  | "timeline"
+  | "analytics"
+  | "analyzer"
+  | "degrees"
+  | "transcripts";
 
 interface AcademicFiltersProps {
   search: string;
@@ -36,45 +39,39 @@ interface AcademicFiltersProps {
   onResetFilters: () => void;
 }
 
-const educationLevelOptions = [
+const EDUCATION_LEVEL_OPTIONS = [
   { value: "ALL", label: "All Education Levels" },
-  { value: "PRIMARY", label: "Primary" },
-  { value: "SECONDARY", label: "Secondary" },
-  { value: "SSC", label: "SSC (Secondary School)" },
-  { value: "HSC", label: "HSC (Higher Secondary)" },
+  { value: "SECONDARY", label: "Secondary / High School" },
+  { value: "HIGHER_SECONDARY", label: "Higher Secondary" },
   { value: "DIPLOMA", label: "Diploma" },
-  { value: "ASSOCIATE_DEGREE", label: "Associate Degree" },
-  { value: "BACHELOR", label: "Bachelor's Degree" },
-  { value: "MASTER", label: "Master's Degree" },
-  { value: "PHD", label: "PhD / Doctorate" },
-  { value: "POST_DOCTORATE", label: "Post Doctorate" },
-  { value: "PROFESSIONAL_PROGRAMS", label: "Professional Programs" },
-  { value: "CUSTOM", label: "Custom Qualification" },
+  { value: "BACHELORS", label: "Bachelor's Degree (B.Sc / B.A)" },
+  { value: "MASTERS", label: "Master's Degree (M.Sc / M.A / MBA)" },
+  { value: "DOCTORATE", label: "Doctorate (Ph.D)" },
+  { value: "POST_DOCTORATE", label: "Post-Doctorate" },
+  { value: "CERTIFICATE", label: "Academic Certificate" },
 ];
 
-const statusOptions = [
-  { value: "ALL", label: "All Statuses" },
+const STATUS_OPTIONS = [
+  { value: "ALL", label: "All Academic Statuses" },
+  { value: "GRADUATED", label: "Graduated / Degree Awarded" },
   { value: "ENROLLED", label: "Currently Enrolled" },
-  { value: "GRADUATED", label: "Graduated" },
-  { value: "EXPECTED_GRADUATION", label: "Expected Graduation" },
-  { value: "ON_LEAVE", label: "On Leave" },
-  { value: "DROPPED", label: "Dropped" },
+  { value: "COMPLETED", label: "Courses Completed" },
+  { value: "SUSPENDED", label: "On Leave / Suspended" },
+  { value: "WITHDRAWN", label: "Withdrawn" },
 ];
 
-const verificationOptions = [
+const VERIFICATION_OPTIONS = [
   { value: "ALL", label: "All Verifications" },
-  { value: "VERIFIED", label: "Verified Only" },
-  { value: "PENDING", label: "Pending Verification" },
-  { value: "UNVERIFIED", label: "Unverified" },
-  { value: "REJECTED", label: "Rejected" },
+  { value: "VERIFIED", label: "Official Registrar Sealed" },
+  { value: "PENDING", label: "Verification Pending" },
+  { value: "UNVERIFIED", label: "Self-Reported" },
 ];
 
-const sortOptions = [
-  { value: "newest", label: "Newest First" },
-  { value: "oldest", label: "Oldest First" },
-  { value: "institution", label: "Institution Name" },
-  { value: "educationLevel", label: "Education Level" },
-  { value: "cgpa", label: "Highest CGPA" },
+const SORT_OPTIONS = [
+  { value: "newest", label: "Newest Graduation First" },
+  { value: "oldest", label: "Oldest Graduation First" },
+  { value: "gpa", label: "Highest GPA First" },
+  { value: "institution", label: "Institution Name (A-Z)" },
 ];
 
 export function AcademicFilters({
@@ -102,130 +99,180 @@ export function AcademicFilters({
     isArchived;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border/80 bg-card p-4 shadow-sm">
-      {/* Top bar: Search + View Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        {/* Search */}
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-          <Input
-            placeholder="Search by institution, degree, program, major, country..."
+    <div className="flex flex-col gap-2.5">
+      {/* Primary Toolbar Row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        {/* Natural Search Input */}
+        <div className="relative flex-1 min-w-[240px]">
+          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/70" />
+          <input
+            type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-9 h-9 text-sm"
+            placeholder="Search by institution, degree, program, major, country..."
+            className="w-full h-9 pl-9 pr-4 text-xs rounded-xl border border-border/70 bg-card hover:border-border focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/50 transition-all shadow-2xs text-foreground placeholder:text-muted-foreground/60"
           />
         </div>
 
-        {/* View switcher buttons */}
-        <div className="flex items-center gap-1 rounded-xl bg-muted/60 p-1 border border-border/60">
-          <Button
-            variant={activeView === "grid" ? "secondary" : "ghost"}
-            size="sm"
+        {/* View Mode Segmented Control */}
+        <div className="flex flex-wrap items-center gap-0.5 rounded-xl bg-muted/40 p-1 border border-border/40 shrink-0">
+          <button
             onClick={() => onViewChange("grid")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "grid"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Grid className="size-3.5" />
-            Grid
-          </Button>
-          <Button
-            variant={activeView === "table" ? "secondary" : "ghost"}
-            size="sm"
+            <Grid className="size-3.5" /> All Records
+          </button>
+
+          <button
+            onClick={() => onViewChange("degrees")}
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "degrees"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <BookOpen className="size-3.5" /> Degrees
+          </button>
+
+          <button
+            onClick={() => onViewChange("transcripts")}
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "transcripts"
+                ? "bg-card text-teal-600 dark:text-teal-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <FileCheck className="size-3.5" /> Transcripts
+          </button>
+
+          <button
             onClick={() => onViewChange("table")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "table"
+                ? "bg-card text-emerald-600 dark:text-emerald-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <List className="size-3.5" />
-            Table
-          </Button>
-          <Button
-            variant={activeView === "timeline" ? "secondary" : "ghost"}
-            size="sm"
+            <List className="size-3.5" /> Table
+          </button>
+
+          <button
             onClick={() => onViewChange("timeline")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "timeline"
+                ? "bg-card text-teal-600 dark:text-teal-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <History className="size-3.5" />
-            Timeline
-          </Button>
-          <Button
-            variant={activeView === "analytics" ? "secondary" : "ghost"}
-            size="sm"
+            <History className="size-3.5" /> Timeline
+          </button>
+
+          <button
             onClick={() => onViewChange("analytics")}
-            className="h-7 text-xs gap-1.5 px-2.5"
+            className={`h-7 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              activeView === "analytics"
+                ? "bg-card text-indigo-600 dark:text-indigo-400 shadow-xs border border-border/60"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <BarChart3 className="size-3.5" />
-            Analytics
-          </Button>
-          <Button
-            variant={activeView === "analyzer" ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => onViewChange("analyzer")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-primary font-semibold"
-          >
-            <CheckCircle2 className="size-3.5 text-primary" />
-            AI Transcript Analyzer
-          </Button>
+            <BarChart3 className="size-3.5" /> Analytics
+          </button>
         </div>
       </div>
 
-      {/* Filter Row */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-        {/* Education Level */}
-        <div>
-          <Select
-            value={educationLevel}
-            onChange={(e) => onEducationLevelChange(e.target.value)}
-            options={educationLevelOptions}
-          />
+      {/* Secondary Natural Filter Pills Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 flex-1">
+          {/* Education Level Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={educationLevel}
+              onChange={(e) => onEducationLevelChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {EDUCATION_LEVEL_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+
+          {/* Current Status Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={currentStatus}
+              onChange={(e) => onCurrentStatusChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {STATUS_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+
+          {/* Verification Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={verificationStatus}
+              onChange={(e) => onVerificationStatusChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {VERIFICATION_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
+
+          {/* Sort Dropdown Pill */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={sortBy}
+              onChange={(e) => onSortByChange(e.target.value)}
+              className="h-8 pl-3 pr-7 text-xs rounded-xl border border-border/60 bg-card hover:border-border focus:outline-none focus:ring-1 focus:ring-emerald-500/30 text-foreground font-medium appearance-none cursor-pointer shadow-2xs"
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-2.5 text-muted-foreground/70 text-[10px]">▼</span>
+          </div>
         </div>
 
-        {/* Current Status */}
-        <div>
-          <Select
-            value={currentStatus}
-            onChange={(e) => onCurrentStatusChange(e.target.value)}
-            options={statusOptions}
-          />
-        </div>
-
-        {/* Verification */}
-        <div>
-          <Select
-            value={verificationStatus}
-            onChange={(e) => onVerificationStatusChange(e.target.value)}
-            options={verificationOptions}
-          />
-        </div>
-
-        {/* Sorting */}
-        <div>
-          <Select
-            value={sortBy}
-            onChange={(e) => onSortByChange(e.target.value)}
-            options={sortOptions}
-          />
-        </div>
-
-        {/* Actions: Archive Toggle & Reset */}
+        {/* Action Toggle Pills */}
         <div className="flex items-center gap-2">
-          <Button
-            variant={isArchived ? "secondary" : "outline"}
-            size="sm"
+          <button
             onClick={() => onIsArchivedChange(!isArchived)}
-            className="h-9 w-full text-xs gap-1.5"
+            className={`h-8 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer ${
+              isArchived
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400"
+                : "bg-card border-border/60 text-foreground hover:bg-muted/30"
+            }`}
           >
             <Archive className="size-3.5" />
-            {isArchived ? "Archived Records" : "Active Records"}
-          </Button>
+            {isArchived ? "Archived Catalog" : "Active Academic Catalog"}
+          </button>
 
           {hasActiveFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
               onClick={onResetFilters}
-              className="h-9 text-xs text-muted-foreground hover:text-foreground shrink-0 px-2"
-              title="Reset all filters"
+              className="h-8 px-2.5 rounded-xl border border-border/50 bg-card text-muted-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-all shadow-2xs cursor-pointer"
             >
-              <RotateCcw className="size-3.5" />
-            </Button>
+              <RotateCcw className="size-3.5" /> Reset
+            </button>
           )}
         </div>
       </div>

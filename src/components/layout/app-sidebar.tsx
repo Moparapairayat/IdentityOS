@@ -88,7 +88,7 @@ export function AppSidebar() {
       {/* Donezo-style Bottom Dark Promo Box */}
       {!isSidebarCollapsed && (
         <div className="mt-6 pt-4">
-          <div className="rounded-3xl bg-slate-950 text-white p-4 space-y-3 border border-emerald-900/60 shadow-xl relative overflow-hidden">
+          <div className="rounded-3xl bg-emerald-900 dark:bg-emerald-950 text-white p-4 space-y-3 border border-emerald-700/50 shadow-xl relative overflow-hidden">
             {/* Wavy Green Ribbon Background Graphic */}
             <svg
               viewBox="0 0 200 120"
@@ -100,14 +100,14 @@ export function AppSidebar() {
                   key={i}
                   d={`M -30 ${30 + i * 5} C 40 ${-10 + i * 2}, 110 ${100 + i * 3}, 230 ${10 + i * 6}`}
                   fill="none"
-                  stroke={`rgba(46, 175, 102, ${0.08 + (i % 6) * 0.04})`}
+                  stroke={`rgba(255, 255, 255, ${0.08 + (i % 6) * 0.04})`}
                   strokeWidth={1.5 + i * 0.25}
                 />
               ))}
             </svg>
 
             {/* Top circular icon */}
-            <div className="relative z-10 flex size-8 items-center justify-center rounded-full bg-white text-[#1c784c] shadow-sm font-black text-xs">
+            <div className="relative z-10 flex size-8 items-center justify-center rounded-full bg-white text-emerald-800 shadow-sm font-black text-xs">
               🛡️
             </div>
 
@@ -115,14 +115,14 @@ export function AppSidebar() {
               <span className="font-extrabold text-sm text-white block leading-snug">
                 Document Vault
               </span>
-              <span className="text-[10px] text-emerald-300/80 block">
+              <span className="text-[10px] text-emerald-200/90 block">
                 Encrypted Sovereign Storage
               </span>
             </div>
 
             <Link
               href="/vault"
-              className="relative z-10 inline-flex w-full items-center justify-center rounded-full bg-[#1c784c] hover:bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-all shadow-md active:scale-95"
+              className="relative z-10 inline-flex w-full items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-all shadow-md active:scale-95 border border-emerald-500/30"
             >
               Open Vault
             </Link>
