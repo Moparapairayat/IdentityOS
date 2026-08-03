@@ -143,3 +143,19 @@ export async function verifyIntegrityBadgeAction(tokenOrVerificationId: string) 
   const { verifyIntegrityBadge } = await import("@/features/share/services/verification-service");
   return verifyIntegrityBadge(tokenOrVerificationId);
 }
+
+export async function computeCredentialTrustIndexAction(token: string) {
+  const { computeCredentialTrustIndex } = await import("../services/share-service");
+  return computeCredentialTrustIndex(token);
+}
+
+export async function generateVerificationReportAction(token: string) {
+  const { generateVerificationReport } = await import("../services/share-service");
+  return generateVerificationReport(token);
+}
+
+export async function generateAiVerificationAssistantAction(token: string, targetType?: string) {
+  const { generateAiVerificationAssistant } = await import("../services/share-service");
+  return generateAiVerificationAssistant(token, targetType);
+}
+
