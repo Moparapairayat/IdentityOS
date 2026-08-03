@@ -24,6 +24,7 @@ model User {
   certificates    ProfessionalCertificate[]
   researchPapers  ResearchPaper[]
   projects        Project[]
+  professionalProfiles ProfessionalProfile[]
 
   @@map("users")
 }
