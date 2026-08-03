@@ -666,6 +666,58 @@ exports.Prisma.ShareVerificationLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.KnowledgeNodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  nodeType: 'nodeType',
+  entityId: 'entityId',
+  label: 'label',
+  category: 'category',
+  confidence: 'confidence',
+  metadataJson: 'metadataJson',
+  tags: 'tags',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.KnowledgeEdgeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sourceNodeId: 'sourceNodeId',
+  targetNodeId: 'targetNodeId',
+  relationshipType: 'relationshipType',
+  strength: 'strength',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AiRecommendationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  recommendationType: 'recommendationType',
+  title: 'title',
+  description: 'description',
+  actionType: 'actionType',
+  targetEntityId: 'targetEntityId',
+  priority: 'priority',
+  isDismissed: 'isDismissed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AiInsightScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  insightCategory: 'insightCategory',
+  title: 'title',
+  summary: 'summary',
+  impactScore: 'impactScore',
+  tags: 'tags',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1048,6 +1100,51 @@ exports.ShareEventType = exports.$Enums.ShareEventType = {
   REVOKED_ATTEMPT: 'REVOKED_ATTEMPT'
 };
 
+exports.NodeType = exports.$Enums.NodeType = {
+  PROFILE: 'PROFILE',
+  ACADEMIC: 'ACADEMIC',
+  CERTIFICATE: 'CERTIFICATE',
+  RESEARCH: 'RESEARCH',
+  PROJECT: 'PROJECT',
+  SKILL: 'SKILL',
+  RESUME: 'RESUME',
+  PROFESSIONAL_PROFILE: 'PROFESSIONAL_PROFILE',
+  SHARE_LINK: 'SHARE_LINK',
+  VAULT_DOCUMENT: 'VAULT_DOCUMENT'
+};
+
+exports.RelationshipType = exports.$Enums.RelationshipType = {
+  CERTIFICATE_TO_SKILL: 'CERTIFICATE_TO_SKILL',
+  SKILL_TO_PROJECT: 'SKILL_TO_PROJECT',
+  PROJECT_TO_RESEARCH: 'PROJECT_TO_RESEARCH',
+  RESEARCH_TO_PUBLICATION: 'RESEARCH_TO_PUBLICATION',
+  PUBLICATION_TO_ACADEMIC: 'PUBLICATION_TO_ACADEMIC',
+  PROJECT_TO_GITHUB: 'PROJECT_TO_GITHUB',
+  GITHUB_TO_SKILL: 'GITHUB_TO_SKILL',
+  RESUME_TO_CERTIFICATE: 'RESUME_TO_CERTIFICATE',
+  RESUME_TO_PROJECT: 'RESUME_TO_PROJECT',
+  RESEARCH_TO_DATASET: 'RESEARCH_TO_DATASET',
+  PROJECT_TO_PORTFOLIO: 'PROJECT_TO_PORTFOLIO',
+  CUSTOM_RELATION: 'CUSTOM_RELATION'
+};
+
+exports.RecommendationType = exports.$Enums.RecommendationType = {
+  SKILL_GAP: 'SKILL_GAP',
+  PROJECT_SUGGESTION: 'PROJECT_SUGGESTION',
+  CERTIFICATE_RENEWAL: 'CERTIFICATE_RENEWAL',
+  RESUME_IMPROVEMENT: 'RESUME_IMPROVEMENT',
+  CAREER_GROWTH: 'CAREER_GROWTH'
+};
+
+exports.InsightCategory = exports.$Enums.InsightCategory = {
+  ACADEMIC: 'ACADEMIC',
+  RESEARCH: 'RESEARCH',
+  CAREER: 'CAREER',
+  SKILL: 'SKILL',
+  PROJECT: 'PROJECT',
+  GROWTH: 'GROWTH'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -1073,7 +1170,11 @@ exports.Prisma.ModelName = {
   ShareLink: 'ShareLink',
   SharePackage: 'SharePackage',
   ShareAccessLog: 'ShareAccessLog',
-  ShareVerificationLog: 'ShareVerificationLog'
+  ShareVerificationLog: 'ShareVerificationLog',
+  KnowledgeNode: 'KnowledgeNode',
+  KnowledgeEdge: 'KnowledgeEdge',
+  AiRecommendation: 'AiRecommendation',
+  AiInsight: 'AiInsight'
 };
 
 /**

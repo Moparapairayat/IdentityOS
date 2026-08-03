@@ -138,6 +138,26 @@ export type ShareAccessLog = $Result.DefaultSelection<Prisma.$ShareAccessLogPayl
  * 
  */
 export type ShareVerificationLog = $Result.DefaultSelection<Prisma.$ShareVerificationLogPayload>
+/**
+ * Model KnowledgeNode
+ * 
+ */
+export type KnowledgeNode = $Result.DefaultSelection<Prisma.$KnowledgeNodePayload>
+/**
+ * Model KnowledgeEdge
+ * 
+ */
+export type KnowledgeEdge = $Result.DefaultSelection<Prisma.$KnowledgeEdgePayload>
+/**
+ * Model AiRecommendation
+ * 
+ */
+export type AiRecommendation = $Result.DefaultSelection<Prisma.$AiRecommendationPayload>
+/**
+ * Model AiInsight
+ * 
+ */
+export type AiInsight = $Result.DefaultSelection<Prisma.$AiInsightPayload>
 
 /**
  * Enums
@@ -588,6 +608,63 @@ export const ShareEventType: {
 
 export type ShareEventType = (typeof ShareEventType)[keyof typeof ShareEventType]
 
+
+export const NodeType: {
+  PROFILE: 'PROFILE',
+  ACADEMIC: 'ACADEMIC',
+  CERTIFICATE: 'CERTIFICATE',
+  RESEARCH: 'RESEARCH',
+  PROJECT: 'PROJECT',
+  SKILL: 'SKILL',
+  RESUME: 'RESUME',
+  PROFESSIONAL_PROFILE: 'PROFESSIONAL_PROFILE',
+  SHARE_LINK: 'SHARE_LINK',
+  VAULT_DOCUMENT: 'VAULT_DOCUMENT'
+};
+
+export type NodeType = (typeof NodeType)[keyof typeof NodeType]
+
+
+export const RelationshipType: {
+  CERTIFICATE_TO_SKILL: 'CERTIFICATE_TO_SKILL',
+  SKILL_TO_PROJECT: 'SKILL_TO_PROJECT',
+  PROJECT_TO_RESEARCH: 'PROJECT_TO_RESEARCH',
+  RESEARCH_TO_PUBLICATION: 'RESEARCH_TO_PUBLICATION',
+  PUBLICATION_TO_ACADEMIC: 'PUBLICATION_TO_ACADEMIC',
+  PROJECT_TO_GITHUB: 'PROJECT_TO_GITHUB',
+  GITHUB_TO_SKILL: 'GITHUB_TO_SKILL',
+  RESUME_TO_CERTIFICATE: 'RESUME_TO_CERTIFICATE',
+  RESUME_TO_PROJECT: 'RESUME_TO_PROJECT',
+  RESEARCH_TO_DATASET: 'RESEARCH_TO_DATASET',
+  PROJECT_TO_PORTFOLIO: 'PROJECT_TO_PORTFOLIO',
+  CUSTOM_RELATION: 'CUSTOM_RELATION'
+};
+
+export type RelationshipType = (typeof RelationshipType)[keyof typeof RelationshipType]
+
+
+export const RecommendationType: {
+  SKILL_GAP: 'SKILL_GAP',
+  PROJECT_SUGGESTION: 'PROJECT_SUGGESTION',
+  CERTIFICATE_RENEWAL: 'CERTIFICATE_RENEWAL',
+  RESUME_IMPROVEMENT: 'RESUME_IMPROVEMENT',
+  CAREER_GROWTH: 'CAREER_GROWTH'
+};
+
+export type RecommendationType = (typeof RecommendationType)[keyof typeof RecommendationType]
+
+
+export const InsightCategory: {
+  ACADEMIC: 'ACADEMIC',
+  RESEARCH: 'RESEARCH',
+  CAREER: 'CAREER',
+  SKILL: 'SKILL',
+  PROJECT: 'PROJECT',
+  GROWTH: 'GROWTH'
+};
+
+export type InsightCategory = (typeof InsightCategory)[keyof typeof InsightCategory]
+
 }
 
 export type EducationLevel = $Enums.EducationLevel
@@ -713,6 +790,22 @@ export const PackageType: typeof $Enums.PackageType
 export type ShareEventType = $Enums.ShareEventType
 
 export const ShareEventType: typeof $Enums.ShareEventType
+
+export type NodeType = $Enums.NodeType
+
+export const NodeType: typeof $Enums.NodeType
+
+export type RelationshipType = $Enums.RelationshipType
+
+export const RelationshipType: typeof $Enums.RelationshipType
+
+export type RecommendationType = $Enums.RecommendationType
+
+export const RecommendationType: typeof $Enums.RecommendationType
+
+export type InsightCategory = $Enums.InsightCategory
+
+export const InsightCategory: typeof $Enums.InsightCategory
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1081,6 +1174,46 @@ export class PrismaClient<
     * ```
     */
   get shareVerificationLog(): Prisma.ShareVerificationLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.knowledgeNode`: Exposes CRUD operations for the **KnowledgeNode** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KnowledgeNodes
+    * const knowledgeNodes = await prisma.knowledgeNode.findMany()
+    * ```
+    */
+  get knowledgeNode(): Prisma.KnowledgeNodeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.knowledgeEdge`: Exposes CRUD operations for the **KnowledgeEdge** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KnowledgeEdges
+    * const knowledgeEdges = await prisma.knowledgeEdge.findMany()
+    * ```
+    */
+  get knowledgeEdge(): Prisma.KnowledgeEdgeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aiRecommendation`: Exposes CRUD operations for the **AiRecommendation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AiRecommendations
+    * const aiRecommendations = await prisma.aiRecommendation.findMany()
+    * ```
+    */
+  get aiRecommendation(): Prisma.AiRecommendationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aiInsight`: Exposes CRUD operations for the **AiInsight** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AiInsights
+    * const aiInsights = await prisma.aiInsight.findMany()
+    * ```
+    */
+  get aiInsight(): Prisma.AiInsightDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1546,7 +1679,11 @@ export namespace Prisma {
     ShareLink: 'ShareLink',
     SharePackage: 'SharePackage',
     ShareAccessLog: 'ShareAccessLog',
-    ShareVerificationLog: 'ShareVerificationLog'
+    ShareVerificationLog: 'ShareVerificationLog',
+    KnowledgeNode: 'KnowledgeNode',
+    KnowledgeEdge: 'KnowledgeEdge',
+    AiRecommendation: 'AiRecommendation',
+    AiInsight: 'AiInsight'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1565,7 +1702,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3419,6 +3556,302 @@ export namespace Prisma {
           }
         }
       }
+      KnowledgeNode: {
+        payload: Prisma.$KnowledgeNodePayload<ExtArgs>
+        fields: Prisma.KnowledgeNodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KnowledgeNodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KnowledgeNodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          findFirst: {
+            args: Prisma.KnowledgeNodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KnowledgeNodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          findMany: {
+            args: Prisma.KnowledgeNodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>[]
+          }
+          create: {
+            args: Prisma.KnowledgeNodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          createMany: {
+            args: Prisma.KnowledgeNodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KnowledgeNodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>[]
+          }
+          delete: {
+            args: Prisma.KnowledgeNodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          update: {
+            args: Prisma.KnowledgeNodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          deleteMany: {
+            args: Prisma.KnowledgeNodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KnowledgeNodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.KnowledgeNodeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>[]
+          }
+          upsert: {
+            args: Prisma.KnowledgeNodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeNodePayload>
+          }
+          aggregate: {
+            args: Prisma.KnowledgeNodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKnowledgeNode>
+          }
+          groupBy: {
+            args: Prisma.KnowledgeNodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeNodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KnowledgeNodeCountArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeNodeCountAggregateOutputType> | number
+          }
+        }
+      }
+      KnowledgeEdge: {
+        payload: Prisma.$KnowledgeEdgePayload<ExtArgs>
+        fields: Prisma.KnowledgeEdgeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KnowledgeEdgeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KnowledgeEdgeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          findFirst: {
+            args: Prisma.KnowledgeEdgeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KnowledgeEdgeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          findMany: {
+            args: Prisma.KnowledgeEdgeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>[]
+          }
+          create: {
+            args: Prisma.KnowledgeEdgeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          createMany: {
+            args: Prisma.KnowledgeEdgeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KnowledgeEdgeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>[]
+          }
+          delete: {
+            args: Prisma.KnowledgeEdgeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          update: {
+            args: Prisma.KnowledgeEdgeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          deleteMany: {
+            args: Prisma.KnowledgeEdgeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KnowledgeEdgeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.KnowledgeEdgeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>[]
+          }
+          upsert: {
+            args: Prisma.KnowledgeEdgeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeEdgePayload>
+          }
+          aggregate: {
+            args: Prisma.KnowledgeEdgeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKnowledgeEdge>
+          }
+          groupBy: {
+            args: Prisma.KnowledgeEdgeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeEdgeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KnowledgeEdgeCountArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeEdgeCountAggregateOutputType> | number
+          }
+        }
+      }
+      AiRecommendation: {
+        payload: Prisma.$AiRecommendationPayload<ExtArgs>
+        fields: Prisma.AiRecommendationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AiRecommendationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AiRecommendationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          findFirst: {
+            args: Prisma.AiRecommendationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AiRecommendationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          findMany: {
+            args: Prisma.AiRecommendationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>[]
+          }
+          create: {
+            args: Prisma.AiRecommendationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          createMany: {
+            args: Prisma.AiRecommendationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AiRecommendationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>[]
+          }
+          delete: {
+            args: Prisma.AiRecommendationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          update: {
+            args: Prisma.AiRecommendationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          deleteMany: {
+            args: Prisma.AiRecommendationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AiRecommendationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AiRecommendationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>[]
+          }
+          upsert: {
+            args: Prisma.AiRecommendationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiRecommendationPayload>
+          }
+          aggregate: {
+            args: Prisma.AiRecommendationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAiRecommendation>
+          }
+          groupBy: {
+            args: Prisma.AiRecommendationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AiRecommendationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AiRecommendationCountArgs<ExtArgs>
+            result: $Utils.Optional<AiRecommendationCountAggregateOutputType> | number
+          }
+        }
+      }
+      AiInsight: {
+        payload: Prisma.$AiInsightPayload<ExtArgs>
+        fields: Prisma.AiInsightFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AiInsightFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AiInsightFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          findFirst: {
+            args: Prisma.AiInsightFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AiInsightFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          findMany: {
+            args: Prisma.AiInsightFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>[]
+          }
+          create: {
+            args: Prisma.AiInsightCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          createMany: {
+            args: Prisma.AiInsightCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AiInsightCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>[]
+          }
+          delete: {
+            args: Prisma.AiInsightDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          update: {
+            args: Prisma.AiInsightUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          deleteMany: {
+            args: Prisma.AiInsightDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AiInsightUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AiInsightUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>[]
+          }
+          upsert: {
+            args: Prisma.AiInsightUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiInsightPayload>
+          }
+          aggregate: {
+            args: Prisma.AiInsightAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAiInsight>
+          }
+          groupBy: {
+            args: Prisma.AiInsightGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AiInsightGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AiInsightCountArgs<ExtArgs>
+            result: $Utils.Optional<AiInsightCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3540,6 +3973,10 @@ export namespace Prisma {
     sharePackage?: SharePackageOmit
     shareAccessLog?: ShareAccessLogOmit
     shareVerificationLog?: ShareVerificationLogOmit
+    knowledgeNode?: KnowledgeNodeOmit
+    knowledgeEdge?: KnowledgeEdgeOmit
+    aiRecommendation?: AiRecommendationOmit
+    aiInsight?: AiInsightOmit
   }
 
   /* Types for Logging */
@@ -3635,6 +4072,10 @@ export namespace Prisma {
     shareLinks: number
     sharePackages: number
     shareAccessLogs: number
+    knowledgeNodes: number
+    knowledgeEdges: number
+    aiRecommendations: number
+    aiInsights: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3653,6 +4094,10 @@ export namespace Prisma {
     shareLinks?: boolean | UserCountOutputTypeCountShareLinksArgs
     sharePackages?: boolean | UserCountOutputTypeCountSharePackagesArgs
     shareAccessLogs?: boolean | UserCountOutputTypeCountShareAccessLogsArgs
+    knowledgeNodes?: boolean | UserCountOutputTypeCountKnowledgeNodesArgs
+    knowledgeEdges?: boolean | UserCountOutputTypeCountKnowledgeEdgesArgs
+    aiRecommendations?: boolean | UserCountOutputTypeCountAiRecommendationsArgs
+    aiInsights?: boolean | UserCountOutputTypeCountAiInsightsArgs
   }
 
   // Custom InputTypes
@@ -3769,6 +4214,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountShareAccessLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ShareAccessLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountKnowledgeNodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeNodeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountKnowledgeEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeEdgeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAiRecommendationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiRecommendationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAiInsightsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiInsightWhereInput
   }
 
 
@@ -3995,6 +4468,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type KnowledgeNodeCountOutputType
+   */
+
+  export type KnowledgeNodeCountOutputType = {
+    outgoingEdges: number
+    incomingEdges: number
+  }
+
+  export type KnowledgeNodeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    outgoingEdges?: boolean | KnowledgeNodeCountOutputTypeCountOutgoingEdgesArgs
+    incomingEdges?: boolean | KnowledgeNodeCountOutputTypeCountIncomingEdgesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * KnowledgeNodeCountOutputType without action
+   */
+  export type KnowledgeNodeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNodeCountOutputType
+     */
+    select?: KnowledgeNodeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeNodeCountOutputType without action
+   */
+  export type KnowledgeNodeCountOutputTypeCountOutgoingEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeEdgeWhereInput
+  }
+
+  /**
+   * KnowledgeNodeCountOutputType without action
+   */
+  export type KnowledgeNodeCountOutputTypeCountIncomingEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeEdgeWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -4195,6 +4708,10 @@ export namespace Prisma {
     shareLinks?: boolean | User$shareLinksArgs<ExtArgs>
     sharePackages?: boolean | User$sharePackagesArgs<ExtArgs>
     shareAccessLogs?: boolean | User$shareAccessLogsArgs<ExtArgs>
+    knowledgeNodes?: boolean | User$knowledgeNodesArgs<ExtArgs>
+    knowledgeEdges?: boolean | User$knowledgeEdgesArgs<ExtArgs>
+    aiRecommendations?: boolean | User$aiRecommendationsArgs<ExtArgs>
+    aiInsights?: boolean | User$aiInsightsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4247,6 +4764,10 @@ export namespace Prisma {
     shareLinks?: boolean | User$shareLinksArgs<ExtArgs>
     sharePackages?: boolean | User$sharePackagesArgs<ExtArgs>
     shareAccessLogs?: boolean | User$shareAccessLogsArgs<ExtArgs>
+    knowledgeNodes?: boolean | User$knowledgeNodesArgs<ExtArgs>
+    knowledgeEdges?: boolean | User$knowledgeEdgesArgs<ExtArgs>
+    aiRecommendations?: boolean | User$aiRecommendationsArgs<ExtArgs>
+    aiInsights?: boolean | User$aiInsightsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4272,6 +4793,10 @@ export namespace Prisma {
       shareLinks: Prisma.$ShareLinkPayload<ExtArgs>[]
       sharePackages: Prisma.$SharePackagePayload<ExtArgs>[]
       shareAccessLogs: Prisma.$ShareAccessLogPayload<ExtArgs>[]
+      knowledgeNodes: Prisma.$KnowledgeNodePayload<ExtArgs>[]
+      knowledgeEdges: Prisma.$KnowledgeEdgePayload<ExtArgs>[]
+      aiRecommendations: Prisma.$AiRecommendationPayload<ExtArgs>[]
+      aiInsights: Prisma.$AiInsightPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4692,6 +5217,10 @@ export namespace Prisma {
     shareLinks<T extends User$shareLinksArgs<ExtArgs> = {}>(args?: Subset<T, User$shareLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sharePackages<T extends User$sharePackagesArgs<ExtArgs> = {}>(args?: Subset<T, User$sharePackagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SharePackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shareAccessLogs<T extends User$shareAccessLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$shareAccessLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShareAccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    knowledgeNodes<T extends User$knowledgeNodesArgs<ExtArgs> = {}>(args?: Subset<T, User$knowledgeNodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    knowledgeEdges<T extends User$knowledgeEdgesArgs<ExtArgs> = {}>(args?: Subset<T, User$knowledgeEdgesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    aiRecommendations<T extends User$aiRecommendationsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiRecommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    aiInsights<T extends User$aiInsightsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiInsightsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5511,6 +6040,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ShareAccessLogScalarFieldEnum | ShareAccessLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.knowledgeNodes
+   */
+  export type User$knowledgeNodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    where?: KnowledgeNodeWhereInput
+    orderBy?: KnowledgeNodeOrderByWithRelationInput | KnowledgeNodeOrderByWithRelationInput[]
+    cursor?: KnowledgeNodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeNodeScalarFieldEnum | KnowledgeNodeScalarFieldEnum[]
+  }
+
+  /**
+   * User.knowledgeEdges
+   */
+  export type User$knowledgeEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    where?: KnowledgeEdgeWhereInput
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * User.aiRecommendations
+   */
+  export type User$aiRecommendationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    where?: AiRecommendationWhereInput
+    orderBy?: AiRecommendationOrderByWithRelationInput | AiRecommendationOrderByWithRelationInput[]
+    cursor?: AiRecommendationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AiRecommendationScalarFieldEnum | AiRecommendationScalarFieldEnum[]
+  }
+
+  /**
+   * User.aiInsights
+   */
+  export type User$aiInsightsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    where?: AiInsightWhereInput
+    orderBy?: AiInsightOrderByWithRelationInput | AiInsightOrderByWithRelationInput[]
+    cursor?: AiInsightWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AiInsightScalarFieldEnum | AiInsightScalarFieldEnum[]
   }
 
   /**
@@ -36038,6 +36663,4662 @@ export namespace Prisma {
 
 
   /**
+   * Model KnowledgeNode
+   */
+
+  export type AggregateKnowledgeNode = {
+    _count: KnowledgeNodeCountAggregateOutputType | null
+    _avg: KnowledgeNodeAvgAggregateOutputType | null
+    _sum: KnowledgeNodeSumAggregateOutputType | null
+    _min: KnowledgeNodeMinAggregateOutputType | null
+    _max: KnowledgeNodeMaxAggregateOutputType | null
+  }
+
+  export type KnowledgeNodeAvgAggregateOutputType = {
+    confidence: number | null
+  }
+
+  export type KnowledgeNodeSumAggregateOutputType = {
+    confidence: number | null
+  }
+
+  export type KnowledgeNodeMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    nodeType: $Enums.NodeType | null
+    entityId: string | null
+    label: string | null
+    category: string | null
+    confidence: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KnowledgeNodeMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    nodeType: $Enums.NodeType | null
+    entityId: string | null
+    label: string | null
+    category: string | null
+    confidence: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KnowledgeNodeCountAggregateOutputType = {
+    id: number
+    userId: number
+    nodeType: number
+    entityId: number
+    label: number
+    category: number
+    confidence: number
+    metadataJson: number
+    tags: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type KnowledgeNodeAvgAggregateInputType = {
+    confidence?: true
+  }
+
+  export type KnowledgeNodeSumAggregateInputType = {
+    confidence?: true
+  }
+
+  export type KnowledgeNodeMinAggregateInputType = {
+    id?: true
+    userId?: true
+    nodeType?: true
+    entityId?: true
+    label?: true
+    category?: true
+    confidence?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KnowledgeNodeMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    nodeType?: true
+    entityId?: true
+    label?: true
+    category?: true
+    confidence?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KnowledgeNodeCountAggregateInputType = {
+    id?: true
+    userId?: true
+    nodeType?: true
+    entityId?: true
+    label?: true
+    category?: true
+    confidence?: true
+    metadataJson?: true
+    tags?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type KnowledgeNodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeNode to aggregate.
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeNodes to fetch.
+     */
+    orderBy?: KnowledgeNodeOrderByWithRelationInput | KnowledgeNodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KnowledgeNodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeNodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeNodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KnowledgeNodes
+    **/
+    _count?: true | KnowledgeNodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: KnowledgeNodeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: KnowledgeNodeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KnowledgeNodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KnowledgeNodeMaxAggregateInputType
+  }
+
+  export type GetKnowledgeNodeAggregateType<T extends KnowledgeNodeAggregateArgs> = {
+        [P in keyof T & keyof AggregateKnowledgeNode]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKnowledgeNode[P]>
+      : GetScalarType<T[P], AggregateKnowledgeNode[P]>
+  }
+
+
+
+
+  export type KnowledgeNodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeNodeWhereInput
+    orderBy?: KnowledgeNodeOrderByWithAggregationInput | KnowledgeNodeOrderByWithAggregationInput[]
+    by: KnowledgeNodeScalarFieldEnum[] | KnowledgeNodeScalarFieldEnum
+    having?: KnowledgeNodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KnowledgeNodeCountAggregateInputType | true
+    _avg?: KnowledgeNodeAvgAggregateInputType
+    _sum?: KnowledgeNodeSumAggregateInputType
+    _min?: KnowledgeNodeMinAggregateInputType
+    _max?: KnowledgeNodeMaxAggregateInputType
+  }
+
+  export type KnowledgeNodeGroupByOutputType = {
+    id: string
+    userId: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category: string | null
+    confidence: number
+    metadataJson: JsonValue
+    tags: string[]
+    createdAt: Date
+    updatedAt: Date
+    _count: KnowledgeNodeCountAggregateOutputType | null
+    _avg: KnowledgeNodeAvgAggregateOutputType | null
+    _sum: KnowledgeNodeSumAggregateOutputType | null
+    _min: KnowledgeNodeMinAggregateOutputType | null
+    _max: KnowledgeNodeMaxAggregateOutputType | null
+  }
+
+  type GetKnowledgeNodeGroupByPayload<T extends KnowledgeNodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KnowledgeNodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KnowledgeNodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KnowledgeNodeGroupByOutputType[P]>
+            : GetScalarType<T[P], KnowledgeNodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KnowledgeNodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    nodeType?: boolean
+    entityId?: boolean
+    label?: boolean
+    category?: boolean
+    confidence?: boolean
+    metadataJson?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    outgoingEdges?: boolean | KnowledgeNode$outgoingEdgesArgs<ExtArgs>
+    incomingEdges?: boolean | KnowledgeNode$incomingEdgesArgs<ExtArgs>
+    _count?: boolean | KnowledgeNodeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeNode"]>
+
+  export type KnowledgeNodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    nodeType?: boolean
+    entityId?: boolean
+    label?: boolean
+    category?: boolean
+    confidence?: boolean
+    metadataJson?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeNode"]>
+
+  export type KnowledgeNodeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    nodeType?: boolean
+    entityId?: boolean
+    label?: boolean
+    category?: boolean
+    confidence?: boolean
+    metadataJson?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeNode"]>
+
+  export type KnowledgeNodeSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    nodeType?: boolean
+    entityId?: boolean
+    label?: boolean
+    category?: boolean
+    confidence?: boolean
+    metadataJson?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type KnowledgeNodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "nodeType" | "entityId" | "label" | "category" | "confidence" | "metadataJson" | "tags" | "createdAt" | "updatedAt", ExtArgs["result"]["knowledgeNode"]>
+  export type KnowledgeNodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    outgoingEdges?: boolean | KnowledgeNode$outgoingEdgesArgs<ExtArgs>
+    incomingEdges?: boolean | KnowledgeNode$incomingEdgesArgs<ExtArgs>
+    _count?: boolean | KnowledgeNodeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type KnowledgeNodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type KnowledgeNodeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $KnowledgeNodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KnowledgeNode"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      outgoingEdges: Prisma.$KnowledgeEdgePayload<ExtArgs>[]
+      incomingEdges: Prisma.$KnowledgeEdgePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      nodeType: $Enums.NodeType
+      entityId: string
+      label: string
+      category: string | null
+      confidence: number
+      metadataJson: Prisma.JsonValue
+      tags: string[]
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["knowledgeNode"]>
+    composites: {}
+  }
+
+  type KnowledgeNodeGetPayload<S extends boolean | null | undefined | KnowledgeNodeDefaultArgs> = $Result.GetResult<Prisma.$KnowledgeNodePayload, S>
+
+  type KnowledgeNodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<KnowledgeNodeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: KnowledgeNodeCountAggregateInputType | true
+    }
+
+  export interface KnowledgeNodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KnowledgeNode'], meta: { name: 'KnowledgeNode' } }
+    /**
+     * Find zero or one KnowledgeNode that matches the filter.
+     * @param {KnowledgeNodeFindUniqueArgs} args - Arguments to find a KnowledgeNode
+     * @example
+     * // Get one KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KnowledgeNodeFindUniqueArgs>(args: SelectSubset<T, KnowledgeNodeFindUniqueArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one KnowledgeNode that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {KnowledgeNodeFindUniqueOrThrowArgs} args - Arguments to find a KnowledgeNode
+     * @example
+     * // Get one KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KnowledgeNodeFindUniqueOrThrowArgs>(args: SelectSubset<T, KnowledgeNodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnowledgeNode that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeFindFirstArgs} args - Arguments to find a KnowledgeNode
+     * @example
+     * // Get one KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KnowledgeNodeFindFirstArgs>(args?: SelectSubset<T, KnowledgeNodeFindFirstArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnowledgeNode that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeFindFirstOrThrowArgs} args - Arguments to find a KnowledgeNode
+     * @example
+     * // Get one KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KnowledgeNodeFindFirstOrThrowArgs>(args?: SelectSubset<T, KnowledgeNodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more KnowledgeNodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KnowledgeNodes
+     * const knowledgeNodes = await prisma.knowledgeNode.findMany()
+     * 
+     * // Get first 10 KnowledgeNodes
+     * const knowledgeNodes = await prisma.knowledgeNode.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const knowledgeNodeWithIdOnly = await prisma.knowledgeNode.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KnowledgeNodeFindManyArgs>(args?: SelectSubset<T, KnowledgeNodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a KnowledgeNode.
+     * @param {KnowledgeNodeCreateArgs} args - Arguments to create a KnowledgeNode.
+     * @example
+     * // Create one KnowledgeNode
+     * const KnowledgeNode = await prisma.knowledgeNode.create({
+     *   data: {
+     *     // ... data to create a KnowledgeNode
+     *   }
+     * })
+     * 
+     */
+    create<T extends KnowledgeNodeCreateArgs>(args: SelectSubset<T, KnowledgeNodeCreateArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many KnowledgeNodes.
+     * @param {KnowledgeNodeCreateManyArgs} args - Arguments to create many KnowledgeNodes.
+     * @example
+     * // Create many KnowledgeNodes
+     * const knowledgeNode = await prisma.knowledgeNode.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KnowledgeNodeCreateManyArgs>(args?: SelectSubset<T, KnowledgeNodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KnowledgeNodes and returns the data saved in the database.
+     * @param {KnowledgeNodeCreateManyAndReturnArgs} args - Arguments to create many KnowledgeNodes.
+     * @example
+     * // Create many KnowledgeNodes
+     * const knowledgeNode = await prisma.knowledgeNode.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KnowledgeNodes and only return the `id`
+     * const knowledgeNodeWithIdOnly = await prisma.knowledgeNode.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KnowledgeNodeCreateManyAndReturnArgs>(args?: SelectSubset<T, KnowledgeNodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a KnowledgeNode.
+     * @param {KnowledgeNodeDeleteArgs} args - Arguments to delete one KnowledgeNode.
+     * @example
+     * // Delete one KnowledgeNode
+     * const KnowledgeNode = await prisma.knowledgeNode.delete({
+     *   where: {
+     *     // ... filter to delete one KnowledgeNode
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KnowledgeNodeDeleteArgs>(args: SelectSubset<T, KnowledgeNodeDeleteArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one KnowledgeNode.
+     * @param {KnowledgeNodeUpdateArgs} args - Arguments to update one KnowledgeNode.
+     * @example
+     * // Update one KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KnowledgeNodeUpdateArgs>(args: SelectSubset<T, KnowledgeNodeUpdateArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more KnowledgeNodes.
+     * @param {KnowledgeNodeDeleteManyArgs} args - Arguments to filter KnowledgeNodes to delete.
+     * @example
+     * // Delete a few KnowledgeNodes
+     * const { count } = await prisma.knowledgeNode.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KnowledgeNodeDeleteManyArgs>(args?: SelectSubset<T, KnowledgeNodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnowledgeNodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KnowledgeNodes
+     * const knowledgeNode = await prisma.knowledgeNode.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KnowledgeNodeUpdateManyArgs>(args: SelectSubset<T, KnowledgeNodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnowledgeNodes and returns the data updated in the database.
+     * @param {KnowledgeNodeUpdateManyAndReturnArgs} args - Arguments to update many KnowledgeNodes.
+     * @example
+     * // Update many KnowledgeNodes
+     * const knowledgeNode = await prisma.knowledgeNode.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more KnowledgeNodes and only return the `id`
+     * const knowledgeNodeWithIdOnly = await prisma.knowledgeNode.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends KnowledgeNodeUpdateManyAndReturnArgs>(args: SelectSubset<T, KnowledgeNodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one KnowledgeNode.
+     * @param {KnowledgeNodeUpsertArgs} args - Arguments to update or create a KnowledgeNode.
+     * @example
+     * // Update or create a KnowledgeNode
+     * const knowledgeNode = await prisma.knowledgeNode.upsert({
+     *   create: {
+     *     // ... data to create a KnowledgeNode
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KnowledgeNode we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KnowledgeNodeUpsertArgs>(args: SelectSubset<T, KnowledgeNodeUpsertArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of KnowledgeNodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeCountArgs} args - Arguments to filter KnowledgeNodes to count.
+     * @example
+     * // Count the number of KnowledgeNodes
+     * const count = await prisma.knowledgeNode.count({
+     *   where: {
+     *     // ... the filter for the KnowledgeNodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends KnowledgeNodeCountArgs>(
+      args?: Subset<T, KnowledgeNodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KnowledgeNodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KnowledgeNode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KnowledgeNodeAggregateArgs>(args: Subset<T, KnowledgeNodeAggregateArgs>): Prisma.PrismaPromise<GetKnowledgeNodeAggregateType<T>>
+
+    /**
+     * Group by KnowledgeNode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeNodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KnowledgeNodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KnowledgeNodeGroupByArgs['orderBy'] }
+        : { orderBy?: KnowledgeNodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KnowledgeNodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKnowledgeNodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KnowledgeNode model
+   */
+  readonly fields: KnowledgeNodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KnowledgeNode.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KnowledgeNodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    outgoingEdges<T extends KnowledgeNode$outgoingEdgesArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeNode$outgoingEdgesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    incomingEdges<T extends KnowledgeNode$incomingEdgesArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeNode$incomingEdgesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KnowledgeNode model
+   */
+  interface KnowledgeNodeFieldRefs {
+    readonly id: FieldRef<"KnowledgeNode", 'String'>
+    readonly userId: FieldRef<"KnowledgeNode", 'String'>
+    readonly nodeType: FieldRef<"KnowledgeNode", 'NodeType'>
+    readonly entityId: FieldRef<"KnowledgeNode", 'String'>
+    readonly label: FieldRef<"KnowledgeNode", 'String'>
+    readonly category: FieldRef<"KnowledgeNode", 'String'>
+    readonly confidence: FieldRef<"KnowledgeNode", 'Int'>
+    readonly metadataJson: FieldRef<"KnowledgeNode", 'Json'>
+    readonly tags: FieldRef<"KnowledgeNode", 'String[]'>
+    readonly createdAt: FieldRef<"KnowledgeNode", 'DateTime'>
+    readonly updatedAt: FieldRef<"KnowledgeNode", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KnowledgeNode findUnique
+   */
+  export type KnowledgeNodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeNode to fetch.
+     */
+    where: KnowledgeNodeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeNode findUniqueOrThrow
+   */
+  export type KnowledgeNodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeNode to fetch.
+     */
+    where: KnowledgeNodeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeNode findFirst
+   */
+  export type KnowledgeNodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeNode to fetch.
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeNodes to fetch.
+     */
+    orderBy?: KnowledgeNodeOrderByWithRelationInput | KnowledgeNodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeNodes.
+     */
+    cursor?: KnowledgeNodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeNodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeNodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeNodes.
+     */
+    distinct?: KnowledgeNodeScalarFieldEnum | KnowledgeNodeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeNode findFirstOrThrow
+   */
+  export type KnowledgeNodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeNode to fetch.
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeNodes to fetch.
+     */
+    orderBy?: KnowledgeNodeOrderByWithRelationInput | KnowledgeNodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeNodes.
+     */
+    cursor?: KnowledgeNodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeNodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeNodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeNodes.
+     */
+    distinct?: KnowledgeNodeScalarFieldEnum | KnowledgeNodeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeNode findMany
+   */
+  export type KnowledgeNodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeNodes to fetch.
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeNodes to fetch.
+     */
+    orderBy?: KnowledgeNodeOrderByWithRelationInput | KnowledgeNodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KnowledgeNodes.
+     */
+    cursor?: KnowledgeNodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeNodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeNodes.
+     */
+    skip?: number
+    distinct?: KnowledgeNodeScalarFieldEnum | KnowledgeNodeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeNode create
+   */
+  export type KnowledgeNodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a KnowledgeNode.
+     */
+    data: XOR<KnowledgeNodeCreateInput, KnowledgeNodeUncheckedCreateInput>
+  }
+
+  /**
+   * KnowledgeNode createMany
+   */
+  export type KnowledgeNodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KnowledgeNodes.
+     */
+    data: KnowledgeNodeCreateManyInput | KnowledgeNodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KnowledgeNode createManyAndReturn
+   */
+  export type KnowledgeNodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * The data used to create many KnowledgeNodes.
+     */
+    data: KnowledgeNodeCreateManyInput | KnowledgeNodeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeNode update
+   */
+  export type KnowledgeNodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a KnowledgeNode.
+     */
+    data: XOR<KnowledgeNodeUpdateInput, KnowledgeNodeUncheckedUpdateInput>
+    /**
+     * Choose, which KnowledgeNode to update.
+     */
+    where: KnowledgeNodeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeNode updateMany
+   */
+  export type KnowledgeNodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KnowledgeNodes.
+     */
+    data: XOR<KnowledgeNodeUpdateManyMutationInput, KnowledgeNodeUncheckedUpdateManyInput>
+    /**
+     * Filter which KnowledgeNodes to update
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * Limit how many KnowledgeNodes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnowledgeNode updateManyAndReturn
+   */
+  export type KnowledgeNodeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * The data used to update KnowledgeNodes.
+     */
+    data: XOR<KnowledgeNodeUpdateManyMutationInput, KnowledgeNodeUncheckedUpdateManyInput>
+    /**
+     * Filter which KnowledgeNodes to update
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * Limit how many KnowledgeNodes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeNode upsert
+   */
+  export type KnowledgeNodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the KnowledgeNode to update in case it exists.
+     */
+    where: KnowledgeNodeWhereUniqueInput
+    /**
+     * In case the KnowledgeNode found by the `where` argument doesn't exist, create a new KnowledgeNode with this data.
+     */
+    create: XOR<KnowledgeNodeCreateInput, KnowledgeNodeUncheckedCreateInput>
+    /**
+     * In case the KnowledgeNode was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KnowledgeNodeUpdateInput, KnowledgeNodeUncheckedUpdateInput>
+  }
+
+  /**
+   * KnowledgeNode delete
+   */
+  export type KnowledgeNodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+    /**
+     * Filter which KnowledgeNode to delete.
+     */
+    where: KnowledgeNodeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeNode deleteMany
+   */
+  export type KnowledgeNodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeNodes to delete
+     */
+    where?: KnowledgeNodeWhereInput
+    /**
+     * Limit how many KnowledgeNodes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnowledgeNode.outgoingEdges
+   */
+  export type KnowledgeNode$outgoingEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    where?: KnowledgeEdgeWhereInput
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeNode.incomingEdges
+   */
+  export type KnowledgeNode$incomingEdgesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    where?: KnowledgeEdgeWhereInput
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeNode without action
+   */
+  export type KnowledgeNodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeNode
+     */
+    select?: KnowledgeNodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeNode
+     */
+    omit?: KnowledgeNodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeNodeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model KnowledgeEdge
+   */
+
+  export type AggregateKnowledgeEdge = {
+    _count: KnowledgeEdgeCountAggregateOutputType | null
+    _avg: KnowledgeEdgeAvgAggregateOutputType | null
+    _sum: KnowledgeEdgeSumAggregateOutputType | null
+    _min: KnowledgeEdgeMinAggregateOutputType | null
+    _max: KnowledgeEdgeMaxAggregateOutputType | null
+  }
+
+  export type KnowledgeEdgeAvgAggregateOutputType = {
+    strength: number | null
+  }
+
+  export type KnowledgeEdgeSumAggregateOutputType = {
+    strength: number | null
+  }
+
+  export type KnowledgeEdgeMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    sourceNodeId: string | null
+    targetNodeId: string | null
+    relationshipType: $Enums.RelationshipType | null
+    strength: number | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KnowledgeEdgeMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    sourceNodeId: string | null
+    targetNodeId: string | null
+    relationshipType: $Enums.RelationshipType | null
+    strength: number | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KnowledgeEdgeCountAggregateOutputType = {
+    id: number
+    userId: number
+    sourceNodeId: number
+    targetNodeId: number
+    relationshipType: number
+    strength: number
+    description: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type KnowledgeEdgeAvgAggregateInputType = {
+    strength?: true
+  }
+
+  export type KnowledgeEdgeSumAggregateInputType = {
+    strength?: true
+  }
+
+  export type KnowledgeEdgeMinAggregateInputType = {
+    id?: true
+    userId?: true
+    sourceNodeId?: true
+    targetNodeId?: true
+    relationshipType?: true
+    strength?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KnowledgeEdgeMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    sourceNodeId?: true
+    targetNodeId?: true
+    relationshipType?: true
+    strength?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KnowledgeEdgeCountAggregateInputType = {
+    id?: true
+    userId?: true
+    sourceNodeId?: true
+    targetNodeId?: true
+    relationshipType?: true
+    strength?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type KnowledgeEdgeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeEdge to aggregate.
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeEdges to fetch.
+     */
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KnowledgeEdges
+    **/
+    _count?: true | KnowledgeEdgeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: KnowledgeEdgeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: KnowledgeEdgeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KnowledgeEdgeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KnowledgeEdgeMaxAggregateInputType
+  }
+
+  export type GetKnowledgeEdgeAggregateType<T extends KnowledgeEdgeAggregateArgs> = {
+        [P in keyof T & keyof AggregateKnowledgeEdge]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKnowledgeEdge[P]>
+      : GetScalarType<T[P], AggregateKnowledgeEdge[P]>
+  }
+
+
+
+
+  export type KnowledgeEdgeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeEdgeWhereInput
+    orderBy?: KnowledgeEdgeOrderByWithAggregationInput | KnowledgeEdgeOrderByWithAggregationInput[]
+    by: KnowledgeEdgeScalarFieldEnum[] | KnowledgeEdgeScalarFieldEnum
+    having?: KnowledgeEdgeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KnowledgeEdgeCountAggregateInputType | true
+    _avg?: KnowledgeEdgeAvgAggregateInputType
+    _sum?: KnowledgeEdgeSumAggregateInputType
+    _min?: KnowledgeEdgeMinAggregateInputType
+    _max?: KnowledgeEdgeMaxAggregateInputType
+  }
+
+  export type KnowledgeEdgeGroupByOutputType = {
+    id: string
+    userId: string
+    sourceNodeId: string
+    targetNodeId: string
+    relationshipType: $Enums.RelationshipType
+    strength: number
+    description: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: KnowledgeEdgeCountAggregateOutputType | null
+    _avg: KnowledgeEdgeAvgAggregateOutputType | null
+    _sum: KnowledgeEdgeSumAggregateOutputType | null
+    _min: KnowledgeEdgeMinAggregateOutputType | null
+    _max: KnowledgeEdgeMaxAggregateOutputType | null
+  }
+
+  type GetKnowledgeEdgeGroupByPayload<T extends KnowledgeEdgeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KnowledgeEdgeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KnowledgeEdgeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KnowledgeEdgeGroupByOutputType[P]>
+            : GetScalarType<T[P], KnowledgeEdgeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KnowledgeEdgeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    sourceNodeId?: boolean
+    targetNodeId?: boolean
+    relationshipType?: boolean
+    strength?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeEdge"]>
+
+  export type KnowledgeEdgeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    sourceNodeId?: boolean
+    targetNodeId?: boolean
+    relationshipType?: boolean
+    strength?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeEdge"]>
+
+  export type KnowledgeEdgeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    sourceNodeId?: boolean
+    targetNodeId?: boolean
+    relationshipType?: boolean
+    strength?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeEdge"]>
+
+  export type KnowledgeEdgeSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    sourceNodeId?: boolean
+    targetNodeId?: boolean
+    relationshipType?: boolean
+    strength?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type KnowledgeEdgeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "sourceNodeId" | "targetNodeId" | "relationshipType" | "strength" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["knowledgeEdge"]>
+  export type KnowledgeEdgeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }
+  export type KnowledgeEdgeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }
+  export type KnowledgeEdgeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    sourceNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+    targetNode?: boolean | KnowledgeNodeDefaultArgs<ExtArgs>
+  }
+
+  export type $KnowledgeEdgePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KnowledgeEdge"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      sourceNode: Prisma.$KnowledgeNodePayload<ExtArgs>
+      targetNode: Prisma.$KnowledgeNodePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      sourceNodeId: string
+      targetNodeId: string
+      relationshipType: $Enums.RelationshipType
+      strength: number
+      description: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["knowledgeEdge"]>
+    composites: {}
+  }
+
+  type KnowledgeEdgeGetPayload<S extends boolean | null | undefined | KnowledgeEdgeDefaultArgs> = $Result.GetResult<Prisma.$KnowledgeEdgePayload, S>
+
+  type KnowledgeEdgeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<KnowledgeEdgeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: KnowledgeEdgeCountAggregateInputType | true
+    }
+
+  export interface KnowledgeEdgeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KnowledgeEdge'], meta: { name: 'KnowledgeEdge' } }
+    /**
+     * Find zero or one KnowledgeEdge that matches the filter.
+     * @param {KnowledgeEdgeFindUniqueArgs} args - Arguments to find a KnowledgeEdge
+     * @example
+     * // Get one KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KnowledgeEdgeFindUniqueArgs>(args: SelectSubset<T, KnowledgeEdgeFindUniqueArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one KnowledgeEdge that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {KnowledgeEdgeFindUniqueOrThrowArgs} args - Arguments to find a KnowledgeEdge
+     * @example
+     * // Get one KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KnowledgeEdgeFindUniqueOrThrowArgs>(args: SelectSubset<T, KnowledgeEdgeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnowledgeEdge that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeFindFirstArgs} args - Arguments to find a KnowledgeEdge
+     * @example
+     * // Get one KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KnowledgeEdgeFindFirstArgs>(args?: SelectSubset<T, KnowledgeEdgeFindFirstArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnowledgeEdge that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeFindFirstOrThrowArgs} args - Arguments to find a KnowledgeEdge
+     * @example
+     * // Get one KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KnowledgeEdgeFindFirstOrThrowArgs>(args?: SelectSubset<T, KnowledgeEdgeFindFirstOrThrowArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more KnowledgeEdges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KnowledgeEdges
+     * const knowledgeEdges = await prisma.knowledgeEdge.findMany()
+     * 
+     * // Get first 10 KnowledgeEdges
+     * const knowledgeEdges = await prisma.knowledgeEdge.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const knowledgeEdgeWithIdOnly = await prisma.knowledgeEdge.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KnowledgeEdgeFindManyArgs>(args?: SelectSubset<T, KnowledgeEdgeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a KnowledgeEdge.
+     * @param {KnowledgeEdgeCreateArgs} args - Arguments to create a KnowledgeEdge.
+     * @example
+     * // Create one KnowledgeEdge
+     * const KnowledgeEdge = await prisma.knowledgeEdge.create({
+     *   data: {
+     *     // ... data to create a KnowledgeEdge
+     *   }
+     * })
+     * 
+     */
+    create<T extends KnowledgeEdgeCreateArgs>(args: SelectSubset<T, KnowledgeEdgeCreateArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many KnowledgeEdges.
+     * @param {KnowledgeEdgeCreateManyArgs} args - Arguments to create many KnowledgeEdges.
+     * @example
+     * // Create many KnowledgeEdges
+     * const knowledgeEdge = await prisma.knowledgeEdge.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KnowledgeEdgeCreateManyArgs>(args?: SelectSubset<T, KnowledgeEdgeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KnowledgeEdges and returns the data saved in the database.
+     * @param {KnowledgeEdgeCreateManyAndReturnArgs} args - Arguments to create many KnowledgeEdges.
+     * @example
+     * // Create many KnowledgeEdges
+     * const knowledgeEdge = await prisma.knowledgeEdge.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KnowledgeEdges and only return the `id`
+     * const knowledgeEdgeWithIdOnly = await prisma.knowledgeEdge.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KnowledgeEdgeCreateManyAndReturnArgs>(args?: SelectSubset<T, KnowledgeEdgeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a KnowledgeEdge.
+     * @param {KnowledgeEdgeDeleteArgs} args - Arguments to delete one KnowledgeEdge.
+     * @example
+     * // Delete one KnowledgeEdge
+     * const KnowledgeEdge = await prisma.knowledgeEdge.delete({
+     *   where: {
+     *     // ... filter to delete one KnowledgeEdge
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KnowledgeEdgeDeleteArgs>(args: SelectSubset<T, KnowledgeEdgeDeleteArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one KnowledgeEdge.
+     * @param {KnowledgeEdgeUpdateArgs} args - Arguments to update one KnowledgeEdge.
+     * @example
+     * // Update one KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KnowledgeEdgeUpdateArgs>(args: SelectSubset<T, KnowledgeEdgeUpdateArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more KnowledgeEdges.
+     * @param {KnowledgeEdgeDeleteManyArgs} args - Arguments to filter KnowledgeEdges to delete.
+     * @example
+     * // Delete a few KnowledgeEdges
+     * const { count } = await prisma.knowledgeEdge.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KnowledgeEdgeDeleteManyArgs>(args?: SelectSubset<T, KnowledgeEdgeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnowledgeEdges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KnowledgeEdges
+     * const knowledgeEdge = await prisma.knowledgeEdge.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KnowledgeEdgeUpdateManyArgs>(args: SelectSubset<T, KnowledgeEdgeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnowledgeEdges and returns the data updated in the database.
+     * @param {KnowledgeEdgeUpdateManyAndReturnArgs} args - Arguments to update many KnowledgeEdges.
+     * @example
+     * // Update many KnowledgeEdges
+     * const knowledgeEdge = await prisma.knowledgeEdge.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more KnowledgeEdges and only return the `id`
+     * const knowledgeEdgeWithIdOnly = await prisma.knowledgeEdge.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends KnowledgeEdgeUpdateManyAndReturnArgs>(args: SelectSubset<T, KnowledgeEdgeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one KnowledgeEdge.
+     * @param {KnowledgeEdgeUpsertArgs} args - Arguments to update or create a KnowledgeEdge.
+     * @example
+     * // Update or create a KnowledgeEdge
+     * const knowledgeEdge = await prisma.knowledgeEdge.upsert({
+     *   create: {
+     *     // ... data to create a KnowledgeEdge
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KnowledgeEdge we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KnowledgeEdgeUpsertArgs>(args: SelectSubset<T, KnowledgeEdgeUpsertArgs<ExtArgs>>): Prisma__KnowledgeEdgeClient<$Result.GetResult<Prisma.$KnowledgeEdgePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of KnowledgeEdges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeCountArgs} args - Arguments to filter KnowledgeEdges to count.
+     * @example
+     * // Count the number of KnowledgeEdges
+     * const count = await prisma.knowledgeEdge.count({
+     *   where: {
+     *     // ... the filter for the KnowledgeEdges we want to count
+     *   }
+     * })
+    **/
+    count<T extends KnowledgeEdgeCountArgs>(
+      args?: Subset<T, KnowledgeEdgeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KnowledgeEdgeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KnowledgeEdge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KnowledgeEdgeAggregateArgs>(args: Subset<T, KnowledgeEdgeAggregateArgs>): Prisma.PrismaPromise<GetKnowledgeEdgeAggregateType<T>>
+
+    /**
+     * Group by KnowledgeEdge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeEdgeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KnowledgeEdgeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KnowledgeEdgeGroupByArgs['orderBy'] }
+        : { orderBy?: KnowledgeEdgeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KnowledgeEdgeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKnowledgeEdgeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KnowledgeEdge model
+   */
+  readonly fields: KnowledgeEdgeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KnowledgeEdge.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KnowledgeEdgeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    sourceNode<T extends KnowledgeNodeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeNodeDefaultArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    targetNode<T extends KnowledgeNodeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeNodeDefaultArgs<ExtArgs>>): Prisma__KnowledgeNodeClient<$Result.GetResult<Prisma.$KnowledgeNodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KnowledgeEdge model
+   */
+  interface KnowledgeEdgeFieldRefs {
+    readonly id: FieldRef<"KnowledgeEdge", 'String'>
+    readonly userId: FieldRef<"KnowledgeEdge", 'String'>
+    readonly sourceNodeId: FieldRef<"KnowledgeEdge", 'String'>
+    readonly targetNodeId: FieldRef<"KnowledgeEdge", 'String'>
+    readonly relationshipType: FieldRef<"KnowledgeEdge", 'RelationshipType'>
+    readonly strength: FieldRef<"KnowledgeEdge", 'Int'>
+    readonly description: FieldRef<"KnowledgeEdge", 'String'>
+    readonly createdAt: FieldRef<"KnowledgeEdge", 'DateTime'>
+    readonly updatedAt: FieldRef<"KnowledgeEdge", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KnowledgeEdge findUnique
+   */
+  export type KnowledgeEdgeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeEdge to fetch.
+     */
+    where: KnowledgeEdgeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeEdge findUniqueOrThrow
+   */
+  export type KnowledgeEdgeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeEdge to fetch.
+     */
+    where: KnowledgeEdgeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeEdge findFirst
+   */
+  export type KnowledgeEdgeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeEdge to fetch.
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeEdges to fetch.
+     */
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeEdges.
+     */
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeEdges.
+     */
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeEdge findFirstOrThrow
+   */
+  export type KnowledgeEdgeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeEdge to fetch.
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeEdges to fetch.
+     */
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeEdges.
+     */
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeEdges.
+     */
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeEdge findMany
+   */
+  export type KnowledgeEdgeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeEdges to fetch.
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeEdges to fetch.
+     */
+    orderBy?: KnowledgeEdgeOrderByWithRelationInput | KnowledgeEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KnowledgeEdges.
+     */
+    cursor?: KnowledgeEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeEdges.
+     */
+    skip?: number
+    distinct?: KnowledgeEdgeScalarFieldEnum | KnowledgeEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeEdge create
+   */
+  export type KnowledgeEdgeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a KnowledgeEdge.
+     */
+    data: XOR<KnowledgeEdgeCreateInput, KnowledgeEdgeUncheckedCreateInput>
+  }
+
+  /**
+   * KnowledgeEdge createMany
+   */
+  export type KnowledgeEdgeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KnowledgeEdges.
+     */
+    data: KnowledgeEdgeCreateManyInput | KnowledgeEdgeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KnowledgeEdge createManyAndReturn
+   */
+  export type KnowledgeEdgeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * The data used to create many KnowledgeEdges.
+     */
+    data: KnowledgeEdgeCreateManyInput | KnowledgeEdgeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeEdge update
+   */
+  export type KnowledgeEdgeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a KnowledgeEdge.
+     */
+    data: XOR<KnowledgeEdgeUpdateInput, KnowledgeEdgeUncheckedUpdateInput>
+    /**
+     * Choose, which KnowledgeEdge to update.
+     */
+    where: KnowledgeEdgeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeEdge updateMany
+   */
+  export type KnowledgeEdgeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KnowledgeEdges.
+     */
+    data: XOR<KnowledgeEdgeUpdateManyMutationInput, KnowledgeEdgeUncheckedUpdateManyInput>
+    /**
+     * Filter which KnowledgeEdges to update
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * Limit how many KnowledgeEdges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnowledgeEdge updateManyAndReturn
+   */
+  export type KnowledgeEdgeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * The data used to update KnowledgeEdges.
+     */
+    data: XOR<KnowledgeEdgeUpdateManyMutationInput, KnowledgeEdgeUncheckedUpdateManyInput>
+    /**
+     * Filter which KnowledgeEdges to update
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * Limit how many KnowledgeEdges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeEdge upsert
+   */
+  export type KnowledgeEdgeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the KnowledgeEdge to update in case it exists.
+     */
+    where: KnowledgeEdgeWhereUniqueInput
+    /**
+     * In case the KnowledgeEdge found by the `where` argument doesn't exist, create a new KnowledgeEdge with this data.
+     */
+    create: XOR<KnowledgeEdgeCreateInput, KnowledgeEdgeUncheckedCreateInput>
+    /**
+     * In case the KnowledgeEdge was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KnowledgeEdgeUpdateInput, KnowledgeEdgeUncheckedUpdateInput>
+  }
+
+  /**
+   * KnowledgeEdge delete
+   */
+  export type KnowledgeEdgeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+    /**
+     * Filter which KnowledgeEdge to delete.
+     */
+    where: KnowledgeEdgeWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeEdge deleteMany
+   */
+  export type KnowledgeEdgeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeEdges to delete
+     */
+    where?: KnowledgeEdgeWhereInput
+    /**
+     * Limit how many KnowledgeEdges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnowledgeEdge without action
+   */
+  export type KnowledgeEdgeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeEdge
+     */
+    select?: KnowledgeEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnowledgeEdge
+     */
+    omit?: KnowledgeEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeEdgeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AiRecommendation
+   */
+
+  export type AggregateAiRecommendation = {
+    _count: AiRecommendationCountAggregateOutputType | null
+    _min: AiRecommendationMinAggregateOutputType | null
+    _max: AiRecommendationMaxAggregateOutputType | null
+  }
+
+  export type AiRecommendationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    recommendationType: $Enums.RecommendationType | null
+    title: string | null
+    description: string | null
+    actionType: string | null
+    targetEntityId: string | null
+    priority: string | null
+    isDismissed: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiRecommendationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    recommendationType: $Enums.RecommendationType | null
+    title: string | null
+    description: string | null
+    actionType: string | null
+    targetEntityId: string | null
+    priority: string | null
+    isDismissed: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiRecommendationCountAggregateOutputType = {
+    id: number
+    userId: number
+    recommendationType: number
+    title: number
+    description: number
+    actionType: number
+    targetEntityId: number
+    priority: number
+    isDismissed: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AiRecommendationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    recommendationType?: true
+    title?: true
+    description?: true
+    actionType?: true
+    targetEntityId?: true
+    priority?: true
+    isDismissed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiRecommendationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    recommendationType?: true
+    title?: true
+    description?: true
+    actionType?: true
+    targetEntityId?: true
+    priority?: true
+    isDismissed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiRecommendationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    recommendationType?: true
+    title?: true
+    description?: true
+    actionType?: true
+    targetEntityId?: true
+    priority?: true
+    isDismissed?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AiRecommendationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiRecommendation to aggregate.
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiRecommendations to fetch.
+     */
+    orderBy?: AiRecommendationOrderByWithRelationInput | AiRecommendationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AiRecommendationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiRecommendations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiRecommendations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AiRecommendations
+    **/
+    _count?: true | AiRecommendationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AiRecommendationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AiRecommendationMaxAggregateInputType
+  }
+
+  export type GetAiRecommendationAggregateType<T extends AiRecommendationAggregateArgs> = {
+        [P in keyof T & keyof AggregateAiRecommendation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAiRecommendation[P]>
+      : GetScalarType<T[P], AggregateAiRecommendation[P]>
+  }
+
+
+
+
+  export type AiRecommendationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiRecommendationWhereInput
+    orderBy?: AiRecommendationOrderByWithAggregationInput | AiRecommendationOrderByWithAggregationInput[]
+    by: AiRecommendationScalarFieldEnum[] | AiRecommendationScalarFieldEnum
+    having?: AiRecommendationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AiRecommendationCountAggregateInputType | true
+    _min?: AiRecommendationMinAggregateInputType
+    _max?: AiRecommendationMaxAggregateInputType
+  }
+
+  export type AiRecommendationGroupByOutputType = {
+    id: string
+    userId: string
+    recommendationType: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId: string | null
+    priority: string
+    isDismissed: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: AiRecommendationCountAggregateOutputType | null
+    _min: AiRecommendationMinAggregateOutputType | null
+    _max: AiRecommendationMaxAggregateOutputType | null
+  }
+
+  type GetAiRecommendationGroupByPayload<T extends AiRecommendationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AiRecommendationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AiRecommendationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AiRecommendationGroupByOutputType[P]>
+            : GetScalarType<T[P], AiRecommendationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AiRecommendationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    recommendationType?: boolean
+    title?: boolean
+    description?: boolean
+    actionType?: boolean
+    targetEntityId?: boolean
+    priority?: boolean
+    isDismissed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiRecommendation"]>
+
+  export type AiRecommendationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    recommendationType?: boolean
+    title?: boolean
+    description?: boolean
+    actionType?: boolean
+    targetEntityId?: boolean
+    priority?: boolean
+    isDismissed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiRecommendation"]>
+
+  export type AiRecommendationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    recommendationType?: boolean
+    title?: boolean
+    description?: boolean
+    actionType?: boolean
+    targetEntityId?: boolean
+    priority?: boolean
+    isDismissed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiRecommendation"]>
+
+  export type AiRecommendationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    recommendationType?: boolean
+    title?: boolean
+    description?: boolean
+    actionType?: boolean
+    targetEntityId?: boolean
+    priority?: boolean
+    isDismissed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AiRecommendationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "recommendationType" | "title" | "description" | "actionType" | "targetEntityId" | "priority" | "isDismissed" | "createdAt" | "updatedAt", ExtArgs["result"]["aiRecommendation"]>
+  export type AiRecommendationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiRecommendationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiRecommendationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AiRecommendationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AiRecommendation"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      recommendationType: $Enums.RecommendationType
+      title: string
+      description: string
+      actionType: string
+      targetEntityId: string | null
+      priority: string
+      isDismissed: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["aiRecommendation"]>
+    composites: {}
+  }
+
+  type AiRecommendationGetPayload<S extends boolean | null | undefined | AiRecommendationDefaultArgs> = $Result.GetResult<Prisma.$AiRecommendationPayload, S>
+
+  type AiRecommendationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AiRecommendationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AiRecommendationCountAggregateInputType | true
+    }
+
+  export interface AiRecommendationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AiRecommendation'], meta: { name: 'AiRecommendation' } }
+    /**
+     * Find zero or one AiRecommendation that matches the filter.
+     * @param {AiRecommendationFindUniqueArgs} args - Arguments to find a AiRecommendation
+     * @example
+     * // Get one AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AiRecommendationFindUniqueArgs>(args: SelectSubset<T, AiRecommendationFindUniqueArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AiRecommendation that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AiRecommendationFindUniqueOrThrowArgs} args - Arguments to find a AiRecommendation
+     * @example
+     * // Get one AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AiRecommendationFindUniqueOrThrowArgs>(args: SelectSubset<T, AiRecommendationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiRecommendation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationFindFirstArgs} args - Arguments to find a AiRecommendation
+     * @example
+     * // Get one AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AiRecommendationFindFirstArgs>(args?: SelectSubset<T, AiRecommendationFindFirstArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiRecommendation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationFindFirstOrThrowArgs} args - Arguments to find a AiRecommendation
+     * @example
+     * // Get one AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AiRecommendationFindFirstOrThrowArgs>(args?: SelectSubset<T, AiRecommendationFindFirstOrThrowArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AiRecommendations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AiRecommendations
+     * const aiRecommendations = await prisma.aiRecommendation.findMany()
+     * 
+     * // Get first 10 AiRecommendations
+     * const aiRecommendations = await prisma.aiRecommendation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aiRecommendationWithIdOnly = await prisma.aiRecommendation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AiRecommendationFindManyArgs>(args?: SelectSubset<T, AiRecommendationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AiRecommendation.
+     * @param {AiRecommendationCreateArgs} args - Arguments to create a AiRecommendation.
+     * @example
+     * // Create one AiRecommendation
+     * const AiRecommendation = await prisma.aiRecommendation.create({
+     *   data: {
+     *     // ... data to create a AiRecommendation
+     *   }
+     * })
+     * 
+     */
+    create<T extends AiRecommendationCreateArgs>(args: SelectSubset<T, AiRecommendationCreateArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AiRecommendations.
+     * @param {AiRecommendationCreateManyArgs} args - Arguments to create many AiRecommendations.
+     * @example
+     * // Create many AiRecommendations
+     * const aiRecommendation = await prisma.aiRecommendation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AiRecommendationCreateManyArgs>(args?: SelectSubset<T, AiRecommendationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AiRecommendations and returns the data saved in the database.
+     * @param {AiRecommendationCreateManyAndReturnArgs} args - Arguments to create many AiRecommendations.
+     * @example
+     * // Create many AiRecommendations
+     * const aiRecommendation = await prisma.aiRecommendation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AiRecommendations and only return the `id`
+     * const aiRecommendationWithIdOnly = await prisma.aiRecommendation.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AiRecommendationCreateManyAndReturnArgs>(args?: SelectSubset<T, AiRecommendationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AiRecommendation.
+     * @param {AiRecommendationDeleteArgs} args - Arguments to delete one AiRecommendation.
+     * @example
+     * // Delete one AiRecommendation
+     * const AiRecommendation = await prisma.aiRecommendation.delete({
+     *   where: {
+     *     // ... filter to delete one AiRecommendation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AiRecommendationDeleteArgs>(args: SelectSubset<T, AiRecommendationDeleteArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AiRecommendation.
+     * @param {AiRecommendationUpdateArgs} args - Arguments to update one AiRecommendation.
+     * @example
+     * // Update one AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AiRecommendationUpdateArgs>(args: SelectSubset<T, AiRecommendationUpdateArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AiRecommendations.
+     * @param {AiRecommendationDeleteManyArgs} args - Arguments to filter AiRecommendations to delete.
+     * @example
+     * // Delete a few AiRecommendations
+     * const { count } = await prisma.aiRecommendation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AiRecommendationDeleteManyArgs>(args?: SelectSubset<T, AiRecommendationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiRecommendations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AiRecommendations
+     * const aiRecommendation = await prisma.aiRecommendation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AiRecommendationUpdateManyArgs>(args: SelectSubset<T, AiRecommendationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiRecommendations and returns the data updated in the database.
+     * @param {AiRecommendationUpdateManyAndReturnArgs} args - Arguments to update many AiRecommendations.
+     * @example
+     * // Update many AiRecommendations
+     * const aiRecommendation = await prisma.aiRecommendation.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AiRecommendations and only return the `id`
+     * const aiRecommendationWithIdOnly = await prisma.aiRecommendation.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AiRecommendationUpdateManyAndReturnArgs>(args: SelectSubset<T, AiRecommendationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AiRecommendation.
+     * @param {AiRecommendationUpsertArgs} args - Arguments to update or create a AiRecommendation.
+     * @example
+     * // Update or create a AiRecommendation
+     * const aiRecommendation = await prisma.aiRecommendation.upsert({
+     *   create: {
+     *     // ... data to create a AiRecommendation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AiRecommendation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AiRecommendationUpsertArgs>(args: SelectSubset<T, AiRecommendationUpsertArgs<ExtArgs>>): Prisma__AiRecommendationClient<$Result.GetResult<Prisma.$AiRecommendationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AiRecommendations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationCountArgs} args - Arguments to filter AiRecommendations to count.
+     * @example
+     * // Count the number of AiRecommendations
+     * const count = await prisma.aiRecommendation.count({
+     *   where: {
+     *     // ... the filter for the AiRecommendations we want to count
+     *   }
+     * })
+    **/
+    count<T extends AiRecommendationCountArgs>(
+      args?: Subset<T, AiRecommendationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AiRecommendationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AiRecommendation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AiRecommendationAggregateArgs>(args: Subset<T, AiRecommendationAggregateArgs>): Prisma.PrismaPromise<GetAiRecommendationAggregateType<T>>
+
+    /**
+     * Group by AiRecommendation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiRecommendationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AiRecommendationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AiRecommendationGroupByArgs['orderBy'] }
+        : { orderBy?: AiRecommendationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AiRecommendationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAiRecommendationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AiRecommendation model
+   */
+  readonly fields: AiRecommendationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AiRecommendation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AiRecommendationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AiRecommendation model
+   */
+  interface AiRecommendationFieldRefs {
+    readonly id: FieldRef<"AiRecommendation", 'String'>
+    readonly userId: FieldRef<"AiRecommendation", 'String'>
+    readonly recommendationType: FieldRef<"AiRecommendation", 'RecommendationType'>
+    readonly title: FieldRef<"AiRecommendation", 'String'>
+    readonly description: FieldRef<"AiRecommendation", 'String'>
+    readonly actionType: FieldRef<"AiRecommendation", 'String'>
+    readonly targetEntityId: FieldRef<"AiRecommendation", 'String'>
+    readonly priority: FieldRef<"AiRecommendation", 'String'>
+    readonly isDismissed: FieldRef<"AiRecommendation", 'Boolean'>
+    readonly createdAt: FieldRef<"AiRecommendation", 'DateTime'>
+    readonly updatedAt: FieldRef<"AiRecommendation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AiRecommendation findUnique
+   */
+  export type AiRecommendationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter, which AiRecommendation to fetch.
+     */
+    where: AiRecommendationWhereUniqueInput
+  }
+
+  /**
+   * AiRecommendation findUniqueOrThrow
+   */
+  export type AiRecommendationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter, which AiRecommendation to fetch.
+     */
+    where: AiRecommendationWhereUniqueInput
+  }
+
+  /**
+   * AiRecommendation findFirst
+   */
+  export type AiRecommendationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter, which AiRecommendation to fetch.
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiRecommendations to fetch.
+     */
+    orderBy?: AiRecommendationOrderByWithRelationInput | AiRecommendationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiRecommendations.
+     */
+    cursor?: AiRecommendationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiRecommendations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiRecommendations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiRecommendations.
+     */
+    distinct?: AiRecommendationScalarFieldEnum | AiRecommendationScalarFieldEnum[]
+  }
+
+  /**
+   * AiRecommendation findFirstOrThrow
+   */
+  export type AiRecommendationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter, which AiRecommendation to fetch.
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiRecommendations to fetch.
+     */
+    orderBy?: AiRecommendationOrderByWithRelationInput | AiRecommendationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiRecommendations.
+     */
+    cursor?: AiRecommendationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiRecommendations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiRecommendations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiRecommendations.
+     */
+    distinct?: AiRecommendationScalarFieldEnum | AiRecommendationScalarFieldEnum[]
+  }
+
+  /**
+   * AiRecommendation findMany
+   */
+  export type AiRecommendationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter, which AiRecommendations to fetch.
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiRecommendations to fetch.
+     */
+    orderBy?: AiRecommendationOrderByWithRelationInput | AiRecommendationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AiRecommendations.
+     */
+    cursor?: AiRecommendationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiRecommendations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiRecommendations.
+     */
+    skip?: number
+    distinct?: AiRecommendationScalarFieldEnum | AiRecommendationScalarFieldEnum[]
+  }
+
+  /**
+   * AiRecommendation create
+   */
+  export type AiRecommendationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AiRecommendation.
+     */
+    data: XOR<AiRecommendationCreateInput, AiRecommendationUncheckedCreateInput>
+  }
+
+  /**
+   * AiRecommendation createMany
+   */
+  export type AiRecommendationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AiRecommendations.
+     */
+    data: AiRecommendationCreateManyInput | AiRecommendationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AiRecommendation createManyAndReturn
+   */
+  export type AiRecommendationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * The data used to create many AiRecommendations.
+     */
+    data: AiRecommendationCreateManyInput | AiRecommendationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiRecommendation update
+   */
+  export type AiRecommendationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AiRecommendation.
+     */
+    data: XOR<AiRecommendationUpdateInput, AiRecommendationUncheckedUpdateInput>
+    /**
+     * Choose, which AiRecommendation to update.
+     */
+    where: AiRecommendationWhereUniqueInput
+  }
+
+  /**
+   * AiRecommendation updateMany
+   */
+  export type AiRecommendationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AiRecommendations.
+     */
+    data: XOR<AiRecommendationUpdateManyMutationInput, AiRecommendationUncheckedUpdateManyInput>
+    /**
+     * Filter which AiRecommendations to update
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * Limit how many AiRecommendations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiRecommendation updateManyAndReturn
+   */
+  export type AiRecommendationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * The data used to update AiRecommendations.
+     */
+    data: XOR<AiRecommendationUpdateManyMutationInput, AiRecommendationUncheckedUpdateManyInput>
+    /**
+     * Filter which AiRecommendations to update
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * Limit how many AiRecommendations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiRecommendation upsert
+   */
+  export type AiRecommendationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AiRecommendation to update in case it exists.
+     */
+    where: AiRecommendationWhereUniqueInput
+    /**
+     * In case the AiRecommendation found by the `where` argument doesn't exist, create a new AiRecommendation with this data.
+     */
+    create: XOR<AiRecommendationCreateInput, AiRecommendationUncheckedCreateInput>
+    /**
+     * In case the AiRecommendation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AiRecommendationUpdateInput, AiRecommendationUncheckedUpdateInput>
+  }
+
+  /**
+   * AiRecommendation delete
+   */
+  export type AiRecommendationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+    /**
+     * Filter which AiRecommendation to delete.
+     */
+    where: AiRecommendationWhereUniqueInput
+  }
+
+  /**
+   * AiRecommendation deleteMany
+   */
+  export type AiRecommendationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiRecommendations to delete
+     */
+    where?: AiRecommendationWhereInput
+    /**
+     * Limit how many AiRecommendations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiRecommendation without action
+   */
+  export type AiRecommendationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiRecommendation
+     */
+    select?: AiRecommendationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiRecommendation
+     */
+    omit?: AiRecommendationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiRecommendationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AiInsight
+   */
+
+  export type AggregateAiInsight = {
+    _count: AiInsightCountAggregateOutputType | null
+    _avg: AiInsightAvgAggregateOutputType | null
+    _sum: AiInsightSumAggregateOutputType | null
+    _min: AiInsightMinAggregateOutputType | null
+    _max: AiInsightMaxAggregateOutputType | null
+  }
+
+  export type AiInsightAvgAggregateOutputType = {
+    impactScore: number | null
+  }
+
+  export type AiInsightSumAggregateOutputType = {
+    impactScore: number | null
+  }
+
+  export type AiInsightMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    insightCategory: $Enums.InsightCategory | null
+    title: string | null
+    summary: string | null
+    impactScore: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiInsightMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    insightCategory: $Enums.InsightCategory | null
+    title: string | null
+    summary: string | null
+    impactScore: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiInsightCountAggregateOutputType = {
+    id: number
+    userId: number
+    insightCategory: number
+    title: number
+    summary: number
+    impactScore: number
+    tags: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AiInsightAvgAggregateInputType = {
+    impactScore?: true
+  }
+
+  export type AiInsightSumAggregateInputType = {
+    impactScore?: true
+  }
+
+  export type AiInsightMinAggregateInputType = {
+    id?: true
+    userId?: true
+    insightCategory?: true
+    title?: true
+    summary?: true
+    impactScore?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiInsightMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    insightCategory?: true
+    title?: true
+    summary?: true
+    impactScore?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiInsightCountAggregateInputType = {
+    id?: true
+    userId?: true
+    insightCategory?: true
+    title?: true
+    summary?: true
+    impactScore?: true
+    tags?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AiInsightAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiInsight to aggregate.
+     */
+    where?: AiInsightWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiInsights to fetch.
+     */
+    orderBy?: AiInsightOrderByWithRelationInput | AiInsightOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AiInsightWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiInsights from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiInsights.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AiInsights
+    **/
+    _count?: true | AiInsightCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AiInsightAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AiInsightSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AiInsightMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AiInsightMaxAggregateInputType
+  }
+
+  export type GetAiInsightAggregateType<T extends AiInsightAggregateArgs> = {
+        [P in keyof T & keyof AggregateAiInsight]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAiInsight[P]>
+      : GetScalarType<T[P], AggregateAiInsight[P]>
+  }
+
+
+
+
+  export type AiInsightGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiInsightWhereInput
+    orderBy?: AiInsightOrderByWithAggregationInput | AiInsightOrderByWithAggregationInput[]
+    by: AiInsightScalarFieldEnum[] | AiInsightScalarFieldEnum
+    having?: AiInsightScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AiInsightCountAggregateInputType | true
+    _avg?: AiInsightAvgAggregateInputType
+    _sum?: AiInsightSumAggregateInputType
+    _min?: AiInsightMinAggregateInputType
+    _max?: AiInsightMaxAggregateInputType
+  }
+
+  export type AiInsightGroupByOutputType = {
+    id: string
+    userId: string
+    insightCategory: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore: number
+    tags: string[]
+    createdAt: Date
+    updatedAt: Date
+    _count: AiInsightCountAggregateOutputType | null
+    _avg: AiInsightAvgAggregateOutputType | null
+    _sum: AiInsightSumAggregateOutputType | null
+    _min: AiInsightMinAggregateOutputType | null
+    _max: AiInsightMaxAggregateOutputType | null
+  }
+
+  type GetAiInsightGroupByPayload<T extends AiInsightGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AiInsightGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AiInsightGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AiInsightGroupByOutputType[P]>
+            : GetScalarType<T[P], AiInsightGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AiInsightSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    insightCategory?: boolean
+    title?: boolean
+    summary?: boolean
+    impactScore?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiInsight"]>
+
+  export type AiInsightSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    insightCategory?: boolean
+    title?: boolean
+    summary?: boolean
+    impactScore?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiInsight"]>
+
+  export type AiInsightSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    insightCategory?: boolean
+    title?: boolean
+    summary?: boolean
+    impactScore?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiInsight"]>
+
+  export type AiInsightSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    insightCategory?: boolean
+    title?: boolean
+    summary?: boolean
+    impactScore?: boolean
+    tags?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AiInsightOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "insightCategory" | "title" | "summary" | "impactScore" | "tags" | "createdAt" | "updatedAt", ExtArgs["result"]["aiInsight"]>
+  export type AiInsightInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiInsightIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiInsightIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AiInsightPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AiInsight"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      insightCategory: $Enums.InsightCategory
+      title: string
+      summary: string
+      impactScore: number
+      tags: string[]
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["aiInsight"]>
+    composites: {}
+  }
+
+  type AiInsightGetPayload<S extends boolean | null | undefined | AiInsightDefaultArgs> = $Result.GetResult<Prisma.$AiInsightPayload, S>
+
+  type AiInsightCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AiInsightFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AiInsightCountAggregateInputType | true
+    }
+
+  export interface AiInsightDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AiInsight'], meta: { name: 'AiInsight' } }
+    /**
+     * Find zero or one AiInsight that matches the filter.
+     * @param {AiInsightFindUniqueArgs} args - Arguments to find a AiInsight
+     * @example
+     * // Get one AiInsight
+     * const aiInsight = await prisma.aiInsight.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AiInsightFindUniqueArgs>(args: SelectSubset<T, AiInsightFindUniqueArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AiInsight that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AiInsightFindUniqueOrThrowArgs} args - Arguments to find a AiInsight
+     * @example
+     * // Get one AiInsight
+     * const aiInsight = await prisma.aiInsight.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AiInsightFindUniqueOrThrowArgs>(args: SelectSubset<T, AiInsightFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiInsight that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightFindFirstArgs} args - Arguments to find a AiInsight
+     * @example
+     * // Get one AiInsight
+     * const aiInsight = await prisma.aiInsight.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AiInsightFindFirstArgs>(args?: SelectSubset<T, AiInsightFindFirstArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiInsight that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightFindFirstOrThrowArgs} args - Arguments to find a AiInsight
+     * @example
+     * // Get one AiInsight
+     * const aiInsight = await prisma.aiInsight.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AiInsightFindFirstOrThrowArgs>(args?: SelectSubset<T, AiInsightFindFirstOrThrowArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AiInsights that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AiInsights
+     * const aiInsights = await prisma.aiInsight.findMany()
+     * 
+     * // Get first 10 AiInsights
+     * const aiInsights = await prisma.aiInsight.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aiInsightWithIdOnly = await prisma.aiInsight.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AiInsightFindManyArgs>(args?: SelectSubset<T, AiInsightFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AiInsight.
+     * @param {AiInsightCreateArgs} args - Arguments to create a AiInsight.
+     * @example
+     * // Create one AiInsight
+     * const AiInsight = await prisma.aiInsight.create({
+     *   data: {
+     *     // ... data to create a AiInsight
+     *   }
+     * })
+     * 
+     */
+    create<T extends AiInsightCreateArgs>(args: SelectSubset<T, AiInsightCreateArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AiInsights.
+     * @param {AiInsightCreateManyArgs} args - Arguments to create many AiInsights.
+     * @example
+     * // Create many AiInsights
+     * const aiInsight = await prisma.aiInsight.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AiInsightCreateManyArgs>(args?: SelectSubset<T, AiInsightCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AiInsights and returns the data saved in the database.
+     * @param {AiInsightCreateManyAndReturnArgs} args - Arguments to create many AiInsights.
+     * @example
+     * // Create many AiInsights
+     * const aiInsight = await prisma.aiInsight.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AiInsights and only return the `id`
+     * const aiInsightWithIdOnly = await prisma.aiInsight.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AiInsightCreateManyAndReturnArgs>(args?: SelectSubset<T, AiInsightCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AiInsight.
+     * @param {AiInsightDeleteArgs} args - Arguments to delete one AiInsight.
+     * @example
+     * // Delete one AiInsight
+     * const AiInsight = await prisma.aiInsight.delete({
+     *   where: {
+     *     // ... filter to delete one AiInsight
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AiInsightDeleteArgs>(args: SelectSubset<T, AiInsightDeleteArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AiInsight.
+     * @param {AiInsightUpdateArgs} args - Arguments to update one AiInsight.
+     * @example
+     * // Update one AiInsight
+     * const aiInsight = await prisma.aiInsight.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AiInsightUpdateArgs>(args: SelectSubset<T, AiInsightUpdateArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AiInsights.
+     * @param {AiInsightDeleteManyArgs} args - Arguments to filter AiInsights to delete.
+     * @example
+     * // Delete a few AiInsights
+     * const { count } = await prisma.aiInsight.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AiInsightDeleteManyArgs>(args?: SelectSubset<T, AiInsightDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiInsights.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AiInsights
+     * const aiInsight = await prisma.aiInsight.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AiInsightUpdateManyArgs>(args: SelectSubset<T, AiInsightUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiInsights and returns the data updated in the database.
+     * @param {AiInsightUpdateManyAndReturnArgs} args - Arguments to update many AiInsights.
+     * @example
+     * // Update many AiInsights
+     * const aiInsight = await prisma.aiInsight.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AiInsights and only return the `id`
+     * const aiInsightWithIdOnly = await prisma.aiInsight.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AiInsightUpdateManyAndReturnArgs>(args: SelectSubset<T, AiInsightUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AiInsight.
+     * @param {AiInsightUpsertArgs} args - Arguments to update or create a AiInsight.
+     * @example
+     * // Update or create a AiInsight
+     * const aiInsight = await prisma.aiInsight.upsert({
+     *   create: {
+     *     // ... data to create a AiInsight
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AiInsight we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AiInsightUpsertArgs>(args: SelectSubset<T, AiInsightUpsertArgs<ExtArgs>>): Prisma__AiInsightClient<$Result.GetResult<Prisma.$AiInsightPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AiInsights.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightCountArgs} args - Arguments to filter AiInsights to count.
+     * @example
+     * // Count the number of AiInsights
+     * const count = await prisma.aiInsight.count({
+     *   where: {
+     *     // ... the filter for the AiInsights we want to count
+     *   }
+     * })
+    **/
+    count<T extends AiInsightCountArgs>(
+      args?: Subset<T, AiInsightCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AiInsightCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AiInsight.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AiInsightAggregateArgs>(args: Subset<T, AiInsightAggregateArgs>): Prisma.PrismaPromise<GetAiInsightAggregateType<T>>
+
+    /**
+     * Group by AiInsight.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiInsightGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AiInsightGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AiInsightGroupByArgs['orderBy'] }
+        : { orderBy?: AiInsightGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AiInsightGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAiInsightGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AiInsight model
+   */
+  readonly fields: AiInsightFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AiInsight.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AiInsightClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AiInsight model
+   */
+  interface AiInsightFieldRefs {
+    readonly id: FieldRef<"AiInsight", 'String'>
+    readonly userId: FieldRef<"AiInsight", 'String'>
+    readonly insightCategory: FieldRef<"AiInsight", 'InsightCategory'>
+    readonly title: FieldRef<"AiInsight", 'String'>
+    readonly summary: FieldRef<"AiInsight", 'String'>
+    readonly impactScore: FieldRef<"AiInsight", 'Int'>
+    readonly tags: FieldRef<"AiInsight", 'String[]'>
+    readonly createdAt: FieldRef<"AiInsight", 'DateTime'>
+    readonly updatedAt: FieldRef<"AiInsight", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AiInsight findUnique
+   */
+  export type AiInsightFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter, which AiInsight to fetch.
+     */
+    where: AiInsightWhereUniqueInput
+  }
+
+  /**
+   * AiInsight findUniqueOrThrow
+   */
+  export type AiInsightFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter, which AiInsight to fetch.
+     */
+    where: AiInsightWhereUniqueInput
+  }
+
+  /**
+   * AiInsight findFirst
+   */
+  export type AiInsightFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter, which AiInsight to fetch.
+     */
+    where?: AiInsightWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiInsights to fetch.
+     */
+    orderBy?: AiInsightOrderByWithRelationInput | AiInsightOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiInsights.
+     */
+    cursor?: AiInsightWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiInsights from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiInsights.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiInsights.
+     */
+    distinct?: AiInsightScalarFieldEnum | AiInsightScalarFieldEnum[]
+  }
+
+  /**
+   * AiInsight findFirstOrThrow
+   */
+  export type AiInsightFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter, which AiInsight to fetch.
+     */
+    where?: AiInsightWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiInsights to fetch.
+     */
+    orderBy?: AiInsightOrderByWithRelationInput | AiInsightOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiInsights.
+     */
+    cursor?: AiInsightWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiInsights from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiInsights.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiInsights.
+     */
+    distinct?: AiInsightScalarFieldEnum | AiInsightScalarFieldEnum[]
+  }
+
+  /**
+   * AiInsight findMany
+   */
+  export type AiInsightFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter, which AiInsights to fetch.
+     */
+    where?: AiInsightWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiInsights to fetch.
+     */
+    orderBy?: AiInsightOrderByWithRelationInput | AiInsightOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AiInsights.
+     */
+    cursor?: AiInsightWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiInsights from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiInsights.
+     */
+    skip?: number
+    distinct?: AiInsightScalarFieldEnum | AiInsightScalarFieldEnum[]
+  }
+
+  /**
+   * AiInsight create
+   */
+  export type AiInsightCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AiInsight.
+     */
+    data: XOR<AiInsightCreateInput, AiInsightUncheckedCreateInput>
+  }
+
+  /**
+   * AiInsight createMany
+   */
+  export type AiInsightCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AiInsights.
+     */
+    data: AiInsightCreateManyInput | AiInsightCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AiInsight createManyAndReturn
+   */
+  export type AiInsightCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * The data used to create many AiInsights.
+     */
+    data: AiInsightCreateManyInput | AiInsightCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiInsight update
+   */
+  export type AiInsightUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AiInsight.
+     */
+    data: XOR<AiInsightUpdateInput, AiInsightUncheckedUpdateInput>
+    /**
+     * Choose, which AiInsight to update.
+     */
+    where: AiInsightWhereUniqueInput
+  }
+
+  /**
+   * AiInsight updateMany
+   */
+  export type AiInsightUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AiInsights.
+     */
+    data: XOR<AiInsightUpdateManyMutationInput, AiInsightUncheckedUpdateManyInput>
+    /**
+     * Filter which AiInsights to update
+     */
+    where?: AiInsightWhereInput
+    /**
+     * Limit how many AiInsights to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiInsight updateManyAndReturn
+   */
+  export type AiInsightUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * The data used to update AiInsights.
+     */
+    data: XOR<AiInsightUpdateManyMutationInput, AiInsightUncheckedUpdateManyInput>
+    /**
+     * Filter which AiInsights to update
+     */
+    where?: AiInsightWhereInput
+    /**
+     * Limit how many AiInsights to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiInsight upsert
+   */
+  export type AiInsightUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AiInsight to update in case it exists.
+     */
+    where: AiInsightWhereUniqueInput
+    /**
+     * In case the AiInsight found by the `where` argument doesn't exist, create a new AiInsight with this data.
+     */
+    create: XOR<AiInsightCreateInput, AiInsightUncheckedCreateInput>
+    /**
+     * In case the AiInsight was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AiInsightUpdateInput, AiInsightUncheckedUpdateInput>
+  }
+
+  /**
+   * AiInsight delete
+   */
+  export type AiInsightDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+    /**
+     * Filter which AiInsight to delete.
+     */
+    where: AiInsightWhereUniqueInput
+  }
+
+  /**
+   * AiInsight deleteMany
+   */
+  export type AiInsightDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiInsights to delete
+     */
+    where?: AiInsightWhereInput
+    /**
+     * Limit how many AiInsights to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiInsight without action
+   */
+  export type AiInsightDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiInsight
+     */
+    select?: AiInsightSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiInsight
+     */
+    omit?: AiInsightOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiInsightInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -36671,6 +41952,70 @@ export namespace Prisma {
   export type ShareVerificationLogScalarFieldEnum = (typeof ShareVerificationLogScalarFieldEnum)[keyof typeof ShareVerificationLogScalarFieldEnum]
 
 
+  export const KnowledgeNodeScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    nodeType: 'nodeType',
+    entityId: 'entityId',
+    label: 'label',
+    category: 'category',
+    confidence: 'confidence',
+    metadataJson: 'metadataJson',
+    tags: 'tags',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type KnowledgeNodeScalarFieldEnum = (typeof KnowledgeNodeScalarFieldEnum)[keyof typeof KnowledgeNodeScalarFieldEnum]
+
+
+  export const KnowledgeEdgeScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    sourceNodeId: 'sourceNodeId',
+    targetNodeId: 'targetNodeId',
+    relationshipType: 'relationshipType',
+    strength: 'strength',
+    description: 'description',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type KnowledgeEdgeScalarFieldEnum = (typeof KnowledgeEdgeScalarFieldEnum)[keyof typeof KnowledgeEdgeScalarFieldEnum]
+
+
+  export const AiRecommendationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    recommendationType: 'recommendationType',
+    title: 'title',
+    description: 'description',
+    actionType: 'actionType',
+    targetEntityId: 'targetEntityId',
+    priority: 'priority',
+    isDismissed: 'isDismissed',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AiRecommendationScalarFieldEnum = (typeof AiRecommendationScalarFieldEnum)[keyof typeof AiRecommendationScalarFieldEnum]
+
+
+  export const AiInsightScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    insightCategory: 'insightCategory',
+    title: 'title',
+    summary: 'summary',
+    impactScore: 'impactScore',
+    tags: 'tags',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AiInsightScalarFieldEnum = (typeof AiInsightScalarFieldEnum)[keyof typeof AiInsightScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -37233,6 +42578,62 @@ export namespace Prisma {
    */
   export type ListEnumShareEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShareEventType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'NodeType'
+   */
+  export type EnumNodeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NodeType'>
+    
+
+
+  /**
+   * Reference to a field of type 'NodeType[]'
+   */
+  export type ListEnumNodeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NodeType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RelationshipType'
+   */
+  export type EnumRelationshipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelationshipType'>
+    
+
+
+  /**
+   * Reference to a field of type 'RelationshipType[]'
+   */
+  export type ListEnumRelationshipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelationshipType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RecommendationType'
+   */
+  export type EnumRecommendationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecommendationType'>
+    
+
+
+  /**
+   * Reference to a field of type 'RecommendationType[]'
+   */
+  export type ListEnumRecommendationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecommendationType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'InsightCategory'
+   */
+  export type EnumInsightCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InsightCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'InsightCategory[]'
+   */
+  export type ListEnumInsightCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InsightCategory[]'>
+    
   /**
    * Deep Input Types
    */
@@ -37266,6 +42667,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkListRelationFilter
     sharePackages?: SharePackageListRelationFilter
     shareAccessLogs?: ShareAccessLogListRelationFilter
+    knowledgeNodes?: KnowledgeNodeListRelationFilter
+    knowledgeEdges?: KnowledgeEdgeListRelationFilter
+    aiRecommendations?: AiRecommendationListRelationFilter
+    aiInsights?: AiInsightListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -37293,6 +42698,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkOrderByRelationAggregateInput
     sharePackages?: SharePackageOrderByRelationAggregateInput
     shareAccessLogs?: ShareAccessLogOrderByRelationAggregateInput
+    knowledgeNodes?: KnowledgeNodeOrderByRelationAggregateInput
+    knowledgeEdges?: KnowledgeEdgeOrderByRelationAggregateInput
+    aiRecommendations?: AiRecommendationOrderByRelationAggregateInput
+    aiInsights?: AiInsightOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -37323,6 +42732,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkListRelationFilter
     sharePackages?: SharePackageListRelationFilter
     shareAccessLogs?: ShareAccessLogListRelationFilter
+    knowledgeNodes?: KnowledgeNodeListRelationFilter
+    knowledgeEdges?: KnowledgeEdgeListRelationFilter
+    aiRecommendations?: AiRecommendationListRelationFilter
+    aiInsights?: AiInsightListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -40449,6 +45862,345 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ShareVerificationLog"> | Date | string
   }
 
+  export type KnowledgeNodeWhereInput = {
+    AND?: KnowledgeNodeWhereInput | KnowledgeNodeWhereInput[]
+    OR?: KnowledgeNodeWhereInput[]
+    NOT?: KnowledgeNodeWhereInput | KnowledgeNodeWhereInput[]
+    id?: StringFilter<"KnowledgeNode"> | string
+    userId?: StringFilter<"KnowledgeNode"> | string
+    nodeType?: EnumNodeTypeFilter<"KnowledgeNode"> | $Enums.NodeType
+    entityId?: StringFilter<"KnowledgeNode"> | string
+    label?: StringFilter<"KnowledgeNode"> | string
+    category?: StringNullableFilter<"KnowledgeNode"> | string | null
+    confidence?: IntFilter<"KnowledgeNode"> | number
+    metadataJson?: JsonFilter<"KnowledgeNode">
+    tags?: StringNullableListFilter<"KnowledgeNode">
+    createdAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    outgoingEdges?: KnowledgeEdgeListRelationFilter
+    incomingEdges?: KnowledgeEdgeListRelationFilter
+  }
+
+  export type KnowledgeNodeOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    nodeType?: SortOrder
+    entityId?: SortOrder
+    label?: SortOrder
+    category?: SortOrderInput | SortOrder
+    confidence?: SortOrder
+    metadataJson?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    outgoingEdges?: KnowledgeEdgeOrderByRelationAggregateInput
+    incomingEdges?: KnowledgeEdgeOrderByRelationAggregateInput
+  }
+
+  export type KnowledgeNodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_entityId?: KnowledgeNodeUserIdEntityIdCompoundUniqueInput
+    AND?: KnowledgeNodeWhereInput | KnowledgeNodeWhereInput[]
+    OR?: KnowledgeNodeWhereInput[]
+    NOT?: KnowledgeNodeWhereInput | KnowledgeNodeWhereInput[]
+    userId?: StringFilter<"KnowledgeNode"> | string
+    nodeType?: EnumNodeTypeFilter<"KnowledgeNode"> | $Enums.NodeType
+    entityId?: StringFilter<"KnowledgeNode"> | string
+    label?: StringFilter<"KnowledgeNode"> | string
+    category?: StringNullableFilter<"KnowledgeNode"> | string | null
+    confidence?: IntFilter<"KnowledgeNode"> | number
+    metadataJson?: JsonFilter<"KnowledgeNode">
+    tags?: StringNullableListFilter<"KnowledgeNode">
+    createdAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    outgoingEdges?: KnowledgeEdgeListRelationFilter
+    incomingEdges?: KnowledgeEdgeListRelationFilter
+  }, "id" | "userId_entityId">
+
+  export type KnowledgeNodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    nodeType?: SortOrder
+    entityId?: SortOrder
+    label?: SortOrder
+    category?: SortOrderInput | SortOrder
+    confidence?: SortOrder
+    metadataJson?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: KnowledgeNodeCountOrderByAggregateInput
+    _avg?: KnowledgeNodeAvgOrderByAggregateInput
+    _max?: KnowledgeNodeMaxOrderByAggregateInput
+    _min?: KnowledgeNodeMinOrderByAggregateInput
+    _sum?: KnowledgeNodeSumOrderByAggregateInput
+  }
+
+  export type KnowledgeNodeScalarWhereWithAggregatesInput = {
+    AND?: KnowledgeNodeScalarWhereWithAggregatesInput | KnowledgeNodeScalarWhereWithAggregatesInput[]
+    OR?: KnowledgeNodeScalarWhereWithAggregatesInput[]
+    NOT?: KnowledgeNodeScalarWhereWithAggregatesInput | KnowledgeNodeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KnowledgeNode"> | string
+    userId?: StringWithAggregatesFilter<"KnowledgeNode"> | string
+    nodeType?: EnumNodeTypeWithAggregatesFilter<"KnowledgeNode"> | $Enums.NodeType
+    entityId?: StringWithAggregatesFilter<"KnowledgeNode"> | string
+    label?: StringWithAggregatesFilter<"KnowledgeNode"> | string
+    category?: StringNullableWithAggregatesFilter<"KnowledgeNode"> | string | null
+    confidence?: IntWithAggregatesFilter<"KnowledgeNode"> | number
+    metadataJson?: JsonWithAggregatesFilter<"KnowledgeNode">
+    tags?: StringNullableListFilter<"KnowledgeNode">
+    createdAt?: DateTimeWithAggregatesFilter<"KnowledgeNode"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"KnowledgeNode"> | Date | string
+  }
+
+  export type KnowledgeEdgeWhereInput = {
+    AND?: KnowledgeEdgeWhereInput | KnowledgeEdgeWhereInput[]
+    OR?: KnowledgeEdgeWhereInput[]
+    NOT?: KnowledgeEdgeWhereInput | KnowledgeEdgeWhereInput[]
+    id?: StringFilter<"KnowledgeEdge"> | string
+    userId?: StringFilter<"KnowledgeEdge"> | string
+    sourceNodeId?: StringFilter<"KnowledgeEdge"> | string
+    targetNodeId?: StringFilter<"KnowledgeEdge"> | string
+    relationshipType?: EnumRelationshipTypeFilter<"KnowledgeEdge"> | $Enums.RelationshipType
+    strength?: IntFilter<"KnowledgeEdge"> | number
+    description?: StringNullableFilter<"KnowledgeEdge"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    sourceNode?: XOR<KnowledgeNodeScalarRelationFilter, KnowledgeNodeWhereInput>
+    targetNode?: XOR<KnowledgeNodeScalarRelationFilter, KnowledgeNodeWhereInput>
+  }
+
+  export type KnowledgeEdgeOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sourceNodeId?: SortOrder
+    targetNodeId?: SortOrder
+    relationshipType?: SortOrder
+    strength?: SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    sourceNode?: KnowledgeNodeOrderByWithRelationInput
+    targetNode?: KnowledgeNodeOrderByWithRelationInput
+  }
+
+  export type KnowledgeEdgeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: KnowledgeEdgeWhereInput | KnowledgeEdgeWhereInput[]
+    OR?: KnowledgeEdgeWhereInput[]
+    NOT?: KnowledgeEdgeWhereInput | KnowledgeEdgeWhereInput[]
+    userId?: StringFilter<"KnowledgeEdge"> | string
+    sourceNodeId?: StringFilter<"KnowledgeEdge"> | string
+    targetNodeId?: StringFilter<"KnowledgeEdge"> | string
+    relationshipType?: EnumRelationshipTypeFilter<"KnowledgeEdge"> | $Enums.RelationshipType
+    strength?: IntFilter<"KnowledgeEdge"> | number
+    description?: StringNullableFilter<"KnowledgeEdge"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    sourceNode?: XOR<KnowledgeNodeScalarRelationFilter, KnowledgeNodeWhereInput>
+    targetNode?: XOR<KnowledgeNodeScalarRelationFilter, KnowledgeNodeWhereInput>
+  }, "id">
+
+  export type KnowledgeEdgeOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sourceNodeId?: SortOrder
+    targetNodeId?: SortOrder
+    relationshipType?: SortOrder
+    strength?: SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: KnowledgeEdgeCountOrderByAggregateInput
+    _avg?: KnowledgeEdgeAvgOrderByAggregateInput
+    _max?: KnowledgeEdgeMaxOrderByAggregateInput
+    _min?: KnowledgeEdgeMinOrderByAggregateInput
+    _sum?: KnowledgeEdgeSumOrderByAggregateInput
+  }
+
+  export type KnowledgeEdgeScalarWhereWithAggregatesInput = {
+    AND?: KnowledgeEdgeScalarWhereWithAggregatesInput | KnowledgeEdgeScalarWhereWithAggregatesInput[]
+    OR?: KnowledgeEdgeScalarWhereWithAggregatesInput[]
+    NOT?: KnowledgeEdgeScalarWhereWithAggregatesInput | KnowledgeEdgeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KnowledgeEdge"> | string
+    userId?: StringWithAggregatesFilter<"KnowledgeEdge"> | string
+    sourceNodeId?: StringWithAggregatesFilter<"KnowledgeEdge"> | string
+    targetNodeId?: StringWithAggregatesFilter<"KnowledgeEdge"> | string
+    relationshipType?: EnumRelationshipTypeWithAggregatesFilter<"KnowledgeEdge"> | $Enums.RelationshipType
+    strength?: IntWithAggregatesFilter<"KnowledgeEdge"> | number
+    description?: StringNullableWithAggregatesFilter<"KnowledgeEdge"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"KnowledgeEdge"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"KnowledgeEdge"> | Date | string
+  }
+
+  export type AiRecommendationWhereInput = {
+    AND?: AiRecommendationWhereInput | AiRecommendationWhereInput[]
+    OR?: AiRecommendationWhereInput[]
+    NOT?: AiRecommendationWhereInput | AiRecommendationWhereInput[]
+    id?: StringFilter<"AiRecommendation"> | string
+    userId?: StringFilter<"AiRecommendation"> | string
+    recommendationType?: EnumRecommendationTypeFilter<"AiRecommendation"> | $Enums.RecommendationType
+    title?: StringFilter<"AiRecommendation"> | string
+    description?: StringFilter<"AiRecommendation"> | string
+    actionType?: StringFilter<"AiRecommendation"> | string
+    targetEntityId?: StringNullableFilter<"AiRecommendation"> | string | null
+    priority?: StringFilter<"AiRecommendation"> | string
+    isDismissed?: BoolFilter<"AiRecommendation"> | boolean
+    createdAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+    updatedAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AiRecommendationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    recommendationType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    actionType?: SortOrder
+    targetEntityId?: SortOrderInput | SortOrder
+    priority?: SortOrder
+    isDismissed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AiRecommendationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AiRecommendationWhereInput | AiRecommendationWhereInput[]
+    OR?: AiRecommendationWhereInput[]
+    NOT?: AiRecommendationWhereInput | AiRecommendationWhereInput[]
+    userId?: StringFilter<"AiRecommendation"> | string
+    recommendationType?: EnumRecommendationTypeFilter<"AiRecommendation"> | $Enums.RecommendationType
+    title?: StringFilter<"AiRecommendation"> | string
+    description?: StringFilter<"AiRecommendation"> | string
+    actionType?: StringFilter<"AiRecommendation"> | string
+    targetEntityId?: StringNullableFilter<"AiRecommendation"> | string | null
+    priority?: StringFilter<"AiRecommendation"> | string
+    isDismissed?: BoolFilter<"AiRecommendation"> | boolean
+    createdAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+    updatedAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AiRecommendationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    recommendationType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    actionType?: SortOrder
+    targetEntityId?: SortOrderInput | SortOrder
+    priority?: SortOrder
+    isDismissed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AiRecommendationCountOrderByAggregateInput
+    _max?: AiRecommendationMaxOrderByAggregateInput
+    _min?: AiRecommendationMinOrderByAggregateInput
+  }
+
+  export type AiRecommendationScalarWhereWithAggregatesInput = {
+    AND?: AiRecommendationScalarWhereWithAggregatesInput | AiRecommendationScalarWhereWithAggregatesInput[]
+    OR?: AiRecommendationScalarWhereWithAggregatesInput[]
+    NOT?: AiRecommendationScalarWhereWithAggregatesInput | AiRecommendationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    userId?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    recommendationType?: EnumRecommendationTypeWithAggregatesFilter<"AiRecommendation"> | $Enums.RecommendationType
+    title?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    description?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    actionType?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    targetEntityId?: StringNullableWithAggregatesFilter<"AiRecommendation"> | string | null
+    priority?: StringWithAggregatesFilter<"AiRecommendation"> | string
+    isDismissed?: BoolWithAggregatesFilter<"AiRecommendation"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"AiRecommendation"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AiRecommendation"> | Date | string
+  }
+
+  export type AiInsightWhereInput = {
+    AND?: AiInsightWhereInput | AiInsightWhereInput[]
+    OR?: AiInsightWhereInput[]
+    NOT?: AiInsightWhereInput | AiInsightWhereInput[]
+    id?: StringFilter<"AiInsight"> | string
+    userId?: StringFilter<"AiInsight"> | string
+    insightCategory?: EnumInsightCategoryFilter<"AiInsight"> | $Enums.InsightCategory
+    title?: StringFilter<"AiInsight"> | string
+    summary?: StringFilter<"AiInsight"> | string
+    impactScore?: IntFilter<"AiInsight"> | number
+    tags?: StringNullableListFilter<"AiInsight">
+    createdAt?: DateTimeFilter<"AiInsight"> | Date | string
+    updatedAt?: DateTimeFilter<"AiInsight"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AiInsightOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    insightCategory?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    impactScore?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AiInsightWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AiInsightWhereInput | AiInsightWhereInput[]
+    OR?: AiInsightWhereInput[]
+    NOT?: AiInsightWhereInput | AiInsightWhereInput[]
+    userId?: StringFilter<"AiInsight"> | string
+    insightCategory?: EnumInsightCategoryFilter<"AiInsight"> | $Enums.InsightCategory
+    title?: StringFilter<"AiInsight"> | string
+    summary?: StringFilter<"AiInsight"> | string
+    impactScore?: IntFilter<"AiInsight"> | number
+    tags?: StringNullableListFilter<"AiInsight">
+    createdAt?: DateTimeFilter<"AiInsight"> | Date | string
+    updatedAt?: DateTimeFilter<"AiInsight"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AiInsightOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    insightCategory?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    impactScore?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AiInsightCountOrderByAggregateInput
+    _avg?: AiInsightAvgOrderByAggregateInput
+    _max?: AiInsightMaxOrderByAggregateInput
+    _min?: AiInsightMinOrderByAggregateInput
+    _sum?: AiInsightSumOrderByAggregateInput
+  }
+
+  export type AiInsightScalarWhereWithAggregatesInput = {
+    AND?: AiInsightScalarWhereWithAggregatesInput | AiInsightScalarWhereWithAggregatesInput[]
+    OR?: AiInsightScalarWhereWithAggregatesInput[]
+    NOT?: AiInsightScalarWhereWithAggregatesInput | AiInsightScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AiInsight"> | string
+    userId?: StringWithAggregatesFilter<"AiInsight"> | string
+    insightCategory?: EnumInsightCategoryWithAggregatesFilter<"AiInsight"> | $Enums.InsightCategory
+    title?: StringWithAggregatesFilter<"AiInsight"> | string
+    summary?: StringWithAggregatesFilter<"AiInsight"> | string
+    impactScore?: IntWithAggregatesFilter<"AiInsight"> | number
+    tags?: StringNullableListFilter<"AiInsight">
+    createdAt?: DateTimeWithAggregatesFilter<"AiInsight"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AiInsight"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -40474,6 +46226,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -40501,6 +46257,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -40528,6 +46288,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -40555,6 +46319,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -44345,6 +50113,372 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type KnowledgeNodeCreateInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeNodesInput
+    outgoingEdges?: KnowledgeEdgeCreateNestedManyWithoutSourceNodeInput
+    incomingEdges?: KnowledgeEdgeCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeUncheckedCreateInput = {
+    id?: string
+    userId: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutSourceNodeInput
+    incomingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeNodesNestedInput
+    outgoingEdges?: KnowledgeEdgeUpdateManyWithoutSourceNodeNestedInput
+    incomingEdges?: KnowledgeEdgeUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeNestedInput
+    incomingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeCreateManyInput = {
+    id?: string
+    userId: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeNodeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeNodeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeCreateInput = {
+    id?: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeEdgesInput
+    sourceNode: KnowledgeNodeCreateNestedOneWithoutOutgoingEdgesInput
+    targetNode: KnowledgeNodeCreateNestedOneWithoutIncomingEdgesInput
+  }
+
+  export type KnowledgeEdgeUncheckedCreateInput = {
+    id?: string
+    userId: string
+    sourceNodeId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeEdgesNestedInput
+    sourceNode?: KnowledgeNodeUpdateOneRequiredWithoutOutgoingEdgesNestedInput
+    targetNode?: KnowledgeNodeUpdateOneRequiredWithoutIncomingEdgesNestedInput
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeCreateManyInput = {
+    id?: string
+    userId: string
+    sourceNodeId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationCreateInput = {
+    id?: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAiRecommendationsInput
+  }
+
+  export type AiRecommendationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiRecommendationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAiRecommendationsNestedInput
+  }
+
+  export type AiRecommendationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationCreateManyInput = {
+    id?: string
+    userId: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiRecommendationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightCreateInput = {
+    id?: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAiInsightsInput
+  }
+
+  export type AiInsightUncheckedCreateInput = {
+    id?: string
+    userId: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiInsightUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAiInsightsNestedInput
+  }
+
+  export type AiInsightUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightCreateManyInput = {
+    id?: string
+    userId: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiInsightUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -44491,6 +50625,30 @@ export namespace Prisma {
     none?: ShareAccessLogWhereInput
   }
 
+  export type KnowledgeNodeListRelationFilter = {
+    every?: KnowledgeNodeWhereInput
+    some?: KnowledgeNodeWhereInput
+    none?: KnowledgeNodeWhereInput
+  }
+
+  export type KnowledgeEdgeListRelationFilter = {
+    every?: KnowledgeEdgeWhereInput
+    some?: KnowledgeEdgeWhereInput
+    none?: KnowledgeEdgeWhereInput
+  }
+
+  export type AiRecommendationListRelationFilter = {
+    every?: AiRecommendationWhereInput
+    some?: AiRecommendationWhereInput
+    none?: AiRecommendationWhereInput
+  }
+
+  export type AiInsightListRelationFilter = {
+    every?: AiInsightWhereInput
+    some?: AiInsightWhereInput
+    none?: AiInsightWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -44553,6 +50711,22 @@ export namespace Prisma {
   }
 
   export type ShareAccessLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KnowledgeNodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KnowledgeEdgeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AiRecommendationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AiInsightOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -47170,6 +53344,258 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumNodeTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NodeType | EnumNodeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNodeTypeFilter<$PrismaModel> | $Enums.NodeType
+  }
+
+  export type KnowledgeNodeUserIdEntityIdCompoundUniqueInput = {
+    userId: string
+    entityId: string
+  }
+
+  export type KnowledgeNodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    nodeType?: SortOrder
+    entityId?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    confidence?: SortOrder
+    metadataJson?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeNodeAvgOrderByAggregateInput = {
+    confidence?: SortOrder
+  }
+
+  export type KnowledgeNodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    nodeType?: SortOrder
+    entityId?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    confidence?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeNodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    nodeType?: SortOrder
+    entityId?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    confidence?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeNodeSumOrderByAggregateInput = {
+    confidence?: SortOrder
+  }
+
+  export type EnumNodeTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NodeType | EnumNodeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNodeTypeWithAggregatesFilter<$PrismaModel> | $Enums.NodeType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNodeTypeFilter<$PrismaModel>
+    _max?: NestedEnumNodeTypeFilter<$PrismaModel>
+  }
+
+  export type EnumRelationshipTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RelationshipType | EnumRelationshipTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRelationshipTypeFilter<$PrismaModel> | $Enums.RelationshipType
+  }
+
+  export type KnowledgeNodeScalarRelationFilter = {
+    is?: KnowledgeNodeWhereInput
+    isNot?: KnowledgeNodeWhereInput
+  }
+
+  export type KnowledgeEdgeCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sourceNodeId?: SortOrder
+    targetNodeId?: SortOrder
+    relationshipType?: SortOrder
+    strength?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeEdgeAvgOrderByAggregateInput = {
+    strength?: SortOrder
+  }
+
+  export type KnowledgeEdgeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sourceNodeId?: SortOrder
+    targetNodeId?: SortOrder
+    relationshipType?: SortOrder
+    strength?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeEdgeMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sourceNodeId?: SortOrder
+    targetNodeId?: SortOrder
+    relationshipType?: SortOrder
+    strength?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KnowledgeEdgeSumOrderByAggregateInput = {
+    strength?: SortOrder
+  }
+
+  export type EnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RelationshipType | EnumRelationshipTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRelationshipTypeWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRelationshipTypeFilter<$PrismaModel>
+    _max?: NestedEnumRelationshipTypeFilter<$PrismaModel>
+  }
+
+  export type EnumRecommendationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecommendationType | EnumRecommendationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecommendationTypeFilter<$PrismaModel> | $Enums.RecommendationType
+  }
+
+  export type AiRecommendationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    recommendationType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    actionType?: SortOrder
+    targetEntityId?: SortOrder
+    priority?: SortOrder
+    isDismissed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiRecommendationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    recommendationType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    actionType?: SortOrder
+    targetEntityId?: SortOrder
+    priority?: SortOrder
+    isDismissed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiRecommendationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    recommendationType?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    actionType?: SortOrder
+    targetEntityId?: SortOrder
+    priority?: SortOrder
+    isDismissed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumRecommendationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecommendationType | EnumRecommendationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecommendationTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecommendationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRecommendationTypeFilter<$PrismaModel>
+    _max?: NestedEnumRecommendationTypeFilter<$PrismaModel>
+  }
+
+  export type EnumInsightCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.InsightCategory | EnumInsightCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumInsightCategoryFilter<$PrismaModel> | $Enums.InsightCategory
+  }
+
+  export type AiInsightCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    insightCategory?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    impactScore?: SortOrder
+    tags?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiInsightAvgOrderByAggregateInput = {
+    impactScore?: SortOrder
+  }
+
+  export type AiInsightMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    insightCategory?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    impactScore?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiInsightMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    insightCategory?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    impactScore?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiInsightSumOrderByAggregateInput = {
+    impactScore?: SortOrder
+  }
+
+  export type EnumInsightCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InsightCategory | EnumInsightCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumInsightCategoryWithAggregatesFilter<$PrismaModel> | $Enums.InsightCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInsightCategoryFilter<$PrismaModel>
+    _max?: NestedEnumInsightCategoryFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -47287,6 +53713,34 @@ export namespace Prisma {
     connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
   }
 
+  export type KnowledgeNodeCreateNestedManyWithoutUserInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput> | KnowledgeNodeCreateWithoutUserInput[] | KnowledgeNodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutUserInput | KnowledgeNodeCreateOrConnectWithoutUserInput[]
+    createMany?: KnowledgeNodeCreateManyUserInputEnvelope
+    connect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+  }
+
+  export type KnowledgeEdgeCreateNestedManyWithoutUserInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput> | KnowledgeEdgeCreateWithoutUserInput[] | KnowledgeEdgeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutUserInput | KnowledgeEdgeCreateOrConnectWithoutUserInput[]
+    createMany?: KnowledgeEdgeCreateManyUserInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type AiRecommendationCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput> | AiRecommendationCreateWithoutUserInput[] | AiRecommendationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiRecommendationCreateOrConnectWithoutUserInput | AiRecommendationCreateOrConnectWithoutUserInput[]
+    createMany?: AiRecommendationCreateManyUserInputEnvelope
+    connect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+  }
+
+  export type AiInsightCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput> | AiInsightCreateWithoutUserInput[] | AiInsightUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiInsightCreateOrConnectWithoutUserInput | AiInsightCreateOrConnectWithoutUserInput[]
+    createMany?: AiInsightCreateManyUserInputEnvelope
+    connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -47402,6 +53856,34 @@ export namespace Prisma {
     connectOrCreate?: ShareAccessLogCreateOrConnectWithoutUserInput | ShareAccessLogCreateOrConnectWithoutUserInput[]
     createMany?: ShareAccessLogCreateManyUserInputEnvelope
     connect?: ShareAccessLogWhereUniqueInput | ShareAccessLogWhereUniqueInput[]
+  }
+
+  export type KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput> | KnowledgeNodeCreateWithoutUserInput[] | KnowledgeNodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutUserInput | KnowledgeNodeCreateOrConnectWithoutUserInput[]
+    createMany?: KnowledgeNodeCreateManyUserInputEnvelope
+    connect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput> | KnowledgeEdgeCreateWithoutUserInput[] | KnowledgeEdgeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutUserInput | KnowledgeEdgeCreateOrConnectWithoutUserInput[]
+    createMany?: KnowledgeEdgeCreateManyUserInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type AiRecommendationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput> | AiRecommendationCreateWithoutUserInput[] | AiRecommendationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiRecommendationCreateOrConnectWithoutUserInput | AiRecommendationCreateOrConnectWithoutUserInput[]
+    createMany?: AiRecommendationCreateManyUserInputEnvelope
+    connect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+  }
+
+  export type AiInsightUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput> | AiInsightCreateWithoutUserInput[] | AiInsightUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiInsightCreateOrConnectWithoutUserInput | AiInsightCreateOrConnectWithoutUserInput[]
+    createMany?: AiInsightCreateManyUserInputEnvelope
+    connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -47650,6 +54132,62 @@ export namespace Prisma {
     deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
   }
 
+  export type KnowledgeNodeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput> | KnowledgeNodeCreateWithoutUserInput[] | KnowledgeNodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutUserInput | KnowledgeNodeCreateOrConnectWithoutUserInput[]
+    upsert?: KnowledgeNodeUpsertWithWhereUniqueWithoutUserInput | KnowledgeNodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: KnowledgeNodeCreateManyUserInputEnvelope
+    set?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    disconnect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    delete?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    connect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    update?: KnowledgeNodeUpdateWithWhereUniqueWithoutUserInput | KnowledgeNodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: KnowledgeNodeUpdateManyWithWhereWithoutUserInput | KnowledgeNodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: KnowledgeNodeScalarWhereInput | KnowledgeNodeScalarWhereInput[]
+  }
+
+  export type KnowledgeEdgeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput> | KnowledgeEdgeCreateWithoutUserInput[] | KnowledgeEdgeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutUserInput | KnowledgeEdgeCreateOrConnectWithoutUserInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutUserInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: KnowledgeEdgeCreateManyUserInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutUserInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutUserInput | KnowledgeEdgeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type AiRecommendationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput> | AiRecommendationCreateWithoutUserInput[] | AiRecommendationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiRecommendationCreateOrConnectWithoutUserInput | AiRecommendationCreateOrConnectWithoutUserInput[]
+    upsert?: AiRecommendationUpsertWithWhereUniqueWithoutUserInput | AiRecommendationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiRecommendationCreateManyUserInputEnvelope
+    set?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    disconnect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    delete?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    connect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    update?: AiRecommendationUpdateWithWhereUniqueWithoutUserInput | AiRecommendationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiRecommendationUpdateManyWithWhereWithoutUserInput | AiRecommendationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiRecommendationScalarWhereInput | AiRecommendationScalarWhereInput[]
+  }
+
+  export type AiInsightUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput> | AiInsightCreateWithoutUserInput[] | AiInsightUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiInsightCreateOrConnectWithoutUserInput | AiInsightCreateOrConnectWithoutUserInput[]
+    upsert?: AiInsightUpsertWithWhereUniqueWithoutUserInput | AiInsightUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiInsightCreateManyUserInputEnvelope
+    set?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    disconnect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    delete?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    update?: AiInsightUpdateWithWhereUniqueWithoutUserInput | AiInsightUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiInsightUpdateManyWithWhereWithoutUserInput | AiInsightUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -47878,6 +54416,62 @@ export namespace Prisma {
     update?: ShareAccessLogUpdateWithWhereUniqueWithoutUserInput | ShareAccessLogUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ShareAccessLogUpdateManyWithWhereWithoutUserInput | ShareAccessLogUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ShareAccessLogScalarWhereInput | ShareAccessLogScalarWhereInput[]
+  }
+
+  export type KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput> | KnowledgeNodeCreateWithoutUserInput[] | KnowledgeNodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutUserInput | KnowledgeNodeCreateOrConnectWithoutUserInput[]
+    upsert?: KnowledgeNodeUpsertWithWhereUniqueWithoutUserInput | KnowledgeNodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: KnowledgeNodeCreateManyUserInputEnvelope
+    set?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    disconnect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    delete?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    connect?: KnowledgeNodeWhereUniqueInput | KnowledgeNodeWhereUniqueInput[]
+    update?: KnowledgeNodeUpdateWithWhereUniqueWithoutUserInput | KnowledgeNodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: KnowledgeNodeUpdateManyWithWhereWithoutUserInput | KnowledgeNodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: KnowledgeNodeScalarWhereInput | KnowledgeNodeScalarWhereInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput> | KnowledgeEdgeCreateWithoutUserInput[] | KnowledgeEdgeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutUserInput | KnowledgeEdgeCreateOrConnectWithoutUserInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutUserInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: KnowledgeEdgeCreateManyUserInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutUserInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutUserInput | KnowledgeEdgeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type AiRecommendationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput> | AiRecommendationCreateWithoutUserInput[] | AiRecommendationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiRecommendationCreateOrConnectWithoutUserInput | AiRecommendationCreateOrConnectWithoutUserInput[]
+    upsert?: AiRecommendationUpsertWithWhereUniqueWithoutUserInput | AiRecommendationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiRecommendationCreateManyUserInputEnvelope
+    set?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    disconnect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    delete?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    connect?: AiRecommendationWhereUniqueInput | AiRecommendationWhereUniqueInput[]
+    update?: AiRecommendationUpdateWithWhereUniqueWithoutUserInput | AiRecommendationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiRecommendationUpdateManyWithWhereWithoutUserInput | AiRecommendationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiRecommendationScalarWhereInput | AiRecommendationScalarWhereInput[]
+  }
+
+  export type AiInsightUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput> | AiInsightCreateWithoutUserInput[] | AiInsightUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiInsightCreateOrConnectWithoutUserInput | AiInsightCreateOrConnectWithoutUserInput[]
+    upsert?: AiInsightUpsertWithWhereUniqueWithoutUserInput | AiInsightUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiInsightCreateManyUserInputEnvelope
+    set?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    disconnect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    delete?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    connect?: AiInsightWhereUniqueInput | AiInsightWhereUniqueInput[]
+    update?: AiInsightUpdateWithWhereUniqueWithoutUserInput | AiInsightUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiInsightUpdateManyWithWhereWithoutUserInput | AiInsightUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -49096,6 +55690,208 @@ export namespace Prisma {
     update?: XOR<XOR<ShareLinkUpdateToOneWithWhereWithoutVerificationLogsInput, ShareLinkUpdateWithoutVerificationLogsInput>, ShareLinkUncheckedUpdateWithoutVerificationLogsInput>
   }
 
+  export type KnowledgeNodeCreatetagsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutKnowledgeNodesInput = {
+    create?: XOR<UserCreateWithoutKnowledgeNodesInput, UserUncheckedCreateWithoutKnowledgeNodesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutKnowledgeNodesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type KnowledgeEdgeCreateNestedManyWithoutSourceNodeInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput> | KnowledgeEdgeCreateWithoutSourceNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput | KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput[]
+    createMany?: KnowledgeEdgeCreateManySourceNodeInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type KnowledgeEdgeCreateNestedManyWithoutTargetNodeInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput> | KnowledgeEdgeCreateWithoutTargetNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput | KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput[]
+    createMany?: KnowledgeEdgeCreateManyTargetNodeInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedCreateNestedManyWithoutSourceNodeInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput> | KnowledgeEdgeCreateWithoutSourceNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput | KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput[]
+    createMany?: KnowledgeEdgeCreateManySourceNodeInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedCreateNestedManyWithoutTargetNodeInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput> | KnowledgeEdgeCreateWithoutTargetNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput | KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput[]
+    createMany?: KnowledgeEdgeCreateManyTargetNodeInputEnvelope
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+  }
+
+  export type EnumNodeTypeFieldUpdateOperationsInput = {
+    set?: $Enums.NodeType
+  }
+
+  export type KnowledgeNodeUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutKnowledgeNodesNestedInput = {
+    create?: XOR<UserCreateWithoutKnowledgeNodesInput, UserUncheckedCreateWithoutKnowledgeNodesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutKnowledgeNodesInput
+    upsert?: UserUpsertWithoutKnowledgeNodesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutKnowledgeNodesInput, UserUpdateWithoutKnowledgeNodesInput>, UserUncheckedUpdateWithoutKnowledgeNodesInput>
+  }
+
+  export type KnowledgeEdgeUpdateManyWithoutSourceNodeNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput> | KnowledgeEdgeCreateWithoutSourceNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput | KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput[]
+    createMany?: KnowledgeEdgeCreateManySourceNodeInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutSourceNodeInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutSourceNodeInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutSourceNodeInput | KnowledgeEdgeUpdateManyWithWhereWithoutSourceNodeInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type KnowledgeEdgeUpdateManyWithoutTargetNodeNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput> | KnowledgeEdgeCreateWithoutTargetNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput | KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutTargetNodeInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutTargetNodeInput[]
+    createMany?: KnowledgeEdgeCreateManyTargetNodeInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutTargetNodeInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutTargetNodeInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutTargetNodeInput | KnowledgeEdgeUpdateManyWithWhereWithoutTargetNodeInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput> | KnowledgeEdgeCreateWithoutSourceNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput | KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput[]
+    createMany?: KnowledgeEdgeCreateManySourceNodeInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutSourceNodeInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutSourceNodeInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutSourceNodeInput | KnowledgeEdgeUpdateManyWithWhereWithoutSourceNodeInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeNestedInput = {
+    create?: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput> | KnowledgeEdgeCreateWithoutTargetNodeInput[] | KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput[]
+    connectOrCreate?: KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput | KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput[]
+    upsert?: KnowledgeEdgeUpsertWithWhereUniqueWithoutTargetNodeInput | KnowledgeEdgeUpsertWithWhereUniqueWithoutTargetNodeInput[]
+    createMany?: KnowledgeEdgeCreateManyTargetNodeInputEnvelope
+    set?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    disconnect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    delete?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    connect?: KnowledgeEdgeWhereUniqueInput | KnowledgeEdgeWhereUniqueInput[]
+    update?: KnowledgeEdgeUpdateWithWhereUniqueWithoutTargetNodeInput | KnowledgeEdgeUpdateWithWhereUniqueWithoutTargetNodeInput[]
+    updateMany?: KnowledgeEdgeUpdateManyWithWhereWithoutTargetNodeInput | KnowledgeEdgeUpdateManyWithWhereWithoutTargetNodeInput[]
+    deleteMany?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutKnowledgeEdgesInput = {
+    create?: XOR<UserCreateWithoutKnowledgeEdgesInput, UserUncheckedCreateWithoutKnowledgeEdgesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutKnowledgeEdgesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type KnowledgeNodeCreateNestedOneWithoutOutgoingEdgesInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedCreateWithoutOutgoingEdgesInput>
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutOutgoingEdgesInput
+    connect?: KnowledgeNodeWhereUniqueInput
+  }
+
+  export type KnowledgeNodeCreateNestedOneWithoutIncomingEdgesInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedCreateWithoutIncomingEdgesInput>
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutIncomingEdgesInput
+    connect?: KnowledgeNodeWhereUniqueInput
+  }
+
+  export type EnumRelationshipTypeFieldUpdateOperationsInput = {
+    set?: $Enums.RelationshipType
+  }
+
+  export type UserUpdateOneRequiredWithoutKnowledgeEdgesNestedInput = {
+    create?: XOR<UserCreateWithoutKnowledgeEdgesInput, UserUncheckedCreateWithoutKnowledgeEdgesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutKnowledgeEdgesInput
+    upsert?: UserUpsertWithoutKnowledgeEdgesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutKnowledgeEdgesInput, UserUpdateWithoutKnowledgeEdgesInput>, UserUncheckedUpdateWithoutKnowledgeEdgesInput>
+  }
+
+  export type KnowledgeNodeUpdateOneRequiredWithoutOutgoingEdgesNestedInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedCreateWithoutOutgoingEdgesInput>
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutOutgoingEdgesInput
+    upsert?: KnowledgeNodeUpsertWithoutOutgoingEdgesInput
+    connect?: KnowledgeNodeWhereUniqueInput
+    update?: XOR<XOR<KnowledgeNodeUpdateToOneWithWhereWithoutOutgoingEdgesInput, KnowledgeNodeUpdateWithoutOutgoingEdgesInput>, KnowledgeNodeUncheckedUpdateWithoutOutgoingEdgesInput>
+  }
+
+  export type KnowledgeNodeUpdateOneRequiredWithoutIncomingEdgesNestedInput = {
+    create?: XOR<KnowledgeNodeCreateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedCreateWithoutIncomingEdgesInput>
+    connectOrCreate?: KnowledgeNodeCreateOrConnectWithoutIncomingEdgesInput
+    upsert?: KnowledgeNodeUpsertWithoutIncomingEdgesInput
+    connect?: KnowledgeNodeWhereUniqueInput
+    update?: XOR<XOR<KnowledgeNodeUpdateToOneWithWhereWithoutIncomingEdgesInput, KnowledgeNodeUpdateWithoutIncomingEdgesInput>, KnowledgeNodeUncheckedUpdateWithoutIncomingEdgesInput>
+  }
+
+  export type UserCreateNestedOneWithoutAiRecommendationsInput = {
+    create?: XOR<UserCreateWithoutAiRecommendationsInput, UserUncheckedCreateWithoutAiRecommendationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiRecommendationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumRecommendationTypeFieldUpdateOperationsInput = {
+    set?: $Enums.RecommendationType
+  }
+
+  export type UserUpdateOneRequiredWithoutAiRecommendationsNestedInput = {
+    create?: XOR<UserCreateWithoutAiRecommendationsInput, UserUncheckedCreateWithoutAiRecommendationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiRecommendationsInput
+    upsert?: UserUpsertWithoutAiRecommendationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiRecommendationsInput, UserUpdateWithoutAiRecommendationsInput>, UserUncheckedUpdateWithoutAiRecommendationsInput>
+  }
+
+  export type AiInsightCreatetagsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutAiInsightsInput = {
+    create?: XOR<UserCreateWithoutAiInsightsInput, UserUncheckedCreateWithoutAiInsightsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiInsightsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumInsightCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.InsightCategory
+  }
+
+  export type AiInsightUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutAiInsightsNestedInput = {
+    create?: XOR<UserCreateWithoutAiInsightsInput, UserUncheckedCreateWithoutAiInsightsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiInsightsInput
+    upsert?: UserUpsertWithoutAiInsightsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiInsightsInput, UserUpdateWithoutAiInsightsInput>, UserUncheckedUpdateWithoutAiInsightsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -49900,6 +56696,74 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumNodeTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NodeType | EnumNodeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNodeTypeFilter<$PrismaModel> | $Enums.NodeType
+  }
+
+  export type NestedEnumNodeTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NodeType | EnumNodeTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NodeType[] | ListEnumNodeTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNodeTypeWithAggregatesFilter<$PrismaModel> | $Enums.NodeType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNodeTypeFilter<$PrismaModel>
+    _max?: NestedEnumNodeTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRelationshipTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RelationshipType | EnumRelationshipTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRelationshipTypeFilter<$PrismaModel> | $Enums.RelationshipType
+  }
+
+  export type NestedEnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RelationshipType | EnumRelationshipTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RelationshipType[] | ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRelationshipTypeWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRelationshipTypeFilter<$PrismaModel>
+    _max?: NestedEnumRelationshipTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRecommendationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecommendationType | EnumRecommendationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecommendationTypeFilter<$PrismaModel> | $Enums.RecommendationType
+  }
+
+  export type NestedEnumRecommendationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RecommendationType | EnumRecommendationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RecommendationType[] | ListEnumRecommendationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRecommendationTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecommendationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRecommendationTypeFilter<$PrismaModel>
+    _max?: NestedEnumRecommendationTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumInsightCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.InsightCategory | EnumInsightCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumInsightCategoryFilter<$PrismaModel> | $Enums.InsightCategory
+  }
+
+  export type NestedEnumInsightCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InsightCategory | EnumInsightCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InsightCategory[] | ListEnumInsightCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumInsightCategoryWithAggregatesFilter<$PrismaModel> | $Enums.InsightCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInsightCategoryFilter<$PrismaModel>
+    _max?: NestedEnumInsightCategoryFilter<$PrismaModel>
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -50912,6 +57776,146 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type KnowledgeNodeCreateWithoutUserInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    outgoingEdges?: KnowledgeEdgeCreateNestedManyWithoutSourceNodeInput
+    incomingEdges?: KnowledgeEdgeCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeUncheckedCreateWithoutUserInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutSourceNodeInput
+    incomingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeCreateOrConnectWithoutUserInput = {
+    where: KnowledgeNodeWhereUniqueInput
+    create: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type KnowledgeNodeCreateManyUserInputEnvelope = {
+    data: KnowledgeNodeCreateManyUserInput | KnowledgeNodeCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KnowledgeEdgeCreateWithoutUserInput = {
+    id?: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sourceNode: KnowledgeNodeCreateNestedOneWithoutOutgoingEdgesInput
+    targetNode: KnowledgeNodeCreateNestedOneWithoutIncomingEdgesInput
+  }
+
+  export type KnowledgeEdgeUncheckedCreateWithoutUserInput = {
+    id?: string
+    sourceNodeId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeCreateOrConnectWithoutUserInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    create: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput>
+  }
+
+  export type KnowledgeEdgeCreateManyUserInputEnvelope = {
+    data: KnowledgeEdgeCreateManyUserInput | KnowledgeEdgeCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AiRecommendationCreateWithoutUserInput = {
+    id?: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiRecommendationUncheckedCreateWithoutUserInput = {
+    id?: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiRecommendationCreateOrConnectWithoutUserInput = {
+    where: AiRecommendationWhereUniqueInput
+    create: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiRecommendationCreateManyUserInputEnvelope = {
+    data: AiRecommendationCreateManyUserInput | AiRecommendationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AiInsightCreateWithoutUserInput = {
+    id?: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiInsightUncheckedCreateWithoutUserInput = {
+    id?: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiInsightCreateOrConnectWithoutUserInput = {
+    where: AiInsightWhereUniqueInput
+    create: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiInsightCreateManyUserInputEnvelope = {
+    data: AiInsightCreateManyUserInput | AiInsightCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -51673,6 +58677,134 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ShareAccessLog"> | Date | string
   }
 
+  export type KnowledgeNodeUpsertWithWhereUniqueWithoutUserInput = {
+    where: KnowledgeNodeWhereUniqueInput
+    update: XOR<KnowledgeNodeUpdateWithoutUserInput, KnowledgeNodeUncheckedUpdateWithoutUserInput>
+    create: XOR<KnowledgeNodeCreateWithoutUserInput, KnowledgeNodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type KnowledgeNodeUpdateWithWhereUniqueWithoutUserInput = {
+    where: KnowledgeNodeWhereUniqueInput
+    data: XOR<KnowledgeNodeUpdateWithoutUserInput, KnowledgeNodeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type KnowledgeNodeUpdateManyWithWhereWithoutUserInput = {
+    where: KnowledgeNodeScalarWhereInput
+    data: XOR<KnowledgeNodeUpdateManyMutationInput, KnowledgeNodeUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type KnowledgeNodeScalarWhereInput = {
+    AND?: KnowledgeNodeScalarWhereInput | KnowledgeNodeScalarWhereInput[]
+    OR?: KnowledgeNodeScalarWhereInput[]
+    NOT?: KnowledgeNodeScalarWhereInput | KnowledgeNodeScalarWhereInput[]
+    id?: StringFilter<"KnowledgeNode"> | string
+    userId?: StringFilter<"KnowledgeNode"> | string
+    nodeType?: EnumNodeTypeFilter<"KnowledgeNode"> | $Enums.NodeType
+    entityId?: StringFilter<"KnowledgeNode"> | string
+    label?: StringFilter<"KnowledgeNode"> | string
+    category?: StringNullableFilter<"KnowledgeNode"> | string | null
+    confidence?: IntFilter<"KnowledgeNode"> | number
+    metadataJson?: JsonFilter<"KnowledgeNode">
+    tags?: StringNullableListFilter<"KnowledgeNode">
+    createdAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeNode"> | Date | string
+  }
+
+  export type KnowledgeEdgeUpsertWithWhereUniqueWithoutUserInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    update: XOR<KnowledgeEdgeUpdateWithoutUserInput, KnowledgeEdgeUncheckedUpdateWithoutUserInput>
+    create: XOR<KnowledgeEdgeCreateWithoutUserInput, KnowledgeEdgeUncheckedCreateWithoutUserInput>
+  }
+
+  export type KnowledgeEdgeUpdateWithWhereUniqueWithoutUserInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    data: XOR<KnowledgeEdgeUpdateWithoutUserInput, KnowledgeEdgeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type KnowledgeEdgeUpdateManyWithWhereWithoutUserInput = {
+    where: KnowledgeEdgeScalarWhereInput
+    data: XOR<KnowledgeEdgeUpdateManyMutationInput, KnowledgeEdgeUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type KnowledgeEdgeScalarWhereInput = {
+    AND?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+    OR?: KnowledgeEdgeScalarWhereInput[]
+    NOT?: KnowledgeEdgeScalarWhereInput | KnowledgeEdgeScalarWhereInput[]
+    id?: StringFilter<"KnowledgeEdge"> | string
+    userId?: StringFilter<"KnowledgeEdge"> | string
+    sourceNodeId?: StringFilter<"KnowledgeEdge"> | string
+    targetNodeId?: StringFilter<"KnowledgeEdge"> | string
+    relationshipType?: EnumRelationshipTypeFilter<"KnowledgeEdge"> | $Enums.RelationshipType
+    strength?: IntFilter<"KnowledgeEdge"> | number
+    description?: StringNullableFilter<"KnowledgeEdge"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"KnowledgeEdge"> | Date | string
+  }
+
+  export type AiRecommendationUpsertWithWhereUniqueWithoutUserInput = {
+    where: AiRecommendationWhereUniqueInput
+    update: XOR<AiRecommendationUpdateWithoutUserInput, AiRecommendationUncheckedUpdateWithoutUserInput>
+    create: XOR<AiRecommendationCreateWithoutUserInput, AiRecommendationUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiRecommendationUpdateWithWhereUniqueWithoutUserInput = {
+    where: AiRecommendationWhereUniqueInput
+    data: XOR<AiRecommendationUpdateWithoutUserInput, AiRecommendationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AiRecommendationUpdateManyWithWhereWithoutUserInput = {
+    where: AiRecommendationScalarWhereInput
+    data: XOR<AiRecommendationUpdateManyMutationInput, AiRecommendationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AiRecommendationScalarWhereInput = {
+    AND?: AiRecommendationScalarWhereInput | AiRecommendationScalarWhereInput[]
+    OR?: AiRecommendationScalarWhereInput[]
+    NOT?: AiRecommendationScalarWhereInput | AiRecommendationScalarWhereInput[]
+    id?: StringFilter<"AiRecommendation"> | string
+    userId?: StringFilter<"AiRecommendation"> | string
+    recommendationType?: EnumRecommendationTypeFilter<"AiRecommendation"> | $Enums.RecommendationType
+    title?: StringFilter<"AiRecommendation"> | string
+    description?: StringFilter<"AiRecommendation"> | string
+    actionType?: StringFilter<"AiRecommendation"> | string
+    targetEntityId?: StringNullableFilter<"AiRecommendation"> | string | null
+    priority?: StringFilter<"AiRecommendation"> | string
+    isDismissed?: BoolFilter<"AiRecommendation"> | boolean
+    createdAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+    updatedAt?: DateTimeFilter<"AiRecommendation"> | Date | string
+  }
+
+  export type AiInsightUpsertWithWhereUniqueWithoutUserInput = {
+    where: AiInsightWhereUniqueInput
+    update: XOR<AiInsightUpdateWithoutUserInput, AiInsightUncheckedUpdateWithoutUserInput>
+    create: XOR<AiInsightCreateWithoutUserInput, AiInsightUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiInsightUpdateWithWhereUniqueWithoutUserInput = {
+    where: AiInsightWhereUniqueInput
+    data: XOR<AiInsightUpdateWithoutUserInput, AiInsightUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AiInsightUpdateManyWithWhereWithoutUserInput = {
+    where: AiInsightScalarWhereInput
+    data: XOR<AiInsightUpdateManyMutationInput, AiInsightUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AiInsightScalarWhereInput = {
+    AND?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
+    OR?: AiInsightScalarWhereInput[]
+    NOT?: AiInsightScalarWhereInput | AiInsightScalarWhereInput[]
+    id?: StringFilter<"AiInsight"> | string
+    userId?: StringFilter<"AiInsight"> | string
+    insightCategory?: EnumInsightCategoryFilter<"AiInsight"> | $Enums.InsightCategory
+    title?: StringFilter<"AiInsight"> | string
+    summary?: StringFilter<"AiInsight"> | string
+    impactScore?: IntFilter<"AiInsight"> | number
+    tags?: StringNullableListFilter<"AiInsight">
+    createdAt?: DateTimeFilter<"AiInsight"> | Date | string
+    updatedAt?: DateTimeFilter<"AiInsight"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -51697,6 +58829,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -51723,6 +58859,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -51765,6 +58905,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -51791,6 +58935,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -51817,6 +58965,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -51843,6 +58995,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -51885,6 +59041,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -51911,6 +59071,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -51937,6 +59101,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -51963,6 +59131,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -52005,6 +59177,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -52031,6 +59207,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -52057,6 +59237,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -52083,6 +59267,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -52125,6 +59313,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -52151,6 +59343,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -52177,6 +59373,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -52203,6 +59403,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -52411,6 +59615,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -52437,6 +59645,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
@@ -53642,6 +60854,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -53668,6 +60884,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -53710,6 +60930,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -53736,6 +60960,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -53762,6 +60990,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -53788,6 +61020,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -53830,6 +61066,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -53856,6 +61096,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -53882,6 +61126,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -53908,6 +61156,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -53950,6 +61202,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -53976,6 +61232,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -54002,6 +61262,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -54028,6 +61292,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -54070,6 +61338,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -54096,6 +61368,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -54164,6 +61440,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -54190,6 +61470,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -54268,6 +61552,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -54294,6 +61582,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -54424,6 +61716,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerExperiencesInput = {
@@ -54450,6 +61746,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerExperiencesInput = {
@@ -54492,6 +61792,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
@@ -54518,6 +61822,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCareerReferencesInput = {
@@ -54544,6 +61852,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerReferencesInput = {
@@ -54570,6 +61882,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerReferencesInput = {
@@ -54612,6 +61928,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerReferencesInput = {
@@ -54638,6 +61958,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumesInput = {
@@ -54664,6 +61988,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumesInput = {
@@ -54690,6 +62018,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumesInput = {
@@ -54732,6 +62064,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumesInput = {
@@ -54758,6 +62094,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLettersInput = {
@@ -54784,6 +62124,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLettersInput = {
@@ -54810,6 +62154,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLettersInput = {
@@ -54852,6 +62200,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLettersInput = {
@@ -54878,6 +62230,10 @@ export namespace Prisma {
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutShareLinksInput = {
@@ -54904,6 +62260,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareLinksInput = {
@@ -54930,6 +62290,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareLinksInput = {
@@ -55075,6 +62439,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareLinksInput = {
@@ -55101,6 +62469,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SharePackageUpsertWithoutShareLinksInput = {
@@ -55213,6 +62585,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharePackagesInput = {
@@ -55239,6 +62615,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharePackagesInput = {
@@ -55357,6 +62737,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharePackagesInput = {
@@ -55383,6 +62767,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkUpsertWithWhereUniqueWithoutPackageInput = {
@@ -55496,6 +62884,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
     shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareAccessLogsInput = {
@@ -55522,6 +62914,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
     shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
     sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareAccessLogsInput = {
@@ -55641,6 +63037,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
     shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareAccessLogsInput = {
@@ -55667,6 +63067,10 @@ export namespace Prisma {
     coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
     shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
     sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkCreateWithoutVerificationLogsInput = {
@@ -55815,6 +63219,798 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accessLogs?: ShareAccessLogUncheckedUpdateManyWithoutShareLinkNestedInput
+  }
+
+  export type UserCreateWithoutKnowledgeNodesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutKnowledgeNodesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutKnowledgeNodesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutKnowledgeNodesInput, UserUncheckedCreateWithoutKnowledgeNodesInput>
+  }
+
+  export type KnowledgeEdgeCreateWithoutSourceNodeInput = {
+    id?: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeEdgesInput
+    targetNode: KnowledgeNodeCreateNestedOneWithoutIncomingEdgesInput
+  }
+
+  export type KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput = {
+    id?: string
+    userId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeCreateOrConnectWithoutSourceNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    create: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput>
+  }
+
+  export type KnowledgeEdgeCreateManySourceNodeInputEnvelope = {
+    data: KnowledgeEdgeCreateManySourceNodeInput | KnowledgeEdgeCreateManySourceNodeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KnowledgeEdgeCreateWithoutTargetNodeInput = {
+    id?: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeEdgesInput
+    sourceNode: KnowledgeNodeCreateNestedOneWithoutOutgoingEdgesInput
+  }
+
+  export type KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput = {
+    id?: string
+    userId: string
+    sourceNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeCreateOrConnectWithoutTargetNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    create: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput>
+  }
+
+  export type KnowledgeEdgeCreateManyTargetNodeInputEnvelope = {
+    data: KnowledgeEdgeCreateManyTargetNodeInput | KnowledgeEdgeCreateManyTargetNodeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutKnowledgeNodesInput = {
+    update: XOR<UserUpdateWithoutKnowledgeNodesInput, UserUncheckedUpdateWithoutKnowledgeNodesInput>
+    create: XOR<UserCreateWithoutKnowledgeNodesInput, UserUncheckedCreateWithoutKnowledgeNodesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutKnowledgeNodesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutKnowledgeNodesInput, UserUncheckedUpdateWithoutKnowledgeNodesInput>
+  }
+
+  export type UserUpdateWithoutKnowledgeNodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutKnowledgeNodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    update: XOR<KnowledgeEdgeUpdateWithoutSourceNodeInput, KnowledgeEdgeUncheckedUpdateWithoutSourceNodeInput>
+    create: XOR<KnowledgeEdgeCreateWithoutSourceNodeInput, KnowledgeEdgeUncheckedCreateWithoutSourceNodeInput>
+  }
+
+  export type KnowledgeEdgeUpdateWithWhereUniqueWithoutSourceNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    data: XOR<KnowledgeEdgeUpdateWithoutSourceNodeInput, KnowledgeEdgeUncheckedUpdateWithoutSourceNodeInput>
+  }
+
+  export type KnowledgeEdgeUpdateManyWithWhereWithoutSourceNodeInput = {
+    where: KnowledgeEdgeScalarWhereInput
+    data: XOR<KnowledgeEdgeUpdateManyMutationInput, KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeInput>
+  }
+
+  export type KnowledgeEdgeUpsertWithWhereUniqueWithoutTargetNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    update: XOR<KnowledgeEdgeUpdateWithoutTargetNodeInput, KnowledgeEdgeUncheckedUpdateWithoutTargetNodeInput>
+    create: XOR<KnowledgeEdgeCreateWithoutTargetNodeInput, KnowledgeEdgeUncheckedCreateWithoutTargetNodeInput>
+  }
+
+  export type KnowledgeEdgeUpdateWithWhereUniqueWithoutTargetNodeInput = {
+    where: KnowledgeEdgeWhereUniqueInput
+    data: XOR<KnowledgeEdgeUpdateWithoutTargetNodeInput, KnowledgeEdgeUncheckedUpdateWithoutTargetNodeInput>
+  }
+
+  export type KnowledgeEdgeUpdateManyWithWhereWithoutTargetNodeInput = {
+    where: KnowledgeEdgeScalarWhereInput
+    data: XOR<KnowledgeEdgeUpdateManyMutationInput, KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeInput>
+  }
+
+  export type UserCreateWithoutKnowledgeEdgesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutKnowledgeEdgesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutKnowledgeEdgesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutKnowledgeEdgesInput, UserUncheckedCreateWithoutKnowledgeEdgesInput>
+  }
+
+  export type KnowledgeNodeCreateWithoutOutgoingEdgesInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeNodesInput
+    incomingEdges?: KnowledgeEdgeCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeUncheckedCreateWithoutOutgoingEdgesInput = {
+    id?: string
+    userId: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    incomingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutTargetNodeInput
+  }
+
+  export type KnowledgeNodeCreateOrConnectWithoutOutgoingEdgesInput = {
+    where: KnowledgeNodeWhereUniqueInput
+    create: XOR<KnowledgeNodeCreateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedCreateWithoutOutgoingEdgesInput>
+  }
+
+  export type KnowledgeNodeCreateWithoutIncomingEdgesInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutKnowledgeNodesInput
+    outgoingEdges?: KnowledgeEdgeCreateNestedManyWithoutSourceNodeInput
+  }
+
+  export type KnowledgeNodeUncheckedCreateWithoutIncomingEdgesInput = {
+    id?: string
+    userId: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutSourceNodeInput
+  }
+
+  export type KnowledgeNodeCreateOrConnectWithoutIncomingEdgesInput = {
+    where: KnowledgeNodeWhereUniqueInput
+    create: XOR<KnowledgeNodeCreateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedCreateWithoutIncomingEdgesInput>
+  }
+
+  export type UserUpsertWithoutKnowledgeEdgesInput = {
+    update: XOR<UserUpdateWithoutKnowledgeEdgesInput, UserUncheckedUpdateWithoutKnowledgeEdgesInput>
+    create: XOR<UserCreateWithoutKnowledgeEdgesInput, UserUncheckedCreateWithoutKnowledgeEdgesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutKnowledgeEdgesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutKnowledgeEdgesInput, UserUncheckedUpdateWithoutKnowledgeEdgesInput>
+  }
+
+  export type UserUpdateWithoutKnowledgeEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutKnowledgeEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type KnowledgeNodeUpsertWithoutOutgoingEdgesInput = {
+    update: XOR<KnowledgeNodeUpdateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedUpdateWithoutOutgoingEdgesInput>
+    create: XOR<KnowledgeNodeCreateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedCreateWithoutOutgoingEdgesInput>
+    where?: KnowledgeNodeWhereInput
+  }
+
+  export type KnowledgeNodeUpdateToOneWithWhereWithoutOutgoingEdgesInput = {
+    where?: KnowledgeNodeWhereInput
+    data: XOR<KnowledgeNodeUpdateWithoutOutgoingEdgesInput, KnowledgeNodeUncheckedUpdateWithoutOutgoingEdgesInput>
+  }
+
+  export type KnowledgeNodeUpdateWithoutOutgoingEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeNodesNestedInput
+    incomingEdges?: KnowledgeEdgeUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeUncheckedUpdateWithoutOutgoingEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    incomingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeUpsertWithoutIncomingEdgesInput = {
+    update: XOR<KnowledgeNodeUpdateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedUpdateWithoutIncomingEdgesInput>
+    create: XOR<KnowledgeNodeCreateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedCreateWithoutIncomingEdgesInput>
+    where?: KnowledgeNodeWhereInput
+  }
+
+  export type KnowledgeNodeUpdateToOneWithWhereWithoutIncomingEdgesInput = {
+    where?: KnowledgeNodeWhereInput
+    data: XOR<KnowledgeNodeUpdateWithoutIncomingEdgesInput, KnowledgeNodeUncheckedUpdateWithoutIncomingEdgesInput>
+  }
+
+  export type KnowledgeNodeUpdateWithoutIncomingEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeNodesNestedInput
+    outgoingEdges?: KnowledgeEdgeUpdateManyWithoutSourceNodeNestedInput
+  }
+
+  export type KnowledgeNodeUncheckedUpdateWithoutIncomingEdgesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeNestedInput
+  }
+
+  export type UserCreateWithoutAiRecommendationsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAiRecommendationsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAiRecommendationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAiRecommendationsInput, UserUncheckedCreateWithoutAiRecommendationsInput>
+  }
+
+  export type UserUpsertWithoutAiRecommendationsInput = {
+    update: XOR<UserUpdateWithoutAiRecommendationsInput, UserUncheckedUpdateWithoutAiRecommendationsInput>
+    create: XOR<UserCreateWithoutAiRecommendationsInput, UserUncheckedCreateWithoutAiRecommendationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAiRecommendationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAiRecommendationsInput, UserUncheckedUpdateWithoutAiRecommendationsInput>
+  }
+
+  export type UserUpdateWithoutAiRecommendationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAiRecommendationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAiInsightsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAiInsightsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAiInsightsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAiInsightsInput, UserUncheckedCreateWithoutAiInsightsInput>
+  }
+
+  export type UserUpsertWithoutAiInsightsInput = {
+    update: XOR<UserUpdateWithoutAiInsightsInput, UserUncheckedUpdateWithoutAiInsightsInput>
+    create: XOR<UserCreateWithoutAiInsightsInput, UserUncheckedCreateWithoutAiInsightsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAiInsightsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAiInsightsInput, UserUncheckedUpdateWithoutAiInsightsInput>
+  }
+
+  export type UserUpdateWithoutAiInsightsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAiInsightsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -56210,6 +64406,54 @@ export namespace Prisma {
     accessedModule?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+  }
+
+  export type KnowledgeNodeCreateManyUserInput = {
+    id?: string
+    nodeType: $Enums.NodeType
+    entityId: string
+    label: string
+    category?: string | null
+    confidence?: number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeCreateManyUserInput = {
+    id?: string
+    sourceNodeId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiRecommendationCreateManyUserInput = {
+    id?: string
+    recommendationType?: $Enums.RecommendationType
+    title: string
+    description: string
+    actionType: string
+    targetEntityId?: string | null
+    priority?: string
+    isDismissed?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiInsightCreateManyUserInput = {
+    id?: string
+    insightCategory?: $Enums.InsightCategory
+    title: string
+    summary: string
+    impactScore?: number
+    tags?: AiInsightCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -57413,6 +65657,154 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type KnowledgeNodeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    outgoingEdges?: KnowledgeEdgeUpdateManyWithoutSourceNodeNestedInput
+    incomingEdges?: KnowledgeEdgeUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    outgoingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeNestedInput
+    incomingEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeNestedInput
+  }
+
+  export type KnowledgeNodeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nodeType?: EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType
+    entityId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence?: IntFieldUpdateOperationsInput | number
+    metadataJson?: JsonNullValueInput | InputJsonValue
+    tags?: KnowledgeNodeUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sourceNode?: KnowledgeNodeUpdateOneRequiredWithoutOutgoingEdgesNestedInput
+    targetNode?: KnowledgeNodeUpdateOneRequiredWithoutIncomingEdgesNestedInput
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiRecommendationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recommendationType?: EnumRecommendationTypeFieldUpdateOperationsInput | $Enums.RecommendationType
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    actionType?: StringFieldUpdateOperationsInput | string
+    targetEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: StringFieldUpdateOperationsInput | string
+    isDismissed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiInsightUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    insightCategory?: EnumInsightCategoryFieldUpdateOperationsInput | $Enums.InsightCategory
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    impactScore?: IntFieldUpdateOperationsInput | number
+    tags?: AiInsightUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AcademicTranscriptCreateManyAcademicRecordInput = {
     id?: string
     title: string
@@ -58067,6 +66459,94 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeCreateManySourceNodeInput = {
+    id?: string
+    userId: string
+    targetNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeCreateManyTargetNodeInput = {
+    id?: string
+    userId: string
+    sourceNodeId: string
+    relationshipType?: $Enums.RelationshipType
+    strength?: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KnowledgeEdgeUpdateWithoutSourceNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeEdgesNestedInput
+    targetNode?: KnowledgeNodeUpdateOneRequiredWithoutIncomingEdgesNestedInput
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateWithoutSourceNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutSourceNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    targetNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUpdateWithoutTargetNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutKnowledgeEdgesNestedInput
+    sourceNode?: KnowledgeNodeUpdateOneRequiredWithoutOutgoingEdgesNestedInput
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateWithoutTargetNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeEdgeUncheckedUpdateManyWithoutTargetNodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sourceNodeId?: StringFieldUpdateOperationsInput | string
+    relationshipType?: EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+    strength?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

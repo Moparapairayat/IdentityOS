@@ -34,6 +34,10 @@ model User {
   shareLinks        ShareLink[]
   sharePackages     SharePackage[]
   shareAccessLogs   ShareAccessLog[]
+  knowledgeNodes    KnowledgeNode[]
+  knowledgeEdges    KnowledgeEdge[]
+  aiRecommendations AiRecommendation[]
+  aiInsights        AiInsight[]
 
   @@map("users")
 }
@@ -1131,6 +1135,140 @@ model ShareVerificationLog {
   @@index([verificationId])
   @@map("share_verification_logs")
 }
+
+enum NodeType {
+  PROFILE
+  ACADEMIC
+  CERTIFICATE
+  RESEARCH
+  PROJECT
+  SKILL
+  RESUME
+  PROFESSIONAL_PROFILE
+  SHARE_LINK
+  VAULT_DOCUMENT
+}
+
+enum RelationshipType {
+  CERTIFICATE_TO_SKILL
+  SKILL_TO_PROJECT
+  PROJECT_TO_RESEARCH
+  RESEARCH_TO_PUBLICATION
+  PUBLICATION_TO_ACADEMIC
+  PROJECT_TO_GITHUB
+  GITHUB_TO_SKILL
+  RESUME_TO_CERTIFICATE
+  RESUME_TO_PROJECT
+  RESEARCH_TO_DATASET
+  PROJECT_TO_PORTFOLIO
+  CUSTOM_RELATION
+}
+
+enum RecommendationType {
+  SKILL_GAP
+  PROJECT_SUGGESTION
+  CERTIFICATE_RENEWAL
+  RESUME_IMPROVEMENT
+  CAREER_GROWTH
+}
+
+enum InsightCategory {
+  ACADEMIC
+  RESEARCH
+  CAREER
+  SKILL
+  PROJECT
+  GROWTH
+}
+
+model KnowledgeNode {
+  id              String         @id @default(uuid())
+  userId          String         @map("user_id")
+  nodeType        NodeType       @map("node_type")
+  entityId        String         @map("entity_id")
+  label           String
+  category        String?
+  confidence      Int            @default(90)
+  metadataJson    Json           @default("{}") @map("metadata_json")
+  tags            String[]       @default([])
+
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outgoingEdges   KnowledgeEdge[] @relation("SourceNode")
+  incomingEdges   KnowledgeEdge[] @relation("TargetNode")
+
+  @@unique([userId, entityId])
+  @@index([userId])
+  @@index([nodeType])
+  @@map("knowledge_nodes")
+}
+
+model KnowledgeEdge {
+  id               String           @id @default(uuid())
+  userId           String           @map("user_id")
+  sourceNodeId     String           @map("source_node_id")
+  targetNodeId     String           @map("target_node_id")
+  relationshipType RelationshipType @default(CUSTOM_RELATION) @map("relationship_type")
+  strength         Int              @default(85)
+  description      String?
+
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceNode       KnowledgeNode    @relation("SourceNode", fields: [sourceNodeId], references: [id], onDelete: Cascade)
+  targetNode       KnowledgeNode    @relation("TargetNode", fields: [targetNodeId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sourceNodeId])
+  @@index([targetNodeId])
+  @@index([relationshipType])
+  @@map("knowledge_edges")
+}
+
+model AiRecommendation {
+  id                 String             @id @default(uuid())
+  userId             String             @map("user_id")
+  recommendationType RecommendationType @default(SKILL_GAP) @map("recommendation_type")
+  title              String
+  description        String
+  actionType         String             @map("action_type")
+  targetEntityId     String?            @map("target_entity_id")
+  priority           String             @default("MEDIUM")
+  isDismissed        Boolean            @default(false) @map("is_dismissed")
+
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([recommendationType])
+  @@index([isDismissed])
+  @@map("ai_recommendations")
+}
+
+model AiInsight {
+  id              String          @id @default(uuid())
+  userId          String          @map("user_id")
+  insightCategory InsightCategory @default(GROWTH) @map("insight_category")
+  title           String
+  summary         String
+  impactScore     Int             @default(88) @map("impact_score")
+  tags            String[]        @default([])
+
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([insightCategory])
+  @@map("ai_insights")
+}
+
 
 
 
