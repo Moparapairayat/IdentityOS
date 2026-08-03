@@ -29,9 +29,9 @@ export function DataTable<T extends { id: string }>({
         <tbody>
           {data.length ? (
             data.map((item) => (
-              <tr key={item.id} className="border-b last:border-0">
+              <tr key={item.id} className="border-b border-border/80 last:border-0 hover:bg-muted/40 transition-colors">
                 {columns.map((column) => (
-                  <td key={String(column.key)} className="px-4 py-3 whitespace-nowrap">
+                  <td key={String(column.key)} className="px-4 py-3 whitespace-nowrap text-foreground">
                     {column.cell ? column.cell(item) : String(item[column.key])}
                   </td>
                 ))}

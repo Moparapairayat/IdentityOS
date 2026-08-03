@@ -189,10 +189,10 @@ export function CertificateFilters({
             variant={activeView === "intelligence" ? "secondary" : "ghost"}
             size="sm"
             onClick={() => onViewChange("intelligence")}
-            className="h-7 text-xs gap-1.5 px-2.5 text-purple-500 font-semibold"
+            className="h-7 text-xs gap-1.5 px-2.5"
           >
-            <Award className="size-3.5 text-purple-500" />
-            AI Intelligence
+            <Award className="size-3.5" />
+            Insights
           </Button>
         </div>
       </div>

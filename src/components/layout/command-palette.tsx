@@ -24,8 +24,8 @@ const quickActionsList = [
   { label: "Add Research Paper", href: "/research", icon: BookOpenCheck, desc: "Catalog publication or preprint" },
   { label: "Create Engineering Project", href: "/projects", icon: FolderKanban, desc: "Document code repository or project" },
   { label: "Generate Secure Share Link", href: "/share", icon: Share2, desc: "Create permissioned access portal" },
-  { label: "Build AI Resume / CV", href: "/resume", icon: FileText, desc: "Compile ATS-optimized resume" },
-  { label: "Open Personal AI Assistant", href: "/analytics", icon: Bot, desc: "Ask natural language AI queries" },
+  { label: "Build Resume / CV", href: "/resume", icon: FileText, desc: "Compile professional ATS resume" },
+  { label: "Open System Assistant", href: "/analytics", icon: Bot, desc: "Run workspace query" },
 ];
 
 export function CommandPalette() {
@@ -161,8 +161,8 @@ export function CommandPalette() {
 
         {/* Footer */}
         <div className="bg-muted/40 text-muted-foreground flex items-center justify-between border-t border-border/80 px-4 py-2 text-xs font-mono">
-          <span className="flex items-center gap-1.5 text-primary font-semibold">
-            <Sparkles className="size-3.5" /> IdentityOS Universal Command Palette
+          <span className="flex items-center gap-1.5 text-foreground font-semibold">
+            <Command className="size-3.5 text-emerald-600 dark:text-emerald-400" /> IdentityOS Command Palette
           </span>
           <span>Press ESC to exit</span>
         </div>

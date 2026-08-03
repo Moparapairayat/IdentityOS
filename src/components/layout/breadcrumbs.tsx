@@ -19,7 +19,7 @@ export function Breadcrumbs() {
       aria-label="Breadcrumb"
       className="text-muted-foreground hidden items-center gap-1.5 text-sm md:flex"
     >
-      <Link href="/dashboard" className="hover:text-foreground transition-colors">
+      <Link href="/dashboard" className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 rounded-sm">
         IdentityOS
       </Link>
       <ChevronRight className="size-3.5" aria-hidden="true" />

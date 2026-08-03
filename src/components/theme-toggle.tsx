@@ -1,20 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 
-const themes = [
-  { value: "light", label: "Use light theme", icon: Sun },
-  { value: "dark", label: "Use dark theme", icon: Moon },
-  { value: "system", label: "Use system theme", icon: Monitor },
-] as const;
-
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const { resolvedTheme, setTheme, theme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -25,29 +19,37 @@ export function ThemeToggle() {
       <Button
         variant="ghost"
         size="icon"
+        type="button"
+        className="rounded-full"
         aria-label="Toggle theme"
         title="Toggle theme"
       >
-        <Monitor className="size-4" aria-hidden="true" />
+        <Sun className="size-4 opacity-50" aria-hidden="true" />
       </Button>
     );
   }
 
-  const currentTheme = theme ?? resolvedTheme ?? "system";
-  const currentIndex = themes.findIndex((item) => item.value === currentTheme);
-  const safeIndex = currentIndex === -1 ? 0 : currentIndex;
-  const nextTheme = themes[(safeIndex + 1) % themes.length];
-  const Icon = themes.find((item) => item.value === currentTheme)?.icon ?? Monitor;
+  const isDark = resolvedTheme === "dark";
+
+  const handleToggle = () => {
+    setTheme(isDark ? "light" : "dark");
+  };
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(nextTheme.value)}
-      aria-label={nextTheme.label}
-      title={nextTheme.label}
+      type="button"
+      className="rounded-full transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer"
+      onClick={handleToggle}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <Icon className="size-4" aria-hidden="true" />
+      {isDark ? (
+        <Moon className="size-4 text-emerald-400 transition-all duration-200" aria-hidden="true" />
+      ) : (
+        <Sun className="size-4 text-amber-500 transition-all duration-200" aria-hidden="true" />
+      )}
     </Button>
   );
 }

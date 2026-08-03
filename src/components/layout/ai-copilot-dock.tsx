@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, Sparkles, X, Send, User, ChevronUp, RefreshCw } from "lucide-react";
+import { Bot, X, Send, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -17,7 +17,7 @@ export function AiCopilotDock() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! I am your IdentityOS Personal AI Assistant powered by Google Gemini 2.5. Ask me anything about your certificates, research, skills, or portfolio!",
+      content: "Hello! I am your IdentityOS workspace assistant. How can I help you manage your records, certificates, or analytics today?",
     },
   ]);
 
@@ -38,13 +38,13 @@ export function AiCopilotDock() {
       });
 
       const data = await res.json();
-      const reply = data.data?.answer || "Processed query against IdentityOS Knowledge Graph.";
+      const reply = data.data?.answer || "Processed query against IdentityOS records.";
 
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch (err) {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "Apologies, encountered an error querying the AI engine." },
+        { role: "assistant", content: "Apologies, encountered an issue processing your query." },
       ]);
     } finally {
       setLoading(false);
@@ -56,28 +56,25 @@ export function AiCopilotDock() {
       {!isOpen ? (
         <Button
           onClick={() => setIsOpen(true)}
-          className="h-12 rounded-full px-5 font-bold shadow-2xl gap-2 bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white border border-indigo-400/30 transition-all hover:scale-105"
+          className="h-11 rounded-full px-4.5 font-semibold shadow-md gap-2.5 bg-card hover:bg-muted text-foreground border border-border transition-all hover:shadow-lg cursor-pointer"
         >
-          <Bot className="size-5 text-indigo-200" />
-          <span>AI Copilot</span>
-          <Sparkles className="size-4 text-amber-300 animate-pulse" />
+          <Bot className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <span className="text-xs font-semibold">Assistant</span>
         </Button>
       ) : (
-        <div className="w-80 sm:w-96 rounded-3xl border border-indigo-500/30 bg-card/95 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col h-[460px] text-xs">
+        <div className="w-80 sm:w-96 rounded-2xl border border-border bg-card shadow-2xl overflow-hidden flex flex-col h-[440px] text-xs">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border/80 p-3.5 bg-gradient-to-r from-indigo-600/10 via-card to-card">
-            <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-xl bg-indigo-600 text-white">
+          <div className="flex items-center justify-between border-b border-border p-3.5 bg-muted/40">
+            <div className="flex items-center gap-2.5">
+              <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-700 text-white font-bold">
                 <Bot className="size-4" />
               </div>
               <div>
-                <h4 className="font-bold text-foreground flex items-center gap-1">
-                  IdentityOS AI Copilot <Sparkles className="size-3 text-amber-500" />
-                </h4>
-                <span className="text-[10px] text-emerald-500 font-semibold block">Google Gemini 2.5 Active</span>
+                <h4 className="font-bold text-foreground">IdentityOS Assistant</h4>
+                <span className="text-[10px] text-muted-foreground font-medium block">Workspace Knowledge Assistant</span>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground">
+            <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
               <X className="size-4" />
             </button>
           </div>
@@ -90,15 +87,15 @@ export function AiCopilotDock() {
                 className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-500 shrink-0">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                     <Bot className="size-3.5" />
                   </div>
                 )}
                 <div
-                  className={`max-w-[80%] rounded-2xl p-3 leading-relaxed ${
+                  className={`max-w-[82%] rounded-2xl p-3 leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-indigo-600 text-white rounded-br-none"
-                      : "bg-muted/60 text-foreground border border-border/60 rounded-bl-none"
+                      ? "bg-emerald-700 text-white rounded-br-none font-medium"
+                      : "bg-muted/50 text-foreground border border-border/80 rounded-bl-none"
                   }`}
                 >
                   {msg.content}
@@ -107,20 +104,20 @@ export function AiCopilotDock() {
             ))}
             {loading && (
               <div className="flex items-center gap-2 text-muted-foreground font-mono text-[10px]">
-                <RefreshCw className="size-3 animate-spin text-indigo-500" /> Querying Gemini 2.5 RAG...
+                <RefreshCw className="size-3 animate-spin text-emerald-600" /> Searching system records...
               </div>
             )}
           </div>
 
           {/* Input Box */}
-          <form onSubmit={handleSend} className="p-3 border-t border-border/80 flex items-center gap-2 bg-card">
+          <form onSubmit={handleSend} className="p-3 border-t border-border flex items-center gap-2 bg-card">
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask AI Copilot..."
+              placeholder="Ask assistant..."
               className="h-9 text-xs flex-1 rounded-xl"
             />
-            <Button type="submit" disabled={loading || !input.trim()} size="icon" className="size-9 rounded-xl shrink-0">
+            <Button type="submit" disabled={loading || !input.trim()} size="icon" className="size-9 rounded-xl shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white">
               <Send className="size-4" />
             </Button>
           </form>

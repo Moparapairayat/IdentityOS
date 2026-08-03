@@ -17,7 +17,7 @@ export function AppShell({
       <AppSidebar />
       <div className="min-w-0 flex-1">
         <AppHeader user={user} />
-        <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl p-4 sm:p-5">{children}</main>
       </div>
       <CommandPalette />
       <AiCopilotDock />
