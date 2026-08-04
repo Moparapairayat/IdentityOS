@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "10mb",
     },
   },
+  serverExternalPackages: ["@prisma/client"],
+  outputFileTracingExcludes: {
+    "*": [
+      "node_modules/@swc/core-linux-x64-gnu",
+      "node_modules/@swc/core-linux-x64-musl",
+      "node_modules/@esbuild",
+      "node_modules/typescript",
+      "node_modules/vitest",
+      "node_modules/jsdom",
+      "node_modules/@playwright",
+    ],
+  },
   images: {
     remotePatterns: [
       {
