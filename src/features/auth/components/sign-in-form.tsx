@@ -29,7 +29,7 @@ export function SignInForm() {
       setError(result.error.message);
       return;
     }
-    window.location.href = "/academic";
+    window.location.href = "/dashboard";
   };
 
   const handleDemoLogin = async () => {
@@ -42,7 +42,7 @@ export function SignInForm() {
 
       const res = await demoLoginAction();
       if (res.success) {
-        window.location.href = "/academic";
+        window.location.href = "/dashboard";
       } else {
         setError(res.error || "Demo login failed");
         setIsDemoLoading(false);
