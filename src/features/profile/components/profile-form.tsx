@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DigitalIdentityPassport } from "@/components/ui/digital-identity-passport";
+import { ProfileStrengthCard } from "./profile-strength-card";
 
 export function ProfileForm({ initialValues }: { initialValues: ProfileValues }) {
   const [activeTab, setActiveTab] = useState<"personal" | "professional" | "links">("personal");
@@ -79,14 +80,6 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
     const weights = [15, 15, 15, 15, 15, 10, 10, 5];
     return acc + (curr ? weights[idx] : 0);
   }, 0);
-
-  // Identity Badge Level
-  const identityLevel =
-    completionScore >= 90
-      ? { label: "👑 Sovereign Identity (100%)", color: "text-amber-500 bg-amber-500/10 border-amber-500/30" }
-      : completionScore >= 60
-      ? { label: "⚡ Silver Verified Scholar", color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30" }
-      : { label: "🌱 Bronze Starter Identity", color: "text-blue-500 bg-blue-500/10 border-blue-500/30" };
 
 function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<string> {
   return new Promise((resolve) => {
@@ -274,95 +267,20 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
       <div className="grid grid-cols-12 gap-6 items-start">
         {/* Left Column: Tabbed Form Studio */}
         <div className="col-span-12 lg:col-span-7 space-y-4">
-          {/* Profile Setup & Completion Score Card Widget (Modern Sleek Card) */}
-          <div className="rounded-2xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white p-4.5 border border-emerald-800/40 shadow-sm relative overflow-hidden group">
-            {/* Subtle background ambient glow */}
-            <div className="absolute -top-12 -right-12 size-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 space-y-3">
-              {/* Top Row: Title, Badge & Percentage */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    <ShieldCheck className="size-4" />
-                  </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-sm font-bold text-white tracking-tight">Profile Strength</h3>
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
-                      {identityLevel.label}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="text-right shrink-0">
-                  <span className="text-sm font-extrabold text-emerald-300">{completionScore}%</span>
-                  {completionScore < 100 ? (
-                    <span className="text-xs text-emerald-200/70 font-medium ml-1.5">
-                      ({100 - completionScore}% remaining)
-                    </span>
-                  ) : (
-                    <span className="text-xs text-emerald-300 font-semibold ml-1.5">
-                      🎉 Fully Verified
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden p-0.5 border border-emerald-500/20">
-                <div
-                  className="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200 h-full rounded-full transition-all duration-500 shadow-xs"
-                  style={{ width: `${completionScore}%` }}
-                />
-              </div>
-
-              {/* Quick Action Suggestions */}
-              {completionScore < 100 && (
-                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-emerald-800/30">
-                  <div className="flex items-center gap-1 text-xs font-semibold text-emerald-200/80 mr-1">
-                    <Sparkles className="size-3 text-emerald-400" />
-                    <span>Suggestions:</span>
-                  </div>
-                  {!imageValid && (
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
-                    >
-                      + Add Photo <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
-                    </button>
-                  )}
-                  {!headlineValid && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("professional")}
-                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
-                    >
-                      + Add Headline <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
-                    </button>
-                  )}
-                  {!bioValid && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("professional")}
-                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
-                    >
-                      + Write Bio <span className="text-emerald-300 text-[10px] font-bold">(+15%)</span>
-                    </button>
-                  )}
-                  {!linksValid && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("links")}
-                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/15 flex items-center gap-1"
-                    >
-                      + Connect Social Links <span className="text-emerald-300 text-[10px] font-bold">(+10%)</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          {/* Profile Setup & Completion Score Card Widget (Humanized & Natural Modern Design) */}
+          <ProfileStrengthCard
+            score={completionScore}
+            imageValid={imageValid}
+            headlineValid={headlineValid}
+            bioValid={bioValid}
+            linksValid={linksValid}
+            onActionClick={(tab, triggerFile) => {
+              setActiveTab(tab);
+              if (triggerFile) {
+                fileInputRef.current?.click();
+              }
+            }}
+          />
 
           {/* Tab Navigation Pill Bar */}
           <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/50 border border-border/60">

@@ -10,13 +10,11 @@ import {
   Eye,
   Lock,
   MoreVertical,
-  QrCode,
   RotateCcw,
   ShieldCheck,
   Share2,
   Trash2,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
@@ -66,12 +64,12 @@ export function ShareLinkGridView({
 
   if (records.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-12 text-center bg-card">
-        <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
-          <Share2 className="size-7" />
+      <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-12 text-center bg-white/50 dark:bg-slate-900/30 space-y-3">
+        <div className="size-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <Share2 className="size-6" />
         </div>
-        <h3 className="text-lg font-semibold">No Share Links Generated</h3>
-        <p className="text-sm text-muted-foreground max-w-sm mt-1">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">No Share Links Generated</h3>
+        <p className="text-xs text-muted-foreground max-w-sm">
           Create permissioned share links to grant secure, revocable access to specific people or organizations.
         </p>
       </div>
@@ -87,97 +85,114 @@ export function ShareLinkGridView({
         return (
           <div
             key={record.id}
-            className={`group relative flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md ${
+            className={`group relative flex flex-col justify-between rounded-3xl border bg-white/80 dark:bg-slate-900/60 p-5 shadow-sm hover:shadow-md transition-all space-y-4 ${
               !record.isActive
-                ? "border-destructive/40 bg-muted/20 opacity-75"
-                : "border-border/80"
+                ? "border-rose-500/40 bg-rose-500/5 opacity-80"
+                : "border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/40"
             }`}
           >
-            <div>
+            {/* Background Watermark SVG clipped inside rounded card container */}
+            <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+              <div className="absolute -right-6 -bottom-6 opacity-[0.03] group-hover:scale-110 transition-transform">
+                <Share2 className="size-48 text-emerald-900 dark:text-emerald-200" />
+              </div>
+            </div>
+
+            <div className="relative z-10 space-y-3">
               {/* Badges Header */}
-              <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="flex items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge variant="secondary" className="font-semibold uppercase text-[10px] text-primary">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                     {record.recipientType.replace(/_/g, " ")}
-                  </Badge>
-                  <Badge variant="outline" className="text-[10px]">
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                     {record.permissionType.replace(/_/g, " ")}
-                  </Badge>
+                  </span>
                   {record.isPasswordProtected && (
-                    <Badge variant="default" className="bg-amber-600 text-white text-[10px] gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
                       <Lock className="size-2.5" /> Locked
-                    </Badge>
+                    </span>
                   )}
                   {!record.isActive && (
-                    <Badge variant="destructive" className="text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
                       Revoked
-                    </Badge>
+                    </span>
                   )}
                 </div>
 
                 <DropdownMenu
                   trigger={
-                    <Button variant="ghost" size="icon" className="size-8 rounded-lg">
+                    <Button variant="ghost" size="icon" className="size-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                       <MoreVertical className="size-4" />
                     </Button>
                   }
                 >
                   <DropdownMenuItem onClick={() => onView(record)}>
-                    <Eye className="size-3.5 mr-1" /> Inspect & Test Link
+                    <Eye className="size-3.5 mr-1.5 shrink-0" /> Inspect & Test Link
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleCopyLink(record.token)}>
-                    <Copy className="size-3.5 mr-1" /> Copy Shareable URL
+                    <Copy className="size-3.5 mr-1.5 shrink-0" /> Copy Shareable URL
                   </DropdownMenuItem>
                   {record.isActive && (
-                    <DropdownMenuItem onClick={() => onRevoke(record.id)} className="text-destructive font-semibold">
-                      <Ban className="size-3.5 mr-1" /> Revoke Access Now
+                    <DropdownMenuItem onClick={() => onRevoke(record.id)} className="text-rose-600 font-bold">
+                      <Ban className="size-3.5 mr-1.5 shrink-0" /> Revoke Access Now
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem onClick={() => onArchive(record.id, record.isArchived)}>
                     {record.isArchived ? (
                       <>
-                        <RotateCcw className="size-3.5 mr-1" /> Unarchive
+                        <RotateCcw className="size-3.5 mr-1.5 shrink-0" /> Unarchive
                       </>
                     ) : (
                       <>
-                        <Archive className="size-3.5 mr-1" /> Archive
+                        <Archive className="size-3.5 mr-1.5 shrink-0" /> Archive
                       </>
                     )}
                   </DropdownMenuItem>
                   <DropdownMenuItem destructive onClick={() => onDelete(record.id)}>
-                    <Trash2 className="size-3.5 mr-1" /> Delete Permanently
+                    <Trash2 className="size-3.5 mr-1.5 shrink-0" /> Delete Permanently
                   </DropdownMenuItem>
                 </DropdownMenu>
               </div>
 
               {/* Title & Target */}
-              <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
-                {record.title}
-                <span className="text-xs font-mono font-normal text-muted-foreground">{record.currentViews} Views</span>
-              </h3>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    {record.title}
+                  </h3>
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">
+                    {record.currentViews} Views
+                  </span>
+                </div>
 
-              {record.targetRecipient && (
-                <p className="text-xs font-semibold text-primary mt-0.5">
-                  Target: {record.targetRecipient}
-                </p>
-              )}
+                {record.targetRecipient && (
+                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    Target: {record.targetRecipient}
+                  </p>
+                )}
+              </div>
 
+              {/* Integrity ID Code Block */}
               {record.verificationId && (
-                <div className="mt-2 flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground">
-                  <ShieldCheck className="size-3 text-emerald-500 shrink-0" />
+                <div className="flex items-center gap-1.5 bg-slate-100/80 dark:bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-200/60 dark:border-slate-800/60 text-[10px] font-mono text-slate-600 dark:text-slate-400">
+                  <ShieldCheck className="size-3.5 text-emerald-500 shrink-0" />
                   <span>Integrity ID: {record.verificationId}</span>
                 </div>
               )}
 
               {/* Permitted Modules Pills */}
-              <div className="mt-3.5 flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1 pt-1">
                 {record.allowedModules.slice(0, 4).map((mod, i) => (
-                  <span key={i} className="rounded-md bg-muted px-2 py-0.5 text-[10px] font-mono text-muted-foreground font-semibold">
+                  <span
+                    key={i}
+                    className="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-bold"
+                  >
                     {mod}
                   </span>
                 ))}
                 {record.allowedModules.length > 4 && (
-                  <span className="rounded-md bg-muted px-2 py-0.5 text-[10px] font-mono text-muted-foreground">
+                  <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700 text-[10px] font-mono font-bold">
                     +{record.allowedModules.length - 4} more
                   </span>
                 )}
@@ -185,20 +200,20 @@ export function ShareLinkGridView({
             </div>
 
             {/* Footer Buttons */}
-            <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs">
+            <div className="pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleCopyLink(record.token)}
-                className="h-8 text-xs font-semibold gap-1.5"
+                className="h-8 text-xs font-bold px-3 rounded-xl border-slate-200 dark:border-slate-800 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer"
               >
                 {isCopied ? (
                   <>
-                    <Check className="size-3.5 text-emerald-500" /> Copied!
+                    <Check className="size-3.5 text-emerald-500 mr-1" /> Copied!
                   </>
                 ) : (
                   <>
-                    <Copy className="size-3.5" /> Copy Link
+                    <Copy className="size-3.5 mr-1" /> Copy Link
                   </>
                 )}
               </Button>
@@ -207,7 +222,7 @@ export function ShareLinkGridView({
                 href={publicUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                className="h-8 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-colors"
               >
                 Open Portal <ExternalLink className="size-3" />
               </a>

@@ -29,7 +29,7 @@ export function DropdownMenu({ trigger, children, align = "right" }: DropdownMen
       {open && (
         <div
           className={cn(
-            "absolute z-50 mt-2 min-w-[10rem] overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95",
+            "absolute z-[100] mt-2 min-w-[14rem] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl ring-1 ring-black/10 p-2 animate-in fade-in-0 zoom-in-95 transition-all opacity-100 isolate",
             align === "right" ? "right-0" : "left-0"
           )}
           onClick={() => setOpen(false)}
@@ -49,8 +49,8 @@ export function DropdownMenuItem({
   return (
     <button
       className={cn(
-        "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-        destructive && "text-destructive hover:bg-destructive/10 hover:text-destructive focus-visible:bg-destructive/10 focus-visible:text-destructive",
+        "relative flex w-full cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-bold text-left whitespace-nowrap outline-none transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800 disabled:pointer-events-none disabled:opacity-50",
+        destructive && "text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 hover:text-rose-600 focus-visible:bg-rose-500/10",
         className
       )}
       {...props}

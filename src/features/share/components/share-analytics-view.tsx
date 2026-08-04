@@ -11,7 +11,6 @@ import {
   Cell,
 } from "recharts";
 import { BarChart3, Users, Globe } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface AnalyticsData {
   recipientChartData: { name: string; count: number }[];
@@ -24,15 +23,17 @@ interface ShareAnalyticsViewProps {
   data: AnalyticsData;
 }
 
-const COLORS = ["#3b82f6", "#10b981", "#8b5cf6", "#f59e0b", "#ec4899", "#06b6d4", "#6366f1"];
+const COLORS = ["#059669", "#10b981", "#34d399", "#14b8a6", "#06b6d4", "#6366f1", "#8b5cf6"];
 
 export function ShareAnalyticsView({ data }: ShareAnalyticsViewProps) {
   if (data.totalLinks === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-12 text-center bg-card">
-        <BarChart3 className="size-8 text-primary mb-2" />
-        <h3 className="text-lg font-semibold">No Share Analytics Available</h3>
-        <p className="text-sm text-muted-foreground max-w-sm mt-1">
+      <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-12 text-center bg-white/50 dark:bg-slate-900/30 space-y-3">
+        <div className="size-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <BarChart3 className="size-6" />
+        </div>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">No Share Analytics Available</h3>
+        <p className="text-xs text-muted-foreground max-w-sm">
           Create share links to track recipient breakdown, geographic access origins, and security event logs.
         </p>
       </div>
@@ -43,26 +44,29 @@ export function ShareAnalyticsView({ data }: ShareAnalyticsViewProps) {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Recipient Breakdown */}
-        <Card className="rounded-2xl border border-border/80 shadow-sm">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <Users className="size-5 text-primary" />
-              Recipient Type Distribution
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="h-64 pt-2">
+        <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 p-5 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
+            <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <Users className="size-4" />
+            </div>
+            <div>
+              <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Recipient Distribution</h4>
+              <p className="text-[11px] text-muted-foreground">Breakdown of active links by target recipient type</p>
+            </div>
+          </div>
+          <div className="h-64 pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.recipientChartData} margin={{ top: 10, right: 10, left: -20, bottom: 25 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} angle={-20} textAnchor="end" />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-20} textAnchor="end" />
+                <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "rgba(15, 23, 42, 0.9)",
                     border: "none",
-                    borderRadius: "8px",
+                    borderRadius: "12px",
                     color: "#fff",
-                    fontSize: "12px",
+                    fontSize: "11px",
                   }}
                 />
                 <Bar dataKey="count" radius={[6, 6, 0, 0]} name="Links">
@@ -72,37 +76,40 @@ export function ShareAnalyticsView({ data }: ShareAnalyticsViewProps) {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Geographic Origin Breakdown */}
-        <Card className="rounded-2xl border border-border/80 shadow-sm">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <Globe className="size-5 text-emerald-500" />
-              Geographic Access Origins
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="h-64 pt-2">
+        <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 p-5 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
+            <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <Globe className="size-4" />
+            </div>
+            <div>
+              <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Geographic Access Origins</h4>
+              <p className="text-[11px] text-muted-foreground">Visitor geographic regions mapped from IP logs</p>
+            </div>
+          </div>
+          <div className="h-64 pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.countryChartData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} width={90} />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10 }} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} width={90} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "rgba(15, 23, 42, 0.9)",
                     border: "none",
-                    borderRadius: "8px",
+                    borderRadius: "12px",
                     color: "#fff",
-                    fontSize: "12px",
+                    fontSize: "11px",
                   }}
                 />
                 <Bar dataKey="count" radius={[0, 6, 6, 0]} fill="#10b981" name="Access Logs" />
               </BarChart>
             </ResponsiveContainer>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -876,21 +876,49 @@ export function AcademicRecordFormDialog({
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Document Evidence & Certificates
+                    Document Evidence & Scanned Transcripts
                   </h4>
                   <p className="text-xs text-muted-foreground">
-                    Transcripts, letters, certificates, and attachments
+                    Upload official university scanned transcript PDFs, diplomas, and letters
                   </p>
                 </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleAddAttachment}
-                  className="h-8 text-xs gap-1"
-                >
-                  <Plus className="size-3.5" /> Add Document
-                </Button>
+                <div className="flex items-center gap-2">
+                  <label className="h-8 text-xs font-bold gap-1.5 px-3 rounded-xl border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 cursor-pointer inline-flex items-center">
+                    <Paperclip className="size-3.5" /> Upload Scan File
+                    <input
+                      type="file"
+                      accept=".pdf,image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const fakeUrl = URL.createObjectURL(file);
+                          setAttachments((prev) => [
+                            ...prev,
+                            {
+                              id: `att-${Date.now()}`,
+                              title: `Official Scanned Transcript (${file.name})`,
+                              category: "TRANSCRIPT_PDF",
+                              fileUrl: fakeUrl,
+                              fileName: file.name,
+                              fileType: file.type || "application/pdf",
+                              fileSize: file.size,
+                            },
+                          ]);
+                        }
+                      }}
+                    />
+                  </label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleAddAttachment}
+                    className="h-8 text-xs gap-1"
+                  >
+                    <Plus className="size-3.5" /> Add Link
+                  </Button>
+                </div>
               </div>
 
               {attachments.length === 0 ? (
