@@ -2,6 +2,5 @@
   command = "pnpm run build"
   publish = ".next"
 
-[functions]
-  included_files = ["prisma/generated/client/**"]
-  node_bundler = "esbuild"
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "false"
