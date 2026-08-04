@@ -6,7 +6,7 @@ export default async function Page() {
   const session = await requireOwner();
   const profile = await prisma.ownerProfile.findUnique({
     where: { userId: session.user.id },
-    select: { handle: true, headline: true },
+    select: { handle: true, headline: true, location: true },
   });
 
   const handle = profile?.handle || session.user.email?.split("@")[0] || "identity";
@@ -18,6 +18,7 @@ export default async function Page() {
       avatarUrl={session.user.image}
       handle={handle}
       headline={profile?.headline || undefined}
+      location={profile?.location || undefined}
     />
   );
 }

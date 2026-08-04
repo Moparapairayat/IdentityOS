@@ -34,7 +34,7 @@ export async function GET() {
           email: true,
           image: true,
           ownerProfile: {
-            select: { handle: true, headline: true },
+            select: { handle: true, headline: true, location: true, github: true, linkedIn: true },
           },
         },
       }),
@@ -170,8 +170,13 @@ export async function GET() {
 
     return NextResponse.json({
       passport: {
+        name: userProfile?.name || null,
+        image: userProfile?.image || null,
         handle,
         headline: userProfile?.ownerProfile?.headline || "Verified Digital Identity",
+        location: userProfile?.ownerProfile?.location || undefined,
+        githubUrl: userProfile?.ownerProfile?.github || undefined,
+        linkedInUrl: userProfile?.ownerProfile?.linkedIn || undefined,
         academicDegree,
         verificationToken,
       },

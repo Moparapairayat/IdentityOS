@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { DigitalIdentityPassport } from "@/components/ui/digital-identity-passport";
 import { DropdownMenu, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { toPng } from "html-to-image";
+import jsPDF from "jspdf";
 
 function Avatar({ name, color }: { name: string; color: string }) {
   const initials = name
@@ -39,24 +40,39 @@ function Avatar({ name, color }: { name: string; color: string }) {
 
 export function DashboardPage({
   userId,
-  name,
-  avatarUrl,
+  name: initialName,
+  avatarUrl: initialAvatarUrl,
   handle: initialHandle = "identity",
   headline: initialHeadline,
+  location: initialLocation,
 }: {
   userId: string;
   name: string;
   avatarUrl?: string | null;
   handle?: string;
   headline?: string;
+  location?: string;
 }) {
   const [isExporting, setIsExporting] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
   const [isDownloadingPNG, setIsDownloadingPNG] = useState(false);
 
-  const [passportInfo, setPassportInfo] = useState({
+  const [passportInfo, setPassportInfo] = useState<{
+    name: string;
+    avatarUrl?: string | null;
+    handle: string;
+    headline: string;
+    location?: string;
+    githubUrl?: string;
+    linkedInUrl?: string;
+    academicDegree: string;
+    verificationToken: string;
+  }>({
+    name: initialName,
+    avatarUrl: initialAvatarUrl,
     handle: initialHandle,
     headline: initialHeadline || "Verified Digital Identity",
+    location: initialLocation,
     academicDegree: "M.SC COMPUTER SCIENCE",
     verificationToken: `IDV-${userId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}`,
   });
@@ -104,10 +120,20 @@ export function DashboardPage({
   useEffect(() => {
     async function fetchLiveStats() {
       try {
-        const res = await fetch("/api/dashboard/stats");
+        const res = await fetch("/api/dashboard/stats", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          if (data.passport) setPassportInfo(data.passport);
+          if (data.passport) {
+            setPassportInfo((prev) => ({
+              ...prev,
+              ...data.passport,
+              name: data.passport.name || prev.name,
+              avatarUrl: data.passport.image ?? prev.avatarUrl,
+              location: data.passport.location ?? prev.location,
+              githubUrl: data.passport.githubUrl ?? prev.githubUrl,
+              linkedInUrl: data.passport.linkedInUrl ?? prev.linkedInUrl,
+            }));
+          }
           if (data.stats) setDbStats(data.stats);
           if (data.barData) setBarData(data.barData);
           if (data.recentCredentials) setRecentCredentials(data.recentCredentials);
@@ -118,6 +144,9 @@ export function DashboardPage({
       }
     }
     fetchLiveStats();
+
+    window.addEventListener("focus", fetchLiveStats);
+    return () => window.removeEventListener("focus", fetchLiveStats);
   }, []);
 
   const handleExportPassport = async () => {
@@ -130,7 +159,7 @@ export function DashboardPage({
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `IdentityOS_Export_${name.replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `IdentityOS_Export_${(passportInfo.name || "User").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -138,7 +167,7 @@ export function DashboardPage({
         const exportData = {
           identity: {
             userId,
-            name,
+            name: passportInfo.name,
             handle: "identity.id",
             trustIndex: 98,
             verifiedCount: 14,
@@ -157,7 +186,7 @@ export function DashboardPage({
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `IdentityOS_Export_${name.replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `IdentityOS_Export_${(passportInfo.name || "User").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
       }
@@ -172,24 +201,109 @@ export function DashboardPage({
     setShowPrintModal(true);
   };
 
+  /** Temporarily strip the 'dark' class from <html> during image capture so
+   *  Tailwind dark: variants don't bleed into the exported PNG / PDF. */
+  const captureElementAsLightPng = async (element: HTMLElement): Promise<string> => {
+    const html = document.documentElement;
+    const wasDark = html.classList.contains("dark");
+    if (wasDark) html.classList.remove("dark");
+    try {
+      return await toPng(element, {
+        pixelRatio: 3,
+        backgroundColor: "#f4f3ee",
+        cacheBust: true,
+      });
+    } finally {
+      if (wasDark) html.classList.add("dark");
+    }
+  };
+
   const handleDownloadPNGFromModal = async () => {
     const modalCard = document.getElementById("modal-passport-card-target");
     if (!modalCard) return;
 
     try {
       setIsDownloadingPNG(true);
-      const dataUrl = await toPng(modalCard, {
-        pixelRatio: 3,
-        backgroundColor: "#f4f3ee",
-        cacheBust: true,
-      });
+      const dataUrl = await captureElementAsLightPng(modalCard);
 
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = `IdentityOS_Passport_${name.replace(/\s+/g, "_")}.png`;
+      link.download = `IdentityOS_Passport_${(passportInfo.name || "User").replace(/\s+/g, "_")}.png`;
       link.click();
     } catch (err) {
       console.error("Failed to download passport PNG:", err);
+    } finally {
+      setIsDownloadingPNG(false);
+    }
+  };
+
+  const handleDownloadPDF = async () => {
+    const modalCard = document.getElementById("modal-passport-card-target");
+    if (!modalCard) {
+      // Open modal first if not open
+      setShowPrintModal(true);
+      setTimeout(async () => {
+        const card = document.getElementById("modal-passport-card-target");
+        if (!card) return;
+        await exportPassportAsPDF(card);
+      }, 300);
+      return;
+    }
+    await exportPassportAsPDF(modalCard);
+  };
+
+  const exportPassportAsPDF = async (element: HTMLElement) => {
+    try {
+      setIsDownloadingPNG(true);
+      const dataUrl = await captureElementAsLightPng(element);
+
+      const img = new Image();
+      img.src = dataUrl;
+      await new Promise((r) => { img.onload = r; });
+
+      // A4 portrait: 210 x 297 mm
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = 210;
+      const pageH = 297;
+
+      // Card proportional sizing (max width 120mm, centered)
+      const cardAspect = img.naturalHeight / img.naturalWidth;
+      const cardW = 120;
+      const cardH = cardW * cardAspect;
+      const cardX = (pageW - cardW) / 2;
+      const cardY = 40;
+
+      // Header
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      pdf.setTextColor(6, 78, 59); // emerald-900
+      pdf.text("ACADEMIC PASSPORT", pageW / 2, 20, { align: "center" });
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(8);
+      pdf.setTextColor(100, 100, 100);
+      pdf.text("IdentityOS · Verified Academic Credential Document", pageW / 2, 27, { align: "center" });
+
+      // Divider line
+      pdf.setDrawColor(6, 78, 59);
+      pdf.setLineWidth(0.5);
+      pdf.line(20, 31, pageW - 20, 31);
+
+      // Passport card image
+      pdf.addImage(dataUrl, "PNG", cardX, cardY, cardW, cardH);
+
+      // Footer
+      const footerY = pageH - 20;
+      pdf.setDrawColor(200, 200, 200);
+      pdf.setLineWidth(0.3);
+      pdf.line(20, footerY - 4, pageW - 20, footerY - 4);
+      pdf.setFontSize(7);
+      pdf.setTextColor(150, 150, 150);
+      pdf.text(`Exported: ${new Date().toUTCString()}`, pageW / 2, footerY, { align: "center" });
+      pdf.text("This document is cryptographically sealed by IdentityOS · identityos.io", pageW / 2, footerY + 4, { align: "center" });
+
+      pdf.save(`IdentityOS_Passport_${(passportInfo.name || "User").replace(/\s+/g, "_")}.pdf`);
+    } catch (err) {
+      console.error("Failed to download passport PDF:", err);
     } finally {
       setIsDownloadingPNG(false);
     }
@@ -203,7 +317,7 @@ export function DashboardPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 relative z-10">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight leading-none">
-            Welcome back, {name ? name.split(" ")[0] : "there"} 👋
+            Welcome back, {passportInfo.name ? passportInfo.name.split(" ")[0] : "there"} 👋
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
             Manage, audit, and share your verified credentials in one place.
@@ -237,8 +351,15 @@ export function DashboardPage({
             <DropdownMenuItem onClick={handlePrintPassport}>
               <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
               <div className="text-left">
-                <div className="font-bold">Passport Preview & PNG Download</div>
-                <div className="text-[10px] text-muted-foreground">Preview & save 3x Retina PNG image</div>
+                <div className="font-bold">Passport Preview &amp; PNG Download</div>
+                <div className="text-[10px] text-muted-foreground">Preview &amp; save 3x Retina PNG image</div>
+              </div>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleDownloadPDF} disabled={isDownloadingPNG}>
+              <Download className="size-3.5 text-rose-600 dark:text-rose-400" />
+              <div className="text-left">
+                <div className="font-bold">Download PDF</div>
+                <div className="text-[10px] text-muted-foreground">Export as printable A4 PDF document</div>
               </div>
             </DropdownMenuItem>
           </DropdownMenu>
@@ -581,10 +702,13 @@ export function DashboardPage({
         {/* Right Section (4 columns): Dedicated Vertical Digital Identity Passport Card */}
         <div className="col-span-12 lg:col-span-4 h-auto lg:h-full min-h-0 overflow-hidden">
           <DigitalIdentityPassport
-            name={name}
-            avatarUrl={avatarUrl || undefined}
+            name={passportInfo.name}
+            avatarUrl={passportInfo.avatarUrl || undefined}
             handle={passportInfo.handle}
             headline={passportInfo.headline}
+            location={passportInfo.location}
+            githubUrl={passportInfo.githubUrl}
+            linkedInUrl={passportInfo.linkedInUrl}
             academicDegree={passportInfo.academicDegree}
             trustIndex={dbStats.trustIndex}
             verifiedCount={dbStats.verifiedProofs}
@@ -625,16 +749,25 @@ export function DashboardPage({
             </div>
           </div>
 
-          {/* Printable Passport Container Target */}
+          {/* Printable Passport Container Target — forced light mode so dark CSS vars don't bleed into capture */}
           <div
             id="modal-passport-card-target"
-            className="w-full max-w-[380px] shrink-0 rounded-3xl overflow-hidden"
+            data-theme="light"
+            className="w-full max-w-[380px] shrink-0 rounded-3xl overflow-hidden light"
+            style={{
+              colorScheme: "light",
+              background: "#f4f3ee",
+              color: "#0f172a",
+            }}
           >
             <DigitalIdentityPassport
-              name={name}
-              avatarUrl={avatarUrl || undefined}
+              name={passportInfo.name}
+              avatarUrl={passportInfo.avatarUrl || undefined}
               handle={passportInfo.handle}
               headline={passportInfo.headline}
+              location={passportInfo.location}
+              githubUrl={passportInfo.githubUrl}
+              linkedInUrl={passportInfo.linkedInUrl}
               academicDegree={passportInfo.academicDegree}
               trustIndex={dbStats.trustIndex}
               verifiedCount={dbStats.verifiedProofs}

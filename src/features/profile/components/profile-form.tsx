@@ -17,6 +17,8 @@ import {
   ShieldCheck,
   Sparkles,
   BadgeCheck,
+  Github,
+  Linkedin,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { updateProfile } from "@/features/profile/actions/update-profile";
@@ -34,7 +36,77 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [isSyncingGithub, setIsSyncingGithub] = useState(false);
+  const [githubSyncMsg, setGithubSyncMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleSyncGithub = async (targetUsername?: string) => {
+    const rawGithubUrl = targetUsername || getValues("github") || handle;
+    if (!rawGithubUrl) return;
+
+    setIsSyncingGithub(true);
+    setGithubSyncMsg(null);
+    try {
+      const res = await fetch(`/api/integrations/github/fetch?username=${encodeURIComponent(rawGithubUrl)}`);
+      const result = await res.json();
+
+      if (res.ok && result.success && result.data) {
+        const d = result.data;
+        if (d.name) setValue("name", d.name, { shouldValidate: true, shouldDirty: true });
+        if (d.avatar_url) setValue("image", d.avatar_url, { shouldValidate: true, shouldDirty: true });
+        if (d.location) setValue("location", d.location, { shouldValidate: true, shouldDirty: true });
+        if (d.bio) setValue("bio", d.bio, { shouldValidate: true, shouldDirty: true });
+        if (d.company && (!getValues("headline") || getValues("headline") === "Verified Digital Identity")) {
+          setValue("headline", d.company, { shouldValidate: true, shouldDirty: true });
+        }
+        if (d.blog && !getValues("website")) setValue("website", d.blog, { shouldValidate: true, shouldDirty: true });
+        if (d.html_url) setValue("github", d.html_url, { shouldValidate: true, shouldDirty: true });
+
+        setGithubSyncMsg(`✓ Auto-imported profile data from GitHub (@${d.username})!`);
+        setTimeout(() => setGithubSyncMsg(null), 5000);
+      } else {
+        alert(result.error || "GitHub profile not found. Please check username.");
+      }
+    } catch (err) {
+      console.error("Failed to sync GitHub profile", err);
+    } finally {
+      setIsSyncingGithub(false);
+    }
+  };
+  const [isSyncingLinkedin, setIsSyncingLinkedin] = useState(false);
+  const [linkedinSyncMsg, setLinkedinSyncMsg] = useState<string | null>(null);
+
+  const handleSyncLinkedin = async (targetUrl?: string) => {
+    const rawLinkedinUrl = targetUrl || getValues("linkedIn") || handle;
+    if (!rawLinkedinUrl) return;
+
+    setIsSyncingLinkedin(true);
+    setLinkedinSyncMsg(null);
+    try {
+      const res = await fetch(`/api/integrations/linkedin/fetch?username=${encodeURIComponent(rawLinkedinUrl)}`);
+      const result = await res.json();
+
+      if (res.ok && result.success && result.data) {
+        const d = result.data;
+        if (d.name && (!getValues("name") || getValues("name") === "Your Name")) {
+          setValue("name", d.name, { shouldValidate: true, shouldDirty: true });
+        }
+        if (d.headline && (!getValues("headline") || getValues("headline") === "Verified Digital Identity")) {
+          setValue("headline", d.headline, { shouldValidate: true, shouldDirty: true });
+        }
+        if (d.html_url) setValue("linkedIn", d.html_url, { shouldValidate: true, shouldDirty: true });
+
+        setLinkedinSyncMsg(`✓ Linked LinkedIn Profile (@${d.username}) successfully!`);
+        setTimeout(() => setLinkedinSyncMsg(null), 5000);
+      } else {
+        alert(result.error || "LinkedIn profile not found. Please check URL.");
+      }
+    } catch (err) {
+      console.error("Failed to sync LinkedIn profile", err);
+    } finally {
+      setIsSyncingLinkedin(false);
+    }
+  };
 
   const {
     register,
@@ -260,6 +332,20 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               type="button"
               variant="outline"
               size="sm"
+              disabled={isSyncingGithub}
+              onClick={() => {
+                const username = prompt("Enter your GitHub username or URL (e.g. torvalds, shadcn):", getValues("github") || handle);
+                if (username) handleSyncGithub(username);
+              }}
+              className="h-8.5 text-xs gap-1.5 font-bold rounded-full border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
+            >
+              {isSyncingGithub ? <LoaderCircle className="size-3.5 animate-spin" /> : <Github className="size-3.5" />}
+              {isSyncingGithub ? "Syncing..." : "⚡ Auto-Import GitHub"}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
               onClick={copyPublicLink}
               className="h-8.5 text-xs gap-1.5 font-bold rounded-full cursor-pointer"
             >
@@ -435,11 +521,49 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
                   <Input type="url" placeholder="https://yourdomain.com" {...register("website")} />
                 </Field>
                 <Field label="LinkedIn Profile" error={errors.linkedIn?.message}>
-                  <Input type="url" placeholder="https://linkedin.com/in/username" {...register("linkedIn")} />
+                  <div className="flex items-center gap-2">
+                    <Input type="url" placeholder="https://linkedin.com/in/username" {...register("linkedIn")} />
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={isSyncingLinkedin}
+                      onClick={() => handleSyncLinkedin()}
+                      className="h-10 text-xs font-bold shrink-0 gap-1 rounded-xl border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
+                    >
+                      {isSyncingLinkedin ? <LoaderCircle className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-emerald-500" />}
+                      Sync
+                    </Button>
+                  </div>
                 </Field>
+                {linkedinSyncMsg && (
+                  <div className="sm:col-span-2 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10 border border-blue-500/30 p-2.5 rounded-xl flex items-center gap-2">
+                    <Check className="size-4 shrink-0 text-blue-500" />
+                    <span>{linkedinSyncMsg}</span>
+                  </div>
+                )}
                 <Field label="GitHub Profile" error={errors.github?.message}>
-                  <Input type="url" placeholder="https://github.com/username" {...register("github")} />
+                  <div className="flex items-center gap-2">
+                    <Input type="url" placeholder="https://github.com/username" {...register("github")} />
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={isSyncingGithub}
+                      onClick={() => handleSyncGithub()}
+                      className="h-10 text-xs font-bold shrink-0 gap-1 rounded-xl border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
+                    >
+                      {isSyncingGithub ? <LoaderCircle className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-emerald-500" />}
+                      Sync
+                    </Button>
+                  </div>
                 </Field>
+                {githubSyncMsg && (
+                  <div className="sm:col-span-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 p-2.5 rounded-xl flex items-center gap-2">
+                    <Check className="size-4 shrink-0 text-emerald-500" />
+                    <span>{githubSyncMsg}</span>
+                  </div>
+                )}
                 <div className="sm:col-span-2">
                   <label className="flex items-center gap-3.5 rounded-2xl border border-border bg-muted/20 p-4 text-sm cursor-pointer hover:bg-muted/40 transition-colors">
                     <input
@@ -480,6 +604,8 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               handle={handle}
               headline={headline}
               location={location}
+              githubUrl={github || undefined}
+              linkedInUrl={linkedIn || undefined}
               academicDegree="M.SC COMPUTER SCIENCE"
               trustIndex={98}
               verifiedCount={14}
