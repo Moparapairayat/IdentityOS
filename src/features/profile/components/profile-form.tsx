@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   Camera,
   Check,
@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { updateProfile } from "@/features/profile/actions/update-profile";
 import { profileSchema, type ProfileValues } from "@/features/profile/schemas/profile-schema";
 import { Avatar } from "@/components/ui/avatar";
@@ -27,6 +28,7 @@ import { DigitalIdentityPassport } from "@/components/ui/digital-identity-passpo
 import { ProfileStrengthCard } from "./profile-strength-card";
 
 export function ProfileForm({ initialValues }: { initialValues: ProfileValues }) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"personal" | "professional" | "links">("personal");
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
@@ -36,26 +38,32 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
     defaultValues: initialValues,
   });
 
-  // Real-time live form watchers for instant Live Passport Card rendering
-  const name = watch("name") || initialValues.name || "Your Name";
-  const handle = watch("handle") || initialValues.handle || "identity";
-  const headline = watch("headline") || initialValues.headline || "Verified Digital Identity";
-  const image = watch("image") || initialValues.image;
-  const bio = watch("bio");
-  const location = watch("location");
-  const phone = watch("phone");
-  const website = watch("website");
-  const linkedIn = watch("linkedIn");
-  const github = watch("github");
-  const isPublic = watch("isPublic");
+  // 100% Instant Real-Time Live Form Watchers via useWatch for Passport Card
+  const watchedName = useWatch({ control, name: "name" });
+  const watchedHandle = useWatch({ control, name: "handle" });
+  const watchedHeadline = useWatch({ control, name: "headline" });
+  const watchedImage = useWatch({ control, name: "image" });
+  const bio = useWatch({ control, name: "bio" });
+  const location = useWatch({ control, name: "location" });
+  const phone = useWatch({ control, name: "phone" });
+  const website = useWatch({ control, name: "website" });
+  const linkedIn = useWatch({ control, name: "linkedIn" });
+  const github = useWatch({ control, name: "github" });
+  const isPublic = useWatch({ control, name: "isPublic" });
+
+  const name = watchedName !== undefined ? watchedName : (initialValues.name || "Your Name");
+  const handle = watchedHandle !== undefined ? watchedHandle : (initialValues.handle || "identity");
+  const headline = watchedHeadline !== undefined ? watchedHeadline : (initialValues.headline || "Verified Digital Identity");
+  const image = watchedImage !== undefined ? watchedImage : initialValues.image;
 
   // Dynamic Profile Completion Calculation
   const nameValid = Boolean(name && name.trim().length >= 2);
@@ -159,11 +167,12 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
       }
 
       // 3. Auto-save profile so DB is updated with new image immediately
-      const currentValues = watch();
+      const currentValues = getValues();
       await updateProfile({
         ...currentValues,
         image: finalImageUrl,
       });
+      router.refresh();
       setStatus("saved");
       setTimeout(() => setStatus("idle"), 3000);
     } catch (err) {
@@ -175,7 +184,8 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
   };
 
   const copyPublicLink = () => {
-    const link = `${window.location.origin}/access/${handle}`;
+    const cleanHandle = (handle || "identity").replace(/^@+/, "");
+    const link = `${window.location.origin}/${cleanHandle}`;
     navigator.clipboard.writeText(link);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
@@ -185,6 +195,7 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
     setStatus("idle");
     try {
       await updateProfile(values);
+      router.refresh();
       setStatus("saved");
       setTimeout(() => setStatus("idle"), 4000);
     } catch {
@@ -225,7 +236,7 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
                   {isPublic ? "Public Profile" : "Private Vault"}
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground font-mono">@{handle}.id</p>
+              <p className="text-xs text-muted-foreground font-mono">@{handle ? handle.replace(/^@+/, "") : "handle"}</p>
               <p className="text-xs text-muted-foreground/80 line-clamp-1">{headline}</p>
             </div>
           </div>
@@ -432,7 +443,7 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
                     <div className="space-y-0.5">
                       <span className="block font-bold text-foreground">Publish Public Identity Ledger</span>
                       <span className="text-muted-foreground text-xs block leading-relaxed">
-                        Allow public verification of your verified credentials at <code className="text-emerald-700 dark:text-emerald-400 font-bold">identityos.io/access/@{handle}</code>.
+                        Allow public verification of your verified credentials at your public URL <code className="text-emerald-700 dark:text-emerald-400 font-bold">/@{handle}</code>.
                       </span>
                     </div>
                   </label>
@@ -455,12 +466,13 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
           </div>
 
           {/* Live Updating Passport Card */}
-          <div className="w-[360px] sm:w-[380px] mx-auto rounded-3xl bg-[#f4f3ee] dark:bg-[#0b1614] text-slate-900 dark:text-slate-100 shadow-xl overflow-hidden p-0.5">
+          <div className="w-[360px] sm:w-[380px] mx-auto rounded-3xl overflow-hidden">
             <DigitalIdentityPassport
               name={name}
               avatarUrl={image || undefined}
               handle={handle}
               headline={headline}
+              location={location}
               academicDegree="M.SC COMPUTER SCIENCE"
               trustIndex={98}
               verifiedCount={14}

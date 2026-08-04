@@ -230,7 +230,7 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
       hasExpiry: false,
       expiryDate: "",
       tags: ["#nid", "#identity", "#official"],
-      description: "Government-issued sovereign national identity card.",
+      description: "Government-issued national identity card.",
       confidence: 98,
     };
   }
@@ -545,7 +545,7 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
               required
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="e.g. Passport - Sovereign Digital Copy"
+              placeholder="e.g. Passport - Verified Digital Copy"
             />
           </div>
 

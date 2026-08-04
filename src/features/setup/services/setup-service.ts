@@ -192,7 +192,7 @@ export async function executeInitialSetup(payload: SetupPayload) {
       data: {
         userId: userId,
         handle: cleanHandle,
-        headline: payload.headline?.trim() || "Sovereign System Administrator",
+        headline: payload.headline?.trim() || "IdentityOS System Administrator",
         location: "Global",
         bio: `Root Administrator of IdentityOS node. Identity Ledger initialized on ${new Date().toLocaleDateString()}.`,
         isPublic: true,

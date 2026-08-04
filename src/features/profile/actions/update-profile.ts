@@ -35,4 +35,5 @@ export async function updateProfile(values: ProfileValues) {
   ]);
   revalidatePath("/profile");
   revalidatePath("/dashboard");
+  revalidatePath("/", "layout");
 }

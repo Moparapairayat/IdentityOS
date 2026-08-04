@@ -239,7 +239,63 @@ export async function resolvePublicShareByToken(
   });
 
   if (!link) {
-    return { status: "NOT_FOUND", message: "Share link does not exist or has been deleted." };
+    const cleanHandle = tokenOrSlug.replace(/^@+/, "");
+    const profile = await prisma.ownerProfile.findFirst({
+      where: {
+        handle: { equals: cleanHandle, mode: "insensitive" },
+        isPublic: true,
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            image: true,
+          },
+        },
+      },
+    });
+
+    if (profile && profile.user) {
+      const [academics, certs, research, projects, skills, resumes, experiences] = await Promise.all([
+        prisma.academicRecord.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.professionalCertificate.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.researchPaper.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.project.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.skill.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.resume.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+        prisma.careerExperience.findMany({ where: { userId: profile.userId, deletedAt: null } }),
+      ]);
+
+      return {
+        status: "GRANTED",
+        link: {
+          id: `profile-${profile.id}`,
+          token: cleanHandle,
+          title: `${profile.user.name}'s Public Identity`,
+          permittedModules: ["ACADEMIC", "CERTIFICATE", "RESEARCH", "PROJECT", "SKILL", "RESUME", "CAREER"],
+          isWatermarked: false,
+          watermarkText: null,
+          isPasswordProtected: false,
+        },
+        data: {
+          ownerName: profile.user.name,
+          ownerEmail: profile.user.email,
+          ownerImage: profile.user.image,
+          profile,
+          academics,
+          certificates: certs,
+          research,
+          projects,
+          skills,
+          resumes,
+          experiences,
+        },
+      };
+    }
+
+    return { status: "NOT_FOUND", message: "Share link or profile handle does not exist or is private." };
   }
 
   if (!link.isActive) {

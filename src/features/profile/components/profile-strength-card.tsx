@@ -26,7 +26,7 @@ export function ProfileStrengthCard({
   const getStatusDetails = (val: number) => {
     if (val >= 100) {
       return {
-        badgeLabel: "👑 Sovereign Identity",
+        badgeLabel: "👑 Verified Identity",
         badgeBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
         message: "Your identity ledger is fully complete & verified!",
         icon: Sparkles,
@@ -117,7 +117,7 @@ export function ProfileStrengthCard({
           <div className="flex justify-between px-1 text-[10px] font-semibold text-muted-foreground/70 font-mono">
             <span>Basic Setup</span>
             <span>Verified Member</span>
-            <span>Sovereign Identity</span>
+            <span>Verified Identity</span>
           </div>
         </div>
 

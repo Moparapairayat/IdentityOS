@@ -62,7 +62,7 @@ function parseSmartHeuristics(fileName: string, fileType: string): ScanResult {
       hasExpiry: false,
       securityLevel: "CONFIDENTIAL",
       tags: ["#nid", "#identity", "#national_id"],
-      description: "Government-issued sovereign national identity card.",
+      description: "Government-issued national identity card.",
       confidence: 98,
     };
   }

@@ -29,7 +29,7 @@ const DEFAULT_NODES: GraphNode[] = [
   { id: "node-3", title: "AWS Certified Solutions Architect", category: "CERTIFICATE", x: 260, y: 220, connections: ["node-5"] },
   { id: "node-4", title: "IdentityOS AI Intelligence Engine", category: "PROJECT", x: 480, y: 100, connections: ["node-6"] },
   { id: "node-5", title: "Zero Trust Digital Vault Security", category: "VAULT", x: 440, y: 240, connections: ["node-6"] },
-  { id: "node-6", title: "Sovereign AI Identity Research Paper", category: "RESEARCH", x: 620, y: 160, connections: [] },
+  { id: "node-6", title: "IdentityOS AI Research Paper", category: "RESEARCH", x: 620, y: 160, connections: [] },
 ];
 
 export function InteractiveKnowledgeGraph({

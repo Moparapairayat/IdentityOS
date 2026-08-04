@@ -134,7 +134,7 @@ export function AcademicTranscriptGeneratorModal({
     { key: "OTHM_UK", label: "🇬🇧 OTHM UK Security", accent: "text-emerald-600" },
     { key: "IVY_CLASSIC", label: "🏛️ Ivy Classic Crest", accent: "text-amber-600" },
     { key: "TECH_STEM", label: "⚡ Tech STEM Matrix", accent: "text-sky-600" },
-    { key: "SOVEREIGN_MINIMAL", label: "🛡️ Sovereign Minimal", accent: "text-slate-600" },
+    { key: "SOVEREIGN_MINIMAL", label: "🛡️ Identity Minimal", accent: "text-slate-600" },
   ];
 
   const activeTheme = THEMES.find((t) => t.key === activeTemplate)!;

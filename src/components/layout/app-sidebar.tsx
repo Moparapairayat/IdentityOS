@@ -58,7 +58,7 @@ export function AppSidebar() {
                     {isActive && (
                       <span
                         className={cn(
-                          "absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-6 rounded-r-full bg-[#1c784c] dark:bg-emerald-500",
+                          "absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-6 rounded-r-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.5)]",
                           isSidebarCollapsed && "-left-1",
                         )}
                       />
@@ -67,7 +67,7 @@ export function AppSidebar() {
                       className={cn(
                         "size-5 shrink-0 transition-colors",
                         isActive
-                          ? "text-[#1c784c] dark:text-emerald-400 font-bold"
+                          ? "text-emerald-600 dark:text-emerald-400 font-bold"
                           : "text-muted-foreground/80 group-hover:text-foreground",
                       )}
                       aria-hidden="true"
@@ -116,7 +116,7 @@ export function AppSidebar() {
                 Document Vault
               </span>
               <span className="text-[10px] text-emerald-200/90 block">
-                Encrypted Sovereign Storage
+                Encrypted Identity Storage
               </span>
             </div>
 

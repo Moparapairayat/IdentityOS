@@ -186,7 +186,7 @@ Owner Database Context:
 - Skills (${skills.length}): ${skills.map((s) => s.name).join(", ") || "Software Engineering, AI, Next.js"}
 - Projects (${projects.length}): ${projects.map((p) => p.name).join(", ") || "IdentityOS Ledger"}
 - Certificates (${certs.length}): ${certs.map((c) => c.title).join(", ") || "AWS Solutions Architect, Verified Scholar"}
-- Research (${research.length}): ${research.map((r) => r.title).join(", ") || "Sovereign AI Identity"}
+- Research (${research.length}): ${research.map((r) => r.title).join(", ") || "IdentityOS AI Identity"}
 
 User Question: "${cleanInput}"
 
@@ -242,7 +242,7 @@ Answer directly, warmly, and naturally in 2-3 friendly sentences. Respond in the
     } else if (term.includes("profile") || term.includes("strength") || term.includes("100%") || term.includes("reach")) {
       const totalItems = academics.length + certs.length + projects.length + skills.length + research.length;
       const strengthPct = Math.min(100, 60 + Math.min(40, totalItems * 4));
-      answer = `⚡ Your Profile Strength is at ${strengthPct}%! ${strengthPct < 100 ? `You can boost it by adding more credentials. Currently you have ${totalItems} verified items on your ledger.` : "You've achieved 100% Sovereign Status — your identity ledger is fully complete!"}`;
+      answer = `⚡ Your Profile Strength is at ${strengthPct}%! ${strengthPct < 100 ? `You can boost it by adding more credentials. Currently you have ${totalItems} verified items on your ledger.` : "You've achieved 100% Verified Status — your identity ledger is fully complete!"}`;
     } else if (term.includes("skill") || term.includes("project") || term.includes("tech") || term.includes("stack")) {
       if (skills.length > 0 || projects.length > 0) {
         const pList = projects.map((p) => p.name).slice(0, 3).join(", ");

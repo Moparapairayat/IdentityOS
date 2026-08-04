@@ -148,12 +148,27 @@ summary:focus-visible,
     max-width: 380px !important;
     min-width: 380px !important;
     margin: auto !important;
-  }
-
-  .print-modal-target * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+    page-break-inside: avoid !important;
   }
 }
 
+/* Custom Emerald Green Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
 
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.48 0.18 160 / 0.7);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.44 0.18 160);
+}

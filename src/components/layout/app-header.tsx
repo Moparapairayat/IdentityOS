@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Bell,
   ChevronDown,
@@ -27,7 +27,14 @@ import { DropdownMenu, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useAdminShell } from "@/hooks/use-admin-shell";
 import { authClient } from "@/lib/auth-client";
 
-type AppHeaderProps = { user: { name: string; email: string; image?: string | null } };
+type AppHeaderProps = {
+  user: {
+    name: string;
+    email: string;
+    image?: string | null;
+    handle?: string;
+  };
+};
 
 export function AppHeader({ user }: AppHeaderProps) {
   const router = useRouter();
@@ -35,6 +42,16 @@ export function AppHeader({ user }: AppHeaderProps) {
   const [copiedHandle, setCopiedHandle] = useState(false);
   const [notifCount, setNotifCount] = useState(2);
   const [notifsRead, setNotifsRead] = useState(false);
+  const [domainHost, setDomainHost] = useState("localhost:3000");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setDomainHost(window.location.host);
+    }
+  }, []);
+
+  const rawHandle = user.handle || (user.name ? user.name.toLowerCase().replace(/\s+/g, "") : "user");
+  const displayHandle = rawHandle.replace(/^@+/, "");
 
   const signOut = async () => {
     await authClient.signOut();
@@ -50,8 +67,7 @@ export function AppHeader({ user }: AppHeaderProps) {
 
   const copyProfileLink = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const handle = user.name ? user.name.toLowerCase().replace(/\s+/g, "") : "user";
-    navigator.clipboard.writeText(`${window.location.origin}/access/${handle}`);
+    navigator.clipboard.writeText(`${window.location.origin}/${displayHandle}`);
     setCopiedHandle(true);
     setTimeout(() => setCopiedHandle(false), 2000);
   };
@@ -144,7 +160,7 @@ export function AppHeader({ user }: AppHeaderProps) {
                 <ShieldCheck className="size-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div className="space-y-0.5 text-left">
                   <p className="text-xs font-bold text-foreground leading-snug">Profile Strength at 90%</p>
-                  <p className="text-[11px] text-muted-foreground">Add social links to achieve 100% Sovereign Status.</p>
+                  <p className="text-[11px] text-muted-foreground">Add social links to achieve 100% Verified Status.</p>
                   <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold block pt-0.5">Just now</span>
                 </div>
               </div>
@@ -211,7 +227,7 @@ export function AppHeader({ user }: AppHeaderProps) {
                   className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-black/60 text-white border border-emerald-500/30 transition-all cursor-pointer group/btn"
                 >
                   <span className="truncate font-mono text-[10px] text-emerald-300 font-semibold">
-                    identityos.dev/@{user.name ? user.name.toLowerCase().replace(/\s+/g, "") : "user"}
+                    {domainHost}/{displayHandle}
                   </span>
                   <div className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 shrink-0">
                     {copiedHandle ? (
