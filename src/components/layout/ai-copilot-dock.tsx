@@ -75,32 +75,30 @@ export function AiCopilotDock({ userName }: { userName?: string }) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       {!isOpen ? (
-        /* Next-Gen Floating Trigger Pill Button */
+        /* Circular Floating Trigger Button */
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-3 h-12 px-5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-2xl shadow-emerald-500/30 border border-emerald-400/40 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+          aria-label="Open Identity Copilot"
+          className="group relative flex items-center justify-center size-13 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-2xl shadow-emerald-500/35 border border-emerald-400/40 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
         >
           {/* Animated Glow Aura */}
-          <div className="absolute -inset-0.5 rounded-full bg-emerald-400/20 blur-md group-hover:bg-emerald-400/40 transition-all pointer-events-none" />
+          <div className="absolute -inset-1 rounded-full bg-emerald-400/20 blur-md group-hover:bg-emerald-400/40 transition-all pointer-events-none" />
 
-          <div className="relative flex items-center justify-center size-7.5 rounded-full bg-white/20 text-white shadow-inner">
-            <ShieldCheck className="size-4 group-hover:scale-110 transition-transform duration-300" />
-            <span className="absolute -top-0.5 -right-0.5 flex size-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-emerald-300" />
-            </span>
-          </div>
+          {/* Icon */}
+          <ShieldCheck className="relative size-5 group-hover:scale-110 transition-transform duration-300" />
 
-          <div className="relative flex items-center gap-2">
-            <span className="text-xs font-black tracking-wide text-white">Identity Copilot</span>
-          </div>
+          {/* Live ping dot */}
+          <span className="absolute top-1 right-1 flex size-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-emerald-300" />
+          </span>
         </button>
       ) : (
         /* Next-Gen Glassmorphic Floating Chat Drawer Window */
-        <div className="w-[360px] sm:w-[400px] rounded-3xl border border-border/80 bg-card/95 backdrop-blur-2xl text-card-foreground shadow-2xl shadow-emerald-950/25 overflow-hidden flex flex-col h-[530px] text-xs animate-in fade-in-0 zoom-in-95 duration-200 transition-all">
+        <div className="w-[calc(100vw-2rem)] sm:w-[360px] md:w-[400px] rounded-3xl border border-border/80 bg-card/95 backdrop-blur-2xl text-card-foreground shadow-2xl shadow-emerald-950/25 overflow-hidden flex flex-col h-[480px] sm:h-[530px] text-xs animate-in fade-in-0 zoom-in-95 duration-200 transition-all">
           {/* Header styled like Dashboard Total Credentials Card */}
           <div className="flex items-center justify-between border-b border-emerald-700/50 p-4 bg-emerald-800 dark:bg-emerald-900 text-white relative overflow-hidden shadow-md">
             {/* Wavy Ribbon Swirl Background matching Dashboard Total Credentials Card */}

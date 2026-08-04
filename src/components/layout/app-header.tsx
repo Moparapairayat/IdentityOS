@@ -12,7 +12,6 @@ import {
   User,
   Award,
   FileBadge,
-  Zap,
   CheckCircle2,
   Copy,
   Check,
@@ -93,12 +92,12 @@ export function AppHeader({ user }: AppHeaderProps) {
       </div>
 
       {/* Right Section: Search, Notifications, Theme Toggle & User Pill */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-2.5">
         {/* Smart Universal Search Bar Button */}
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
-          className="group relative bg-card/90 hover:bg-emerald-500/5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hidden h-9.5 w-64 items-center gap-2.5 rounded-full border border-border/80 hover:border-emerald-500/40 px-3.5 text-left text-xs font-medium transition-all shadow-xs sm:flex cursor-pointer"
+          className="group relative bg-card hover:bg-emerald-500/5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hidden h-9.5 w-60 sm:w-68 items-center gap-2.5 rounded-full border border-border/80 hover:border-emerald-500/40 px-3.5 text-left text-xs font-medium transition-all shadow-xs sm:flex cursor-pointer"
         >
           <Search className="size-4 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" aria-hidden="true" />
           <span className="flex-1 truncate">Search identity, skills or ⌘K</span>
@@ -122,7 +121,7 @@ export function AppHeader({ user }: AppHeaderProps) {
           trigger={
             <button
               type="button"
-              className="relative flex size-9.5 items-center justify-center rounded-full border border-border/60 bg-card/80 hover:bg-emerald-500/10 hover:border-emerald-500/30 text-foreground transition-all cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              className="relative flex size-9.5 items-center justify-center rounded-full border border-border/80 bg-card hover:bg-emerald-500/10 hover:border-emerald-500/40 text-foreground transition-all cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label="Open notifications"
             >
               <Bell className="size-4" />
@@ -133,7 +132,7 @@ export function AppHeader({ user }: AppHeaderProps) {
           }
         >
 
-          <div className="p-3.5 w-80 space-y-3">
+          <div className="p-3.5 w-80 max-w-[calc(100vw-2rem)] space-y-3">
             <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2">
                 <p className="text-xs font-extrabold text-foreground">Notifications</p>
@@ -179,28 +178,24 @@ export function AppHeader({ user }: AppHeaderProps) {
 
         <ThemeToggle />
 
-        {/* Humanized Premium User Profile Dropdown Pill */}
+        {/* Compact Circular User Profile Trigger */}
         <DropdownMenu
           trigger={
             <button
               type="button"
-              className="group flex items-center gap-2.5 h-9.5 pl-1.5 pr-3 rounded-full border border-border/80 bg-card hover:bg-emerald-500/10 hover:border-emerald-500/40 transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              className="group relative flex size-9.5 items-center justify-center rounded-full border border-border/80 bg-card hover:bg-emerald-500/10 hover:border-emerald-500/40 transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label="Open profile menu"
             >
               <div className="relative">
-                <Avatar src={user.image} alt={user.name} className="size-7 border border-emerald-500/40 shadow-xs" />
-                <span className="absolute -bottom-0.5 -right-0.5 flex size-3 items-center justify-center rounded-full bg-amber-500 text-[7px] text-black font-extrabold ring-1 ring-background">
+                <Avatar src={user.image} alt={user.name} className="size-7.5 border border-emerald-500/40 shadow-xs" />
+                <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-amber-500 text-[8px] text-black font-extrabold ring-1 ring-background shadow-xs">
                   👑
                 </span>
               </div>
-              <span className="hidden max-w-28 truncate text-xs font-extrabold sm:inline text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                {user.name}
-              </span>
-              <ChevronDown className="size-3.5 text-muted-foreground shrink-0 group-hover:rotate-180 transition-transform duration-200" />
             </button>
           }
         >
-          <div className="w-68 p-1.5 space-y-1.5">
+          <div className="w-68 max-w-[calc(100vw-2rem)] p-1.5 space-y-1.5">
             {/* Ultra Sleek Profile Header Card */}
             <div className="p-3.5 rounded-2xl bg-slate-900 dark:bg-slate-950 text-white shadow-md border border-emerald-800/40 relative overflow-hidden space-y-3">
               {/* Soft background ambient glow */}
@@ -280,15 +275,6 @@ export function AppHeader({ user }: AppHeaderProps) {
             </DropdownMenuItem>
           </div>
         </DropdownMenu>
-
-        {/* Quick Action Gradient Button */}
-        <Button
-          size="sm"
-          className="hidden sm:inline-flex h-9.5 rounded-full px-4 font-extrabold text-xs bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30 border-0 gap-1.5 cursor-pointer active:scale-95 transition-all"
-          onClick={() => setCommandPaletteOpen(true)}
-        >
-          <Zap className="size-3.5" aria-hidden="true" /> Quick action
-        </Button>
       </div>
     </header>
   );

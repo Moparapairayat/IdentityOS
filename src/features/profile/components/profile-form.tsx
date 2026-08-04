@@ -16,6 +16,7 @@ import {
   ExternalLink,
   ShieldCheck,
   Sparkles,
+  BadgeCheck,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { updateProfile } from "@/features/profile/actions/update-profile";
@@ -229,11 +230,17 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-extrabold text-foreground tracking-tight">{name}</h2>
-                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                  isPublic ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" : "bg-muted text-muted-foreground"
-                }`}>
-                  <span className={`size-1.5 rounded-full ${isPublic ? "bg-emerald-500" : "bg-muted-foreground"}`} />
-                  {isPublic ? "Public Profile" : "Private Vault"}
+                <span title="Verified Identity" className="inline-flex items-center shrink-0">
+                  <svg className="size-5.5" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M22.5 12.5c0-1.58-.8-2.97-2-3.79.44-1.55.08-3.25-1.02-4.35-1.1-1.1-2.8-1.46-4.35-1.02C14.31 2.14 12.92 1.34 11.34 1.34s-2.97.8-3.79 2c-1.55-.44-3.25-.08-4.35 1.02-1.1 1.1-1.46 2.8-1.02 4.35-1.2.82-2 2.21-2 3.79s.8 2.97 2 3.79c-.44 1.55-.08 3.25 1.02 4.35 1.1 1.1 2.8 1.46 4.35 1.02.82 1.2 2.21 2 3.79 2s2.97-.8 3.79-2c1.55.44 3.25.08 4.35-1.02 1.1-1.1 1.46-2.8 1.02-4.35 1.2-.82 2-2.21 2-3.79z"
+                      className="fill-emerald-500 dark:fill-emerald-400"
+                    />
+                    <path
+                      d="M9.75 16.5L5.5 12.25L6.91 10.84L9.75 13.67L17.09 6.33L18.5 7.75L9.75 16.5Z"
+                      fill="white"
+                    />
+                  </svg>
                 </span>
               </div>
               <p className="text-xs text-muted-foreground font-mono">@{handle ? handle.replace(/^@+/, "") : "handle"}</p>

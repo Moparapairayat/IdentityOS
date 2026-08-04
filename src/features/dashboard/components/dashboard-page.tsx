@@ -196,11 +196,8 @@ export function DashboardPage({
   };
 
   return (
-    /* Full-viewport container with ambient mesh backdrop & soft atmospheric glow */
-    <div className="flex flex-col gap-3 min-h-screen lg:min-h-0 lg:h-[calc(100dvh-64px-2rem)] overflow-y-auto lg:overflow-hidden relative p-1 rounded-3xl bg-gradient-to-br from-slate-50/90 via-emerald-50/25 to-slate-100/70 dark:from-slate-950/90 dark:via-emerald-950/20 dark:to-slate-900/70">
-      {/* Ambient Lighting Orbs */}
-      <div className="absolute -top-20 -left-20 size-80 bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 -right-20 size-80 bg-teal-400/10 dark:bg-teal-500/5 rounded-full blur-3xl pointer-events-none" />
+    /* Full-viewport container */
+    <div className="flex flex-col gap-3 min-h-screen lg:min-h-0 lg:h-[calc(100dvh-64px-2rem)] overflow-y-auto lg:overflow-hidden relative p-1 pb-24 sm:pb-1 rounded-3xl bg-transparent">
 
       {/* ── Row 0: Title + Actions ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 relative z-10">
@@ -212,9 +209,9 @@ export function DashboardPage({
             Manage, audit, and share your verified credentials in one place.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button asChild className="h-9 rounded-full px-4 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0">
-            <Link href="/certificates"><Plus className="size-3.5" /> Add Credential</Link>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Button asChild className="h-9 rounded-full px-3 sm:px-4 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0">
+            <Link href="/certificates"><Plus className="size-3.5" /><span className="hidden sm:inline">Add Credential</span><span className="sm:hidden">Add</span></Link>
           </Button>
 
           {/* Export Passport Dropdown with Download & Print options */}
@@ -222,10 +219,10 @@ export function DashboardPage({
             trigger={
               <Button
                 variant="outline"
-                className="h-9 rounded-full px-4 font-bold text-xs gap-1.5 cursor-pointer border-border"
+                className="h-9 rounded-full px-3 sm:px-4 font-bold text-xs gap-1.5 cursor-pointer border-border"
               >
                 {isExporting ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                <span>{isExporting ? "Exporting..." : "Export Passport"}</span>
+                <span className="hidden sm:inline">{isExporting ? "Exporting..." : "Export Passport"}</span>
                 <ChevronDown className="size-3 text-muted-foreground ml-0.5" />
               </Button>
             }
@@ -381,152 +378,153 @@ export function DashboardPage({
 
       {/* ── Dashboard Content Grid: Left 8 cols + Right 4 cols (Tall Passport) ── */}
       <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0 lg:grid-rows-[1fr]">
-        {/* Left Section (8 columns): 2 rows */}
-        <div className="col-span-12 lg:col-span-8 flex flex-col gap-3.5 min-h-0">
-          {/* Row 2: Unified Single Card containing Verification Activity (Left) and Identity Trust Score (Right) */}
-          <div className="col-span-12 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col justify-between gap-2 overflow-hidden min-h-[160px]">
-            <div className="grid grid-cols-12 gap-4 flex-1 items-center min-h-0">
-              {/* Left Side: Verification Activity Bar Chart */}
-              <div className="col-span-12 md:col-span-7 flex flex-col justify-between h-full border-r-0 md:border-r border-emerald-500/40 dark:border-emerald-400/40 pr-0 md:pr-4">
-                <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
-                  Verification Activity
-                </h3>
-                <div className="flex items-end justify-between gap-2 flex-1 pt-4 pb-1">
-                  {barData.map((bar, idx) => {
-                    const isDark = bar.type === "solid-dark";
-                    const isMid = bar.type === "solid-mid";
-                    const isMint = bar.type === "solid-mint";
+        {/* Left Section (8 columns): Single Unified Card Container */}
+        <div className="col-span-12 lg:col-span-8 rounded-3xl border border-border/80 bg-card p-4.5 shadow-sm flex flex-col justify-between gap-4 min-h-0 overflow-hidden">
+          {/* Top Section: Verification Activity (Left) and Identity Trust Score (Right) */}
+          <div className="grid grid-cols-12 gap-4 flex-1 items-stretch min-h-0">
+            {/* Left Side: Verification Activity Bar Chart */}
+            <div className="col-span-12 md:col-span-7 flex flex-col border-b md:border-b-0 border-r-0 md:border-r border-border/70 pr-0 md:pr-4 pb-4 md:pb-0">
+              <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
+                Verification Activity
+              </h3>
+              <div className="flex items-end justify-between gap-2 h-28 md:h-auto md:flex-1 pt-5 pb-1 mt-1">
+                {barData.map((bar, idx) => {
+                  const isDark = bar.type === "solid-dark";
+                  const isMid = bar.type === "solid-mid";
+                  const isMint = bar.type === "solid-mint";
 
-                    return (
-                      <div key={idx} className="flex flex-col items-center gap-1.5 flex-1 h-full justify-end group relative">
-                        {/* Floating 98% Badge */}
-                        {bar.tag ? (
-                          <div className="absolute -top-6 flex flex-col items-center z-10">
-                            <span className="text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-300/60 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-200 px-1.5 py-0.5 rounded-md shadow-xs">
-                              {bar.tag}
-                            </span>
-                            <div className="size-1.5 rounded-full border-2 border-emerald-600 bg-background -mt-0.5" />
-                          </div>
-                        ) : null}
+                  return (
+                    <div key={idx} className="flex flex-col items-center gap-1.5 flex-1 h-full justify-end group relative">
+                      {/* Floating 98% Badge */}
+                      {bar.tag ? (
+                        <div className="absolute -top-6 flex flex-col items-center z-10">
+                          <span className="text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-300/60 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-200 px-1.5 py-0.5 rounded-md shadow-xs">
+                            {bar.tag}
+                          </span>
+                          <div className="size-1.5 rounded-full border-2 border-emerald-600 bg-background -mt-0.5" />
+                        </div>
+                      ) : null}
 
-                        {/* Bar Pill */}
-                        <div
-                          className={`w-full max-w-[32px] rounded-full transition-all duration-300 group-hover:scale-105 ${isDark
-                            ? "bg-[#10432c] dark:bg-emerald-800"
-                            : isMid
-                              ? "bg-[#1c784c] dark:bg-emerald-600"
-                              : isMint
-                                ? "bg-[#54c498] dark:bg-emerald-400"
-                                : "border border-emerald-700/30 dark:border-emerald-400/30 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:[background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
-                            }`}
-                          style={{ height: `${bar.pct}%` }}
-                        />
-                        <span className="text-[11px] font-semibold text-muted-foreground shrink-0">{bar.day}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                      {/* Bar Pill */}
+                      <div
+                        className={`w-full max-w-[32px] rounded-full transition-all duration-300 group-hover:scale-105 ${isDark
+                          ? "bg-[#10432c] dark:bg-emerald-800"
+                          : isMid
+                            ? "bg-[#1c784c] dark:bg-emerald-600"
+                            : isMint
+                              ? "bg-[#54c498] dark:bg-emerald-400"
+                              : "border border-emerald-700/30 dark:border-emerald-400/30 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:[background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
+                          }`}
+                        style={{ height: `${bar.pct}%` }}
+                      />
+                      <span className="text-[11px] font-semibold text-muted-foreground shrink-0">{bar.day}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Side: Identity Trust Score Arc Gauge */}
+            <div className="col-span-12 md:col-span-5 flex flex-col justify-between h-full pl-0 md:pl-2">
+              <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
+                Identity Trust Score
+              </h3>
+
+              <div className="flex flex-col items-center justify-center flex-1 min-h-0 relative my-auto py-1">
+                <svg viewBox="0 0 180 115" className="w-full max-w-[240px]">
+                  <defs>
+                    <pattern
+                      id="gauge-stripe-pattern"
+                      width="6"
+                      height="6"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(-45)"
+                    >
+                      <line
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="6"
+                        stroke="#1c784c"
+                        strokeWidth="2.2"
+                        className="dark:stroke-emerald-400"
+                      />
+                    </pattern>
+                  </defs>
+
+                  <path
+                    d="M 22 95 A 68 68 0 0 1 158 95"
+                    fill="none"
+                    stroke="#1c784c"
+                    strokeWidth="22"
+                    strokeLinecap="round"
+                    strokeDasharray="115 214"
+                    className="dark:stroke-emerald-600"
+                  />
+                  <path
+                    d="M 22 95 A 68 68 0 0 1 158 95"
+                    fill="none"
+                    stroke="#10432c"
+                    strokeWidth="22"
+                    strokeDasharray="50 214"
+                    strokeDashoffset="-105"
+                    className="dark:stroke-emerald-800"
+                  />
+                  <path
+                    d="M 22 95 A 68 68 0 0 1 158 95"
+                    fill="none"
+                    stroke="url(#gauge-stripe-pattern)"
+                    strokeWidth="22"
+                    strokeLinecap="round"
+                    strokeDasharray="65 214"
+                    strokeDashoffset="-148"
+                  />
+
+                  <text
+                    x="90"
+                    y="64"
+                    textAnchor="middle"
+                    className="fill-foreground font-black tracking-tight"
+                    style={{ fontSize: "22px", fontWeight: 900 }}
+                  >
+                    {dbStats.trustIndex}%
+                  </text>
+                  <text
+                    x="90"
+                    y="81"
+                    textAnchor="middle"
+                    className="fill-[#1c784c] dark:fill-emerald-400 font-extrabold uppercase tracking-widest"
+                    style={{ fontSize: "8.5px" }}
+                  >
+                    OPTIMAL TRUST
+                  </text>
+                </svg>
               </div>
 
-              {/* Right Side: Identity Trust Score Arc Gauge */}
-              <div className="col-span-12 md:col-span-5 flex flex-col justify-between h-full pl-0 md:pl-2">
-                <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
-                  Identity Trust Score
-                </h3>
-
-                <div className="flex flex-col items-center justify-center flex-1 min-h-0 relative my-auto py-1">
-                  <svg viewBox="0 0 180 115" className="w-full max-w-[240px]">
-                    <defs>
-                      <pattern
-                        id="gauge-stripe-pattern"
-                        width="6"
-                        height="6"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform="rotate(-45)"
-                      >
-                        <line
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="6"
-                          stroke="#1c784c"
-                          strokeWidth="2.2"
-                          className="dark:stroke-emerald-400"
-                        />
-                      </pattern>
-                    </defs>
-
-                    <path
-                      d="M 22 95 A 68 68 0 0 1 158 95"
-                      fill="none"
-                      stroke="#1c784c"
-                      strokeWidth="22"
-                      strokeLinecap="round"
-                      strokeDasharray="115 214"
-                      className="dark:stroke-emerald-600"
-                    />
-                    <path
-                      d="M 22 95 A 68 68 0 0 1 158 95"
-                      fill="none"
-                      stroke="#10432c"
-                      strokeWidth="22"
-                      strokeDasharray="50 214"
-                      strokeDashoffset="-105"
-                      className="dark:stroke-emerald-800"
-                    />
-                    <path
-                      d="M 22 95 A 68 68 0 0 1 158 95"
-                      fill="none"
-                      stroke="url(#gauge-stripe-pattern)"
-                      strokeWidth="22"
-                      strokeLinecap="round"
-                      strokeDasharray="65 214"
-                      strokeDashoffset="-148"
-                    />
-
-                    <text
-                      x="90"
-                      y="64"
-                      textAnchor="middle"
-                      className="fill-foreground font-black tracking-tight"
-                      style={{ fontSize: "22px", fontWeight: 900 }}
-                    >
-                      {dbStats.trustIndex}%
-                    </text>
-                    <text
-                      x="90"
-                      y="81"
-                      textAnchor="middle"
-                      className="fill-[#1c784c] dark:fill-emerald-400 font-extrabold uppercase tracking-widest"
-                      style={{ fontSize: "8.5px" }}
-                    >
-                      OPTIMAL TRUST
-                    </text>
-                  </svg>
-                </div>
-
-                <div className="flex items-center justify-center gap-3 text-xs font-semibold text-emerald-900 dark:text-emerald-300 shrink-0">
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full bg-[#1c784c] inline-block shrink-0" />
-                    Verified
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full bg-[#10432c] dark:bg-emerald-900 inline-block shrink-0" />
-                    Active
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full border border-emerald-700/50 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_2px,currentColor_2px,currentColor_4px)] inline-block shrink-0" />
-                    Pending
-                  </span>
-                </div>
+              <div className="flex items-center justify-center gap-3 text-xs font-semibold text-emerald-900 dark:text-emerald-300 shrink-0">
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-[#1c784c] inline-block shrink-0" />
+                  Verified
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-[#10432c] dark:bg-emerald-900 inline-block shrink-0" />
+                  Active
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full border border-emerald-700/50 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_2px,currentColor_2px,currentColor_4px)] inline-block shrink-0" />
+                  Pending
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Row 3: Credential Audit Ledger (7 cols) + Recent Credentials (5 cols - in Trust Score's original spot) */}
-          <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
+          {/* Section Divider Line */}
+          <div className="border-t border-border/60 my-0.5" />
+
+          {/* Bottom Section: Credential Audit Ledger (7 cols) + Recent Credentials (5 cols) */}
+          <div className="grid grid-cols-12 gap-4 flex-1 min-h-0">
             {/* Credential Audit Ledger Panel */}
-            <div className="col-span-12 md:col-span-7 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
+            <div className="col-span-12 md:col-span-7 flex flex-col gap-2 overflow-hidden border-b md:border-b-0 border-r-0 md:border-r border-border/70 pr-0 md:pr-4 pb-4 md:pb-0">
               <div className="flex items-center justify-between shrink-0">
                 <h3 className="text-sm font-bold text-foreground">Credential Audit Ledger</h3>
                 <Button variant="ghost" size="sm" className="h-6 text-[10px] font-bold rounded-full px-2 gap-1 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10">
@@ -549,8 +547,8 @@ export function DashboardPage({
               </div>
             </div>
 
-            {/* Recent Credentials Panel (Moved to Row 3 Right 5-col position) */}
-            <div className="col-span-12 md:col-span-5 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
+            {/* Recent Credentials Panel */}
+            <div className="col-span-12 md:col-span-5 flex flex-col gap-2 overflow-hidden pl-0 md:pl-2">
               <div className="flex items-center justify-between shrink-0">
                 <h3 className="text-sm font-bold text-foreground">Recent Credentials</h3>
                 <Button asChild variant="ghost" size="sm" className="h-6 text-[10px] font-bold rounded-full px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10">
@@ -597,30 +595,30 @@ export function DashboardPage({
 
       {/* ── Passport Preview & High-Res PNG Download Modal Overlay ── */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <div className="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6">
           {/* Top Bar Controls */}
-          <div className="w-full max-w-[420px] flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2 text-white font-bold text-sm">
-              <ShieldCheck className="size-4 text-emerald-400" />
+          <div className="w-full max-w-[420px] flex items-center justify-between gap-2 sm:gap-3 mb-3">
+            <div className="flex items-center gap-2 text-white font-bold text-xs sm:text-sm">
+              <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
               <span>Passport Card Preview</span>
             </div>
             <div className="flex items-center gap-2">
               <Button
                 onClick={handleDownloadPNGFromModal}
                 disabled={isDownloadingPNG}
-                className="h-8.5 rounded-full px-4 font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md border-0 cursor-pointer disabled:opacity-50 gap-1.5"
+                className="h-8 sm:h-8.5 rounded-full px-3 sm:px-4 font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md border-0 cursor-pointer disabled:opacity-50 gap-1.5"
               >
                 {isDownloadingPNG ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                   <Download className="size-3.5" />
                 )}
-                <span>{isDownloadingPNG ? "Saving PNG..." : "Download PNG"}</span>
+                <span>{isDownloadingPNG ? "Saving..." : "Download PNG"}</span>
               </Button>
               <Button
                 onClick={() => setShowPrintModal(false)}
                 variant="outline"
-                className="h-8.5 rounded-full px-3.5 font-bold text-xs bg-white/10 hover:bg-white/20 text-white border-white/20 cursor-pointer"
+                className="h-8 sm:h-8.5 rounded-full px-3 sm:px-3.5 font-bold text-xs bg-white/10 hover:bg-white/20 text-white border-white/20 cursor-pointer"
               >
                 Close
               </Button>
@@ -630,7 +628,7 @@ export function DashboardPage({
           {/* Printable Passport Container Target */}
           <div
             id="modal-passport-card-target"
-            className="w-[380px] max-w-[380px] shrink-0 rounded-3xl overflow-hidden"
+            className="w-full max-w-[380px] shrink-0 rounded-3xl overflow-hidden"
           >
             <DigitalIdentityPassport
               name={name}

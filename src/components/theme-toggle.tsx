@@ -16,16 +16,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button
-        variant="ghost"
-        size="icon"
+      <button
         type="button"
-        className="rounded-full"
+        className="flex size-9.5 items-center justify-center rounded-full border border-border/80 bg-card hover:bg-emerald-500/10 hover:border-emerald-500/40 text-foreground transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         aria-label="Toggle theme"
         title="Toggle theme"
       >
         <Sun className="size-4 opacity-50" aria-hidden="true" />
-      </Button>
+      </button>
     );
   }
 
@@ -36,11 +34,9 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
       type="button"
-      className="rounded-full transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer"
+      className="flex size-9.5 items-center justify-center rounded-full border border-border/80 bg-card hover:bg-emerald-500/10 hover:border-emerald-500/40 text-foreground transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
       onClick={handleToggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
@@ -50,6 +46,6 @@ export function ThemeToggle() {
       ) : (
         <Sun className="size-4 text-amber-500 transition-all duration-200" aria-hidden="true" />
       )}
-    </Button>
+    </button>
   );
 }
