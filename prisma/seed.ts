@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "./generated/client";
 import { scryptSync, randomBytes } from "crypto";
 
 const prisma = new PrismaClient();
