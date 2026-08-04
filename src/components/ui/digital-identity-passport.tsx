@@ -52,7 +52,7 @@ export function DigitalIdentityPassport({
   const dataFields = [
     { label: "HOLDER NAME", value: name.toUpperCase() },
     { label: "IDENTITY HANDLE", value: `@${handle}` },
-    { label: "DOCUMENT TYPE", value: "TYPE P (DIGITAL)" },
+
     { label: "TRUST INDEX", value: `${trustIndex}% OPTIMAL` },
     { label: "VERIFIED PROOFS", value: `${verifiedCount} CERTIFICATES` },
     { label: "ACADEMIC DEGREE", value: academicDegree },

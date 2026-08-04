@@ -184,12 +184,16 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
   };
 
   return (
-    /* Full-viewport no-scroll container: subtract header (h-16 = 64px) + main padding (p-4 top/bottom = 32px) */
-    <div className="flex flex-col gap-3 h-[calc(100dvh-64px-2rem)] overflow-hidden">
+    /* Full-viewport container with ambient mesh backdrop & soft atmospheric glow */
+    <div className="flex flex-col gap-3 min-h-screen lg:min-h-0 lg:h-[calc(100dvh-64px-2rem)] overflow-y-auto lg:overflow-hidden relative p-1 rounded-3xl bg-gradient-to-br from-slate-50/90 via-emerald-50/25 to-slate-100/70 dark:from-slate-950/90 dark:via-emerald-950/20 dark:to-slate-900/70">
+      {/* Ambient Lighting Orbs */}
+      <div className="absolute -top-20 -left-20 size-80 bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 -right-20 size-80 bg-teal-400/10 dark:bg-teal-500/5 rounded-full blur-3xl pointer-events-none" />
+
       {/* ── Row 0: Title + Actions ── */}
-      <div className="flex items-center justify-between shrink-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 relative z-10">
         <div>
-          <h1 className="text-2xl font-extrabold text-foreground tracking-tight leading-none">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight leading-none">
             Welcome back, {name ? name.split(" ")[0] : "there"} 👋
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
@@ -233,7 +237,7 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
       </div>
 
       {/* ── Row 1: 4 Stat Cards ── */}
-      <div className="grid grid-cols-4 gap-3.5 shrink-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 shrink-0">
         {/* Card 1: Dark Green Highlight */}
         <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-4.5 h-[145px] shadow-md flex flex-col justify-between relative overflow-hidden group">
           {/* Wavy Ribbon Swirl Background */}
@@ -364,13 +368,13 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
       </div>
 
       {/* ── Dashboard Content Grid: Left 8 cols + Right 4 cols (Tall Passport) ── */}
-      <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
+      <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0 lg:grid-rows-[1fr]">
         {/* Left Section (8 columns): 2 rows */}
-        <div className="col-span-8 flex flex-col gap-3.5 min-h-0">
+        <div className="col-span-12 lg:col-span-8 flex flex-col gap-3.5 min-h-0">
           {/* Row 2: Verification Activity (7 cols) + Recent Credentials (5 cols) */}
           <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
             {/* Verification Activity Panel */}
-            <div className="col-span-7 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col justify-between gap-2 overflow-hidden">
+            <div className="col-span-12 md:col-span-7 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col justify-between gap-2 overflow-hidden min-h-[160px]">
               <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
                 Verification Activity
               </h3>
@@ -395,12 +399,12 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
                       {/* Bar Pill */}
                       <div
                         className={`w-full max-w-[32px] rounded-full transition-all duration-300 group-hover:scale-105 ${isDark
-                            ? "bg-[#10432c] dark:bg-emerald-800"
-                            : isMid
-                              ? "bg-[#1c784c] dark:bg-emerald-600"
-                              : isMint
-                                ? "bg-[#54c498] dark:bg-emerald-400"
-                                : "border border-emerald-700/30 dark:border-emerald-400/30 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:[background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
+                          ? "bg-[#10432c] dark:bg-emerald-800"
+                          : isMid
+                            ? "bg-[#1c784c] dark:bg-emerald-600"
+                            : isMint
+                              ? "bg-[#54c498] dark:bg-emerald-400"
+                              : "border border-emerald-700/30 dark:border-emerald-400/30 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:[background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
                           }`}
                         style={{ height: `${bar.pct}%` }}
                       />
@@ -412,7 +416,7 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
             </div>
 
             {/* Recent Credentials Panel */}
-            <div className="col-span-5 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
+            <div className="col-span-12 md:col-span-5 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
               <div className="flex items-center justify-between shrink-0">
                 <h3 className="text-sm font-bold text-foreground">Recent Credentials</h3>
                 <Button asChild variant="ghost" size="sm" className="h-6 text-[10px] font-bold rounded-full px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10">
@@ -444,7 +448,7 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
           {/* Row 3: Credential Audit Ledger (7 cols) + Identity Trust Score (5 cols) */}
           <div className="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
             {/* Credential Audit Ledger Panel */}
-            <div className="col-span-7 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
+            <div className="col-span-12 md:col-span-7 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col gap-2 overflow-hidden">
               <div className="flex items-center justify-between shrink-0">
                 <h3 className="text-sm font-bold text-foreground">Credential Audit Ledger</h3>
                 <Button variant="ghost" size="sm" className="h-6 text-[10px] font-bold rounded-full px-2 gap-1 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10">
@@ -468,7 +472,7 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
             </div>
 
             {/* Identity Trust Score Gauge Panel */}
-            <div className="col-span-5 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col justify-between gap-1 overflow-hidden">
+            <div className="col-span-12 md:col-span-5 rounded-2xl border border-border/80 bg-card p-4 shadow-sm flex flex-col justify-between gap-1 overflow-hidden min-h-[160px]">
               <h3 className="text-sm font-extrabold text-foreground tracking-tight shrink-0">
                 Identity Trust Score
               </h3>
@@ -568,7 +572,7 @@ export function DashboardPage({ userId, name, avatarUrl }: { userId: string; nam
         </div>
 
         {/* Right Section (4 columns): Dedicated Vertical Digital Identity Passport Card */}
-        <div className="col-span-4 h-full min-h-0">
+        <div className="col-span-12 lg:col-span-4 h-auto lg:h-full min-h-0 overflow-hidden">
           <DigitalIdentityPassport
             name={name}
             avatarUrl={avatarUrl || undefined}

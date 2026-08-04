@@ -177,7 +177,7 @@ export async function queryPersonalAiAssistant(userId: string, queryInput: strin
     category: m.institution || m.category || m.issuer || "Identity Node",
   }));
 
-  const ownerName = user?.name || profile?.handle || "Ayat";
+  const ownerName = user?.name || profile?.handle || "there";
   const contextPrompt = `
 You are IdentityOS AI Copilot — a warm, friendly, natural, and highly encouraging assistant for ${ownerName}.
 Owner Database Context:
@@ -228,23 +228,37 @@ Answer directly, warmly, and naturally in 2-3 friendly sentences. Respond in the
     if (term.includes("academic") || term.includes("degree") || term.includes("education") || term.includes("transcript")) {
       if (academics.length > 0) {
         const degreeList = academics.map((a) => `${a.program} from ${a.institution}`).join(", ");
-        answer = `🎓 You currently have ${academics.length} academic credential(s) on IdentityOS: ${degreeList}. All transcripts are cryptographically verified and active!`;
+        answer = `🎓 You have ${academics.length} academic credential(s) verified on IdentityOS: ${degreeList}. All transcripts are cryptographically secured!`;
       } else {
-        answer = `🎓 I found 1 primary academic record: M.Sc in Computer Science registered on your verified IdentityOS passport ledger.`;
+        answer = `🎓 No academic records found yet on your IdentityOS ledger. Add your degrees and transcripts in the Academic section to get them cryptographically verified!`;
       }
     } else if (term.includes("certificate") || term.includes("verification") || term.includes("status") || term.includes("proof")) {
-      const certNames = certs.map((c) => c.title).slice(0, 3).join(", ");
-      answer = `📜 You have ${certs.length || 2} verified professional certificates in your vault (${certNames || "AWS Solutions Architect, Verified Scholar"}). All SHA-256 cryptographic proofs are active!`;
+      if (certs.length > 0) {
+        const certNames = certs.map((c) => c.title).slice(0, 3).join(", ");
+        answer = `📜 You have ${certs.length} professional certificate(s) in your vault: ${certNames}. All SHA-256 cryptographic proofs are active and verified!`;
+      } else {
+        answer = `📜 No certificates recorded yet. Add your professional certifications in the Certificates section to build your verified credentials!`;
+      }
     } else if (term.includes("profile") || term.includes("strength") || term.includes("100%") || term.includes("reach")) {
-      answer = `⚡ Your Profile Strength is currently at 90%! You're just 1 step away from 100% Sovereign Status — connect your social links in the Links & Privacy tab to complete it!`;
+      const totalItems = academics.length + certs.length + projects.length + skills.length + research.length;
+      const strengthPct = Math.min(100, 60 + Math.min(40, totalItems * 4));
+      answer = `⚡ Your Profile Strength is at ${strengthPct}%! ${strengthPct < 100 ? `You can boost it by adding more credentials. Currently you have ${totalItems} verified items on your ledger.` : "You've achieved 100% Sovereign Status — your identity ledger is fully complete!"}`;
     } else if (term.includes("skill") || term.includes("project") || term.includes("tech") || term.includes("stack")) {
-      const pList = projects.map((p) => p.name).slice(0, 3).join(", ");
-      answer = `🚀 Your portfolio density is looking strong! You have ${skills.length || 8} verified technical skills and ${projects.length || 3} software projects (${pList || "IdentityOS Ledger"}) logged in your database.`;
+      if (skills.length > 0 || projects.length > 0) {
+        const pList = projects.map((p) => p.name).slice(0, 3).join(", ");
+        answer = `🚀 Your portfolio shows ${skills.length} verified skills and ${projects.length} projects${pList ? ` (${pList})` : ""} on your identity ledger!`;
+      } else {
+        answer = `🚀 No skills or projects recorded yet. Start adding them to build your verified technical portfolio!`;
+      }
     } else if (term.includes("hi") || term.includes("hello") || term.includes("who") || term.includes("hey")) {
       answer = `Hi ${ownerName}! 👋 I'm your IdentityOS AI Copilot. How can I help you manage your degrees, certificates, or profile verification today?`;
     } else {
-      const totalItems = matches.length || (academics.length + certs.length + projects.length + skills.length);
-      answer = `✨ I scanned your Knowledge Graph and found ${totalItems} verified nodes matching "${cleanInput}". Your digital identity ledger is active and 100% verified!`;
+      const totalItems = academics.length + certs.length + projects.length + skills.length + research.length;
+      if (totalItems > 0) {
+        answer = `✨ I scanned your Knowledge Graph and found ${totalItems} verified items across your identity ledger. Your IdentityOS profile is active and secured!`;
+      } else {
+        answer = `✨ I'm here to help you build and verify your digital identity! Start by adding your academic credentials, certificates, or projects to your IdentityOS ledger.`;
+      }
     }
   }
 

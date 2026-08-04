@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-
+import { redirect } from "next/navigation";
+import { getSetupStatus } from "@/features/setup/services/setup-service";
 import { IdentityOSMark } from "@/components/brand/identityos-mark";
 import {
   Card,
@@ -12,7 +13,12 @@ import { SignInForm } from "@/features/auth/components/sign-in-form";
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function SignInPage() {
+export default async function SignInPage() {
+  const status = await getSetupStatus();
+  if (status.isSetupRequired) {
+    redirect("/setup" as any);
+  }
+
   return (
     <Card className="border-border/80 shadow-foreground/[0.04] shadow-xl">
       <CardHeader className="items-center pt-8 text-center">

@@ -82,14 +82,18 @@ export async function GET() {
     const totalCredentials = totalCertificates + academicCount + researchCount + projectsCount;
     const verifiedProofs = verifiedCertificates + verifiedAcademicCount + researchCount;
 
-    // Calculate dynamic trust index percentage
-    const trustRatio = totalCredentials > 0 ? (verifiedProofs / totalCredentials) : 1;
-    const trustIndex = Math.min(100, Math.max(85, Math.round(trustRatio * 15 + 85)));
+    // Calculate dynamic trust index percentage — base 60 + real credential contributions
+    const baseScore = 60;
+    const certScore = Math.min(15, totalCertificates * 3);
+    const academicScore = Math.min(10, academicCount * 5);
+    const researchScore = Math.min(10, researchCount * 5);
+    const projectScore = Math.min(5, projectsCount * 2);
+    const trustIndex = Math.min(100, baseScore + certScore + academicScore + researchScore + projectScore);
 
     // Passport Card dynamic database metadata
-    const rawHandle = userProfile?.ownerProfile?.handle || userProfile?.name.toLowerCase().replace(/\s+/g, "") || "identity";
+    const rawHandle = userProfile?.ownerProfile?.handle || userProfile?.name?.toLowerCase().replace(/\s+/g, "") || "identity";
     const handle = rawHandle.startsWith("@") ? rawHandle.slice(1) : rawHandle;
-    const academicDegree = highestAcademic?.program ? highestAcademic.program.toUpperCase() : "M.SC COMPUTER SCIENCE";
+    const academicDegree = highestAcademic?.program ? highestAcademic.program.toUpperCase() : "VERIFIED IDENTITY";
     const verificationToken = `IDV-${userId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}`;
 
     // Weekly activity calculation (last 7 days)
@@ -172,9 +176,9 @@ export async function GET() {
         verificationToken,
       },
       stats: {
-        totalCredentials: totalCredentials || 24,
-        verifiedProofs: verifiedProofs || 18,
-        academicDegrees: academicCount || 12,
+        totalCredentials,
+        verifiedProofs,
+        academicDegrees: academicCount,
         securityScore: "100%",
         trustIndex,
       },

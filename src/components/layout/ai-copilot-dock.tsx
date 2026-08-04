@@ -11,7 +11,8 @@ interface Message {
   timestamp?: string;
 }
 
-export function AiCopilotDock() {
+export function AiCopilotDock({ userName }: { userName?: string }) {
+  const firstName = userName ? userName.split(" ")[0] : "there";
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,10 +21,11 @@ export function AiCopilotDock() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi Ayat! 👋 I'm your IdentityOS AI Copilot. Ask me anything about your academic degrees, certificates, or profile optimization!",
+      content: `Hi ${firstName}! 👋 I'm your IdentityOS AI Copilot. Ask me anything about your academic degrees, certificates, or profile optimization!`,
       timestamp: "Just now",
     },
   ]);
+
 
   const quickPrompts = [
     { label: "Summarize my academic degrees", icon: "🎓" },

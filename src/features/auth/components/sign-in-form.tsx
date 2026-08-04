@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoaderCircle, KeyRound, Sparkles } from "lucide-react";
+import { LoaderCircle, KeyRound } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -58,7 +58,7 @@ export function SignInForm() {
       {/* Quick Demo Login Banner */}
       <div className="rounded-2xl border border-primary/40 bg-primary/10 p-5 space-y-3 text-center sm:text-left shadow-sm">
         <div className="flex items-center justify-center sm:justify-start gap-2 text-primary font-bold text-sm">
-          <Sparkles className="size-4" /> Instant Demo Access
+          <KeyRound className="size-4" /> Instant Demo Access
         </div>
         <p className="text-xs text-muted-foreground">
           Click below to log in instantly as Administrator to test IdentityOS and Phase 2 Academic Module without entering passwords.

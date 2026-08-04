@@ -12,7 +12,7 @@ import {
   User,
   Award,
   FileBadge,
-  Sparkles,
+  Zap,
   CheckCircle2,
   Copy,
   Check,
@@ -33,11 +33,19 @@ export function AppHeader({ user }: AppHeaderProps) {
   const router = useRouter();
   const { setCommandPaletteOpen, setMobileNavigationOpen } = useAdminShell();
   const [copiedHandle, setCopiedHandle] = useState(false);
+  const [notifCount, setNotifCount] = useState(2);
+  const [notifsRead, setNotifsRead] = useState(false);
 
   const signOut = async () => {
     await authClient.signOut();
     router.replace("/sign-in");
     router.refresh();
+  };
+
+  const markAllRead = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setNotifCount(0);
+    setNotifsRead(true);
   };
 
   const copyProfileLink = (e: React.MouseEvent) => {
@@ -47,6 +55,7 @@ export function AppHeader({ user }: AppHeaderProps) {
     setCopiedHandle(true);
     setTimeout(() => setCopiedHandle(false), 2000);
   };
+
 
   return (
     <header className="bg-background/90 dark:bg-background/85 sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border/60 px-4 backdrop-blur-2xl sm:px-6 shadow-xs transition-all">
@@ -101,24 +110,32 @@ export function AppHeader({ user }: AppHeaderProps) {
               aria-label="Open notifications"
             >
               <Bell className="size-4" />
-              <span className="absolute top-2 right-2 size-2 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
+              {notifCount > 0 && (
+                <span className="absolute top-2 right-2 size-2 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
+              )}
             </button>
           }
         >
+
           <div className="p-3.5 w-80 space-y-3">
             <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2">
                 <p className="text-xs font-extrabold text-foreground">Notifications</p>
-                <span className="text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                  2 New
-                </span>
+                {notifCount > 0 && (
+                  <span className="text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    {notifCount} New
+                  </span>
+                )}
               </div>
-              <button
-                type="button"
-                className="text-[10px] font-semibold text-muted-foreground hover:text-emerald-500 transition-colors cursor-pointer"
-              >
-                Mark all read
-              </button>
+              {!notifsRead && (
+                <button
+                  type="button"
+                  onClick={markAllRead}
+                  className="text-[10px] font-semibold text-muted-foreground hover:text-emerald-500 transition-colors cursor-pointer"
+                >
+                  Mark all read
+                </button>
+              )}
             </div>
 
             {/* Notification Items */}
@@ -254,7 +271,7 @@ export function AppHeader({ user }: AppHeaderProps) {
           className="hidden sm:inline-flex h-9.5 rounded-full px-4 font-extrabold text-xs bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30 border-0 gap-1.5 cursor-pointer active:scale-95 transition-all"
           onClick={() => setCommandPaletteOpen(true)}
         >
-          <Sparkles className="size-3.5" aria-hidden="true" /> Quick action
+          <Zap className="size-3.5" aria-hidden="true" /> Quick action
         </Button>
       </div>
     </header>

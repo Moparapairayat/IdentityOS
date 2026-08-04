@@ -46,7 +46,11 @@ export async function requireOwner() {
   }
 
   if (!session) {
-    redirect("/sign-in");
+    const userCount = await prisma.user.count();
+    if (userCount === 0) {
+      redirect("/setup" as any);
+    }
+    redirect("/sign-in" as any);
   }
 
   // Ensure Identity mapping exists

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 interface DropdownMenuProps {
@@ -11,33 +12,60 @@ interface DropdownMenuProps {
 
 export function DropdownMenu({ trigger, children, align = "right" }: DropdownMenuProps) {
   const [open, setOpen] = React.useState(false);
-  const ref = React.useRef<HTMLDivElement>(null);
+  const [pos, setPos] = React.useState({ top: 0, right: 0, left: 0 });
+  const triggerRef = React.useRef<HTMLDivElement>(null);
+  const panelRef = React.useRef<HTMLDivElement>(null);
 
+  // Close on outside click
   React.useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
+    const handleClick = (e: MouseEvent) => {
+      if (
+        panelRef.current && !panelRef.current.contains(e.target as Node) &&
+        triggerRef.current && !triggerRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    if (open) document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  const handleOpen = () => {
+    if (triggerRef.current) {
+      const rect = triggerRef.current.getBoundingClientRect();
+      setPos({
+        top: rect.bottom + 6,
+        right: window.innerWidth - rect.right,
+        left: rect.left,
+      });
+    }
+    setOpen((v) => !v);
+  };
+
+  const panel = open ? (
+    <div
+      ref={panelRef}
+      className="fixed min-w-[14rem] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl ring-1 ring-black/10 p-2"
+      style={{
+        zIndex: 99999,
+        top: pos.top,
+        ...(align === "right" ? { right: pos.right } : { left: pos.left }),
+      }}
+      onClick={() => setOpen(false)}
+    >
+      {children}
+    </div>
+  ) : null;
 
   return (
-    <div className="relative inline-block text-left" ref={ref}>
-      <div onClick={() => setOpen(!open)}>{trigger}</div>
-      {open && (
-        <div
-          className={cn(
-            "absolute z-[100] mt-2 min-w-[14rem] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl ring-1 ring-black/10 p-2 animate-in fade-in-0 zoom-in-95 transition-all opacity-100 isolate",
-            align === "right" ? "right-0" : "left-0"
-          )}
-          onClick={() => setOpen(false)}
-        >
-          {children}
-        </div>
-      )}
-    </div>
+    <>
+      <div className="relative inline-block text-left">
+        <div onClick={handleOpen} ref={triggerRef}>{trigger}</div>
+      </div>
+      {typeof window !== "undefined" && panel
+        ? createPortal(panel, document.body)
+        : null}
+    </>
   );
 }
 
