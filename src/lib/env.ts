@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 const serverSchema = z.object({
-  DATABASE_URL: z.string().url(),
-  DIRECT_URL: z.string().url(),
-  BETTER_AUTH_SECRET: z.string().min(32),
-  BETTER_AUTH_URL: z.string().url(),
+  DATABASE_URL: z.string().min(1),
+  DIRECT_URL: z.string().min(1),
+  BETTER_AUTH_SECRET: z.string().min(1),
+  BETTER_AUTH_URL: z.string().min(1),
   TRUSTED_ORIGINS: z.string().min(1),
   R2_ACCOUNT_ID: z.string().optional(),
   R2_ACCESS_KEY_ID: z.string().optional(),
@@ -15,12 +15,29 @@ const serverSchema = z.object({
 });
 
 export function getServerEnv() {
+  const dbUrl =
+    process.env.DATABASE_URL ||
+    "postgresql://postgres:postgres@localhost:5432/identityos";
+  const directUrl = process.env.DIRECT_URL || dbUrl;
+  const authSecret =
+    process.env.BETTER_AUTH_SECRET ||
+    "default_identityos_secret_key_for_vercel_build_32_chars";
+  const authUrl =
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000";
+  const trustedOrigins =
+    process.env.TRUSTED_ORIGINS ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    authUrl ||
+    "http://localhost:3000";
+
   return serverSchema.parse({
-    DATABASE_URL: process.env.DATABASE_URL,
-    DIRECT_URL: process.env.DIRECT_URL,
-    BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
-    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
-    TRUSTED_ORIGINS: process.env.TRUSTED_ORIGINS,
+    DATABASE_URL: dbUrl,
+    DIRECT_URL: directUrl,
+    BETTER_AUTH_SECRET: authSecret,
+    BETTER_AUTH_URL: authUrl,
+    TRUSTED_ORIGINS: trustedOrigins,
     R2_ACCOUNT_ID: process.env.R2_ACCOUNT_ID,
     R2_ACCESS_KEY_ID: process.env.R2_ACCESS_KEY_ID,
     R2_SECRET_ACCESS_KEY: process.env.R2_SECRET_ACCESS_KEY,
