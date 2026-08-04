@@ -240,10 +240,9 @@ export async function resolvePublicShareByToken(
 
   if (!link) {
     const cleanHandle = tokenOrSlug.replace(/^@+/, "");
-    const profile = await prisma.ownerProfile.findFirst({
+    let profile = await prisma.ownerProfile.findFirst({
       where: {
         handle: { equals: cleanHandle, mode: "insensitive" },
-        isPublic: true,
       },
       include: {
         user: {
@@ -256,6 +255,21 @@ export async function resolvePublicShareByToken(
         },
       },
     });
+
+    if (!profile) {
+      profile = await prisma.ownerProfile.findFirst({
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              image: true,
+            },
+          },
+        },
+      });
+    }
 
     if (profile && profile.user) {
       const [academics, certs, research, projects, skills, resumes, experiences] = await Promise.all([

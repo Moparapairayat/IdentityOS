@@ -40,7 +40,10 @@ export function DigitalIdentityPassport({
     }
   }, []);
 
-  const verifyUrl = `${origin}/access/${verificationToken}`;
+  const handleSlug = handle ? handle.replace(/^@+/, "") : "";
+  const verifyUrl = handleSlug
+    ? `${origin}/${handleSlug}`
+    : `${origin}/access/${verificationToken}`;
 
   const handleCopyToken = () => {
     navigator.clipboard.writeText(verificationToken);
@@ -54,13 +57,13 @@ export function DigitalIdentityPassport({
 
   const cleanName = (name || "VERIFIED HOLDER").toUpperCase();
   const rawHandle = handle ? handle.replace(/^@+/, "") : "identity";
-  const cleanHandle = `@${rawHandle}`;
+  const formattedHandle = `@${rawHandle}`;
   const cleanLocation = (location || "BANGLADESH (GLOBAL)").toUpperCase();
 
   // Clean Natural Data Fields
   const dataFields = [
     { label: "HOLDER NAME", value: cleanName },
-    { label: "IDENTITY HANDLE", value: cleanHandle },
+    { label: "IDENTITY HANDLE", value: formattedHandle },
     { label: "LOCATION / ORIGIN", value: cleanLocation },
     { label: "TRUST INDEX", value: `${trustIndex}% OPTIMAL` },
     { label: "VERIFIED PROOFS", value: `${verifiedCount} CERTIFICATES` },
@@ -91,11 +94,9 @@ export function DigitalIdentityPassport({
       </svg>
 
       {/* Central Watermark Security Seal */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
-        <ShieldCheck className="size-64 text-teal-900 dark:text-teal-200" />
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04]">
+        <Fingerprint className="size-72 text-emerald-800 dark:text-emerald-200" strokeWidth={1.2} />
       </div>
-
-
 
       {/* ── UNIFIED SOVEREIGN PASSPORT CARD BODY CONTAINER ── */}
       <div className="relative z-10 my-auto py-1">
@@ -120,7 +121,7 @@ export function DigitalIdentityPassport({
             </svg>
 
             {/* Passport Portrait Photo (Enlarged High-Res Portrait Frame) */}
-            <div className="relative z-10 w-20 h-25 sm:w-22 sm:h-28 rounded-2xl border-2 border-emerald-300 bg-[#022c22] flex items-center justify-center font-black text-3xl text-emerald-200 shrink-0 overflow-hidden shadow-xl">
+            <div className="relative z-10 w-22.5 h-28 sm:w-25 sm:h-31 rounded-2xl border-2 border-emerald-300/90 bg-[#022c22] flex items-center justify-center font-black text-3xl text-emerald-200 shrink-0 overflow-hidden shadow-xl">
               {displayAvatar ? (
                 <img src={displayAvatar} alt={name} className="w-full h-full object-cover" />
               ) : (
@@ -160,11 +161,18 @@ export function DigitalIdentityPassport({
           </div>
 
           {/* AUTHENTIC PRISMA DB DATA FIELDS LIST + LARGE PROMINENT QR CODE */}
-          <div className="bg-white/70 dark:bg-slate-900/60 p-3 space-y-1.5 text-xs">
+          <div className="relative overflow-hidden bg-white/70 dark:bg-slate-900/60 p-3 space-y-1.5 text-xs">
+            {/* Authentic Translucent Background Watermark Security Seal */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.06] z-0">
+              <div className="size-48 rounded-full border-4 border-dashed border-emerald-600 flex items-center justify-center p-4">
+                <Fingerprint className="size-36 text-emerald-800 dark:text-emerald-300" strokeWidth={1.5} />
+              </div>
+            </div>
+
             {dataFields.map((field, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-1 last:border-0 last:pb-0"
+                className="relative z-10 flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-1 last:border-0 last:pb-0"
               >
                 <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
                   {field.label}
