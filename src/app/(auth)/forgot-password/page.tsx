@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fingerprint, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { IdentityOSMark } from "@/components/brand/identityos-mark";
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";

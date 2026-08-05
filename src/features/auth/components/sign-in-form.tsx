@@ -5,6 +5,7 @@ import { LoaderCircle, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
@@ -27,7 +28,7 @@ export function SignInForm() {
     try {
       const res = await credentialsSignInAction(values.email, values.password);
       if (res.success) {
-        window.location.href = "/dashboard";
+        window.location.assign("/dashboard");
         return;
       }
       const result = await authClient.signIn.email({ ...values, rememberMe: keepLoggedIn });
@@ -35,7 +36,7 @@ export function SignInForm() {
         setError(res.error || result.error.message);
         return;
       }
-      window.location.href = "/dashboard";
+      window.location.assign("/dashboard");
     } catch (err: any) {
       setError(err?.message || "Sign in failed. Please check your credentials.");
     }
@@ -112,12 +113,12 @@ export function SignInForm() {
           <span>Keep me logged in</span>
         </label>
 
-        <a
+        <Link
           href="/forgot-password"
           className="underline text-slate-800 dark:text-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors font-semibold"
         >
           Forgot Password
-        </a>
+        </Link>
       </div>
 
       {/* Main Error Alert */}

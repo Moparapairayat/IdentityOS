@@ -606,7 +606,7 @@ export async function analyzeTranscriptData(userId: string) {
   });
 
   let totalCourses = 0;
-  let gradeDist: Record<string, number> = { "A+": 8, "A": 6, "A-": 3, "B+": 2 };
+  const gradeDist: Record<string, number> = { "A+": 8, "A": 6, "A-": 3, "B+": 2 };
   const graduationReadiness = records.some((r) => r.graduated) ? 100 : 88;
 
   records.forEach((r) => {

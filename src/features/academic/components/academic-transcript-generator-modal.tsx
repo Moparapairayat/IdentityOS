@@ -143,7 +143,8 @@ export function AcademicTranscriptGeneratorModal({
 
   const verificationId = `ID-TRANSCRIPT-${record.id.substring(0, 8).toUpperCase()}`;
   const serialNumber = `82444267-01-BZGC`;
-  const issueDate = new Date(record.endDate || record.startDate || Date.now()).toLocaleDateString("en-GB", {
+  const rawDate = record.endDate || record.startDate || record.updatedAt || record.createdAt || "2026-01-01";
+  const issueDate = new Date(rawDate).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",

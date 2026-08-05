@@ -1,6 +1,4 @@
-import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
 import { generateGeminiContent, isGeminiConfigured } from "@/lib/ai/gemini";
 
 export interface ScanResult {
@@ -208,7 +206,7 @@ function parseSmartHeuristics(fileName: string, fileType: string): ScanResult {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { fileName = "document.pdf", fileType = "pdf", fileSize = 0, fileDataUrl } = body;
+    const { fileName = "document.pdf", fileType = "pdf", fileDataUrl } = body;
 
     let scanResult = parseSmartHeuristics(fileName, fileType);
 

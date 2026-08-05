@@ -10,19 +10,20 @@ interface ActivityHeatmapProps {
 }
 
 export function ActivityHeatmap({ totalEvents = 168, streakDays = 28 }: ActivityHeatmapProps) {
-  // Generate pseudo 52-week activity grid data
+  // Generate pseudo 52-week activity grid data using pure index calculation
   const gridData = useMemo(() => {
     const weeks = [];
     for (let w = 0; w < 48; w++) {
       const days = [];
       for (let d = 0; d < 7; d++) {
-        const level = Math.random() > 0.4 ? Math.floor(Math.random() * 4) + 1 : 0;
+        const hash = ((w * 7 + d + totalEvents * 13 + streakDays * 37) * 2654435761) >>> 0;
+        const level = (hash % 10) > 4 ? (hash % 4) + 1 : 0;
         days.push(level);
       }
       weeks.push(days);
     }
     return weeks;
-  }, []);
+  }, [totalEvents, streakDays]);
 
   const LEVEL_COLORS: Record<number, string> = {
     0: "bg-muted/40",

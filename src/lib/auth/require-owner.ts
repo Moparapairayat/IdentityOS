@@ -54,7 +54,7 @@ export async function requireOwner() {
   }
 
   // Ensure Identity mapping exists
-  let identity = await prisma.identity.findFirst({
+  const identity = await prisma.identity.findFirst({
     where: { ownerId: session.user.id },
     select: { ownerId: true },
   });

@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth";
 import { academicTranscriptSchema } from "@/features/academic/schemas/academic-schema";
 import { createAcademicTranscript, getUserTranscripts } from "@/features/academic/services/academic-service";
 
-export async function GET(_request: NextRequest) {
+export async function GET() {
   try {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session) {

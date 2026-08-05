@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { buildFullKnowledgeGraph } from "@/features/ai/services/ai-service";
 
-export async function POST(_request: NextRequest) {
+export async function POST() {
   try {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session) {

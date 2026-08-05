@@ -90,6 +90,8 @@ export function VaultRecordFormDialog({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     if (initialData) {
       setFormData({
         title: initialData.title || "",
@@ -119,13 +121,7 @@ export function VaultRecordFormDialog({
         isPinned: initialData.isPinned || false,
         visibility: initialData.visibility || "PRIVATE",
       });
-      setAutoFillNotice(null);
-    }
-  }, [initialData]);
-
-  // Reset form to blank defaults when dialog opens without initialData (new record)
-  useEffect(() => {
-    if (isOpen && !initialData) {
+    } else {
       setFormData({
         title: "",
         description: "",
@@ -154,8 +150,8 @@ export function VaultRecordFormDialog({
         isPinned: false,
         visibility: "PRIVATE",
       });
-      setAutoFillNotice(null);
     }
+    setAutoFillNotice(null);
   }, [isOpen, initialData]);
 
   // Do not render dialog when closed

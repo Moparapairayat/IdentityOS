@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ShieldCheck, Fingerprint } from "lucide-react";
 
@@ -92,7 +93,7 @@ export default async function SignInPage() {
               <span className="text-4xl text-emerald-300/60 leading-none font-serif block">“</span>
 
               <p className="text-xs text-emerald-100/90 leading-relaxed max-w-[320px]">
-                "Managing my lifetime academic qualifications, publications, and identity credentials in IdentityOS is now easier than ever."
+                &ldquo;Managing my lifetime academic qualifications, publications, and identity credentials in IdentityOS is now easier than ever.&rdquo;
               </p>
 
               <div className="flex items-center gap-3 pt-1">
@@ -140,20 +141,26 @@ export default async function SignInPage() {
                   VERIFIED DEGREES
                 </span>
                 <div className="flex items-center -space-x-2">
-                  <img
+                  <Image
                     className="size-6 rounded-full ring-2 ring-white object-cover"
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80"
                     alt="Scholar 1"
+                    width={24}
+                    height={24}
                   />
-                  <img
+                  <Image
                     className="size-6 rounded-full ring-2 ring-white object-cover"
                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80"
                     alt="Scholar 2"
+                    width={24}
+                    height={24}
                   />
-                  <img
+                  <Image
                     className="size-6 rounded-full ring-2 ring-white object-cover"
                     src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&auto=format&fit=crop&q=80"
                     alt="Scholar 3"
+                    width={24}
+                    height={24}
                   />
                   <div className="size-6 rounded-full ring-2 ring-white bg-[#064e3b] text-emerald-200 text-[9px] font-bold flex items-center justify-center">
                     +2
