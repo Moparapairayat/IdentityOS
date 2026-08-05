@@ -74,7 +74,7 @@ export function DashboardPage({
     headline: initialHeadline || "Verified Digital Identity",
     location: initialLocation,
     academicDegree: "M.SC COMPUTER SCIENCE",
-    verificationToken: `IDV-${userId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}`,
+    verificationToken: "IDV-99482757933",
   });
 
   const [dbStats, setDbStats] = useState<{
@@ -266,12 +266,11 @@ export function DashboardPage({
       const pageW = 210;
       const pageH = 297;
 
-      // Card proportional sizing (max width 120mm, centered)
-      const cardAspect = img.naturalHeight / img.naturalWidth;
-      const cardW = 120;
-      const cardH = cardW * cardAspect;
+      // Standard University Student ID Card CR-80 Sizing (54mm x 85.6mm)
+      const cardW = 54;
+      const cardH = 85.6;
       const cardX = (pageW - cardW) / 2;
-      const cardY = 40;
+      const cardY = 45;
 
       // Header
       pdf.setFont("helvetica", "bold");
@@ -290,6 +289,17 @@ export function DashboardPage({
 
       // Passport card image
       pdf.addImage(dataUrl, "PNG", cardX, cardY, cardW, cardH);
+
+      // Dotted Cut/Crop Lines
+      pdf.setDrawColor(180, 180, 180);
+      pdf.setLineWidth(0.3);
+      pdf.setLineDashPattern([1.5, 1.5], 0);
+      pdf.rect(cardX - 1, cardY - 1, cardW + 2, cardH + 2);
+      pdf.setLineDashPattern([], 0);
+
+      pdf.setFontSize(8);
+      pdf.setTextColor(120, 120, 120);
+      pdf.text("✂ Standard ISO/IEC 7810 CR-80 Student ID Card (54mm × 85.6mm)", pageW / 2, cardY + cardH + 8, { align: "center" });
 
       // Footer
       const footerY = pageH - 20;
@@ -351,15 +361,8 @@ export function DashboardPage({
             <DropdownMenuItem onClick={handlePrintPassport}>
               <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
               <div className="text-left">
-                <div className="font-bold">Passport Preview &amp; PNG Download</div>
-                <div className="text-[10px] text-muted-foreground">Preview &amp; save 3x Retina PNG image</div>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={handleDownloadPDF} disabled={isDownloadingPNG}>
-              <Download className="size-3.5 text-rose-600 dark:text-rose-400" />
-              <div className="text-left">
-                <div className="font-bold">Download PDF</div>
-                <div className="text-[10px] text-muted-foreground">Export as printable A4 PDF document</div>
+                <div className="font-bold">Passport Preview &amp; Export</div>
+                <div className="text-[10px] text-muted-foreground">Preview &amp; download 3x PNG or printable A4 PDF</div>
               </div>
             </DropdownMenuItem>
           </DropdownMenu>
@@ -737,7 +740,19 @@ export function DashboardPage({
                 ) : (
                   <Download className="size-3.5" />
                 )}
-                <span>{isDownloadingPNG ? "Saving..." : "Download PNG"}</span>
+                <span>{isDownloadingPNG ? "Saving..." : "PNG"}</span>
+              </Button>
+              <Button
+                onClick={handleDownloadPDF}
+                disabled={isDownloadingPNG}
+                className="h-8 sm:h-8.5 rounded-full px-3 sm:px-4 font-bold text-xs bg-rose-600 hover:bg-rose-700 text-white shadow-md border-0 cursor-pointer disabled:opacity-50 gap-1.5"
+              >
+                {isDownloadingPNG ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <Download className="size-3.5" />
+                )}
+                <span>PDF</span>
               </Button>
               <Button
                 onClick={() => setShowPrintModal(false)}

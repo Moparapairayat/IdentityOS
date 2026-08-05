@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   BriefcaseBusiness,
   ChartNoAxesCombined,
+  CreditCard,
   FileBadge2,
   FileText,
   FolderKanban,
@@ -65,6 +66,12 @@ export const navigationGroups: NavigationGroup[] = [
   {
     label: "Identity",
     items: [
+      {
+        href: "/passport",
+        label: "Passport Card",
+        description: "Digital Passport Studio",
+        icon: CreditCard,
+      },
       {
         href: "/academic",
         label: "Academic",

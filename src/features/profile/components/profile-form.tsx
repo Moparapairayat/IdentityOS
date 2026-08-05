@@ -12,6 +12,7 @@ import {
   User,
   Briefcase,
   Globe,
+  MapPin,
   Copy,
   ExternalLink,
   ShieldCheck,
@@ -19,9 +20,15 @@ import {
   BadgeCheck,
   Github,
   Linkedin,
+  Lock,
+  Key,
+  Mail,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { updateProfile } from "@/features/profile/actions/update-profile";
+import { changePassword } from "@/features/profile/actions/change-password";
 import { profileSchema, type ProfileValues } from "@/features/profile/schemas/profile-schema";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -32,13 +39,41 @@ import { ProfileStrengthCard } from "./profile-strength-card";
 
 export function ProfileForm({ initialValues }: { initialValues: ProfileValues }) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"personal" | "professional" | "links">("personal");
+  const [activeTab, setActiveTab] = useState<"personal" | "professional" | "links" | "security">("personal");
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [isSyncingGithub, setIsSyncingGithub] = useState(false);
   const [githubSyncMsg, setGithubSyncMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  const [passwordStatus, setPasswordStatus] = useState<{
+    submitting: boolean;
+    success?: string;
+    error?: string;
+  }>({ submitting: false });
+
+  const handlePasswordChangeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordStatus({ submitting: true });
+    try {
+      const res = await changePassword(passwordData);
+      if (res.success) {
+        setPasswordStatus({ submitting: false, success: res.message });
+        setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+        setTimeout(() => setPasswordStatus({ submitting: false }), 5000);
+      } else {
+        setPasswordStatus({ submitting: false, error: res.error });
+      }
+    } catch (err: any) {
+      setPasswordStatus({ submitting: false, error: err.message || "Failed to change password." });
+    }
+  };
 
   const handleSyncGithub = async (targetUsername?: string) => {
     const rawGithubUrl = targetUsername || getValues("github") || handle;
@@ -132,6 +167,26 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
   const linkedIn = useWatch({ control, name: "linkedIn" });
   const github = useWatch({ control, name: "github" });
   const isPublic = useWatch({ control, name: "isPublic" });
+
+  const [addressParts, setAddressParts] = useState(() => {
+    const loc = initialValues.location || "";
+    const p = loc.split(",").map((s) => s.trim());
+    return {
+      street1: p[0] || "",
+      street2: p.length > 5 ? p[1] : "",
+      city: p.length > 5 ? p[2] : p[1] || "",
+      state: p.length > 5 ? p[3] : p[2] || "",
+      zip: p.length > 5 ? p[4] : p[3] || "",
+      country: p.length > 5 ? p[5] : p[4] || "",
+    };
+  });
+
+  const handleAddressPartChange = (key: string, val: string) => {
+    const next = { ...addressParts, [key]: val };
+    setAddressParts(next);
+    const formatted = [next.street1, next.street2, next.city, next.state, next.zip, next.country].filter(Boolean).join(", ");
+    setValue("location", formatted, { shouldValidate: true, shouldDirty: true });
+  };
 
   const name = watchedName !== undefined ? watchedName : (initialValues.name || "Your Name");
   const handle = watchedHandle !== undefined ? watchedHandle : (initialValues.handle || "identity");
@@ -422,7 +477,19 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               }`}
             >
               <Globe className="size-3.5" />
-              Links & Privacy
+              Links &amp; Privacy
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("security")}
+              className={`flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === "security"
+                  ? "bg-card text-foreground shadow-xs border border-border/80"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Lock className="size-3.5 text-amber-500" />
+              Security &amp; Password
             </button>
           </div>
 
@@ -442,15 +509,89 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
                 <Field label="Full name" error={errors.name?.message}>
                   <Input placeholder="Your official name" autoComplete="name" {...register("name")} />
                 </Field>
+                <Field label="Email address" error={errors.email?.message}>
+                  <Input placeholder="your.email@example.com" type="email" autoComplete="email" {...register("email")} />
+                </Field>
                 <Field label="Identity handle" error={errors.handle?.message}>
                   <Input prefix="@" placeholder="handle" {...register("handle")} />
-                </Field>
-                <Field label="Location" error={errors.location?.message}>
-                  <Input placeholder="City, Country" autoComplete="address-level2" {...register("location")} />
                 </Field>
                 <Field label="Phone number" error={errors.phone?.message}>
                   <Input placeholder="+880 1700-000000" type="tel" autoComplete="tel" {...register("phone")} />
                 </Field>
+
+                <div className="col-span-full space-y-3 pt-3 border-t border-border/60">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-foreground">
+                    <MapPin className="size-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>Registered Address Details (Structured)</span>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="sm:col-span-2 space-y-1">
+                      <label className="text-xs font-bold text-foreground">Street Address Line 1</label>
+                      <Input
+                        placeholder="House #12, Road #4, Sector #7"
+                        value={addressParts.street1}
+                        onChange={(e) => handleAddressPartChange("street1", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 space-y-1">
+                      <label className="text-xs font-bold text-foreground flex items-center justify-between">
+                        <span>Street Address Line 2</span>
+                        <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
+                      </label>
+                      <Input
+                        placeholder="Apt, Suite, Unit, Building, Floor, etc."
+                        value={addressParts.street2}
+                        onChange={(e) => handleAddressPartChange("street2", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-foreground">City</label>
+                      <Input
+                        placeholder="Dhaka"
+                        value={addressParts.city}
+                        onChange={(e) => handleAddressPartChange("city", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-foreground">State</label>
+                      <Input
+                        placeholder="Dhaka"
+                        value={addressParts.state}
+                        onChange={(e) => handleAddressPartChange("state", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-foreground">Postal / ZIP Code</label>
+                      <Input
+                        placeholder="1230"
+                        value={addressParts.zip}
+                        onChange={(e) => handleAddressPartChange("zip", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-foreground">Country / Region</label>
+                      <Input
+                        placeholder="Bangladesh"
+                        value={addressParts.country}
+                        onChange={(e) => handleAddressPartChange("country", e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <Field label="Full Formatted Passport Ledger Address" error={errors.location?.message}>
+                    <Input
+                      readOnly
+                      className="bg-muted/40 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400"
+                      {...register("location")}
+                    />
+                  </Field>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -582,6 +723,101 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               </CardContent>
             </Card>
           )}
+
+          {/* Tab 4: Security & Password */}
+          {activeTab === "security" && (
+            <Card className="rounded-3xl border-border/80 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-base font-extrabold flex items-center gap-2">
+                  <Lock className="size-4 text-amber-500" />
+                  Account Security &amp; Credentials
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Manage your account authentication, login email address, and security password.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Account Email Address Section */}
+                <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Mail className="size-4 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-xs font-bold text-foreground">Registered Login Email</span>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                      Verified Account
+                    </span>
+                  </div>
+                  <Field label="Login &amp; Notification Email" error={errors.email?.message}>
+                    <Input placeholder="your.email@example.com" type="email" autoComplete="email" {...register("email")} />
+                  </Field>
+                  <p className="text-[10px] text-muted-foreground">
+                    Updating this email address will change your primary login email across all IdentityOS services.
+                  </p>
+                </div>
+
+                {/* Password Change Block */}
+                <div className="p-4 rounded-2xl bg-card border border-border/80 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Key className="size-4 text-amber-500" />
+                    <span className="text-xs font-extrabold text-foreground">Change Password</span>
+                  </div>
+
+                  {passwordStatus.success && (
+                    <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-2">
+                      <CheckCircle2 className="size-4 text-emerald-500" />
+                      <span>{passwordStatus.success}</span>
+                    </div>
+                  )}
+
+                  {passwordStatus.error && (
+                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2">
+                      <AlertCircle className="size-4 text-rose-500" />
+                      <span>{passwordStatus.error}</span>
+                    </div>
+                  )}
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="sm:col-span-2 space-y-1">
+                      <label className="text-xs font-bold text-foreground">New Password</label>
+                      <Input
+                        type="password"
+                        placeholder="At least 6 characters"
+                        value={passwordData.newPassword}
+                        onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 space-y-1">
+                      <label className="text-xs font-bold text-foreground">Confirm New Password</label>
+                      <Input
+                        type="password"
+                        placeholder="Re-type new password"
+                        value={passwordData.confirmPassword}
+                        onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <Button
+                    type="button"
+                    onClick={handlePasswordChangeSubmit}
+                    disabled={passwordStatus.submitting}
+                    className="w-full sm:w-auto h-9 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 cursor-pointer"
+                  >
+                    {passwordStatus.submitting ? (
+                      <LoaderCircle className="size-3.5 animate-spin" />
+                    ) : (
+                      <Lock className="size-3.5" />
+                    )}
+                    <span>{passwordStatus.submitting ? "Updating Password..." : "Update Password"}</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         {/* Right Column: Live Real-time Digital Passport Card Preview */}
@@ -604,6 +840,7 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               handle={handle}
               headline={headline}
               location={location}
+              phone={phone}
               githubUrl={github || undefined}
               linkedInUrl={linkedIn || undefined}
               academicDegree="M.SC COMPUTER SCIENCE"

@@ -4,6 +4,7 @@ const optionalUrl = z.union([z.literal(""), z.string().url("Enter a valid URL.")
 
 export const profileSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name.").max(120),
+  email: z.string().trim().email("Enter a valid email address."),
   handle: z
     .string()
     .trim()

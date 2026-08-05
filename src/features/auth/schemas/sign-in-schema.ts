@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const signInSchema = z.object({
-  email: z.string().email("Enter a valid email address."),
+  email: z.string().trim().min(2, "Enter your email address or username."),
   password: z.string().min(1, "Enter your password."),
 });
 

@@ -19,6 +19,7 @@ export default async function ProfilePage() {
       <ProfileForm
         initialValues={{
           name: session.user.name,
+          email: session.user.email,
           handle: profile?.handle ?? "",
           headline: profile?.headline ?? "",
           bio: profile?.bio ?? "",

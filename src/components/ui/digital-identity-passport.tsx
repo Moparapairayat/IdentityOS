@@ -5,6 +5,9 @@ import { ShieldCheck, QrCode, Check, Copy, Fingerprint, Github, Linkedin } from 
 
 interface DigitalIdentityPassportProps {
   name: string;
+  email?: string;
+  phone?: string;
+  dateOfBirth?: string;
   handle?: string;
   headline?: string;
   avatarUrl?: string;
@@ -17,10 +20,14 @@ interface DigitalIdentityPassportProps {
   academicDegree?: string;
   vaultSecurity?: string;
   className?: string;
+  defaultSide?: "front" | "back";
 }
 
 export function DigitalIdentityPassport({
   name,
+  email = "moparapairayat@gmail.com",
+  phone = "+880 1700-000000",
+  dateOfBirth = "12 AUG 2000",
   handle = "identity.id",
   avatarUrl,
   location = "BANGLADESH (GLOBAL)",
@@ -32,9 +39,15 @@ export function DigitalIdentityPassport({
   academicDegree = "M.SC COMPUTER SCIENCE",
   vaultSecurity = "256-BIT AES ENCRYPTED",
   className = "",
+  defaultSide = "front",
 }: DigitalIdentityPassportProps) {
+  const [cardSide, setCardSide] = useState<"front" | "back">(defaultSide);
   const [copied, setCopied] = useState(false);
   const [origin, setOrigin] = useState("http://localhost:3000");
+
+  useEffect(() => {
+    setCardSide(defaultSide);
+  }, [defaultSide]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -63,18 +76,26 @@ export function DigitalIdentityPassport({
   const rawHandle = handle ? handle.replace(/^@+/, "") : "identity";
   const formattedHandle = `@${rawHandle}`;
   const cleanLocation = (location || "BANGLADESH (GLOBAL)").toUpperCase();
+  const locationParts = (location || "BANGLADESH (GLOBAL)").split(",").map((s) => s.trim()).filter(Boolean);
+  const countryOnly = (locationParts[locationParts.length - 1] || "BANGLADESH (GLOBAL)").toUpperCase();
 
   // International University Student ID Formatter (Year-DeptCode-RollNo)
-  const formattedStudentId = verificationToken.startsWith("IDV-")
-    ? `2026-0489-${verificationToken.replace("IDV-", "").slice(-4)}`
-    : verificationToken;
+  const rawIdDigits = verificationToken.replace(/[^0-9]/g, "");
+  const last4Digits = rawIdDigits.length >= 4 ? rawIdDigits.slice(-4) : "7933";
+  const formattedStudentId = `2026-0489-${last4Digits}`;
+
+  // Authentic Official Passport & Smart NID MRZ 2-Line Generator
+  const mrzNameParts = cleanName.split(/\s+/).filter(Boolean).join("<");
+  const mrzLine1 = `P<BGD<${mrzNameParts}${"<".repeat(Math.max(0, 36 - mrzNameParts.length))}`.slice(0, 44);
+  const mrzId = formattedStudentId.replace(/[^a-zA-Z0-9]/g, "");
+  const mrzLine2 = `${mrzId}BGD0308269M2608037<<<<<<<<<<<<<<<<<<<`.slice(0, 44);
 
   // Clean Natural Data Fields (Combination A: University Student Passport Theme)
   const dataFields = [
     { label: "STUDENT NAME", value: cleanName },
     { label: "IDENTITY HANDLE", value: formattedHandle },
-    { label: "LOCATION / ORIGIN", value: cleanLocation },
-    { label: "TRUST INDEX", value: `${trustIndex}% OPTIMAL` },
+    { label: "LOCATION / ORIGIN", value: countryOnly },
+    { label: "DATE OF BIRTH", value: dateOfBirth },
     { label: "VERIFIED PROOFS", value: `${verifiedCount} CERTIFICATES` },
     { label: "ACADEMIC DEGREE", value: academicDegree },
     { label: "ISSUE DATE", value: "03 AUG 2026" },
@@ -108,8 +129,228 @@ export function DigitalIdentityPassport({
       </div>
 
       {/* ── UNIFIED SOVEREIGN PASSPORT CARD BODY CONTAINER ── */}
-      <div className="relative z-10 my-auto py-1">
-        <div className="rounded-2xl border border-slate-300/80 dark:border-slate-800/80 overflow-hidden shadow-md">
+      {cardSide === "back" ? (
+        /* ── BACK SIDE: OFFICIAL SOVEREIGN CREDENTIAL LEDGER BACK COVER (MATCHES FRONT HEIGHT & BOUNDARIES 100%) ── */
+        <div className="relative z-10 my-auto py-1">
+          <div className="rounded-2xl border border-slate-300/80 dark:border-slate-800/80 overflow-hidden shadow-md bg-white dark:bg-slate-950 flex flex-col justify-between min-h-[570px]">
+            {/* COMPACT SLEEK BACK COVER HEADER BANNER */}
+            <div className="relative overflow-hidden bg-[#064e3b] text-white py-2.5 px-3 flex items-center justify-between gap-2 border-b border-emerald-500/30">
+              {/* Flowing Diagonal Wavy Line Texture SVG */}
+              <svg
+                className="absolute inset-0 size-full pointer-events-none opacity-30"
+                viewBox="0 0 320 60"
+                preserveAspectRatio="none"
+              >
+                {[...Array(8)].map((_, i) => (
+                  <path
+                    key={i}
+                    d={`M -20 ${5 + i * 7} Q 80 ${-10 + i * 6}, 180 ${35 + i * 5} T 340 ${5 + i * 7}`}
+                    fill="none"
+                    stroke="#6ee7b7"
+                    strokeWidth="1.2"
+                  />
+                ))}
+              </svg>
+
+              {/* Compact Sealed Shield Badge */}
+              <div className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-emerald-300/60 bg-[#022c22] text-emerald-200 shadow-md shrink-0">
+                <ShieldCheck className="size-4 text-emerald-300" strokeWidth={2} />
+                <span className="text-[8px] font-mono font-black tracking-widest uppercase">SEALED LEDGER</span>
+              </div>
+
+              {/* IdentityOS Back Cover Title */}
+              <div className="relative z-10 flex items-center gap-1.5 text-right shrink-0">
+                <div className="text-right leading-none space-y-0.5">
+                  <span className="text-[7.5px] font-black tracking-widest text-emerald-200 uppercase block">
+                    IDENTITYOS SOVEREIGN
+                  </span>
+                  <h4 className="text-[11px] font-mono font-black tracking-[0.14em] uppercase leading-none text-white">
+                    BACK COVER
+                  </h4>
+                </div>
+                <div className="size-7 rounded-xl border border-emerald-300/80 text-white flex items-center justify-center shrink-0">
+                  <Fingerprint className="size-3.5 text-white" strokeWidth={2} />
+                </div>
+              </div>
+            </div>
+
+            {/* AUTHENTIC LEDGER DATA LIST (CLEAN, BOX-FREE, 100% HARMONIOUS WITH FRONT) */}
+            <div className="relative overflow-hidden bg-white/70 dark:bg-slate-900/60 p-3.5 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+              {/* Authentic Translucent Background Watermark Security Seal */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.06] z-0">
+                <div className="size-48 rounded-3xl border-4 border-dashed border-emerald-600 flex items-center justify-center p-4">
+                  <Fingerprint className="size-36 text-emerald-800 dark:text-emerald-300" strokeWidth={1.5} />
+                </div>
+              </div>
+
+              {/* Clean Ledger Rows (No Nested Card Boxes) */}
+              <div className="relative z-10 space-y-2.5">
+                {/* 1. REGISTERED ADDRESS & EXACT RECTANGULAR SMART IC CHIP (NO TEXT) */}
+                <div className="border-b border-slate-200/60 dark:border-slate-800/60 pb-2 space-y-0.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                      REGISTERED ADDRESS / LOCATION
+                    </span>
+
+                    {/* Pure Sharp Rectangular EMV Smart IC Chip (Strict Rectangle, Zero Roundness) */}
+                    <div className="w-[46px] h-[34px] rounded-[3px] bg-[#ebb059] border border-[#54380e] shadow-xs relative overflow-hidden flex items-center justify-center shrink-0">
+                      <svg
+                        viewBox="0 0 100 75"
+                        className="w-full h-full text-[#54380e]"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3.5"
+                        strokeLinecap="square"
+                        strokeLinejoin="miter"
+                      >
+                        {/* Sharp Square Rectangular Outer Border (rx=2) */}
+                        <rect x="1" y="1" width="98" height="73" rx="2" fill="#ebb059" stroke="#54380e" strokeWidth="3.5" />
+                        
+                        {/* Left Side Horizontal Lines */}
+                        <path d="M 1 35 L 42 35" />
+                        <path d="M 1 52 L 40 52" />
+                        
+                        {/* Right Side Horizontal Lines */}
+                        <path d="M 58 35 L 99 35" />
+                        <path d="M 60 52 L 99 52" />
+                        
+                        {/* Top-Left Curve */}
+                        <path d="M 36 1 C 36 16, 48 18, 42 35" />
+                        
+                        {/* Bottom-Left Curve */}
+                        <path d="M 40 74 C 40 58, 48 56, 40 52" />
+                        
+                        {/* Top-Right Hook Curve */}
+                        <path d="M 54 1 C 54 14, 62 14, 62 20" />
+                        <path d="M 58 35 C 58 20, 54 12, 54 1" />
+                        
+                        {/* Bottom-Right Curve */}
+                        <path d="M 60 74 C 60 58, 52 56, 60 52" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 leading-snug break-words uppercase block pt-0.5">
+                    {cleanLocation}
+                  </span>
+                </div>
+
+                {/* 2. ISSUING AUTHORITY */}
+                <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                    ISSUING AUTHORITY
+                  </span>
+                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-wide">
+                    IdentityOS Registrar
+                  </span>
+                </div>
+
+                {/* 3. CARD HOLDER ID */}
+                <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                    CARD HOLDER ID
+                  </span>
+                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-wide">
+                    {formattedStudentId}
+                  </span>
+                </div>
+
+                {/* 4. CONTACT EMAIL */}
+                <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                    CONTACT EMAIL
+                  </span>
+                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-wide truncate max-w-[170px]">
+                    {email || "moparapairayat@gmail.com"}
+                  </span>
+                </div>
+
+                {/* 5. MOBILE PHONE */}
+                <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                    MOBILE PHONE
+                  </span>
+                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-wide">
+                    {phone || "+880 1700-000000"}
+                  </span>
+                </div>
+
+                {/* 6. VERIFIED SOCIAL PROOFS */}
+                <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                    VERIFIED SOCIAL PROOFS
+                  </span>
+                  <div className="flex items-center gap-2 font-mono text-[8.5px] font-extrabold">
+                    <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                      <Github className="size-2.5 text-emerald-500" />
+                      <span>GITHUB</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400">
+                      <Linkedin className="size-2.5 text-blue-500" />
+                      <span>LINKEDIN</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* 5. PROPERTY NOTICE */}
+                <div className="pt-0.5 space-y-0.5 text-[8.5px] font-mono leading-relaxed text-slate-600 dark:text-slate-300">
+                  <span className="font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block text-[9px]">
+                    PROPERTY &amp; SOVEREIGN NOTICE:
+                  </span>
+                  This credential card remains the cryptographically sealed property of issuing authority. Found cards should be reported to official ledger.
+                </div>
+              </div>
+
+              {/* Machine Readable Zone (MRZ 2-Line Code) - Seamless Direct Card Printing Centered */}
+              <div className="relative z-10 pt-1.5 pb-0.5 px-0.5 text-center font-mono text-[9px] leading-snug font-extrabold tracking-[0.18em] text-slate-800 dark:text-slate-200 select-none space-y-0.5">
+                <div className="truncate text-center">{mrzLine1}</div>
+                <div className="truncate text-center">{mrzLine2}</div>
+              </div>
+            </div>
+
+            {/* ── FOOTER BANNER (#064e3b Dark Emerald Green - MATCHES FRONT FOOTER 100%) ── */}
+            <div className="relative overflow-hidden bg-[#064e3b] text-white pt-5 pb-2.5 px-3">
+              {/* Flowing Diagonal Wavy Line Texture SVG */}
+              <svg
+                className="absolute inset-0 size-full pointer-events-none opacity-30"
+                viewBox="0 0 320 60"
+                preserveAspectRatio="none"
+              >
+                {[...Array(8)].map((_, i) => (
+                  <path
+                    key={i}
+                    d={`M -20 ${5 + i * 7} Q 80 ${-10 + i * 6}, 180 ${35 + i * 5} T 340 ${5 + i * 7}`}
+                    fill="none"
+                    stroke="#6ee7b7"
+                    strokeWidth="1.2"
+                  />
+                ))}
+              </svg>
+
+              {/* Smooth Subtle Curved Wave SVG Cutout */}
+              <svg
+                className="absolute -top-[1px] inset-x-0 w-full h-6 pointer-events-none z-10"
+                viewBox="0 0 500 25"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M0,0 C150,22 350,2 500,16 L500,0 L0,0 Z"
+                  fill="currentColor"
+                  className="text-white dark:text-slate-900"
+                  style={{ fill: "currentColor" }}
+                />
+              </svg>
+
+              <div className="relative z-10 flex items-center justify-between text-[8px] font-mono font-extrabold text-emerald-100 tracking-wider">
+                <span>ISO/IEC 7810 COMPLIANT</span>
+                <span>256-BIT ENCRYPTED CREDENTIAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* ── FRONT SIDE ── */
+        <div className="relative z-10 my-auto py-1">
+          <div className="rounded-2xl border border-slate-300/80 dark:border-slate-800/80 overflow-hidden shadow-md flex flex-col justify-between min-h-[570px]">
           {/* PHOTO & BRAND EMBLEM BANNER (#064e3b Dark Emerald Green Header) */}
           <div className="relative overflow-hidden bg-[#064e3b] text-white p-3.5 flex items-center justify-between gap-3 border-b border-emerald-500/30">
             {/* Flowing Diagonal Wavy Line Texture SVG */}
@@ -192,24 +433,6 @@ export function DigitalIdentityPassport({
               </div>
             ))}
 
-            {/* Verified Social Identities Ledger Badges */}
-            {(githubUrl || linkedInUrl) && (
-              <div className="pt-1.5 pb-0.5 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-center gap-1.5 flex-wrap">
-                {githubUrl ? (
-                  <span className="inline-flex items-center gap-1 bg-slate-900 text-white dark:bg-slate-800 text-[8.5px] font-mono font-bold px-2 py-0.5 rounded-full border border-slate-700">
-                    <Github className="size-2.5 text-emerald-400" />
-                    <span>VERIFIED GITHUB</span>
-                  </span>
-                ) : null}
-                {linkedInUrl ? (
-                  <span className="inline-flex items-center gap-1 bg-blue-950 text-blue-100 text-[8.5px] font-mono font-bold px-2 py-0.5 rounded-full border border-blue-700/60">
-                    <Linkedin className="size-2.5 text-blue-400" />
-                    <span>VERIFIED LINKEDIN</span>
-                  </span>
-                ) : null}
-              </div>
-            )}
-
             {/* 3 Equal Centered Columns: Pro-Level QR Code (Left) | 3D Foil Verified Seal (Center) | Certified Signature (Right) */}
             <div className="pt-3 pb-1.5 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 items-center justify-items-center gap-1.5 px-1 text-center relative overflow-hidden">
               {/* Left Column: Pro-Level Target Frame QR Code + SCAN & VERIFY */}
@@ -247,7 +470,7 @@ export function DigitalIdentityPassport({
 
                       {/* Notched Outer Teeth Ring */}
                       <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" strokeWidth="5.5" strokeDasharray="6.5 3.5" />
-                      
+
                       {/* Concentric Inner Foil Rings */}
                       <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" strokeWidth="3.5" />
                       <circle cx="100" cy="100" r="61" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -361,7 +584,7 @@ export function DigitalIdentityPassport({
                   <span className="text-[8.5px] font-mono text-emerald-700 dark:text-emerald-400 font-black uppercase tracking-wider block truncate max-w-[115px]" title={cleanName}>
                     {cleanName}
                   </span>
-                  
+
                   {/* Author Designation Badge */}
                   <div className="flex items-center gap-1 mt-0.5">
                     <span className="text-[6.5px] font-mono font-bold text-slate-500 dark:text-slate-400 tracking-wider uppercase block">
@@ -418,7 +641,7 @@ export function DigitalIdentityPassport({
                     IDENTITYOS PASSPORT NO.
                   </span>
                   <span className="text-[11px] font-mono font-black tracking-wider block mt-0.5">
-                    IOS-994827
+                    {formattedStudentId}
                   </span>
                 </div>
               </div>
@@ -431,6 +654,7 @@ export function DigitalIdentityPassport({
           </div>
         </div>
       </div>
-    </div>
-  );
+    )}
+  </div>
+);
 }
