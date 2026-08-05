@@ -1,10 +1,21 @@
 export const siteConfig = {
   name: "IdentityOS",
-  tagline: "One Identity. Unlimited Trust.",
+  tagline: "Academic Vault & Sovereign Digital Identity",
   description:
-    "A secure personal digital identity platform for verified academic, professional, and research achievements.",
-  url: process.env.NEXT_PUBLIC_APP_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+    "A sovereign personal digital identity platform for cryptographically verified academic, professional, and research credentials.",
+  url: process.env.NEXT_PUBLIC_APP_URL ?? process.env.BETTER_AUTH_URL ?? "https://identityos.dev",
+  ogImage: "/og-image.png",
+  keywords: [
+    "IdentityOS",
+    "Academic Vault",
+    "Digital Identity",
+    "Academic Passport",
+    "Verified Credentials",
+    "Sovereign Identity",
+    "Decentralized Identity",
+    "Academic Record",
+  ],
   links: {
-    github: "https://github.com",
+    github: "https://github.com/Moparapairayat/IdentityOS",
   },
 } as const;

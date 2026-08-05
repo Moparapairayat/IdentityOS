@@ -1,0 +1,23 @@
+{
+  "name": "IdentityOS — Academic Vault",
+  "short_name": "IdentityOS",
+  "description": "Sovereign personal digital identity platform for verified academic, professional, and research achievements.",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#064e3b",
+  "background_color": "#064e3b",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait"
+}
