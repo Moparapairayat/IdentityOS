@@ -13,17 +13,15 @@ export async function generateMetadata({
   const decoded = decodeURIComponent(handle);
   const result = await resolvePublicShareByTokenAction(decoded);
 
-  if (result.status === "NOT_FOUND" || !result.shareLink) {
+  if (result.status === "NOT_FOUND" || !("link" in result) || !result.link) {
     return {
       title: "Credential Access | IdentityOS",
       description: "Secure academic credential verification portal.",
     };
   }
 
-  const title = `${result.shareLink.title || "Academic Passport Credential"} — IdentityOS`;
-  const description =
-    result.shareLink.description ||
-    "Verified sovereign digital academic identity & credential vault.";
+  const title = `${result.link.title || "Academic Passport Credential"} — IdentityOS`;
+  const description = "Verified sovereign digital academic identity & credential vault.";
 
   return {
     title,
