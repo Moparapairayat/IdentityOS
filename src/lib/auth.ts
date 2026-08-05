@@ -38,6 +38,12 @@ export const auth = betterAuth({
       enabled: Boolean(process.env.GITHUB_CLIENT_ID),
       allowAccountLinking: true,
     },
+    facebook: {
+      clientId: process.env.FACEBOOK_CLIENT_ID || "",
+      clientSecret: process.env.FACEBOOK_CLIENT_SECRET || "",
+      enabled: Boolean(process.env.FACEBOOK_CLIENT_ID),
+      allowAccountLinking: true,
+    },
   },
   databaseHooks: {
     user: {
