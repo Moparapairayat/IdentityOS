@@ -19,3 +19,7 @@ test-results/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# scratch directory
+scratch/
+
