@@ -79,16 +79,20 @@ export async function buildFullKnowledgeGraph(userId: string) {
       const sNodeId = createdSkillNodes[tech.toLowerCase()];
       if (sNodeId) {
         edgeCount++;
-        await prisma.knowledgeEdge.create({
-          data: {
-            userId,
-            sourceNodeId: sNodeId,
-            targetNodeId: pNodeId,
-            relationshipType: "SKILL_TO_PROJECT",
-            strength: 90,
-            description: `Skill ${tech} utilized in project ${p.name}`,
-          },
-        }).catch(() => {});
+        try {
+          await prisma.knowledgeEdge.create({
+            data: {
+              userId,
+              sourceNodeId: sNodeId,
+              targetNodeId: pNodeId,
+              relationshipType: "SKILL_TO_PROJECT",
+              strength: 90,
+              description: `Skill ${tech} utilized in project ${p.name}`,
+            },
+          });
+        } catch (err) {
+          console.error("Failed to create skill-to-project edge:", err);
+        }
       }
     }
   }
@@ -99,16 +103,20 @@ export async function buildFullKnowledgeGraph(userId: string) {
 
     for (const cId of Object.values(createdCertNodes)) {
       edgeCount++;
-      await prisma.knowledgeEdge.create({
-        data: {
-          userId,
-          sourceNodeId: rNodeId,
-          targetNodeId: cId,
-          relationshipType: "RESUME_TO_CERTIFICATE",
-          strength: 85,
-          description: "Certificate included in resume version",
-        },
-      }).catch(() => {});
+      try {
+        await prisma.knowledgeEdge.create({
+          data: {
+            userId,
+            sourceNodeId: rNodeId,
+            targetNodeId: cId,
+            relationshipType: "RESUME_TO_CERTIFICATE",
+            strength: 85,
+            description: "Certificate included in resume version",
+          },
+        });
+      } catch (err) {
+        console.error("Failed to create resume-to-certificate edge:", err);
+      }
     }
   }
 

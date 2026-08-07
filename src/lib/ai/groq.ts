@@ -1,3 +1,5 @@
+import { getServerEnv } from "@/lib/env";
+
 export interface GroqGenerateOptions {
   prompt: string;
   systemInstruction?: string;
@@ -9,19 +11,22 @@ export interface GroqGenerateOptions {
  * Groq is 100% Free at https://console.groq.com
  */
 export function isGroqConfigured(): boolean {
-  return Boolean(process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() !== "");
+  const env = getServerEnv();
+  return Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim() !== "");
 }
 
 /**
  * Executes a fast, free Groq Llama 3.3 70B chat completion request.
  */
 export async function generateGroqContent(options: GroqGenerateOptions): Promise<string | null> {
-  if (!isGroqConfigured()) {
+  const env = getServerEnv();
+  const apiKey = env.GROQ_API_KEY;
+
+  if (!apiKey || apiKey.trim() === "") {
     return null;
   }
 
   try {
-    const apiKey = process.env.GROQ_API_KEY;
     const model = options.modelName || "llama-3.3-70b-versatile";
 
     const messages = [];
@@ -42,6 +47,7 @@ export async function generateGroqContent(options: GroqGenerateOptions): Promise
         temperature: 0.6,
         max_tokens: 500,
       }),
+      signal: AbortSignal.timeout(30000),
     });
 
     if (!res.ok) {
@@ -61,7 +67,8 @@ export async function generateGroqContent(options: GroqGenerateOptions): Promise
  * Returns Groq AI status summary.
  */
 export function getGroqAiStatus() {
-  const configured = isGroqConfigured();
+  const env = getServerEnv();
+  const configured = Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim() !== "");
   return {
     status: configured ? "ONLINE" : "STANDBY",
     provider: "Groq Cloud (100% Free)",

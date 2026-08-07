@@ -108,9 +108,9 @@ export async function getShareLinkById(id: string, userId: string) {
 }
 
 export async function createShareLink(userId: string, data: ShareLinkValues) {
-  const token = `sl-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+  const token = `sl-${Date.now()}-${crypto.randomBytes(8).toString("hex")}`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://identityos.org/access/${token}`;
-  const verificationId = `IDV-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
+  const verificationId = `IDV-${crypto.randomBytes(8).toString("hex").toUpperCase()}`;
 
   // BUG-006 FIX: Hash password before storage — never store plaintext
   const passwordHash = data.password

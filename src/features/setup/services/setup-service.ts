@@ -1,6 +1,6 @@
-import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
+import { createSessionAndSetCookies } from "@/lib/auth/session";
 
 export interface SetupStatusResponse {
   isSetupRequired: boolean;
@@ -36,8 +36,22 @@ export async function getSetupStatus(): Promise<SetupStatusResponse> {
       dbConnected: true,
       timestamp: new Date().toISOString(),
     };
-  } catch (error) {
+  } catch (error: any) {
     console.error("Setup status check failed:", error);
+    if (error.message?.includes("Server has closed the connection") || error.message?.includes("ECONNREFUSED") || error.code === "P1001") {
+      try {
+        await prisma.$disconnect();
+        const userCount = await prisma.user.count();
+        return {
+          isSetupRequired: userCount === 0,
+          userCount,
+          dbConnected: true,
+          timestamp: new Date().toISOString(),
+        };
+      } catch (retryError) {
+        console.error("Retry after disconnect failed:", retryError);
+      }
+    }
     return {
       isSetupRequired: true,
       userCount: 0,
@@ -62,6 +76,7 @@ export async function fetchNeonProjectsFromToken(apiToken: string) {
         Authorization: `Bearer ${cleanToken}`,
         Accept: "application/json",
       },
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!res.ok) {
@@ -261,28 +276,14 @@ export async function executeInitialSetup(payload: SetupPayload) {
 
     // 7. Create Session for immediate login
     const sessionToken = crypto.randomBytes(32).toString("hex");
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days
-
-    await tx.session.create({
-      data: {
-        id: `sess_${crypto.randomBytes(8).toString("hex")}`,
-        userId: userId,
-        token: sessionToken,
-        expiresAt,
-      },
-    });
 
     return { user, sessionToken, rootProofHash };
   });
 
-  // Set session cookie
-  const cookieStore = await cookies();
-  cookieStore.set("identityos.session_token", result.sessionToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-    path: "/",
+  await createSessionAndSetCookies({
+    userId: result.user.id,
+    durationMs: 30 * 24 * 60 * 60 * 1000,
+    sessionToken: result.sessionToken,
   });
 
   return {

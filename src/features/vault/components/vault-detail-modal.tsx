@@ -13,45 +13,6 @@ interface VaultDetailModalProps {
   onVerifyIntegrity: (id: string) => void;
 }
 
-function triggerDocumentDownload(fileUrl: string, fileName: string) {
-  if (!fileUrl || fileUrl.includes("identityos.dev")) {
-    alert("This old document record has a broken file URL. Please upload a new document.");
-    return;
-  }
-
-  if (fileUrl.startsWith("data:") || fileUrl.startsWith("blob:")) {
-    const link = document.createElement("a");
-    link.href = fileUrl;
-    link.download = fileName || "document_download";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    return;
-  }
-
-  fetch(fileUrl)
-    .then((res) => res.blob())
-    .then((blob) => {
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = fileName || "document_download";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-    })
-    .catch(() => {
-      const link = document.createElement("a");
-      link.href = fileUrl;
-      link.target = "_blank";
-      link.download = fileName || "document_download";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
-}
-
 export function VaultDetailModal({
   isOpen,
   onClose,
@@ -63,6 +24,48 @@ export function VaultDetailModal({
   const [pinError, setPinError] = useState(false);
   const [unlockedDocId, setUnlockedDocId] = useState<string | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  const triggerDocumentDownload = (fileUrl: string, fileName: string) => {
+    if (!fileUrl || fileUrl.includes("identityos.dev")) {
+      setDownloadError("This old document record has a broken file URL. Please upload a new document.");
+      return;
+    }
+
+    setDownloadError(null);
+
+    if (fileUrl.startsWith("data:") || fileUrl.startsWith("blob:")) {
+      const link = document.createElement("a");
+      link.href = fileUrl;
+      link.download = fileName || "document_download";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+
+    fetch(fileUrl)
+      .then((res) => res.blob())
+      .then((blob) => {
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = fileName || "document_download";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+      })
+      .catch(() => {
+        const link = document.createElement("a");
+        link.href = fileUrl;
+        link.target = "_blank";
+        link.download = fileName || "document_download";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+  };
 
   if (!isOpen || !record) return null;
 
@@ -112,6 +115,12 @@ export function VaultDetailModal({
             <X className="size-5" />
           </button>
         </div>
+
+        {downloadError && (
+          <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs text-destructive font-medium">
+            {downloadError}
+          </div>
+        )}
 
         {/* Zero Trust Security Banner */}
         <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-4 flex items-center justify-between gap-4">
@@ -178,11 +187,11 @@ export function VaultDetailModal({
               </div>
 
               {record.fileUrl && !record.fileUrl.includes("identityos.dev") && (record.mimeType?.startsWith("image") || ["jpg", "jpeg", "png", "webp", "gif", "svg"].includes(record.fileType?.toLowerCase()) || record.fileUrl?.startsWith("data:image")) ? (
-                <div className="relative group rounded-xl border border-border/60 bg-muted/20 p-3 flex items-center justify-center min-h-[220px] max-h-[380px] overflow-hidden">
+                <div className="relative group rounded-xl border border-border/60 bg-muted/20 p-3 flex items-center justify-center min-h-55 max-h-95 overflow-hidden">
                   <img
                     src={record.fileUrl}
                     alt={record.title}
-                    className="max-h-[340px] w-auto max-w-full object-contain rounded-xl shadow-md border border-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
+                    className="max-h-85 w-auto max-w-full object-contain rounded-xl shadow-md border border-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
                   />
                   <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-background/90 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-border shadow-md flex items-center gap-1.5 text-xs font-semibold">
                     <button
@@ -290,7 +299,7 @@ export function VaultDetailModal({
 
         {/* Full Screen High-Res Lightbox Modal */}
         {isLightboxOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200">
             <div className="relative max-w-5xl max-h-[90vh] flex flex-col items-center justify-center space-y-3">
               <div className="absolute -top-12 right-0 flex items-center gap-2 z-10">
                 <Button

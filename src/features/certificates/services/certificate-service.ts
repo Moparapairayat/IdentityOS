@@ -5,6 +5,7 @@ import {
   CertificateRecordValues,
   certificateQuerySchema,
 } from "@/features/certificates/schemas/certificate-schema";
+import crypto from "crypto";
 
 export async function getCertificates(
   userId: string,
@@ -113,7 +114,7 @@ export async function getCertificateById(id: string, userId: string) {
 }
 
 export async function createCertificate(userId: string, data: CertificateRecordValues) {
-  const verificationId = data.verificationId || `CERT-VERIFIED-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+  const verificationId = data.verificationId || `CERT-VERIFIED-${crypto.randomBytes(10).toString("hex").toUpperCase()}`;
 
   return prisma.professionalCertificate.create({
     data: {
@@ -212,7 +213,7 @@ export async function duplicateCertificate(id: string, userId: string) {
       skills: original.skills,
       description: original.description,
       verificationUrl: original.verificationUrl,
-      verificationId: `CERT-VERIFIED-${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
+      verificationId: `CERT-VERIFIED-${crypto.randomBytes(10).toString("hex").toUpperCase()}`,
       certificatePdf: original.certificatePdf,
       certificateImage: original.certificateImage,
       tags: original.tags,

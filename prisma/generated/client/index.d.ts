@@ -12716,6 +12716,8 @@ export namespace Prisma {
     description: string | null
     advisor: string | null
     website: string | null
+    issuingAuthority: string | null
+    signature: string | null
     verificationStatus: $Enums.VerificationStatus | null
     visibility: $Enums.Visibility | null
     notes: string | null
@@ -12753,6 +12755,8 @@ export namespace Prisma {
     description: string | null
     advisor: string | null
     website: string | null
+    issuingAuthority: string | null
+    signature: string | null
     verificationStatus: $Enums.VerificationStatus | null
     visibility: $Enums.Visibility | null
     notes: string | null
@@ -12792,6 +12796,8 @@ export namespace Prisma {
     activities: number
     advisor: number
     website: number
+    issuingAuthority: number
+    signature: number
     verificationStatus: number
     visibility: number
     tags: number
@@ -12844,6 +12850,8 @@ export namespace Prisma {
     description?: true
     advisor?: true
     website?: true
+    issuingAuthority?: true
+    signature?: true
     verificationStatus?: true
     visibility?: true
     notes?: true
@@ -12881,6 +12889,8 @@ export namespace Prisma {
     description?: true
     advisor?: true
     website?: true
+    issuingAuthority?: true
+    signature?: true
     verificationStatus?: true
     visibility?: true
     notes?: true
@@ -12920,6 +12930,8 @@ export namespace Prisma {
     activities?: true
     advisor?: true
     website?: true
+    issuingAuthority?: true
+    signature?: true
     verificationStatus?: true
     visibility?: true
     tags?: true
@@ -13047,6 +13059,8 @@ export namespace Prisma {
     activities: string[]
     advisor: string | null
     website: string | null
+    issuingAuthority: string | null
+    signature: string | null
     verificationStatus: $Enums.VerificationStatus
     visibility: $Enums.Visibility
     tags: string[]
@@ -13106,6 +13120,8 @@ export namespace Prisma {
     activities?: boolean
     advisor?: boolean
     website?: boolean
+    issuingAuthority?: boolean
+    signature?: boolean
     verificationStatus?: boolean
     visibility?: boolean
     tags?: boolean
@@ -13152,6 +13168,8 @@ export namespace Prisma {
     activities?: boolean
     advisor?: boolean
     website?: boolean
+    issuingAuthority?: boolean
+    signature?: boolean
     verificationStatus?: boolean
     visibility?: boolean
     tags?: boolean
@@ -13193,6 +13211,8 @@ export namespace Prisma {
     activities?: boolean
     advisor?: boolean
     website?: boolean
+    issuingAuthority?: boolean
+    signature?: boolean
     verificationStatus?: boolean
     visibility?: boolean
     tags?: boolean
@@ -13234,6 +13254,8 @@ export namespace Prisma {
     activities?: boolean
     advisor?: boolean
     website?: boolean
+    issuingAuthority?: boolean
+    signature?: boolean
     verificationStatus?: boolean
     visibility?: boolean
     tags?: boolean
@@ -13244,7 +13266,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type AcademicRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "institution" | "institutionLogo" | "country" | "city" | "educationLevel" | "program" | "department" | "faculty" | "major" | "minor" | "session" | "startDate" | "endDate" | "currentStatus" | "graduated" | "expectedGraduation" | "studentId" | "registrationNumber" | "cgpa" | "scale" | "credits" | "language" | "description" | "achievements" | "activities" | "advisor" | "website" | "verificationStatus" | "visibility" | "tags" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["academicRecord"]>
+  export type AcademicRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "institution" | "institutionLogo" | "country" | "city" | "educationLevel" | "program" | "department" | "faculty" | "major" | "minor" | "session" | "startDate" | "endDate" | "currentStatus" | "graduated" | "expectedGraduation" | "studentId" | "registrationNumber" | "cgpa" | "scale" | "credits" | "language" | "description" | "achievements" | "activities" | "advisor" | "website" | "issuingAuthority" | "signature" | "verificationStatus" | "visibility" | "tags" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["academicRecord"]>
   export type AcademicRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     transcripts?: boolean | AcademicRecord$transcriptsArgs<ExtArgs>
@@ -13299,6 +13321,8 @@ export namespace Prisma {
       activities: string[]
       advisor: string | null
       website: string | null
+      issuingAuthority: string | null
+      signature: string | null
       verificationStatus: $Enums.VerificationStatus
       visibility: $Enums.Visibility
       tags: string[]
@@ -13764,6 +13788,8 @@ export namespace Prisma {
     readonly activities: FieldRef<"AcademicRecord", 'String[]'>
     readonly advisor: FieldRef<"AcademicRecord", 'String'>
     readonly website: FieldRef<"AcademicRecord", 'String'>
+    readonly issuingAuthority: FieldRef<"AcademicRecord", 'String'>
+    readonly signature: FieldRef<"AcademicRecord", 'String'>
     readonly verificationStatus: FieldRef<"AcademicRecord", 'VerificationStatus'>
     readonly visibility: FieldRef<"AcademicRecord", 'Visibility'>
     readonly tags: FieldRef<"AcademicRecord", 'String[]'>
@@ -50993,6 +51019,8 @@ export namespace Prisma {
     activities: 'activities',
     advisor: 'advisor',
     website: 'website',
+    issuingAuthority: 'issuingAuthority',
+    signature: 'signature',
     verificationStatus: 'verificationStatus',
     visibility: 'visibility',
     tags: 'tags',
@@ -52942,6 +52970,8 @@ export namespace Prisma {
     activities?: StringNullableListFilter<"AcademicRecord">
     advisor?: StringNullableFilter<"AcademicRecord"> | string | null
     website?: StringNullableFilter<"AcademicRecord"> | string | null
+    issuingAuthority?: StringNullableFilter<"AcademicRecord"> | string | null
+    signature?: StringNullableFilter<"AcademicRecord"> | string | null
     verificationStatus?: EnumVerificationStatusFilter<"AcademicRecord"> | $Enums.VerificationStatus
     visibility?: EnumVisibilityFilter<"AcademicRecord"> | $Enums.Visibility
     tags?: StringNullableListFilter<"AcademicRecord">
@@ -52987,6 +53017,8 @@ export namespace Prisma {
     activities?: SortOrder
     advisor?: SortOrderInput | SortOrder
     website?: SortOrderInput | SortOrder
+    issuingAuthority?: SortOrderInput | SortOrder
+    signature?: SortOrderInput | SortOrder
     verificationStatus?: SortOrder
     visibility?: SortOrder
     tags?: SortOrder
@@ -53035,6 +53067,8 @@ export namespace Prisma {
     activities?: StringNullableListFilter<"AcademicRecord">
     advisor?: StringNullableFilter<"AcademicRecord"> | string | null
     website?: StringNullableFilter<"AcademicRecord"> | string | null
+    issuingAuthority?: StringNullableFilter<"AcademicRecord"> | string | null
+    signature?: StringNullableFilter<"AcademicRecord"> | string | null
     verificationStatus?: EnumVerificationStatusFilter<"AcademicRecord"> | $Enums.VerificationStatus
     visibility?: EnumVisibilityFilter<"AcademicRecord"> | $Enums.Visibility
     tags?: StringNullableListFilter<"AcademicRecord">
@@ -53080,6 +53114,8 @@ export namespace Prisma {
     activities?: SortOrder
     advisor?: SortOrderInput | SortOrder
     website?: SortOrderInput | SortOrder
+    issuingAuthority?: SortOrderInput | SortOrder
+    signature?: SortOrderInput | SortOrder
     verificationStatus?: SortOrder
     visibility?: SortOrder
     tags?: SortOrder
@@ -53128,6 +53164,8 @@ export namespace Prisma {
     activities?: StringNullableListFilter<"AcademicRecord">
     advisor?: StringNullableWithAggregatesFilter<"AcademicRecord"> | string | null
     website?: StringNullableWithAggregatesFilter<"AcademicRecord"> | string | null
+    issuingAuthority?: StringNullableWithAggregatesFilter<"AcademicRecord"> | string | null
+    signature?: StringNullableWithAggregatesFilter<"AcademicRecord"> | string | null
     verificationStatus?: EnumVerificationStatusWithAggregatesFilter<"AcademicRecord"> | $Enums.VerificationStatus
     visibility?: EnumVisibilityWithAggregatesFilter<"AcademicRecord"> | $Enums.Visibility
     tags?: StringNullableListFilter<"AcademicRecord">
@@ -57376,6 +57414,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -57421,6 +57461,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -57464,6 +57506,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -57509,6 +57553,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -57553,6 +57599,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -57592,6 +57640,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -57632,6 +57682,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -62709,6 +62761,8 @@ export namespace Prisma {
     activities?: SortOrder
     advisor?: SortOrder
     website?: SortOrder
+    issuingAuthority?: SortOrder
+    signature?: SortOrder
     verificationStatus?: SortOrder
     visibility?: SortOrder
     tags?: SortOrder
@@ -62753,6 +62807,8 @@ export namespace Prisma {
     description?: SortOrder
     advisor?: SortOrder
     website?: SortOrder
+    issuingAuthority?: SortOrder
+    signature?: SortOrder
     verificationStatus?: SortOrder
     visibility?: SortOrder
     notes?: SortOrder
@@ -62790,6 +62846,8 @@ export namespace Prisma {
     description?: SortOrder
     advisor?: SortOrder
     website?: SortOrder
+    issuingAuthority?: SortOrder
+    signature?: SortOrder
     verificationStatus?: SortOrder
     visibility?: SortOrder
     notes?: SortOrder
@@ -69522,6 +69580,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -69565,6 +69625,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -71021,6 +71083,8 @@ export namespace Prisma {
     activities?: StringNullableListFilter<"AcademicRecord">
     advisor?: StringNullableFilter<"AcademicRecord"> | string | null
     website?: StringNullableFilter<"AcademicRecord"> | string | null
+    issuingAuthority?: StringNullableFilter<"AcademicRecord"> | string | null
+    signature?: StringNullableFilter<"AcademicRecord"> | string | null
     verificationStatus?: EnumVerificationStatusFilter<"AcademicRecord"> | $Enums.VerificationStatus
     visibility?: EnumVisibilityFilter<"AcademicRecord"> | $Enums.Visibility
     tags?: StringNullableListFilter<"AcademicRecord">
@@ -73151,6 +73215,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73195,6 +73261,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73295,6 +73363,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -73339,6 +73409,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -73397,6 +73469,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73441,6 +73515,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73582,6 +73658,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -73626,6 +73704,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -73733,6 +73813,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73777,6 +73859,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -73872,6 +73956,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -73916,6 +74002,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -74001,6 +74089,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -74045,6 +74135,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -74103,6 +74195,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -74147,6 +74241,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -79291,6 +79387,8 @@ export namespace Prisma {
     activities?: AcademicRecordCreateactivitiesInput | string[]
     advisor?: string | null
     website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
     verificationStatus?: $Enums.VerificationStatus
     visibility?: $Enums.Visibility
     tags?: AcademicRecordCreatetagsInput | string[]
@@ -79909,6 +80007,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -79952,6 +80052,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]
@@ -79995,6 +80097,8 @@ export namespace Prisma {
     activities?: AcademicRecordUpdateactivitiesInput | string[]
     advisor?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
     verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
     visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
     tags?: AcademicRecordUpdatetagsInput | string[]

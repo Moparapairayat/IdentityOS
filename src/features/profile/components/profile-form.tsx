@@ -45,6 +45,7 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
   const [copiedLink, setCopiedLink] = useState(false);
   const [isSyncingGithub, setIsSyncingGithub] = useState(false);
   const [githubSyncMsg, setGithubSyncMsg] = useState<string | null>(null);
+  const [githubSyncError, setGithubSyncError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [passwordData, setPasswordData] = useState({
@@ -81,6 +82,7 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
 
     setIsSyncingGithub(true);
     setGithubSyncMsg(null);
+    setGithubSyncError(null);
     try {
       const res = await fetch(`/api/integrations/github/fetch?username=${encodeURIComponent(rawGithubUrl)}`);
       const result = await res.json();
@@ -100,16 +102,18 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
         setGithubSyncMsg(`✓ Auto-imported profile data from GitHub (@${d.username})!`);
         setTimeout(() => setGithubSyncMsg(null), 5000);
       } else {
-        alert(result.error || "GitHub profile not found. Please check username.");
+        setGithubSyncError(result.error || "GitHub profile not found. Please check username.");
       }
     } catch (err) {
       console.error("Failed to sync GitHub profile", err);
+      setGithubSyncError("Failed to sync GitHub profile. Please try again.");
     } finally {
       setIsSyncingGithub(false);
     }
   };
   const [isSyncingLinkedin, setIsSyncingLinkedin] = useState(false);
   const [linkedinSyncMsg, setLinkedinSyncMsg] = useState<string | null>(null);
+  const [linkedinSyncError, setLinkedinSyncError] = useState<string | null>(null);
 
   const handleSyncLinkedin = async (targetUrl?: string) => {
     const rawLinkedinUrl = targetUrl || getValues("linkedIn") || handle;
@@ -117,6 +121,7 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
 
     setIsSyncingLinkedin(true);
     setLinkedinSyncMsg(null);
+    setLinkedinSyncError(null);
     try {
       const res = await fetch(`/api/integrations/linkedin/fetch?username=${encodeURIComponent(rawLinkedinUrl)}`);
       const result = await res.json();
@@ -134,10 +139,11 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
         setLinkedinSyncMsg(`✓ Linked LinkedIn Profile (@${d.username}) successfully!`);
         setTimeout(() => setLinkedinSyncMsg(null), 5000);
       } else {
-        alert(result.error || "LinkedIn profile not found. Please check URL.");
+        setLinkedinSyncError(result.error || "LinkedIn profile not found. Please check URL.");
       }
     } catch (err) {
       console.error("Failed to sync LinkedIn profile", err);
+      setLinkedinSyncError("Failed to sync LinkedIn profile. Please try again.");
     } finally {
       setIsSyncingLinkedin(false);
     }

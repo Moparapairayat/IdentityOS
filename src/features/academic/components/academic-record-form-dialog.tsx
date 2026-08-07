@@ -119,6 +119,8 @@ export function AcademicRecordFormDialog({
   const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState("");
   const [notes, setNotes] = useState("");
+  const [issuingAuthority, setIssuingAuthority] = useState("");
+  const [signature, setSignature] = useState("");
 
   // Dynamic nested lists
   const [semesters, setSemesters] = useState<any[]>([]);
@@ -169,6 +171,8 @@ export function AcademicRecordFormDialog({
       setVisibility(initialData.visibility || "PUBLIC");
       setTags(initialData.tags || []);
       setNotes(initialData.notes || "");
+      setIssuingAuthority(initialData.issuingAuthority || "");
+      setSignature(initialData.signature || "");
       setSemesters(initialData.semesters || []);
       setAttachments(initialData.attachments || []);
     } else {
@@ -204,6 +208,8 @@ export function AcademicRecordFormDialog({
       setVisibility("PUBLIC");
       setTags([]);
       setNotes("");
+      setIssuingAuthority("");
+      setSignature("");
       setSemesters([]);
       setAttachments([]);
     }
@@ -319,6 +325,8 @@ export function AcademicRecordFormDialog({
         activities,
         advisor: advisor || undefined,
         website: website || undefined,
+        issuingAuthority: issuingAuthority || undefined,
+        signature: signature || undefined,
         verificationStatus,
         visibility,
         tags,
@@ -426,7 +434,7 @@ export function AcademicRecordFormDialog({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground mb-1 block">
                     Institution Logo URL
@@ -445,6 +453,29 @@ export function AcademicRecordFormDialog({
                     placeholder="https://stanford.edu"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-semibold text-foreground mb-1 block">
+                    Issuing Authority
+                  </label>
+                  <Input
+                    placeholder="e.g. Ministry of Education, University Grants Commission"
+                    value={issuingAuthority}
+                    onChange={(e) => setIssuingAuthority(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-foreground mb-1 block">
+                    Signatory / Signature
+                  </label>
+                  <Input
+                    placeholder="e.g. Registrar, Controller of Examinations"
+                    value={signature}
+                    onChange={(e) => setSignature(e.target.value)}
                   />
                 </div>
               </div>

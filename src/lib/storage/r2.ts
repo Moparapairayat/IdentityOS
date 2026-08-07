@@ -6,6 +6,7 @@ import {
   HeadObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { getServerEnv } from "@/lib/env";
 
 export interface R2UploadOptions {
   key: string;
@@ -20,25 +21,21 @@ export interface PresignedUrlOptions {
   expiresInSeconds?: number;
 }
 
-/**
- * Checks whether Cloudflare R2 environment variables are configured.
- */
+const env = getServerEnv();
+
 export function isR2Configured(): boolean {
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
-  const bucket = process.env.R2_BUCKET;
+  const accountId = env.R2_ACCOUNT_ID;
+  const accessKeyId = env.R2_ACCESS_KEY_ID;
+  const secretAccessKey = env.R2_SECRET_ACCESS_KEY;
+  const bucket = env.R2_BUCKET;
 
   return Boolean(accountId && accessKeyId && secretAccessKey && bucket);
 }
 
-/**
- * Lazy instantiation of AWS S3 Client targeting Cloudflare R2 endpoint.
- */
 function getR2Client(): S3Client {
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
+  const accountId = env.R2_ACCOUNT_ID;
+  const accessKeyId = env.R2_ACCESS_KEY_ID;
+  const secretAccessKey = env.R2_SECRET_ACCESS_KEY;
 
   if (!accountId || !accessKeyId || !secretAccessKey) {
     throw new Error(
@@ -56,30 +53,22 @@ function getR2Client(): S3Client {
   });
 }
 
-/**
- * Resolves the public URL for an R2 storage key.
- */
 export function getPublicFileUrlR2(key: string): string {
-  const publicUrl = process.env.R2_PUBLIC_URL?.replace(/\/$/, "");
-  const bucket = process.env.R2_BUCKET || "identityos-vault";
+  const publicUrl = env.R2_PUBLIC_URL?.replace(/\/$/, "");
+  const bucket = env.R2_BUCKET || "identityos-vault";
 
   if (publicUrl) {
     return `${publicUrl}/${key}`;
   }
 
-  // Fallback to R2 standard dev bucket format
   return `https://${bucket}.r2.dev/${key}`;
 }
 
-/**
- * Uploads a file buffer directly to Cloudflare R2.
- */
 export async function uploadFileToR2(options: R2UploadOptions) {
   const { key, fileBuffer, contentType, metadata } = options;
-  const bucket = process.env.R2_BUCKET;
+  const bucket = env.R2_BUCKET;
 
   if (!isR2Configured() || !bucket) {
-    // Development fallback mock response if R2 credentials are not set in environment
     console.warn("Cloudflare R2 credentials not fully set. Returning simulated upload URL.");
     return {
       success: true,
@@ -115,12 +104,9 @@ export async function uploadFileToR2(options: R2UploadOptions) {
   };
 }
 
-/**
- * Generates a presigned URL for direct client-side upload to Cloudflare R2 (PUT).
- */
 export async function getPresignedUploadUrlR2(options: PresignedUrlOptions) {
   const { key, contentType = "application/octet-stream", expiresInSeconds = 3600 } = options;
-  const bucket = process.env.R2_BUCKET;
+  const bucket = env.R2_BUCKET;
 
   if (!isR2Configured() || !bucket) {
     return {
@@ -148,12 +134,9 @@ export async function getPresignedUploadUrlR2(options: PresignedUrlOptions) {
   };
 }
 
-/**
- * Generates a presigned URL for secure document download from Cloudflare R2 (GET).
- */
 export async function getPresignedDownloadUrlR2(options: PresignedUrlOptions) {
   const { key, expiresInSeconds = 3600 } = options;
-  const bucket = process.env.R2_BUCKET;
+  const bucket = env.R2_BUCKET;
 
   if (!isR2Configured() || !bucket) {
     return {
@@ -178,11 +161,8 @@ export async function getPresignedDownloadUrlR2(options: PresignedUrlOptions) {
   };
 }
 
-/**
- * Deletes an object from Cloudflare R2.
- */
 export async function deleteFileFromR2(key: string) {
-  const bucket = process.env.R2_BUCKET;
+  const bucket = env.R2_BUCKET;
 
   if (!isR2Configured() || !bucket) {
     return { success: true, provider: "MOCK_STORAGE", deletedKey: key };
@@ -203,11 +183,8 @@ export async function deleteFileFromR2(key: string) {
   };
 }
 
-/**
- * Retrieves metadata for an object in R2.
- */
 export async function getFileMetadataFromR2(key: string) {
-  const bucket = process.env.R2_BUCKET;
+  const bucket = env.R2_BUCKET;
 
   if (!isR2Configured() || !bucket) {
     return null;
@@ -232,17 +209,14 @@ export async function getFileMetadataFromR2(key: string) {
   }
 }
 
-/**
- * Returns summary status of the Cloudflare R2 storage integration.
- */
 export function getR2StorageHealth() {
   const configured = isR2Configured();
   return {
     status: configured ? "ONLINE" : "UNCONFIGURED",
     provider: "Cloudflare R2 Object Storage",
     isConfigured: configured,
-    bucketName: process.env.R2_BUCKET || "identityos-vault",
-    publicDomain: process.env.R2_PUBLIC_URL || "r2.dev (Standard)",
+    bucketName: env.R2_BUCKET || "identityos-vault",
+    publicDomain: env.R2_PUBLIC_URL || "r2.dev (Standard)",
     features: [
       "S3-Compatible API",
       "Zero Egress Fees",

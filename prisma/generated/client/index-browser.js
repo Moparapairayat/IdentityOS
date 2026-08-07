@@ -221,6 +221,8 @@ exports.Prisma.AcademicRecordScalarFieldEnum = {
   activities: 'activities',
   advisor: 'advisor',
   website: 'website',
+  issuingAuthority: 'issuingAuthority',
+  signature: 'signature',
   verificationStatus: 'verificationStatus',
   visibility: 'visibility',
   tags: 'tags',

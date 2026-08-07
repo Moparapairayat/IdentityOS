@@ -93,7 +93,7 @@ export function CommandPalette() {
           </kbd>
         </div>
 
-        <div className="max-h-[420px] overflow-y-auto p-3 space-y-4">
+        <div className="max-h-105 overflow-y-auto p-3 space-y-4">
           {/* Quick Actions */}
           {matchedQuickActions.length > 0 && (
             <div className="space-y-1">

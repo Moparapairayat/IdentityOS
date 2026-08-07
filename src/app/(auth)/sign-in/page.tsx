@@ -17,7 +17,7 @@ export default async function SignInPage() {
 
   return (
     <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/80 dark:border-emerald-500/30 bg-white/95 dark:bg-[#121c19]/95 shadow-[0_25px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl transition-all duration-300">
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[500px] sm:min-h-[580px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-125 sm:min-h-145">
         {/* ── LEFT SIDE: SIGN-IN FORM COLUMN (Col 6/12) ── */}
         <div className="lg:col-span-6 p-5 sm:p-10 flex flex-col justify-between relative z-10">
           {/* Top Brand Logo Header */}
@@ -54,7 +54,7 @@ export default async function SignInPage() {
         {/* ── RIGHT SIDE: BRANDING SHOWCASE COLUMN (Col 6/12) ── */}
         <div className="hidden lg:flex lg:col-span-6 p-4 relative flex-col justify-between overflow-hidden">
           {/* Main Sovereign Emerald Card Container with Custom Notched Cutout */}
-          <div className="relative w-full h-full rounded-[28px] bg-gradient-to-b from-[#064e3b] via-[#0b5345] to-[#043e2e] border border-emerald-400/30 p-8 flex flex-col justify-between overflow-hidden shadow-2xl text-white">
+          <div className="relative w-full h-full rounded-[28px] bg-linear-to-b from-[#064e3b] via-[#0b5345] to-[#043e2e] border border-emerald-400/30 p-8 flex flex-col justify-between overflow-hidden shadow-2xl text-white">
             {/* Flowing Mint Guilloche Wavy Lines SVG Overlay */}
             <svg
               className="pointer-events-none absolute inset-0 size-full opacity-35"
@@ -98,7 +98,7 @@ export default async function SignInPage() {
 
               <div className="flex items-center gap-3 pt-1">
                 {/* Author Avatar with Warm Amber Gold Accent */}
-                <div className="size-9 rounded-full bg-gradient-to-tr from-[#d97706] to-[#b45309] border-2 border-white/80 p-0.5 shadow-md flex items-center justify-center shrink-0">
+                <div className="size-9 rounded-full bg-linear-to-tr from-[#d97706] to-[#b45309] border-2 border-white/80 p-0.5 shadow-md flex items-center justify-center shrink-0">
                   <span className="text-xs font-bold text-white">M</span>
                 </div>
                 <div>
@@ -127,7 +127,7 @@ export default async function SignInPage() {
             </div>
 
             {/* Floating Overlapping White Card Badge */}
-            <div className="relative z-20 mt-auto translate-y-4 translate-x-4 self-end w-[92%] rounded-[24px] bg-white text-slate-900 p-5 shadow-2xl border border-slate-200/90">
+            <div className="relative z-20 mt-auto translate-y-4 translate-x-4 self-end w-[92%] rounded-3xl bg-white text-slate-900 p-5 shadow-2xl border border-slate-200/90">
               <h3 className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 leading-snug">
                 Verify your credentials anytime, anywhere
               </h3>

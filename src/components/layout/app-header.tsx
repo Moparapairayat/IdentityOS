@@ -53,6 +53,7 @@ export function AppHeader({ user }: AppHeaderProps) {
   const displayHandle = rawHandle.replace(/^@+/, "");
 
   const signOut = async () => {
+    await fetch("/api/auth/sign-out", { method: "POST" }).catch(() => null);
     await authClient.signOut();
     router.replace("/sign-in");
     router.refresh();

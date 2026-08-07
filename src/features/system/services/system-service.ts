@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { isR2Configured } from "@/lib/storage/r2";
 import { SystemApiKeyValues, SystemAutomationRuleValues, SystemWebhookValues } from "@/features/system/schemas/system-schema";
+import crypto from "crypto";
 
 export async function getSystemHealthStatus(userId: string) {
   const startTime = Date.now();
@@ -58,7 +59,7 @@ export async function getSystemApiKeys(userId: string) {
 }
 
 export async function createSystemApiKey(userId: string, data: SystemApiKeyValues) {
-  const rawKey = `id_live_${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`;
+  const rawKey = `id_live_${crypto.randomBytes(24).toString("hex")}`;
   const prefix = rawKey.substring(0, 12);
   const expiresAt = data.expiresInDays ? new Date(Date.now() + data.expiresInDays * 86400000) : null;
 
@@ -90,7 +91,7 @@ export async function getSystemWebhooks(userId: string) {
 }
 
 export async function createSystemWebhook(userId: string, data: SystemWebhookValues) {
-  const secret = `whsec_${Math.random().toString(36).substring(2, 15)}`;
+  const secret = `whsec_${crypto.randomBytes(24).toString("hex")}`;
   return prisma.systemWebhook.create({
     data: {
       userId,

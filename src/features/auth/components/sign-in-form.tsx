@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import Link from "next/link";
@@ -16,6 +17,11 @@ export function SignInForm() {
   const [error, setError] = useState<string>();
   const [showPassword, setShowPassword] = useState(false);
   const [keepLoggedIn, setKeepLoggedIn] = useState(true);
+  const searchParams = useSearchParams();
+  const redirectTarget = (() => {
+    const candidate = searchParams.get("redirect") || "/dashboard";
+    return candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/dashboard";
+  })();
 
   const {
     register,
@@ -28,7 +34,7 @@ export function SignInForm() {
     try {
       const res = await credentialsSignInAction(values.email, values.password);
       if (res.success) {
-        window.location.assign("/dashboard");
+        window.location.assign(redirectTarget);
         return;
       }
       const result = await authClient.signIn.email({ ...values, rememberMe: keepLoggedIn });
@@ -36,7 +42,7 @@ export function SignInForm() {
         setError(res.error || result.error.message);
         return;
       }
-      window.location.assign("/dashboard");
+      window.location.assign(redirectTarget);
     } catch (err: any) {
       setError(err?.message || "Sign in failed. Please check your credentials.");
     }
@@ -153,7 +159,7 @@ export function SignInForm() {
           onClick={async () => {
             setError(undefined);
             try {
-              const res = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" });
+              const res = await authClient.signIn.social({ provider: "google", callbackURL: redirectTarget });
               if (res?.error) setError(res.error.message || "Google sign in failed.");
             } catch (err: any) {
               setError(err?.message || "Google OAuth client ID is not configured.");
@@ -188,7 +194,7 @@ export function SignInForm() {
           onClick={async () => {
             setError(undefined);
             try {
-              const res = await authClient.signIn.social({ provider: "github", callbackURL: "/dashboard" });
+              const res = await authClient.signIn.social({ provider: "github", callbackURL: redirectTarget });
               if (res?.error) setError(res.error.message || "GitHub sign in failed.");
             } catch (err: any) {
               setError(err?.message || "GitHub OAuth client ID is not configured.");
@@ -208,7 +214,7 @@ export function SignInForm() {
           onClick={async () => {
             setError(undefined);
             try {
-              const res = await authClient.signIn.social({ provider: "facebook", callbackURL: "/dashboard" });
+              const res = await authClient.signIn.social({ provider: "facebook", callbackURL: redirectTarget });
               if (res?.error) setError(res.error.message || "Facebook sign in failed.");
             } catch (err: any) {
               setError(err?.message || "Facebook OAuth client ID is not configured.");

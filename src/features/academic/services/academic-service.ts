@@ -7,6 +7,7 @@ import {
   AcademicAttachmentValues,
   academicQuerySchema,
 } from "@/features/academic/schemas/academic-schema";
+import crypto from "crypto";
 
 export async function getAcademicRecords(
   userId: string,
@@ -435,7 +436,7 @@ export async function createAcademicTranscript(
     throw new Error("Academic record not found");
   }
 
-  const verificationId = `ID-TR-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
+  const verificationId = `ID-TR-${crypto.randomBytes(8).toString("hex").toUpperCase()}`;
 
   return prisma.academicTranscript.create({
     data: {

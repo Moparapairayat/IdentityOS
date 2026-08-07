@@ -278,6 +278,8 @@ model AcademicRecord {
   activities          String[]           @default([])
   advisor             String?
   website             String?
+  issuingAuthority    String?            @map("issuing_authority")
+  signature           String?
   verificationStatus  VerificationStatus @default(UNVERIFIED) @map("verification_status")
   visibility          Visibility         @default(PUBLIC)
   tags                String[]           @default([])

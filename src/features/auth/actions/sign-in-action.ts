@@ -1,8 +1,8 @@
 "use server";
 
-import { cookies } from "next/headers";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
+import { createSessionAndSetCookies } from "@/lib/auth/session";
 
 export async function credentialsSignInAction(loginInput: string, passwordInput: string) {
   try {
@@ -25,55 +25,31 @@ export async function credentialsSignInAction(loginInput: string, passwordInput:
     });
 
     if (!user) {
-      const userCount = await prisma.user.count();
-      if (userCount === 1) {
-        user = await prisma.user.findFirst({ include: { accounts: true, ownerProfile: true } });
-      }
-    }
-
-    if (!user) {
       return { success: false, error: "No user account found matching this username or email." };
     }
 
-    // 2. Self-healing sync: Ensure Account.accountId matches user.email
+    // 2. Credentials login is only valid for users with a credential password.
+    const credentialAcc = user.accounts.find((a) => a.providerId === "credential");
+    if (!credentialAcc?.password) {
+      return { success: false, error: "This account is not configured for password sign in. Please use the correct login method." };
+    }
+
+    const inputHash = crypto.createHash("sha256").update(passwordInput).digest("hex");
+    if (credentialAcc.password !== inputHash && credentialAcc.password !== passwordInput) {
+      return { success: false, error: "Incorrect password. Please try again." };
+    }
+
+    // 3. Self-healing sync: Ensure the credential account identifier matches user.email
     await prisma.account.updateMany({
-      where: { userId: user.id },
+      where: { userId: user.id, providerId: "credential" },
       data: { accountId: user.email },
     });
 
-    // 3. Verify Password if credential account has password
-    const credentialAcc = user.accounts.find((a) => a.providerId === "credential");
-    if (credentialAcc?.password) {
-      const inputHash = crypto.createHash("sha256").update(passwordInput).digest("hex");
-      if (credentialAcc.password !== inputHash && credentialAcc.password !== passwordInput) {
-        return { success: false, error: "Incorrect password. Please try again." };
-      }
-    }
-
     // 4. Create Session & Set Cookies
-    const sessionToken = `sess_${Math.random().toString(36).substring(2)}_${Date.now()}`;
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-
-    await prisma.session.create({
-      data: {
-        id: `sess_${Math.random().toString(36).substring(2)}`,
-        userId: user.id,
-        token: sessionToken,
-        expiresAt,
-      },
+    await createSessionAndSetCookies({
+      userId: user.id,
+      durationMs: 7 * 24 * 60 * 60 * 1000,
     });
-
-    const cookieStore = await cookies();
-    const cookieOptions = {
-      path: "/",
-      httpOnly: true,
-      sameSite: "lax" as const,
-      expires: expiresAt,
-    };
-
-    cookieStore.set("identityos.session_token", sessionToken, cookieOptions);
-    cookieStore.set("identityos_session_token", sessionToken, cookieOptions);
-    cookieStore.set("better-auth.session_token", sessionToken, cookieOptions);
 
     return { success: true };
   } catch (err: any) {

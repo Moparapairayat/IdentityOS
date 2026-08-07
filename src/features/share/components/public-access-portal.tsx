@@ -44,6 +44,7 @@ export function PublicAccessPortal({ initialResult, token }: PublicAccessPortalP
   const [result, setResult] = useState<any>(initialResult);
   const [passwordInput, setPasswordInput] = useState("");
   const [unlockError, setUnlockError] = useState<string | null>(null);
+  const [downloadDisabledError, setDownloadDisabledError] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState(false);
 
   // Search & Navigation
@@ -87,9 +88,10 @@ export function PublicAccessPortal({ initialResult, token }: PublicAccessPortalP
 
   const handleDownloadDocument = (docTitle: string, content: string) => {
     if (result.link && !result.link.allowDownload) {
-      alert("Download is disabled for this view-only share link by the owner.");
+      setDownloadDisabledError("Download is disabled for this view-only share link by the owner.");
       return;
     }
+    setDownloadDisabledError(null);
     const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -162,10 +164,24 @@ export function PublicAccessPortal({ initialResult, token }: PublicAccessPortalP
 
   // Search filter matching
   const term = searchQuery.toLowerCase().trim();
-  const filteredCerts = (data.certificates || []).filter((c: any) => !term || c.title.toLowerCase().includes(term) || c.issuer.toLowerCase().includes(term));
-  const filteredProjects = (data.projects || []).filter((p: any) => !term || p.name.toLowerCase().includes(term) || p.description.toLowerCase().includes(term));
-  const filteredResearch = (data.research || []).filter((r: any) => !term || r.title.toLowerCase().includes(term));
-  const filteredResumes = (data.resumes || []).filter((r: any) => !term || r.title.toLowerCase().includes(term));
+  const filteredCerts = (data.certificates || []).filter((c: any) => {
+    const title = (c.title ?? "").toLowerCase();
+    const issuer = (c.issuer ?? "").toLowerCase();
+    return !term || title.includes(term) || issuer.includes(term);
+  });
+  const filteredProjects = (data.projects || []).filter((p: any) => {
+    const name = (p.name ?? "").toLowerCase();
+    const description = (p.description ?? "").toLowerCase();
+    return !term || name.includes(term) || description.includes(term);
+  });
+  const filteredResearch = (data.research || []).filter((r: any) => {
+    const title = (r.title ?? "").toLowerCase();
+    return !term || title.includes(term);
+  });
+  const filteredResumes = (data.resumes || []).filter((r: any) => {
+    const title = (r.title ?? "").toLowerCase();
+    return !term || title.includes(term);
+  });
 
   return (
     <main className="min-h-screen bg-background p-4 sm:p-8 space-y-6 max-w-6xl mx-auto relative">
@@ -408,7 +424,7 @@ export function PublicAccessPortal({ initialResult, token }: PublicAccessPortalP
               </div>
             </DialogHeader>
 
-            <div className="p-4 bg-background border rounded-xl font-mono text-xs leading-relaxed overflow-y-auto max-h-[400px] whitespace-pre-wrap" style={{ fontSize: `${(zoomLevel / 100) * 12}px` }}>
+            <div className="p-4 bg-background border rounded-xl font-mono text-xs leading-relaxed overflow-y-auto max-h-100 whitespace-pre-wrap" style={{ fontSize: `${(zoomLevel / 100) * 12}px` }}>
               {selectedDoc.markdownContent || selectedDoc.summary || "No document preview available."}
             </div>
           </DialogContent>

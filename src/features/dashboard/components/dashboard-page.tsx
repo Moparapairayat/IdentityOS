@@ -333,7 +333,7 @@ export function DashboardPage({
             Manage, audit, and share your verified credentials in one place.
           </p>
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Button asChild className="h-9 rounded-full px-3 sm:px-4 font-bold text-xs gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm border-0">
             <Link href="/certificates"><Plus className="size-3.5" /><span className="hidden sm:inline">Add Credential</span><span className="sm:hidden">Add</span></Link>
           </Button>
@@ -372,7 +372,7 @@ export function DashboardPage({
       {/* ── Row 1: 4 Stat Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 shrink-0">
         {/* Card 1: Dark Green Highlight */}
-        <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-4.5 h-[145px] shadow-md flex flex-col justify-between relative overflow-hidden group">
+        <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-4.5 h-36.25 shadow-md flex flex-col justify-between relative overflow-hidden group">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-45 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -404,7 +404,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 2 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -436,7 +436,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 3 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -468,7 +468,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 4 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -531,13 +531,13 @@ export function DashboardPage({
 
                       {/* Bar Pill */}
                       <div
-                        className={`w-full max-w-[32px] rounded-full transition-all duration-300 group-hover:scale-105 ${isDark
+                        className={`w-full max-w-8 rounded-full transition-all duration-300 group-hover:scale-105 ${isDark
                           ? "bg-[#10432c] dark:bg-emerald-800"
                           : isMid
                             ? "bg-[#1c784c] dark:bg-emerald-600"
                             : isMint
                               ? "bg-[#54c498] dark:bg-emerald-400"
-                              : "border border-emerald-700/30 dark:border-emerald-400/30 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:[background-image:repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
+                              : "border border-emerald-700/30 dark:border-emerald-400/30 bg-[repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.45_0.08_165/0.35)_4px,oklch(0.45_0.08_165/0.35)_7px)] dark:bg-[repeating-linear-gradient(-45deg,transparent,transparent_4px,oklch(0.7_0.08_165/0.35)_4px,oklch(0.7_0.08_165/0.35)_7px)]"
                           }`}
                         style={{ height: `${bar.pct}%` }}
                       />
@@ -555,7 +555,7 @@ export function DashboardPage({
               </h3>
 
               <div className="flex flex-col items-center justify-center flex-1 min-h-0 relative my-auto py-1">
-                <svg viewBox="0 0 180 115" className="w-full max-w-[240px]">
+                <svg viewBox="0 0 180 115" className="w-full max-w-60">
                   <defs>
                     <pattern
                       id="gauge-stripe-pattern"
@@ -635,7 +635,7 @@ export function DashboardPage({
                   Active
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full border border-emerald-700/50 [background-image:repeating-linear-gradient(-45deg,transparent,transparent_2px,currentColor_2px,currentColor_4px)] inline-block shrink-0" />
+                  <span className="size-2.5 rounded-full border border-emerald-700/50 bg-[repeating-linear-gradient(-45deg,transparent,transparent_2px,currentColor_2px,currentColor_4px)] inline-block shrink-0" />
                   Pending
                 </span>
               </div>
@@ -722,9 +722,9 @@ export function DashboardPage({
 
       {/* ── Passport Preview & High-Res PNG Download Modal Overlay ── */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-99999 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6">
           {/* Top Bar Controls */}
-          <div className="w-full max-w-[420px] flex items-center justify-between gap-2 sm:gap-3 mb-3">
+          <div className="w-full max-w-105 flex items-center justify-between gap-2 sm:gap-3 mb-3">
             <div className="flex items-center gap-2 text-white font-bold text-xs sm:text-sm">
               <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
               <span>Passport Card Preview</span>
@@ -768,7 +768,7 @@ export function DashboardPage({
           <div
             id="modal-passport-card-target"
             data-theme="light"
-            className="w-full max-w-[380px] shrink-0 rounded-3xl overflow-hidden light"
+            className="w-full max-w-95 shrink-0 rounded-3xl overflow-hidden light"
             style={{
               colorScheme: "light",
               background: "#f4f3ee",

@@ -136,6 +136,8 @@ export const academicRecordSchema = z
     activities: z.array(z.string()).optional().default([]),
     advisor: z.string().optional().nullable(),
     website: z.string().url("Invalid website URL").or(z.literal("")).optional().nullable(),
+    issuingAuthority: z.string().optional().nullable(),
+    signature: z.string().optional().nullable(),
     verificationStatus: VerificationStatusEnum.default("UNVERIFIED"),
     visibility: VisibilityEnum.default("PUBLIC"),
     tags: z.array(z.string()).optional().default([]),

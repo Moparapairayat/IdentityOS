@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { getServerEnv } from "@/lib/env";
 
 export interface GeminiGenerateOptions {
   prompt: string;
@@ -14,14 +15,16 @@ export interface GeminiGenerateOptions {
  * Checks whether Google Gemini API Key is configured in environment.
  */
 export function isGeminiConfigured(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== "");
+  const env = getServerEnv();
+  return Boolean(env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim() !== "");
 }
 
 /**
  * Lazy instantiation of Google GenAI client.
  */
 function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const env = getServerEnv();
+  const apiKey = env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY environment variable is not configured.");
   }
@@ -55,13 +58,18 @@ export async function generateGeminiContent(options: GeminiGenerateOptions): Pro
       ];
     }
 
-    const response = await ai.models.generateContent({
-      model,
-      contents,
-      config: options.systemInstruction
-        ? { systemInstruction: options.systemInstruction }
-        : undefined,
-    });
+    const response = await Promise.race([
+      ai.models.generateContent({
+        model,
+        contents,
+        config: options.systemInstruction
+          ? { systemInstruction: options.systemInstruction }
+          : undefined,
+      }),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Gemini API request timed out")), 30000)
+      ),
+    ]) as any;
 
     return response.text || null;
   } catch (error) {

@@ -87,6 +87,7 @@ export function VaultRecordFormDialog({
   const [isUploading, setIsUploading] = useState(false);
   const [isScanningAI, setIsScanningAI] = useState(false);
   const [autoFillNotice, setAutoFillNotice] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -320,6 +321,7 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
       const uploadPromise = fetch("/api/storage/upload", {
         method: "POST",
         body: uploadData,
+        signal: AbortSignal.timeout(30000),
       }).then((r) => r.json()).catch(() => ({ url: localPreviewUrl }));
 
       // 2. AI Document Scan & Auto-fill Extraction
@@ -332,6 +334,7 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
           fileSize: file.size,
           fileDataUrl,
         }),
+        signal: AbortSignal.timeout(30000),
       }).then((r) => r.json()).catch(() => null);
 
       const [uploadResult, scanResponse] = await Promise.all([uploadPromise, scanPromise]);
@@ -396,9 +399,10 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fileUrl) {
-      alert("Please choose a document file to upload.");
+      setSubmitError("Please choose a document file to upload.");
       return;
     }
+    setSubmitError(null);
     setIsSubmitting(true);
     try {
       await onSubmit(formData);
@@ -420,6 +424,12 @@ function getClientFallbackHeuristic(fileName: string, ext: string) {
             <X className="size-5" />
           </button>
         </div>
+
+        {submitError && (
+          <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs text-destructive font-medium">
+            {submitError}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Cloudflare R2 Document Upload & Preview Section */}

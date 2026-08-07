@@ -1,45 +1,40 @@
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/lib/auth";
+import { getSessionTokenFromCookies } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 export async function requireOwner() {
   const reqHeaders = await headers();
   let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
 
-  // Fallback session lookup directly from Prisma database via cookies
-  if (!session) {
-    const cookieStore = await cookies();
-    const token =
-      cookieStore.get("identityos.session_token")?.value ||
-      cookieStore.get("identityos_session_token")?.value ||
-      cookieStore.get("better-auth.session_token")?.value;
+  if (!session?.user?.id) {
+    const token = await getSessionTokenFromCookies();
 
     if (token) {
-      const dbSession = await prisma.session.findFirst({
-        where: {
-          token,
-          expiresAt: { gt: new Date() },
-        },
-        include: {
-          user: true,
+      const dbSession = await prisma.session.findUnique({
+        where: { token },
+        select: {
+          expiresAt: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              image: true,
+            },
+          },
         },
       });
 
-      if (dbSession && dbSession.user) {
+      if (dbSession?.user?.id && dbSession.expiresAt > new Date()) {
         session = {
-          session: {
-            id: dbSession.id,
-            userId: dbSession.userId,
-            expiresAt: dbSession.expiresAt,
-            token: dbSession.token,
-            createdAt: dbSession.createdAt,
-            updatedAt: dbSession.updatedAt,
-            ipAddress: dbSession.ipAddress,
-            userAgent: dbSession.userAgent,
-          },
           user: dbSession.user,
+          session: {
+            token,
+            expiresAt: dbSession.expiresAt,
+          },
         } as any;
       }
     }
@@ -48,9 +43,9 @@ export async function requireOwner() {
   if (!session) {
     const userCount = await prisma.user.count();
     if (userCount === 0) {
-      redirect("/setup" as any);
+      redirect("/setup");
     }
-    redirect("/sign-in" as any);
+    redirect("/sign-in");
   }
 
   // Ensure Identity mapping exists
@@ -67,20 +62,15 @@ export async function requireOwner() {
           ownerId: session.user.id,
         },
       });
-    } catch {
-      const existingIdentity = await prisma.identity.findFirst();
-      if (existingIdentity) {
-        await prisma.identity.update({
-          where: { id: existingIdentity.id },
-          data: { ownerId: session.user.id },
-        });
-      } else {
-        await prisma.identity.create({
-          data: {
-            id: "identityos",
-            ownerId: session.user.id,
-          },
-        });
+    } catch (err) {
+      console.error("Failed to create identity mapping:", err);
+      const currentIdentity = await prisma.identity.findUnique({
+        where: { ownerId: session.user.id },
+        select: { ownerId: true },
+      });
+
+      if (!currentIdentity) {
+        throw new Error("Identity ownership metadata is missing or corrupted.");
       }
     }
   }
@@ -92,14 +82,26 @@ export async function requireOwner() {
   });
 
   if (!profile) {
-    await prisma.ownerProfile.create({
-      data: {
-        userId: session.user.id,
-        handle: session.user.email ? session.user.email.split("@")[0] : `user_${session.user.id.substring(0, 6)}`,
-        headline: "IdentityOS Owner",
-        isPublic: true,
-      },
-    }).catch(() => {});
+    try {
+      await prisma.ownerProfile.create({
+        data: {
+          userId: session.user.id,
+          handle: session.user.email ? session.user.email.split("@")[0] : `user_${session.user.id.substring(0, 6)}`,
+          headline: "IdentityOS Owner",
+          isPublic: true,
+        },
+      });
+    } catch (err) {
+      console.error("Failed to create owner profile:", err);
+      const currentProfile = await prisma.ownerProfile.findUnique({
+        where: { userId: session.user.id },
+        select: { id: true },
+      });
+
+      if (!currentProfile) {
+        throw new Error("Owner profile metadata is missing or corrupted.");
+      }
+    }
   }
 
   return session;

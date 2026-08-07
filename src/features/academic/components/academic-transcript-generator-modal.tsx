@@ -153,6 +153,8 @@ export function AcademicTranscriptGeneratorModal({
   const studentName = (record.studentName || record.ownerName || "MOPARA PAIR AYAT").toUpperCase();
   const programTitle = (record.program || "OTHM LEVEL 3 FOUNDATION DIPLOMA IN INFORMATION TECHNOLOGY").toUpperCase();
   const institutionName = (record.institution || "BITHM COLLEGE OF PROFESSIONALS").toUpperCase();
+  const issuingAuthority = (record.issuingAuthority || "IdentityOS Registrar & Head").toUpperCase();
+  const signatoryName = record.signature || studentName;
 
   const handlePrint = () => {
     window.print();
@@ -271,7 +273,7 @@ export function AcademicTranscriptGeneratorModal({
         <div
           id="transcript-paper"
           ref={printRef}
-          className={`bg-white p-6 sm:p-8 shadow-2xl text-slate-900 relative overflow-hidden print:p-0 print:border-none print:shadow-none font-sans border rounded-sm max-w-[794px] w-full mx-auto flex flex-col ${
+          className={`bg-white p-6 sm:p-8 shadow-2xl text-slate-900 relative overflow-hidden print:p-0 print:border-none print:shadow-none font-sans border rounded-none max-w-[794px] w-full mx-auto flex flex-col ${
             activeTemplate === "IVY_CLASSIC"
               ? "border-amber-700/40"
               : activeTemplate === "TECH_STEM"
@@ -430,18 +432,19 @@ export function AcademicTranscriptGeneratorModal({
             {/* Official Signature Block */}
             <div className="relative z-10 pt-4 space-y-1">
               <div className="flex flex-col">
-                {/* Realistic Cursive Ink Handwriting Signature SVG */}
+                {/* Authentic Sovereign Ink Signature Vector SVG (Matches ID Card) */}
                 <div className="h-12 w-52 text-slate-900 select-none">
-                  <svg viewBox="0 0 240 50" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M 10 32 C 22 12, 38 42, 48 16 C 58 30, 75 14, 88 28 C 98 18, 112 34, 126 20 C 136 26, 150 16, 165 30 Q 178 10, 195 26 M 6 38 Q 105 44, 215 30" />
-                    <text x="12" y="30" className="font-serif italic text-xl fill-slate-900 stroke-none font-bold tracking-wider opacity-90" style={{ fontFamily: "'Brush Script MT', 'Dancing Script', 'Caveat', cursive" }}>
-                      Patricia Land
-                    </text>
+                  <svg viewBox="0 0 190 70" className="w-44 h-12 text-slate-900 opacity-95">
+                    <path d="M 8 28 L 78 28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M 12 28 C 30 20 48 12 55 5 C 57 2 59 3 57 10 L 41 62 C 40 66 43 65 45 58 L 62 25" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M 43 38 L 138 38" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M 64 27 C 67 20 73 18 76 25 L 80 28 C 84 18 90 6 93 16 C 96 26 95 26 98 18 L 108 26 C 112 18 118 18 136 24 C 140 18 146 18 150 25 L 184 25" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M 104 15 L 116 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 </div>
-                <p className="text-xs font-extrabold text-slate-900 leading-none pt-1">Patricia Land</p>
-                <p className="text-[11px] text-slate-600 font-medium">Responsible Officer</p>
-                <p className="text-[11px] font-bold text-slate-800">{institutionName}</p>
+                <p className="text-xs font-extrabold text-slate-900 leading-none pt-1">{studentName}</p>
+                <p className="text-[11px] text-slate-600 font-medium">Author Signature &amp; Seal</p>
+                <p className="text-[11px] font-bold text-slate-800">{issuingAuthority}</p>
               </div>
             </div>
 
