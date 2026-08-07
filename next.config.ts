@@ -45,11 +45,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  proxy: {
-    matcher: [
-      "/((?!_next/static|_next/image|api/auth|api/setup/status|api/share/access|api/wallet).*)",
-    ],
-  },
 };
 
 export default nextConfig;
