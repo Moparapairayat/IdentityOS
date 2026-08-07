@@ -16,3 +16,7 @@ services:
         sync: false
       - key: NEXT_PUBLIC_APP_URL
         sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: TRUSTED_ORIGINS
+        sync: false
