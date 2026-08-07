@@ -85,9 +85,17 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
     setGithubSyncError(null);
     try {
       const res = await fetch(`/api/integrations/github/fetch?username=${encodeURIComponent(rawGithubUrl)}`);
-      const result = await res.json();
+      let result: any = null;
+      const contentType = res.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        try {
+          result = await res.json();
+        } catch (parseErr) {
+          console.warn("Failed to parse GitHub fetch JSON:", parseErr);
+        }
+      }
 
-      if (res.ok && result.success && result.data) {
+      if (res.ok && result?.success && result?.data) {
         const d = result.data;
         if (d.name) setValue("name", d.name, { shouldValidate: true, shouldDirty: true });
         if (d.avatar_url) setValue("image", d.avatar_url, { shouldValidate: true, shouldDirty: true });
@@ -102,7 +110,7 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
         setGithubSyncMsg(`✓ Auto-imported profile data from GitHub (@${d.username})!`);
         setTimeout(() => setGithubSyncMsg(null), 5000);
       } else {
-        setGithubSyncError(result.error || "GitHub profile not found. Please check username.");
+        setGithubSyncError(result?.error || "GitHub profile not found. Please check username.");
       }
     } catch (err) {
       console.error("Failed to sync GitHub profile", err);
@@ -124,9 +132,17 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
     setLinkedinSyncError(null);
     try {
       const res = await fetch(`/api/integrations/linkedin/fetch?username=${encodeURIComponent(rawLinkedinUrl)}`);
-      const result = await res.json();
+      let result: any = null;
+      const contentType = res.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        try {
+          result = await res.json();
+        } catch (parseErr) {
+          console.warn("Failed to parse LinkedIn fetch JSON:", parseErr);
+        }
+      }
 
-      if (res.ok && result.success && result.data) {
+      if (res.ok && result?.success && result?.data) {
         const d = result.data;
         if (d.name && (!getValues("name") || getValues("name") === "Your Name")) {
           setValue("name", d.name, { shouldValidate: true, shouldDirty: true });
@@ -139,7 +155,7 @@ export function ProfileForm({ initialValues }: { initialValues: ProfileValues })
         setLinkedinSyncMsg(`✓ Linked LinkedIn Profile (@${d.username}) successfully!`);
         setTimeout(() => setLinkedinSyncMsg(null), 5000);
       } else {
-        setLinkedinSyncError(result.error || "LinkedIn profile not found. Please check URL.");
+        setLinkedinSyncError(result?.error || "LinkedIn profile not found. Please check URL.");
       }
     } catch (err) {
       console.error("Failed to sync LinkedIn profile", err);
@@ -401,7 +417,7 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
               className="h-8.5 text-xs gap-1.5 font-bold rounded-full border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
             >
               {isSyncingGithub ? <LoaderCircle className="size-3.5 animate-spin" /> : <Github className="size-3.5" />}
-              {isSyncingGithub ? "Syncing..." : "⚡ Auto-Import GitHub"}
+              {isSyncingGithub ? "Syncing..." : "Auto-Import GitHub"}
             </Button>
             <Button
               type="button"
@@ -448,49 +464,49 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
           />
 
           {/* Tab Navigation Pill Bar */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/50 border border-border/60">
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/50 border border-border/60 overflow-x-auto no-scrollbar max-w-full">
             <button
               type="button"
               onClick={() => setActiveTab("personal")}
-              className={`flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 shrink-0 sm:shrink min-w-[125px] flex items-center justify-center gap-1.5 h-9 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "personal"
-                  ? "bg-card text-foreground shadow-xs border border-border/80"
+                  ? "bg-card text-foreground shadow-xs border border-border/80 font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <User className="size-3.5" />
-              Personal Identity
+              Personal Info
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("professional")}
-              className={`flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 shrink-0 sm:shrink min-w-[135px] flex items-center justify-center gap-1.5 h-9 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "professional"
-                  ? "bg-card text-foreground shadow-xs border border-border/80"
+                  ? "bg-card text-foreground shadow-xs border border-border/80 font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Briefcase className="size-3.5" />
-              Professional & Bio
+              Professional &amp; Bio
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("links")}
-              className={`flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 shrink-0 sm:shrink min-w-[125px] flex items-center justify-center gap-1.5 h-9 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "links"
-                  ? "bg-card text-foreground shadow-xs border border-border/80"
+                  ? "bg-card text-foreground shadow-xs border border-border/80 font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Globe className="size-3.5" />
-              Links &amp; Privacy
+              Links &amp; Social
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("security")}
-              className={`flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 shrink-0 sm:shrink min-w-[135px] flex items-center justify-center gap-1.5 h-9 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "security"
-                  ? "bg-card text-foreground shadow-xs border border-border/80"
+                  ? "bg-card text-foreground shadow-xs border border-border/80 font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -830,8 +846,8 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
         <div className="col-span-12 lg:col-span-5 space-y-3 sticky top-4">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-emerald-500 animate-pulse" />
-              <span className="text-xs font-extrabold text-foreground tracking-tight">Live Passport Card Studio</span>
+              <ShieldCheck className="size-4 text-emerald-600" />
+              <span className="text-xs font-extrabold text-foreground tracking-tight">Live Card Preview</span>
             </div>
             <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               Real-time Preview

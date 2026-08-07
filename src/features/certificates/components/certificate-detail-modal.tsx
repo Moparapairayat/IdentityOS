@@ -49,24 +49,24 @@ export function CertificateDetailModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl">
         <DialogHeader className="border-b border-border/60 pb-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary font-bold text-lg">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
+              <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary font-bold text-lg">
                 {record.issuerLogo ? (
                   <img
                     src={record.issuerLogo}
                     alt={record.issuer}
-                    className="size-14 rounded-2xl object-cover"
+                    className="size-12 sm:size-14 rounded-2xl object-cover"
                   />
                 ) : (
-                  <Award className="size-8" />
+                  <Award className="size-6 sm:size-8" />
                 )}
               </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+              <div className="min-w-0">
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-primary block truncate">
                   {record.issuer} — {record.category.replace(/_/g, " ")}
                 </span>
-                <DialogTitle className="text-xl font-bold leading-tight">
+                <DialogTitle className="text-lg sm:text-xl font-bold leading-tight break-words">
                   {record.title}
                 </DialogTitle>
                 <p className="text-xs text-muted-foreground mt-0.5 font-medium">
@@ -75,7 +75,7 @@ export function CertificateDetailModal({
               </div>
             </div>
 
-            <div className="flex flex-col items-end gap-1.5 shrink-0">
+            <div className="flex flex-wrap sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
               <Badge variant={isExpired ? "destructive" : "default"}>
                 {record.noExpiration ? "No Expiration" : isExpired ? "Expired" : "Active"}
               </Badge>
@@ -132,10 +132,12 @@ export function CertificateDetailModal({
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              {/* Render Simulated QR Code */}
-              <div className="size-16 rounded-xl border border-border bg-white p-1 flex flex-col items-center justify-center text-center shadow-xs">
-                <QrCode className="size-10 text-slate-800" />
-                <span className="text-[8px] font-bold text-slate-600 uppercase">SCAN VERIFY</span>
+              {/* Clean QR Code with SCAN & VERIFY text (No outer box) */}
+              <div className="flex flex-col items-center justify-center text-center space-y-0.5">
+                <QrCode className="size-9 text-slate-800 dark:text-slate-200 shrink-0" />
+                <span className="text-[7.5px] font-mono font-bold text-muted-foreground uppercase tracking-wider leading-none whitespace-nowrap">
+                  SCAN &amp; VERIFY
+                </span>
               </div>
 
               {record.verificationUrl && (
@@ -143,7 +145,7 @@ export function CertificateDetailModal({
                   href={record.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 px-3 py-2 rounded-xl"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary-foreground bg-primary hover:bg-primary/90 px-3.5 py-2.5 rounded-xl shadow-xs transition-all"
                 >
                   <ExternalLink className="size-3.5" /> Verify Online
                 </a>

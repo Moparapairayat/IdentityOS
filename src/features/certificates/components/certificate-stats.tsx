@@ -17,7 +17,7 @@ export function CertificateStats({ stats }: CertificateStatsProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {/* Card 1: Highlight Card */}
-      <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-5 h-[145px] shadow-md flex flex-col justify-between relative overflow-hidden group">
+      <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-5 h-[145px] shadow-md flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group">
         {/* Wavy Ribbon Swirl Background */}
         <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-45 pointer-events-none" preserveAspectRatio="none">
           {[...Array(14)].map((_, i) => (
@@ -47,7 +47,7 @@ export function CertificateStats({ stats }: CertificateStatsProps) {
       </div>
 
       {/* Card 2 */}
-      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
         {/* Wavy Ribbon Swirl Background */}
         <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
           {[...Array(14)].map((_, i) => (
@@ -77,7 +77,7 @@ export function CertificateStats({ stats }: CertificateStatsProps) {
       </div>
 
       {/* Card 3 */}
-      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
         {/* Wavy Ribbon Swirl Background */}
         <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
           {[...Array(14)].map((_, i) => (
@@ -107,7 +107,7 @@ export function CertificateStats({ stats }: CertificateStatsProps) {
       </div>
 
       {/* Card 4 */}
-      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+      <div className="rounded-3xl border border-border/80 bg-card p-5 h-[145px] shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
         {/* Wavy Ribbon Swirl Background */}
         <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
           {[...Array(14)].map((_, i) => (

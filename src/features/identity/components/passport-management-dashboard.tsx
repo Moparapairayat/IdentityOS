@@ -30,6 +30,9 @@ import {
   FileCode,
   Maximize2,
   X,
+  RectangleVertical,
+  RectangleHorizontal,
+  RotateCw,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -176,6 +179,7 @@ interface PassportData {
   email: string;
   phone: string;
   dateOfBirth: string;
+  bloodGroup?: string;
   avatarUrl?: string;
   handle: string;
   academicDegree: string;
@@ -191,6 +195,7 @@ interface PassportManagementDashboardProps {
   initialEmail?: string;
   initialPhone?: string;
   initialDateOfBirth?: string;
+  initialBloodGroup?: string;
   initialAvatarUrl?: string;
   initialHandle?: string;
   initialLocation?: string;
@@ -203,6 +208,7 @@ export function PassportManagementDashboard({
   initialEmail = "moparapairayat@gmail.com",
   initialPhone = "+880 1700-000000",
   initialDateOfBirth = "12 AUG 2000",
+  initialBloodGroup = "O+",
   initialAvatarUrl,
   initialHandle = "@moparapairayat",
   initialLocation = "BANGLADESH (GLOBAL)",
@@ -214,6 +220,7 @@ export function PassportManagementDashboard({
     email: initialEmail,
     phone: initialPhone,
     dateOfBirth: initialDateOfBirth,
+    bloodGroup: initialBloodGroup,
     avatarUrl: initialAvatarUrl,
     handle: initialHandle,
     academicDegree: "M.SC COMPUTER SCIENCE",
@@ -305,6 +312,8 @@ export function PassportManagementDashboard({
         avatarUrl: passport.avatarUrl,
         handle: passport.handle,
         location: passport.location,
+        phone: passport.phone,
+        academicDegree: passport.academicDegree,
         githubUrl: passport.githubUrl,
         linkedInUrl: passport.linkedInUrl,
       });
@@ -405,44 +414,6 @@ export function PassportManagementDashboard({
   const [isExportingSVG, setIsExportingSVG] = useState(false);
   const [isExportingPass, setIsExportingPass] = useState(false);
   const [isExportingZIP, setIsExportingZIP] = useState(false);
-  const [showPreviewModal, setShowPreviewModal] = useState(false);
-  const [previewFrontUrl, setPreviewFrontUrl] = useState<string>("");
-  const [previewBackUrl, setPreviewBackUrl] = useState<string>("");
-  const [isLoadingPreview, setIsLoadingPreview] = useState(false);
-
-  // Generate live High-DPI card images of actual passport for Live Preview Modal
-  useEffect(() => {
-    if (!showPreviewModal) return;
-    let isMounted = true;
-    async function generatePreviewImages() {
-      const target = cardTargetRef.current || document.getElementById("passport-studio-card-target");
-      if (!target) return;
-      try {
-        setIsLoadingPreview(true);
-        const originalSide = activeSide;
-        setActiveSide("front");
-        await new Promise((r) => setTimeout(r, 120));
-        const frontUrl = await captureElement(target as HTMLElement);
-
-        setActiveSide("back");
-        await new Promise((r) => setTimeout(r, 120));
-        const backUrl = await captureElement(target as HTMLElement);
-
-        setActiveSide(originalSide);
-
-        if (isMounted) {
-          setPreviewFrontUrl(frontUrl);
-          setPreviewBackUrl(backUrl);
-        }
-      } catch (err) {
-        console.error("Preview image capture failed:", err);
-      } finally {
-        if (isMounted) setIsLoadingPreview(false);
-      }
-    }
-    generatePreviewImages();
-    return () => { isMounted = false; };
-  }, [showPreviewModal, passport]);
 
   // 1b. Download Crisp Vector SVG (Never Pixelates)
   const handleDownloadSVG = async () => {
@@ -1124,15 +1095,6 @@ export function PassportManagementDashboard({
             </Button>
 
             <Button
-              onClick={() => setShowPreviewModal(true)}
-              variant="outline"
-              className="h-9 rounded-full px-3.5 font-bold text-xs gap-1.5 cursor-pointer border-border text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20"
-            >
-              <Maximize2 className="size-3.5" />
-              <span>Live Paper Preview</span>
-            </Button>
-
-            <Button
               onClick={handleDirectPrint}
               variant="outline"
               className="h-9 rounded-full px-3.5 font-bold text-xs gap-1.5 cursor-pointer border-border"
@@ -1287,8 +1249,8 @@ export function PassportManagementDashboard({
                 </div>
               </div>
 
-              {/* Academic Degree & Date of Birth */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Academic Degree, Blood Group & Date of Birth */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-foreground">Academic Degree</label>
                   <select
@@ -1317,6 +1279,21 @@ export function PassportManagementDashboard({
                       <span>{fieldErrors.academicDegree}</span>
                     </p>
                   )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-foreground">Blood Group</label>
+                  <select
+                    value={passport.bloodGroup || "O+"}
+                    onChange={(e) => setPassport({ ...passport, bloodGroup: e.target.value })}
+                    className="w-full h-9 rounded-xl border border-input bg-background px-3 text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  >
+                    {["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"].map((bg) => (
+                      <option key={bg} value={bg}>
+                        {bg} (POSITIVE/NEGATIVE)
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="space-y-1.5">
@@ -1773,65 +1750,69 @@ export function PassportManagementDashboard({
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-extrabold text-foreground tracking-tight flex items-center gap-1.5">
               <Eye className="size-3.5 text-emerald-600" />
-              <span>Live Passport Studio Stage</span>
+              <span>Live</span>
             </span>
 
             <div className="flex items-center gap-2">
               {/* Orientation Switcher */}
-              <div className="flex items-center gap-1 rounded-full border border-border bg-muted/50 p-1">
+              <div className="flex items-center gap-1 rounded-full border border-border/80 bg-muted/60 p-1 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setCardOrientation("portrait")}
                   className={cn(
-                    "px-2.5 py-0.5 rounded-full transition-all cursor-pointer text-[11px]",
+                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs font-semibold flex items-center gap-1.5",
                     cardOrientation === "portrait"
-                      ? "bg-emerald-700 text-white font-black shadow-xs"
+                      ? "bg-emerald-600 text-white font-bold shadow-xs"
                       : "text-muted-foreground hover:text-foreground",
                   )}
-                  title="Vertical Portrait Badge Mode (Default)"
+                  title="Vertical Portrait Badge Mode"
                 >
-                  📇 Vertical
+                  <RectangleVertical className="size-3.5" />
+                  <span>Vertical</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setCardOrientation("landscape")}
                   className={cn(
-                    "px-2.5 py-0.5 rounded-full transition-all cursor-pointer text-[11px]",
+                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs font-semibold flex items-center gap-1.5",
                     cardOrientation === "landscape"
-                      ? "bg-emerald-700 text-white font-black shadow-xs"
+                      ? "bg-emerald-600 text-white font-bold shadow-xs"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                   title="Landscape Wallet Card Mode"
                 >
-                  💳 Landscape
+                  <RectangleHorizontal className="size-3.5" />
+                  <span>Landscape</span>
                 </button>
               </div>
 
               {/* Front / Back Side Switcher */}
-              <div className="flex items-center gap-1 rounded-full border border-border bg-muted/50 p-1">
+              <div className="flex items-center gap-1 rounded-full border border-border/80 bg-muted/60 p-1 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setActiveSide("front")}
                   className={cn(
-                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs",
+                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs font-semibold flex items-center gap-1.5",
                     activeSide === "front"
-                      ? "bg-emerald-700 text-white font-black shadow-xs"
+                      ? "bg-emerald-600 text-white font-bold shadow-xs"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  📄 Front
+                  <CreditCard className="size-3.5" />
+                  <span>Front</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveSide("back")}
                   className={cn(
-                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs",
+                    "px-3 py-1 rounded-full transition-all cursor-pointer text-xs font-semibold flex items-center gap-1.5",
                     activeSide === "back"
-                      ? "bg-emerald-700 text-white font-black shadow-xs"
+                      ? "bg-emerald-600 text-white font-bold shadow-xs"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  🔄 Back
+                  <RotateCw className="size-3.5" />
+                  <span>Back</span>
                 </button>
               </div>
             </div>
@@ -1851,6 +1832,7 @@ export function PassportManagementDashboard({
               email={passport.email}
               phone={passport.phone}
               dateOfBirth={passport.dateOfBirth}
+              bloodGroup={passport.bloodGroup}
               avatarUrl={passport.avatarUrl || undefined}
               handle={passport.handle}
               academicDegree={passport.academicDegree}
@@ -1859,6 +1841,7 @@ export function PassportManagementDashboard({
               linkedInUrl={passport.linkedInUrl}
               verifiedCount={passport.verifiedCount}
               verificationToken={passport.verificationToken}
+              cardSide={activeSide}
               defaultSide={activeSide}
               orientation={cardOrientation}
             />
@@ -1909,160 +1892,6 @@ export function PassportManagementDashboard({
         </div>
       </div>
 
-      {/* ── Interactive Paper Live Preview Modal ── */}
-      {showPreviewModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in overflow-y-auto">
-          <div className="bg-card border border-border rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl relative my-auto">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div className="space-y-0.5">
-                <h3 className="font-black text-lg text-foreground flex items-center gap-2">
-                  <Eye className="size-5 text-emerald-600" />
-                  <span>Print &amp; Paper Live Preview</span>
-                </h3>
-                <p className="text-xs text-muted-foreground font-medium">
-                  {paperFormat.toUpperCase()} Sheet · Preset: <span className="font-bold text-foreground">{exportPreset.toUpperCase()}</span> · Cut Lines: {showCropMarks ? "ON" : "OFF"} · Watermark: {showWatermark ? "ON" : "OFF"}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowPreviewModal(false)}
-                className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-all"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            {/* Paper Canvas Simulation Container */}
-            <div className="flex justify-center bg-slate-200 dark:bg-slate-900 p-6 rounded-2xl overflow-hidden border border-border/60">
-              {/* Scaled Sheet Simulation (A4 Aspect Ratio) */}
-              <div className="w-[340px] h-[480px] bg-[#faf9f5] dark:bg-[#0b1614] rounded-lg shadow-xl border border-slate-300 dark:border-slate-700 p-4 relative flex flex-col justify-between overflow-hidden select-none">
-                {/* Optional Background Watermark */}
-                {showWatermark && (
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10 rotate-[35deg]">
-                    <span className="font-black text-lg text-emerald-900 dark:text-emerald-100 uppercase tracking-widest text-center">
-                      OFFICIAL ACADEMIC CREDENTIAL
-                    </span>
-                  </div>
-                )}
-
-                {/* Banner Header */}
-                <div className="text-center space-y-0.5 border-b border-emerald-900/30 pb-2">
-                  <h4 className="font-black text-[10px] text-emerald-900 dark:text-emerald-400">
-                    OFFICIAL ACADEMIC PASSPORT CARD
-                  </h4>
-                  <p className="text-[8px] text-slate-500 font-mono">
-                    IdentityOS Sovereign Network · Printable Credential
-                  </p>
-                </div>
-
-                {/* Dynamic Real Card Stage Content depending on exportPreset */}
-                <div className="my-auto flex items-center justify-center py-2 min-h-[260px]">
-                  {isLoadingPreview ? (
-                    <div className="flex flex-col items-center justify-center gap-2 py-12 text-emerald-800 dark:text-emerald-300 font-bold text-xs">
-                      <Loader2 className="size-7 animate-spin text-emerald-600" />
-                      <span>Generating Live High-DPI Paper Stage...</span>
-                    </div>
-                  ) : exportPreset === "a4-pair" ? (
-                    <div className="flex items-center gap-2.5 w-full justify-center">
-                      <div className="w-[125px] rounded-xl border border-emerald-600/40 bg-card p-1.5 text-center flex flex-col justify-between shadow-xs relative overflow-hidden">
-                        <span className="text-emerald-700 font-black text-[7px] mb-1">FRONT COVER</span>
-                        {previewFrontUrl && (
-                          <img src={previewFrontUrl} alt="Passport Front Cover" className="w-full rounded-md shadow-2xs border border-slate-200" />
-                        )}
-                        {showCropMarks && <div className="absolute inset-0 border border-dashed border-slate-400 pointer-events-none" />}
-                      </div>
-
-                      {showCropMarks && (
-                        <div className="h-[180px] border-r-2 border-dashed border-emerald-600 flex items-center justify-center px-0.5">
-                          <span className="text-[6px] font-black text-emerald-700 rotate-90 whitespace-nowrap">✂ Fold Line</span>
-                        </div>
-                      )}
-
-                      <div className="w-[125px] rounded-xl border border-emerald-600/40 bg-card p-1.5 text-center flex flex-col justify-between shadow-xs relative overflow-hidden">
-                        <span className="text-emerald-700 font-black text-[7px] mb-1">BACK COVER</span>
-                        {previewBackUrl && (
-                          <img src={previewBackUrl} alt="Passport Back Cover" className="w-full rounded-md shadow-2xs border border-slate-200" />
-                        )}
-                        {showCropMarks && <div className="absolute inset-0 border border-dashed border-slate-400 pointer-events-none" />}
-                      </div>
-                    </div>
-                  ) : exportPreset === "lanyard-badge" ? (
-                    <div className="w-[145px] rounded-xl border border-emerald-600/40 bg-card p-2 text-center flex flex-col justify-between shadow-xs relative overflow-hidden space-y-1.5">
-                      {/* Top Punch Slot Extension */}
-                      <div className="w-full bg-emerald-500/10 rounded-md py-1 border border-emerald-600/30 flex items-center justify-center gap-1">
-                        <div className="w-4 h-1.5 rounded-full border border-emerald-700 bg-white" />
-                        <span className="text-[6px] text-emerald-700 font-black">PUNCH HOLE HERE</span>
-                      </div>
-                      {previewFrontUrl && (
-                        <img src={previewFrontUrl} alt="Lanyard Badge" className="w-full rounded-lg shadow-2xs border border-slate-200" />
-                      )}
-                      {showCropMarks && <div className="absolute inset-0 border border-dashed border-slate-400 pointer-events-none" />}
-                    </div>
-                  ) : exportPreset === "badge-grid" ? (
-                    <div className="grid grid-cols-2 gap-2 w-full max-w-[280px]">
-                      {[...Array(6)].map((_, i) => (
-                        <div key={i} className="rounded-lg border border-slate-300 dark:border-slate-700 bg-card p-1 text-center flex flex-col justify-between relative shadow-2xs overflow-hidden">
-                          <span className="text-[5.5px] font-bold text-muted-foreground mb-0.5">Badge #{i + 1}</span>
-                          {previewFrontUrl && (
-                            <img src={previewFrontUrl} alt={`Badge #${i + 1}`} className="h-[55px] object-cover rounded shadow-2xs mx-auto border border-slate-200" />
-                          )}
-                          {showCropMarks && <div className="absolute inset-0 border border-dashed border-slate-400 pointer-events-none" />}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="w-[145px] rounded-2xl border border-emerald-600/40 bg-card p-2 text-center flex flex-col justify-between shadow-md relative overflow-hidden space-y-1">
-                      <span className="text-[7px] font-bold text-emerald-700">{activeSide === "back" ? "BACK SIDE LEDGER" : "FRONT PASSPORT COVER"}</span>
-                      {activeSide === "back" ? (
-                        previewBackUrl && <img src={previewBackUrl} alt="Passport Card" className="w-full rounded-xl shadow-xs border border-slate-200" />
-                      ) : (
-                        previewFrontUrl && <img src={previewFrontUrl} alt="Passport Card" className="w-full rounded-xl shadow-xs border border-slate-200" />
-                      )}
-                      {showCropMarks && <div className="absolute inset-0 border border-dashed border-slate-400 pointer-events-none" />}
-                    </div>
-                  )}
-                </div>
-
-                {/* Footer Banner */}
-                <div className="text-center text-[7px] font-mono text-slate-500 border-t border-slate-300 dark:border-slate-800 pt-1">
-                  Verification Hash: {passport.verificationToken} · 256-Bit Signed
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="flex items-center justify-between gap-3 pt-2">
-              <span className="text-xs font-bold text-muted-foreground flex items-center gap-1">
-                <Check className="size-3.5 text-emerald-600" />
-                <span>Ready for High-DPI Output</span>
-              </span>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  onClick={handleDirectPrint}
-                  variant="outline"
-                  className="h-9 rounded-xl px-4 font-extrabold text-xs gap-1.5 cursor-pointer border-border"
-                >
-                  <Printer className="size-3.5" />
-                  <span>Direct Print</span>
-                </Button>
-
-                <Button
-                  onClick={() => {
-                    setShowPreviewModal(false);
-                    handleDownloadPDF();
-                  }}
-                  className="h-9 rounded-xl px-5 font-extrabold text-xs bg-rose-600 hover:bg-rose-700 text-white shadow-sm border-0 cursor-pointer gap-1.5"
-                >
-                  <Download className="size-3.5" />
-                  <span>Download PDF Document</span>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

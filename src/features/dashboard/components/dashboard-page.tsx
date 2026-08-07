@@ -59,6 +59,9 @@ export function DashboardPage({
 
   const [passportInfo, setPassportInfo] = useState<{
     name: string;
+    email?: string;
+    phone?: string;
+    dateOfBirth?: string;
     avatarUrl?: string | null;
     handle: string;
     headline: string;
@@ -69,6 +72,9 @@ export function DashboardPage({
     verificationToken: string;
   }>({
     name: initialName,
+    email: "moparapairayat@gmail.com",
+    phone: "+880 1700-000000",
+    dateOfBirth: "12 AUG 2000",
     avatarUrl: initialAvatarUrl,
     handle: initialHandle,
     headline: initialHeadline || "Verified Digital Identity",
@@ -128,6 +134,9 @@ export function DashboardPage({
               ...prev,
               ...data.passport,
               name: data.passport.name || prev.name,
+              email: data.passport.email || prev.email,
+              phone: data.passport.phone || prev.phone,
+              dateOfBirth: data.passport.dateOfBirth || prev.dateOfBirth,
               avatarUrl: data.passport.image ?? prev.avatarUrl,
               location: data.passport.location ?? prev.location,
               githubUrl: data.passport.githubUrl ?? prev.githubUrl,
@@ -372,7 +381,7 @@ export function DashboardPage({
       {/* ── Row 1: 4 Stat Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 shrink-0">
         {/* Card 1: Dark Green Highlight */}
-        <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-4.5 h-36.25 shadow-md flex flex-col justify-between relative overflow-hidden group">
+        <div className="rounded-3xl bg-emerald-800 dark:bg-emerald-900 text-white p-4.5 h-36.25 shadow-md flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-45 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -404,7 +413,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 2 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -436,7 +445,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 3 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -468,7 +477,7 @@ export function DashboardPage({
         </div>
 
         {/* Card 4 */}
-        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-600/40 transition-colors">
+        <div className="rounded-3xl border border-border/80 bg-card p-4.5 h-36.25 shadow-sm flex flex-col justify-between relative overflow-hidden isolate [transform:translateZ(0)] group hover:border-emerald-600/40 transition-colors">
           {/* Wavy Ribbon Swirl Background */}
           <svg viewBox="0 0 200 100" className="absolute inset-0 size-full object-cover opacity-35 dark:opacity-20 pointer-events-none" preserveAspectRatio="none">
             {[...Array(14)].map((_, i) => (
@@ -703,9 +712,12 @@ export function DashboardPage({
         </div>
 
         {/* Right Section (4 columns): Dedicated Vertical Digital Identity Passport Card */}
-        <div className="col-span-12 lg:col-span-4 h-auto lg:h-full min-h-0 overflow-hidden">
+        <div className="col-span-12 lg:col-span-4 h-auto w-full flex flex-col items-center justify-start min-h-0">
           <DigitalIdentityPassport
             name={passportInfo.name}
+            email={passportInfo.email}
+            phone={passportInfo.phone}
+            dateOfBirth={passportInfo.dateOfBirth}
             avatarUrl={passportInfo.avatarUrl || undefined}
             handle={passportInfo.handle}
             headline={passportInfo.headline}
@@ -777,6 +789,9 @@ export function DashboardPage({
           >
             <DigitalIdentityPassport
               name={passportInfo.name}
+              email={passportInfo.email}
+              phone={passportInfo.phone}
+              dateOfBirth={passportInfo.dateOfBirth}
               avatarUrl={passportInfo.avatarUrl || undefined}
               handle={passportInfo.handle}
               headline={passportInfo.headline}

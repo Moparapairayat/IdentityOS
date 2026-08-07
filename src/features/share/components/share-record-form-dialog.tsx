@@ -105,7 +105,7 @@ export function ShareRecordFormDialog({
       setCustomMessage(initialData.customMessage || "");
       setAllowedModules(initialData.allowedModules || []);
     } else {
-      setShareTitle("");
+      setShareTitle("Verified Identity Access Package");
       setTargetRecipient("");
       setRecipientType("EMPLOYER");
       setPermissionType("VIEW_ONLY");
@@ -134,10 +134,12 @@ export function ShareRecordFormDialog({
     e.preventDefault();
     setErrorMsg(null);
 
+    const finalTitle = shareTitle.trim() || "Verified Identity Access Package";
+
     try {
       setIsSubmitting(true);
       const parsed = shareLinkSchema.parse({
-        title: shareTitle,
+        title: finalTitle,
         targetRecipient: targetRecipient || undefined,
         recipientType,
         permissionType,
@@ -159,10 +161,13 @@ export function ShareRecordFormDialog({
       await onSubmit(parsed);
       onClose();
     } catch (err: any) {
-      if (err.errors && err.errors[0]?.message) {
-        setErrorMsg(err.errors[0].message);
+      setActiveTab("general");
+      if (err.errors && Array.isArray(err.errors) && err.errors[0]) {
+        const issue = err.errors[0];
+        const msg = typeof issue === "string" ? issue : issue.message || "Please check form inputs.";
+        setErrorMsg(msg);
       } else {
-        setErrorMsg(err.message || "Failed to save share link");
+        setErrorMsg(typeof err === "string" ? err : err.message || "Failed to save share link");
       }
     } finally {
       setIsSubmitting(false);

@@ -26,15 +26,15 @@ export function ProfileStrengthCard({
   const getStatusDetails = (val: number) => {
     if (val >= 100) {
       return {
-        badgeLabel: "👑 Verified Identity",
+        badgeLabel: "Verified Identity",
         badgeBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
         message: "Your identity ledger is fully complete & verified!",
-        icon: Sparkles,
+        icon: ShieldCheck,
       };
     }
     if (val >= 80) {
       return {
-        badgeLabel: "⚡ High Verification",
+        badgeLabel: "High Verification",
         badgeBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
         message: "Almost there! Complete the final details for maximum trust.",
         icon: TrendingUp,
@@ -42,14 +42,14 @@ export function ProfileStrengthCard({
     }
     if (val >= 50) {
       return {
-        badgeLabel: "🌱 Growing Identity",
+        badgeLabel: "Growing Identity",
         badgeBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30",
         message: "Solid foundation! Add a bio and social links to elevate your passport.",
         icon: ShieldCheck,
       };
     }
     return {
-      badgeLabel: "✨ Starter Profile",
+      badgeLabel: "Starter Profile",
       badgeBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30",
       message: "Let's personalize your verified digital identity profile.",
       icon: ShieldCheck,
@@ -125,7 +125,7 @@ export function ProfileStrengthCard({
         {score < 100 && (
           <div className="pt-2 border-t border-emerald-500/15 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-              <Sparkles className="size-3.5 text-emerald-500 animate-pulse" />
+              <TrendingUp className="size-3.5 text-emerald-600" />
               <span>Recommended actions to reach 100%:</span>
             </div>
 

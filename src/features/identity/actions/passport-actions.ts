@@ -10,6 +10,8 @@ export interface PassportUpdateValues {
   avatarUrl?: string;
   handle: string;
   location?: string;
+  phone?: string;
+  academicDegree?: string;
   githubUrl?: string;
   linkedInUrl?: string;
 }
@@ -39,12 +41,16 @@ export async function updatePassportAction(values: PassportUpdateValues) {
         userId,
         handle: cleanHandle,
         location: values.location || null,
+        phone: values.phone || null,
+        headline: values.academicDegree || null,
         github: values.githubUrl || null,
         linkedIn: values.linkedInUrl || null,
       },
       update: {
         handle: cleanHandle,
         location: values.location || null,
+        phone: values.phone || null,
+        headline: values.academicDegree || null,
         github: values.githubUrl || null,
         linkedIn: values.linkedInUrl || null,
       },
@@ -62,6 +68,8 @@ export async function updatePassportAction(values: PassportUpdateValues) {
   revalidatePath("/passport");
   revalidatePath("/dashboard");
   revalidatePath("/profile");
+  revalidatePath("/access/[token]", "page");
+  revalidatePath("/[handle]", "page");
   revalidatePath("/", "layout");
 
   return { success: true };

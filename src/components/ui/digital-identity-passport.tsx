@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { ShieldCheck, QrCode, Check, Fingerprint, Github, Linkedin } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface DigitalIdentityPassportProps {
   name: string;
@@ -18,7 +19,9 @@ interface DigitalIdentityPassportProps {
   verificationToken?: string;
   verifiedCount?: number;
   academicDegree?: string;
+  bloodGroup?: string;
   className?: string;
+  cardSide?: "front" | "back";
   defaultSide?: "front" | "back";
   orientation?: "portrait" | "landscape";
 }
@@ -137,7 +140,9 @@ export function DigitalIdentityPassport({
   trustIndex = 98,
   verificationToken = "IDV-99482757933",
   academicDegree = "M.Sc in CS",
+  bloodGroup = "O+",
   className = "",
+  cardSide: controlledCardSide,
   defaultSide = "front",
   orientation = "portrait",
 }: DigitalIdentityPassportProps) {
@@ -214,7 +219,10 @@ export function DigitalIdentityPassport({
     /* ── LANDSCAPE WALLET CARD VERSION (ISO/IEC 7810 ID-1 STANDARD 85.6mm x 53.98mm) ── */
     return (
       <div
-        className={`rounded-2xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 shadow-md flex flex-col justify-between overflow-hidden relative aspect-[85.6/53.98] w-full max-w-full ${className}`}
+        className={cn(
+          "rounded-2xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 shadow-md flex flex-col justify-between overflow-hidden relative aspect-[85.6/53.98] w-full max-w-full",
+          className
+        )}
       >
         {/* Official IdentityOS Guilloche Wave Header Pattern */}
         <svg
@@ -322,7 +330,7 @@ export function DigitalIdentityPassport({
                       BLOOD GROUP
                     </span>
                     <span className="text-[8.5px] font-mono font-black text-rose-600 dark:text-rose-400 block truncate">
-                      O+ (POSITIVE)
+                      {bloodGroup || "O+"}
                     </span>
                   </div>
 
@@ -525,7 +533,10 @@ export function DigitalIdentityPassport({
   /* ── DEFAULT PORTRAIT VERSION (EXACT UNTOUCHED ORIGINAL PORTRAIT BADGE) ── */
   return (
     <div
-      className={`rounded-2xl border border-slate-300/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 shadow-md flex flex-col justify-between overflow-hidden relative aspect-[53.98/85.6] w-full max-w-full ${className}`}
+      className={cn(
+        "rounded-2xl border border-slate-300/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 shadow-md flex flex-col justify-between overflow-hidden relative aspect-[53.98/85.6] w-full max-w-full",
+        className
+      )}
     >
       {/* Official IdentityOS Guilloche Wave Header Pattern */}
       <svg
@@ -585,11 +596,11 @@ export function DigitalIdentityPassport({
               </div>
 
               <div className="relative z-10 space-y-1.5">
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                <div className="flex items-start justify-between py-1 gap-2">
+                  <span className="text-[8.5px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase shrink-0 pt-0.5">
                     REGISTERED LOCATION
                   </span>
-                  <span className="text-[10px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-wide truncate max-w-[170px] text-right">
+                  <span className="text-[9px] font-mono font-black text-slate-900 dark:text-slate-100 tracking-tight text-right leading-tight break-words max-w-[210px]" title={cleanLocation}>
                     {cleanLocation}
                   </span>
                 </div>
@@ -635,7 +646,7 @@ export function DigitalIdentityPassport({
                     BLOOD GROUP
                   </span>
                   <span className="text-[10px] font-mono font-black text-rose-600 dark:text-rose-400 tracking-wide">
-                    O+ (POSITIVE)
+                    {bloodGroup || "O+"}
                   </span>
                 </div>
 
