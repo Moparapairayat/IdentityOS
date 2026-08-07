@@ -103,9 +103,4 @@ export async function proxy(request: NextRequest) {
   }
 }
 
-export const config = {
-  runtime: "nodejs",
-  matcher: [
-    "/((?!_next/static|_next/image|api/auth|api/setup/status|api/share/access|api/wallet).*)",
-  ],
-};
+// Matcher configured in next.config.ts for Next.js 16 proxy compatibility
