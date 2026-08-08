@@ -40,10 +40,6 @@ export async function updateProfile(values: ProfileValues) {
       where: { id: session.user.id },
       data: { name: data.name, email: data.email, image: data.image || null, emailVerified: true },
     }),
-    prisma.account.updateMany({
-      where: { userId: session.user.id },
-      data: { accountId: data.email },
-    }),
     prisma.ownerProfile.upsert({
       where: { userId: session.user.id },
       create: { userId: session.user.id, ...profile },
@@ -51,6 +47,7 @@ export async function updateProfile(values: ProfileValues) {
     }),
   ]);
   revalidatePath("/profile");
+  revalidatePath("/passport");
   revalidatePath("/dashboard");
   revalidatePath("/", "layout");
 }

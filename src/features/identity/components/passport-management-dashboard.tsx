@@ -201,6 +201,9 @@ interface PassportManagementDashboardProps {
   initialLocation?: string;
   initialGithubUrl?: string;
   initialLinkedInUrl?: string;
+  initialVerificationToken?: string;
+  initialVerifiedCount?: number;
+  initialTrustIndex?: number;
 }
 
 export function PassportManagementDashboard({
@@ -214,6 +217,9 @@ export function PassportManagementDashboard({
   initialLocation = "BANGLADESH (GLOBAL)",
   initialGithubUrl = "",
   initialLinkedInUrl = "",
+  initialVerificationToken = "IDV-99482757933",
+  initialVerifiedCount = 14,
+  initialTrustIndex = 98,
 }: PassportManagementDashboardProps) {
   const [passport, setPassport] = useState<PassportData>({
     name: initialName,
@@ -225,10 +231,10 @@ export function PassportManagementDashboard({
     handle: initialHandle,
     academicDegree: "M.SC COMPUTER SCIENCE",
     location: initialLocation,
-    verificationToken: "IDV-99482757933",
+    verificationToken: initialVerificationToken,
     githubUrl: initialGithubUrl,
     linkedInUrl: initialLinkedInUrl,
-    verifiedCount: 14,
+    verifiedCount: initialVerifiedCount,
   });
 
   const [isSaving, setIsSaving] = useState(false);

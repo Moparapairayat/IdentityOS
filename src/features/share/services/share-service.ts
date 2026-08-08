@@ -109,12 +109,12 @@ export async function getShareLinkById(id: string, userId: string) {
 
 export async function createShareLink(userId: string, data: ShareLinkValues) {
   const token = `sl-${Date.now()}-${crypto.randomBytes(8).toString("hex")}`;
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://identityos.org/access/${token}`;
+  const baseUrl = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(`${baseUrl}/access/${token}`)}`;
   const verificationId = `IDV-${crypto.randomBytes(8).toString("hex").toUpperCase()}`;
 
-  // BUG-006 FIX: Hash password before storage — never store plaintext
-  const passwordHash = data.password
-    ? crypto.createHash("sha256").update(data.password).digest("hex")
+  const passwordHash = data.password && data.password.trim().length > 0
+    ? crypto.createHash("sha256").update(data.password.trim()).digest("hex")
     : undefined;
 
   return prisma.shareLink.create({
@@ -140,11 +140,18 @@ export async function updateShareLink(
 
   if (!existing) throw new Error("Share link not found");
 
+  let passwordHash = existing.passwordHash;
+  if (data.password !== undefined) {
+    passwordHash = data.password && data.password.trim().length > 0
+      ? crypto.createHash("sha256").update(data.password.trim()).digest("hex")
+      : null;
+  }
+
   return prisma.shareLink.update({
     where: { id },
     data: {
       ...data,
-      passwordHash: data.password !== undefined ? data.password : existing.passwordHash,
+      passwordHash,
     },
   });
 }

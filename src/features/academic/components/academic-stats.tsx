@@ -69,7 +69,7 @@ export function AcademicStats({ stats }: AcademicStatsProps) {
         </div>
         <div className="relative z-10 space-y-2">
           <span className="text-5xl font-extrabold text-foreground tracking-tight leading-none">
-            {stats.averageCGPA > 0 ? stats.averageCGPA.toFixed(2) : "4.00"}
+            {stats.averageCGPA > 0 ? stats.averageCGPA.toFixed(2) : "0.00"}
           </span>
           <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
             <span className="inline-flex items-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 font-bold text-[10px]">{stats.creditsEarned} Credits</span>

@@ -149,55 +149,65 @@ export async function getAcademicRecordById(id: string, userId: string) {
 export async function createAcademicRecord(userId: string, data: AcademicRecordValues) {
   const { semesters, attachments, ...recordData } = data;
 
-  return prisma.academicRecord.create({
-    data: {
-      ...recordData,
-      userId,
-      semesters: semesters && semesters.length > 0
-        ? {
-            create: semesters.map((sem) => ({
-              semesterNumber: sem.semesterNumber,
-              semesterName: sem.semesterName,
-              academicYear: sem.academicYear,
-              credits: sem.credits,
-              cgpa: sem.cgpa,
-              resultStatus: sem.resultStatus,
-              remarks: sem.remarks,
-              courses: sem.courses && sem.courses.length > 0
-                ? {
-                    create: sem.courses.map((course) => ({
-                      academicRecordId: "", // Prisma handles context relation
-                      courseCode: course.courseCode,
-                      courseName: course.courseName,
-                      credit: course.credit,
-                      grade: course.grade,
-                      gradePoint: course.gradePoint,
-                      instructor: course.instructor,
-                      remarks: course.remarks,
-                    })),
-                  }
-                : undefined,
-            })),
-          }
-        : undefined,
-      attachments: attachments && attachments.length > 0
-        ? {
-            create: attachments.map((att) => ({
-              title: att.title,
-              category: att.category,
-              fileUrl: att.fileUrl,
-              fileName: att.fileName,
-              fileType: att.fileType,
-              fileSize: att.fileSize,
-            })),
-          }
-        : undefined,
-    },
-    include: {
-      semesters: { include: { courses: true } },
-      attachments: true,
-      transcripts: true,
-    },
+  return prisma.$transaction(async (tx) => {
+    const record = await tx.academicRecord.create({
+      data: {
+        ...recordData,
+        userId,
+        attachments: attachments && attachments.length > 0
+          ? {
+              create: attachments.map((att) => ({
+                title: att.title,
+                category: att.category,
+                fileUrl: att.fileUrl,
+                fileName: att.fileName,
+                fileType: att.fileType,
+                fileSize: att.fileSize,
+              })),
+            }
+          : undefined,
+      },
+    });
+
+    if (semesters && semesters.length > 0) {
+      for (const sem of semesters) {
+        await tx.academicSemester.create({
+          data: {
+            academicRecordId: record.id,
+            semesterNumber: sem.semesterNumber,
+            semesterName: sem.semesterName,
+            academicYear: sem.academicYear,
+            credits: sem.credits,
+            cgpa: sem.cgpa,
+            resultStatus: sem.resultStatus,
+            remarks: sem.remarks,
+            courses: sem.courses && sem.courses.length > 0
+              ? {
+                  create: sem.courses.map((course) => ({
+                    academicRecordId: record.id,
+                    courseCode: course.courseCode,
+                    courseName: course.courseName,
+                    credit: course.credit,
+                    grade: course.grade,
+                    gradePoint: course.gradePoint,
+                    instructor: course.instructor,
+                    remarks: course.remarks,
+                  })),
+                }
+              : undefined,
+          },
+        });
+      }
+    }
+
+    return tx.academicRecord.findUnique({
+      where: { id: record.id },
+      include: {
+        semesters: { include: { courses: true } },
+        attachments: true,
+        transcripts: true,
+      },
+    });
   });
 }
 

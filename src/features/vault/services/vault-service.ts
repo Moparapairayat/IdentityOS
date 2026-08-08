@@ -266,9 +266,10 @@ export async function getVaultAnalytics(userId: string) {
   const verifiedCount = docs.filter((d) => d.integrityStatus === "VERIFIED").length;
   const unverifiedCount = docs.filter((d) => d.integrityStatus === "UNVERIFIED").length;
 
-  // Vault security score
-  const securedDocs = docs.filter((d) => d.isPasswordProtected || !d.allowDownload || d.visibility === "PRIVATE").length;
-  const vaultSecurityScore = totalDocs > 0 ? Math.round((verifiedCount * 0.4 + securedDocs * 0.6) / totalDocs * 100) : 0;
+  // Vault security score (Harmonized with computeDocumentSecurityScore)
+  const vaultSecurityScore = totalDocs > 0
+    ? Math.round(docs.reduce((acc, d) => acc + computeDocumentSecurityScore(d), 0) / totalDocs)
+    : 0;
 
   // Category breakdown
   const categoryBreakdown: Record<string, number> = {};

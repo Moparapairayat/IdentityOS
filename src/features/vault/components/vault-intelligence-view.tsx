@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Brain, ShieldCheck, AlertTriangle, Clock, CheckCircle2, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { analyzeVaultIntelligenceAction } from "@/features/vault/actions/vault-actions";
 
 export function VaultIntelligenceView() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [data, setData]           = useState<any | null>(null);
 
-  const runAudit = async () => {
+  const runAudit = useCallback(async () => {
     setIsLoading(true);
     try {
       const res = await analyzeVaultIntelligenceAction();
@@ -18,7 +18,11 @@ export function VaultIntelligenceView() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    runAudit();
+  }, [runAudit]);
 
   return (
     <div className="space-y-6">

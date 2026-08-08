@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import type { Metadata } from "next";
 import { PassportManagementDashboard } from "@/features/identity/components/passport-management-dashboard";
 import { requireOwner } from "@/lib/auth/require-owner";
@@ -10,20 +11,38 @@ export const metadata: Metadata = {
 
 export default async function PassportPage() {
   const session = await requireOwner();
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      name: true,
-      email: true,
-      image: true,
-      ownerProfile: {
-        select: { handle: true, location: true, phone: true, github: true, linkedIn: true },
+  const userId = session.user.id;
+
+  const [user, academicCount, certCount, paperCount, projCount, skillCount] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        name: true,
+        email: true,
+        image: true,
+        ownerProfile: {
+          select: { handle: true, location: true, phone: true, github: true, linkedIn: true },
+        },
       },
-    },
-  });
+    }),
+    prisma.academicRecord.count({ where: { userId, deletedAt: null } }),
+    prisma.professionalCertificate.count({ where: { userId, deletedAt: null } }),
+    prisma.researchPaper.count({ where: { userId, deletedAt: null } }),
+    prisma.project.count({ where: { userId, deletedAt: null } }),
+    prisma.skill.count({ where: { userId, deletedAt: null } }),
+  ]);
 
   const rawHandle = user?.ownerProfile?.handle || session.user.email?.split("@")[0] || "identity";
   const handle = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+
+  const verifiedRecordsCount = academicCount + certCount + paperCount + projCount + skillCount;
+  const tokenHash = crypto.createHash("sha256").update(`${userId}:${rawHandle}`).digest("hex").substring(0, 11).toUpperCase();
+  const verificationToken = `IDV-${tokenHash}`;
+
+  // Trust Index score calculation based on profile completeness & record count
+  const baseScore = 70;
+  const bonus = Math.min(28, verifiedRecordsCount * 3 + (user?.ownerProfile?.github ? 5 : 0) + (user?.ownerProfile?.linkedIn ? 5 : 0));
+  const trustIndex = Math.min(99, baseScore + bonus);
 
   return (
     <PassportManagementDashboard
@@ -35,6 +54,9 @@ export default async function PassportPage() {
       initialLocation={user?.ownerProfile?.location || "BANGLADESH (GLOBAL)"}
       initialGithubUrl={user?.ownerProfile?.github || ""}
       initialLinkedInUrl={user?.ownerProfile?.linkedIn || ""}
+      initialVerificationToken={verificationToken}
+      initialVerifiedCount={Math.max(1, verifiedRecordsCount)}
+      initialTrustIndex={trustIndex}
     />
   );
 }

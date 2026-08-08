@@ -46,6 +46,7 @@ model User {
   auditLogs         SystemAuditLog[]
   vaultDocuments    VaultDocument[]
   vaultAuditLogs    VaultAuditLog[]
+  organizations     Organization[]
 
   @@map("users")
 }
@@ -1552,6 +1553,35 @@ model VaultAuditLog {
   @@index([documentId])
   @@index([action])
   @@map("vault_audit_logs")
+}
+
+enum OrganizationCategory {
+  UNIVERSITY_COLLEGE
+  COMPANY_EMPLOYER
+  ONLINE_PLATFORM
+  CERTIFICATION_BODY
+  OTHER
+}
+
+model Organization {
+  id          String               @id @default(uuid())
+  userId      String               @map("user_id")
+  name        String
+  code        String?
+  logoUrl     String?              @map("logo_url")
+  websiteUrl  String?              @map("website_url")
+  category    OrganizationCategory @default(OTHER)
+  country     String?
+  description String?
+  isVerified  Boolean              @default(false) @map("is_verified")
+  createdAt   DateTime             @default(now()) @map("created_at")
+  updatedAt   DateTime             @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@map("organizations")
 }
 
 

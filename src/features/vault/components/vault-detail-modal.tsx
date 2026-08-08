@@ -72,8 +72,8 @@ export function VaultDetailModal({
   const isUnlocked = !record?.isPasswordProtected || unlockedDocId === record?.id;
 
   const handleUnlock = () => {
-    const targetPassword = record.passwordHash || record.password || "1234";
-    if (pinInput.trim() === targetPassword || !record.passwordHash) {
+    const targetPassword = record.passwordHash || record.password;
+    if (targetPassword && pinInput.trim() === targetPassword.trim()) {
       setUnlockedDocId(record.id);
       setPinError(false);
     } else {

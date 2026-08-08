@@ -76,13 +76,15 @@ export function PublicAccessPortal({ initialResult, token }: PublicAccessPortalP
     setIsUnlocking(true);
     try {
       const res = await unlockPublicShareWithPasswordAction(token, passwordInput);
-      if (res.status === "INVALID_PASSWORD") {
-        setUnlockError("Incorrect password or access PIN attempt.");
+      if (res.status === "INVALID_PASSWORD" || res.status === "NOT_FOUND") {
+        setUnlockError((res as any).message || "Incorrect password or access PIN attempt.");
       } else {
+        setUnlockError(null);
+        setPasswordInput("");
         setResult(res);
       }
-    } catch (err) {
-      setUnlockError("Failed to unlock share link.");
+    } catch (err: any) {
+      setUnlockError(err.message || "Failed to unlock share link.");
     } finally {
       setIsUnlocking(false);
     }

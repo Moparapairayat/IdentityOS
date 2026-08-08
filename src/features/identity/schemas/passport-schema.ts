@@ -11,8 +11,14 @@ export const passportSchema = z.object({
   handle: z
     .string()
     .trim()
-    .min(3, "Identity Handle must be at least 3 characters.")
-    .regex(/^@?[a-zA-Z0-9_-]+$/, "Handle should contain letters, numbers, hyphens or underscores."),
+    .transform((val) => val.replace(/^@+/, ""))
+    .pipe(
+      z
+        .string()
+        .min(3, "Identity Handle must be at least 3 characters.")
+        .max(40)
+        .regex(/^[a-zA-Z0-9_-]+$/, "Handle should contain letters, numbers, hyphens or underscores.")
+    ),
   phone: z.string().trim().min(6, "Mobile phone number must contain at least 6 digits."),
   academicDegree: z.string().trim().min(2, "Academic Degree is required."),
   dateOfBirth: z.string().trim().min(5, "Date of Birth is required."),

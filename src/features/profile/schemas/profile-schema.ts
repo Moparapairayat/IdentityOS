@@ -8,9 +8,14 @@ export const profileSchema = z.object({
   handle: z
     .string()
     .trim()
-    .min(3, "Use at least 3 characters.")
-    .max(40)
-    .regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers, and hyphens only."),
+    .transform((val) => val.replace(/^@+/, ""))
+    .pipe(
+      z
+        .string()
+        .min(3, "Use at least 3 characters.")
+        .max(40)
+        .regex(/^[a-zA-Z0-9_-]+$/, "Use letters, numbers, hyphens, and underscores only.")
+    ),
   headline: z.string().trim().max(160),
   bio: z.string().trim().max(1_500),
   location: z.string().trim().max(120),

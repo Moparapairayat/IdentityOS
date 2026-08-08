@@ -314,7 +314,7 @@ export async function analyzeCertificateTrustScore(userId: string) {
   });
 
   const verifiedCount = records.filter((r) => r.verificationStatus === "VERIFIED").length;
-  const trustScore = records.length > 0 ? Math.round((verifiedCount / records.length) * 100) : 98;
+  const trustScore = records.length > 0 ? Math.round((verifiedCount / records.length) * 100) : 0;
 
   return {
     trustScore,

@@ -27,6 +27,13 @@ export async function updatePassportAction(values: PassportUpdateValues) {
 
   const cleanHandle = values.handle ? values.handle.replace(/^@+/, "") : "identity";
 
+  const existingProfile = await prisma.ownerProfile.findUnique({
+    where: { userId },
+    select: { headline: true },
+  });
+
+  const headlineToSave = existingProfile?.headline || values.academicDegree || "IdentityOS Sovereign Owner";
+
   await prisma.$transaction([
     prisma.user.update({
       where: { id: userId },
@@ -42,7 +49,7 @@ export async function updatePassportAction(values: PassportUpdateValues) {
         handle: cleanHandle,
         location: values.location || null,
         phone: values.phone || null,
-        headline: values.academicDegree || null,
+        headline: headlineToSave,
         github: values.githubUrl || null,
         linkedIn: values.linkedInUrl || null,
       },
@@ -50,7 +57,7 @@ export async function updatePassportAction(values: PassportUpdateValues) {
         handle: cleanHandle,
         location: values.location || null,
         phone: values.phone || null,
-        headline: values.academicDegree || null,
+        headline: headlineToSave,
         github: values.githubUrl || null,
         linkedIn: values.linkedInUrl || null,
       },

@@ -90,11 +90,11 @@ export function DashboardPage({
     securityScore: string;
     trustIndex: number;
   }>({
-    totalCredentials: 24,
-    verifiedProofs: 18,
-    academicDegrees: 12,
+    totalCredentials: 0,
+    verifiedProofs: 0,
+    academicDegrees: 0,
     securityScore: "100%",
-    trustIndex: 98,
+    trustIndex: 0,
   });
 
   const [barData, setBarData] = useState([

@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AcademicRecordValues, academicRecordSchema } from "../schemas/academic-schema";
+import { OrganizationSelectInput } from "@/features/organizations/components/organization-select-input";
 
 interface AcademicRecordFormDialogProps {
   isOpen: boolean;
@@ -85,6 +86,7 @@ export function AcademicRecordFormDialog({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Form states
+  const [issuerSelect, setIssuerSelect] = useState("Custom Organization");
   const [institution, setInstitution] = useState("");
   const [institutionLogo, setInstitutionLogo] = useState("");
   const [country, setCountry] = useState("");
@@ -386,18 +388,18 @@ export function AcademicRecordFormDialog({
 
             {/* TAB 1: INSTITUTION & LEVEL */}
             <TabsContent value="basic" className="space-y-3 pt-3">
+              <OrganizationSelectInput
+                issuer={issuerSelect}
+                setIssuer={setIssuerSelect}
+                customIssuer={institution}
+                setCustomIssuer={setInstitution}
+                issuerLogo={institutionLogo}
+                setIssuerLogo={setInstitutionLogo}
+                label="University / Institution *"
+                categoryFilter="UNIVERSITY_COLLEGE"
+              />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Institution Name *
-                  </label>
-                  <Input
-                    placeholder="e.g. Stanford University"
-                    value={institution}
-                    onChange={(e) => setInstitution(e.target.value)}
-                    required
-                  />
-                </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground mb-1 block">
                     Education Level *
@@ -408,41 +410,28 @@ export function AcademicRecordFormDialog({
                     options={educationLevelOptions}
                   />
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground mb-1 block">
                     Country *
                   </label>
                   <Input
-                    placeholder="e.g. United States"
+                    placeholder="e.g. United States / Bangladesh"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     required
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground mb-1 block">
                     City / Location
                   </label>
                   <Input
-                    placeholder="e.g. Stanford, CA"
+                    placeholder="e.g. Dhaka, Bangladesh"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                  />
-                </div>
-              </div>
-
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Institution Logo URL
-                  </label>
-                  <Input
-                    placeholder="https://..."
-                    value={institutionLogo}
-                    onChange={(e) => setInstitutionLogo(e.target.value)}
                   />
                 </div>
                 <div>

@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Bot, Sparkles, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ShareAiAssistantView() {
-  const [isScanning, setIsScanning] = useState(false);
+  const [isScanning, setIsScanning] = useState(true);
   const [privacyResult, setPrivacyResult] = useState<any | null>(null);
 
-  const handleRunPrivacyAudit = async () => {
+  const handleRunPrivacyAudit = useCallback(async () => {
     setIsScanning(true);
     try {
       const { runAiPrivacyCheckAction } = await import("@/features/share/actions/share-actions");
@@ -19,7 +19,11 @@ export function ShareAiAssistantView() {
     } finally {
       setIsScanning(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    handleRunPrivacyAudit();
+  }, [handleRunPrivacyAudit]);
 
   return (
     <div className="space-y-6 rounded-3xl border border-emerald-500/30 bg-emerald-950/20 p-6 shadow-sm">

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Award, RefreshCw } from "lucide-react";
+import { Plus, Award, RefreshCw, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
+import { OrganizationManagerDialog } from "@/features/organizations/components/organization-manager-dialog";
 import {
   archiveCertificateAction,
   createCertificateAction,
@@ -62,6 +63,8 @@ export function CertificateDashboard() {
 
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [selectedForDetail, setSelectedForDetail] = useState<any | null>(null);
+
+  const [isOrgManagerOpen, setIsOrgManagerOpen] = useState(false);
 
   const loadData = useCallback(async () => {
     setIsLoading(true);
@@ -170,6 +173,14 @@ export function CertificateDashboard() {
             <Button
               variant="outline"
               size="sm"
+              onClick={() => setIsOrgManagerOpen(true)}
+              className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-primary/20 text-primary hover:bg-primary/10"
+            >
+              <Building2 className="size-3.5" /> Organizations
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => loadData()}
               disabled={isLoading}
               className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-emerald-800/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
@@ -247,6 +258,7 @@ export function CertificateDashboard() {
         onClose={() => setIsFormOpen(false)}
         onSubmit={handleCreateSubmit}
         initialData={selectedForEdit}
+        existingRecords={records}
         title={selectedForEdit ? "Edit Certificate Record" : "Add New Professional Certificate"}
       />
 
@@ -255,6 +267,12 @@ export function CertificateDashboard() {
         isOpen={isDetailOpen}
         onClose={() => setIsDetailOpen(false)}
         record={selectedForDetail}
+      />
+
+      {/* Organization Manager Modal */}
+      <OrganizationManagerDialog
+        isOpen={isOrgManagerOpen}
+        onClose={() => setIsOrgManagerOpen(false)}
       />
     </section>
   );

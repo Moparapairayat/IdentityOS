@@ -8,14 +8,33 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CertificateRecordValues, certificateRecordSchema } from "../schemas/certificate-schema";
+import { OrganizationSelectInput } from "@/features/organizations/components/organization-select-input";
 
 interface CertificateRecordFormDialogProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (values: CertificateRecordValues) => Promise<void>;
   initialData?: any;
+  existingRecords?: any[];
   title: string;
 }
+
+const DEFAULT_ISSUER_LOGOS: Record<string, string> = {
+  Google: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+  Microsoft: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
+  AWS: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+  "Amazon Web Services (AWS)": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+  Cisco: "https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg",
+  IBM: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+  Oracle: "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg",
+  Meta: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg",
+  Coursera: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
+  edX: "https://upload.wikimedia.org/wikipedia/commons/8/8f/EdX_logo.svg",
+  Udemy: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Udemy_logo.svg",
+  DataCamp: "https://upload.wikimedia.org/wikipedia/commons/0/0e/DataCamp_logo.svg",
+  "LinkedIn Learning": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+  Codecademy: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Codecademy.svg",
+};
 
 const categoryOptions = [
   { value: "PROFESSIONAL", label: "Professional Certification" },
@@ -81,6 +100,7 @@ export function CertificateRecordFormDialog({
   onClose,
   onSubmit,
   initialData,
+  existingRecords,
   title,
 }: CertificateRecordFormDialogProps) {
   const [activeTab, setActiveTab] = useState("basic");
@@ -120,8 +140,18 @@ export function CertificateRecordFormDialog({
       setCertTitle(initialData.title || "");
       setCertificateNumber(initialData.certificateNumber || "");
       setCredentialId(initialData.credentialId || "");
-      setIssuer(initialData.issuer || "AWS");
       setIssuerLogo(initialData.issuerLogo || "");
+      const isPreset = issuerPresetOptions.some((opt) => opt.value === initialData.issuer);
+      if (isPreset) {
+        setIssuer(initialData.issuer || "AWS");
+        setCustomIssuer("");
+      } else if (initialData.issuer) {
+        setIssuer("Custom Organization");
+        setCustomIssuer(initialData.issuer);
+      } else {
+        setIssuer("AWS");
+        setCustomIssuer("");
+      }
       setIssueDate(
         initialData.issueDate
           ? new Date(initialData.issueDate).toISOString().split("T")[0]
@@ -172,6 +202,42 @@ export function CertificateRecordFormDialog({
     }
     setErrorMsg(null);
   }, [initialData, isOpen]);
+
+  // Auto-fill issuer logo from existing certificates or default presets
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const targetIssuer = issuer === "Custom Organization" ? customIssuer.trim() : issuer;
+    if (!targetIssuer) return;
+
+    // Skip auto-fill if editing an existing record and the issuer hasn't been changed
+    const isEditingUnchangedIssuer =
+      initialData &&
+      ((initialData.issuer === issuer && issuer !== "Custom Organization") ||
+        (issuer === "Custom Organization" && initialData.issuer === customIssuer));
+
+    if (isEditingUnchangedIssuer) return;
+
+    // 1. Check existing records for matching issuer with a logo
+    if (existingRecords && existingRecords.length > 0) {
+      const matched = existingRecords.find(
+        (r) =>
+          r.issuer &&
+          r.issuer.trim().toLowerCase() === targetIssuer.toLowerCase() &&
+          r.issuerLogo
+      );
+      if (matched && matched.issuerLogo) {
+        setIssuerLogo(matched.issuerLogo);
+        return;
+      }
+    }
+
+    // 2. Check default preset logos
+    if (DEFAULT_ISSUER_LOGOS[targetIssuer]) {
+      setIssuerLogo(DEFAULT_ISSUER_LOGOS[targetIssuer]);
+      return;
+    }
+  }, [issuer, customIssuer, existingRecords, isOpen, initialData]);
 
   const handleAddSkill = () => {
     if (newSkill.trim() && !skills.includes(newSkill.trim())) {
@@ -287,43 +353,16 @@ export function CertificateRecordFormDialog({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Issuing Organization *
-                  </label>
-                  <Select
-                    value={issuer}
-                    onChange={(e) => setIssuer(e.target.value)}
-                    options={issuerPresetOptions}
-                  />
-                </div>
-
-                {issuer === "Custom Organization" ? (
-                  <div>
-                    <label className="text-xs font-semibold text-foreground mb-1 block">
-                      Specify Organization Name *
-                    </label>
-                    <Input
-                      placeholder="e.g. Linux Foundation"
-                      value={customIssuer}
-                      onChange={(e) => setCustomIssuer(e.target.value)}
-                      required
-                    />
-                  </div>
-                ) : (
-                  <div>
-                    <label className="text-xs font-semibold text-foreground mb-1 block">
-                      Issuer Logo URL
-                    </label>
-                    <Input
-                      placeholder="https://..."
-                      value={issuerLogo}
-                      onChange={(e) => setIssuerLogo(e.target.value)}
-                    />
-                  </div>
-                )}
-              </div>
+              <OrganizationSelectInput
+                issuer={issuer}
+                setIssuer={setIssuer}
+                customIssuer={customIssuer}
+                setCustomIssuer={setCustomIssuer}
+                issuerLogo={issuerLogo}
+                setIssuerLogo={setIssuerLogo}
+                existingRecords={existingRecords}
+                categoryFilter="CERTIFICATION"
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>

@@ -5,6 +5,7 @@ import {
   BarChart3,
   BookOpenCheck,
   BriefcaseBusiness,
+  Building2,
   ChartNoAxesCombined,
   CreditCard,
   FileBadge2,
@@ -89,6 +90,12 @@ export const navigationGroups: NavigationGroup[] = [
         label: "Certificates",
         description: "Licenses & certifications",
         icon: FileBadge2,
+      },
+      {
+        href: "/organizations",
+        label: "Organizations",
+        description: "Institutions & directory",
+        icon: Building2,
       },
       {
         href: "/research",

@@ -1,8 +1,9 @@
 "use server";
 
-import crypto from "crypto";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth/require-owner";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function changePassword(formData: {
@@ -20,31 +21,55 @@ export async function changePassword(formData: {
     return { success: false, error: "New password and confirm password do not match." };
   }
 
-  // Find user's credential account or create if missing
-  const existingAccount = await prisma.account.findFirst({
-    where: { userId: session.user.id },
-  });
+  try {
+    const reqHeaders = await headers();
+    
+    // Try updating password via BetterAuth changePassword / setPassword API
+    if (formData.currentPassword) {
+      await auth.api.changePassword({
+        body: {
+          currentPassword: formData.currentPassword,
+          newPassword: formData.newPassword,
+          revokeOtherSessions: false,
+        },
+        headers: reqHeaders,
+      });
+    } else {
+      try {
+        await auth.api.setPassword({
+          body: {
+            newPassword: formData.newPassword,
+          },
+          headers: reqHeaders,
+        });
+      } catch {
+        await auth.api.changePassword({
+          body: {
+            currentPassword: "",
+            newPassword: formData.newPassword,
+          },
+          headers: reqHeaders,
+        });
+      }
+    }
 
-  // SHA-256 password hash for account security credential
-  const passwordHash = crypto.createHash("sha256").update(formData.newPassword).digest("hex");
-
-  if (existingAccount) {
-    await prisma.account.update({
-      where: { id: existingAccount.id },
-      data: { password: passwordHash },
-    });
-  } else {
-    await prisma.account.create({
+    // Log security audit trail
+    await prisma.systemAuditLog.create({
       data: {
-        id: `acc_${session.user.id}`,
         userId: session.user.id,
-        accountId: session.user.email,
-        providerId: "credential",
-        password: passwordHash,
+        action: "PASSWORD_CHANGED",
+        resource: "Security Credentials",
+        details: "User changed account security password successfully.",
       },
     });
-  }
 
-  revalidatePath("/profile");
-  return { success: true, message: "Password updated successfully!" };
+    revalidatePath("/profile");
+    return { success: true, message: "Password updated successfully!" };
+  } catch (err: any) {
+    console.error("Failed to change password:", err);
+    return {
+      success: false,
+      error: err.message || "Failed to update password. Check your current password and try again.",
+    };
+  }
 }

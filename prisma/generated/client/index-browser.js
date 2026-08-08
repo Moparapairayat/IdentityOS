@@ -852,6 +852,21 @@ exports.Prisma.VaultAuditLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.OrganizationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  code: 'code',
+  logoUrl: 'logoUrl',
+  websiteUrl: 'websiteUrl',
+  category: 'category',
+  country: 'country',
+  description: 'description',
+  isVerified: 'isVerified',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1348,6 +1363,14 @@ exports.VaultAuditAction = exports.$Enums.VaultAuditAction = {
   EXPIRY_REMINDER_SENT: 'EXPIRY_REMINDER_SENT'
 };
 
+exports.OrganizationCategory = exports.$Enums.OrganizationCategory = {
+  UNIVERSITY_COLLEGE: 'UNIVERSITY_COLLEGE',
+  COMPANY_EMPLOYER: 'COMPANY_EMPLOYER',
+  ONLINE_PLATFORM: 'ONLINE_PLATFORM',
+  CERTIFICATION_BODY: 'CERTIFICATION_BODY',
+  OTHER: 'OTHER'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -1384,7 +1407,8 @@ exports.Prisma.ModelName = {
   SystemWebhook: 'SystemWebhook',
   SystemAuditLog: 'SystemAuditLog',
   VaultDocument: 'VaultDocument',
-  VaultAuditLog: 'VaultAuditLog'
+  VaultAuditLog: 'VaultAuditLog',
+  Organization: 'Organization'
 };
 
 /**

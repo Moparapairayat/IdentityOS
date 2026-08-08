@@ -52,13 +52,14 @@ export async function POST(request: NextRequest) {
     const fileKey = `${category}/${session.user.id}/${Date.now()}-${safeFileName}`;
 
     if (!isR2Configured()) {
-      const base64Data = `data:${file.type || "image/png"};base64,${buffer.toString("base64")}`;
+      const mimeType = file.type || (file.name.endsWith(".pdf") ? "application/pdf" : "application/octet-stream");
+      const base64Data = `data:${mimeType};base64,${buffer.toString("base64")}`;
       return NextResponse.json({
         fileKey,
         fileName: file.name,
         fileType: file.name.split(".").pop() || "bin",
         fileSize: file.size,
-        mimeType: file.type || "image/png",
+        mimeType,
         url: base64Data,
         fileUrl: base64Data,
       });
