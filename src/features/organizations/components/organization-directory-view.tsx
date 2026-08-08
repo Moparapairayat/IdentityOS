@@ -24,6 +24,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import {
   getOrganizationsAction,
   deleteOrganizationAction,
+  syncUserOrganizationsAction,
 } from "../actions/organization-actions";
 import { OrganizationManagerDialog } from "./organization-manager-dialog";
 
@@ -39,6 +40,7 @@ const categoryFilters = [
 export function OrganizationDirectoryView() {
   const [organizations, setOrganizations] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("ALL");
 
@@ -55,6 +57,18 @@ export function OrganizationDirectoryView() {
       console.error("Failed to load organizations", err);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleSyncRecords = async () => {
+    try {
+      setIsSyncing(true);
+      await syncUserOrganizationsAction();
+      await loadOrganizations();
+    } catch (err) {
+      console.error("Sync failed", err);
+    } finally {
+      setIsSyncing(false);
     }
   };
 
@@ -93,6 +107,15 @@ export function OrganizationDirectoryView() {
         description="Centralized directory of your universities, employers, learning platforms, and certification authorities."
         actions={
           <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleSyncRecords}
+              disabled={isSyncing}
+              className="h-10 rounded-full px-4 text-xs font-semibold gap-1.5 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10"
+            >
+              <Sparkles className={`size-3.5 ${isSyncing ? "animate-spin" : ""}`} /> {isSyncing ? "Syncing..." : "Sync Records"}
+            </Button>
             <Button
               variant="outline"
               size="sm"

@@ -1,16 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, PanelLeftClose } from "lucide-react";
+import { ChevronLeft, ChevronRight, PanelLeftClose, User, ShieldCheck, ExternalLink, Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { IdentityOSLogo } from "@/components/brand/identityos-logo";
 import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
 import { navigationGroups } from "@/constants/navigation";
 import { useAdminShell } from "@/hooks/use-admin-shell";
 import { cn } from "@/lib/utils";
 
-export function AppSidebar() {
+type AppSidebarProps = {
+  user?: {
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
+    handle?: string | null;
+  };
+};
+
+export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname();
   const {
     isSidebarCollapsed,
@@ -18,6 +28,17 @@ export function AppSidebar() {
     isMobileNavigationOpen,
     setMobileNavigationOpen,
   } = useAdminShell();
+
+  const userName = user?.name || "Sovereign Owner";
+  const userHandle = user?.handle
+    ? (user.handle.startsWith("@") ? user.handle : `@${user.handle}`)
+    : "@identity";
+  const userInitials = userName
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
 
   const navigation = (
     <nav
@@ -85,14 +106,14 @@ export function AppSidebar() {
         ))}
       </div>
 
-      {/* Donezo-style Bottom Dark Promo Box */}
+      {/* Sovereign Profile Card */}
       {!isSidebarCollapsed && (
         <div className="mt-6 pt-4">
-          <div className="rounded-3xl bg-emerald-900 dark:bg-emerald-950 text-white p-4 space-y-3 border border-emerald-700/50 shadow-xl relative overflow-hidden">
+          <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white p-4 space-y-3 border border-emerald-700/50 shadow-xl relative overflow-hidden">
             {/* Wavy Green Ribbon Background Graphic */}
             <svg
               viewBox="0 0 200 120"
-              className="absolute inset-0 size-full object-cover opacity-65 pointer-events-none"
+              className="absolute inset-0 size-full object-cover opacity-50 pointer-events-none"
               preserveAspectRatio="none"
             >
               {[...Array(14)].map((_, i) => (
@@ -106,25 +127,38 @@ export function AppSidebar() {
               ))}
             </svg>
 
-            {/* Top circular icon */}
-            <div className="relative z-10 flex size-8 items-center justify-center rounded-full bg-white text-emerald-800 shadow-sm font-black text-xs">
-              🛡️
+            {/* Profile Avatar & Verified Badge */}
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="relative">
+                <Avatar
+                  src={user?.image}
+                  alt={userName}
+                  className="size-10 border-2 border-emerald-400/40 shadow-sm font-extrabold text-xs"
+                />
+                <div className="absolute -bottom-0.5 -right-0.5 rounded-full bg-emerald-500 p-0.5 text-white ring-2 ring-emerald-950">
+                  <ShieldCheck className="size-3" />
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-800/80 px-2.5 py-1 text-[10px] font-bold text-emerald-200 border border-emerald-600/40">
+                <Sparkles className="size-2.5 text-emerald-300" /> Sovereign ID
+              </span>
             </div>
 
             <div className="relative z-10 space-y-0.5">
-              <span className="font-extrabold text-sm text-white block leading-snug">
-                Document Vault
+              <span className="font-extrabold text-sm text-white block truncate leading-snug">
+                {userName}
               </span>
-              <span className="text-[10px] text-emerald-200/90 block">
-                Encrypted Identity Storage
+              <span className="text-[11px] font-medium text-emerald-200/90 block truncate">
+                {userHandle}
               </span>
             </div>
 
             <Link
-              href="/vault"
-              className="relative z-10 inline-flex w-full items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-all shadow-md active:scale-95 border border-emerald-500/30"
+              href="/profile"
+              onClick={() => setMobileNavigationOpen(false)}
+              className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 text-xs font-bold text-white transition-all shadow-md active:scale-95 border border-emerald-400/30"
             >
-              Open Vault
+              <User className="size-3.5" /> View Profile
             </Link>
           </div>
         </div>

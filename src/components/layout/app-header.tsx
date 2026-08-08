@@ -31,7 +31,7 @@ type AppHeaderProps = {
     name: string;
     email: string;
     image?: string | null;
-    handle?: string;
+    handle?: string | null;
   };
 };
 

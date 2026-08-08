@@ -291,12 +291,15 @@ model AcademicRecord {
   updatedAt           DateTime           @updatedAt @map("updated_at")
 
   user                User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId      String?              @map("organization_id")
+  organization        Organization?        @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   transcripts         AcademicTranscript[]
   semesters           AcademicSemester[]
   courses             AcademicCourse[]
   attachments         AcademicAttachment[]
 
   @@index([userId])
+  @@index([organizationId])
   @@index([educationLevel])
   @@index([institution])
   @@index([isArchived])
@@ -427,8 +430,11 @@ model ProfessionalCertificate {
   updatedAt          DateTime           @updatedAt @map("updated_at")
 
   user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId     String?            @map("organization_id")
+  organization       Organization?      @relation(fields: [organizationId], references: [id], onDelete: SetNull)
 
   @@index([userId])
+  @@index([organizationId])
   @@index([category])
   @@index([issuer])
   @@index([status])
@@ -1578,6 +1584,9 @@ model Organization {
   updatedAt   DateTime             @updatedAt @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  academicRecords          AcademicRecord[]
+  professionalCertificates ProfessionalCertificate[]
 
   @@index([userId])
   @@index([category])

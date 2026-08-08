@@ -5451,6 +5451,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type OrganizationCountOutputType
+   */
+
+  export type OrganizationCountOutputType = {
+    academicRecords: number
+    professionalCertificates: number
+  }
+
+  export type OrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    academicRecords?: boolean | OrganizationCountOutputTypeCountAcademicRecordsArgs
+    professionalCertificates?: boolean | OrganizationCountOutputTypeCountProfessionalCertificatesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCountOutputType
+     */
+    select?: OrganizationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountAcademicRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AcademicRecordWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountProfessionalCertificatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProfessionalCertificateWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -12868,6 +12908,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    organizationId: string | null
   }
 
   export type AcademicRecordMaxAggregateOutputType = {
@@ -12907,6 +12948,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    organizationId: string | null
   }
 
   export type AcademicRecordCountAggregateOutputType = {
@@ -12949,6 +12991,7 @@ export namespace Prisma {
     deletedAt: number
     createdAt: number
     updatedAt: number
+    organizationId: number
     _all: number
   }
 
@@ -13002,6 +13045,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
   }
 
   export type AcademicRecordMaxAggregateInputType = {
@@ -13041,6 +13085,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
   }
 
   export type AcademicRecordCountAggregateInputType = {
@@ -13083,6 +13128,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
     _all?: true
   }
 
@@ -13212,6 +13258,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    organizationId: string | null
     _count: AcademicRecordCountAggregateOutputType | null
     _avg: AcademicRecordAvgAggregateOutputType | null
     _sum: AcademicRecordSumAggregateOutputType | null
@@ -13273,7 +13320,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
     transcripts?: boolean | AcademicRecord$transcriptsArgs<ExtArgs>
     semesters?: boolean | AcademicRecord$semestersArgs<ExtArgs>
     courses?: boolean | AcademicRecord$coursesArgs<ExtArgs>
@@ -13321,7 +13370,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["academicRecord"]>
 
   export type AcademicRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13364,7 +13415,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["academicRecord"]>
 
   export type AcademicRecordSelectScalar = {
@@ -13407,11 +13460,13 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
   }
 
-  export type AcademicRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "institution" | "institutionLogo" | "country" | "city" | "educationLevel" | "program" | "department" | "faculty" | "major" | "minor" | "session" | "startDate" | "endDate" | "currentStatus" | "graduated" | "expectedGraduation" | "studentId" | "registrationNumber" | "cgpa" | "scale" | "credits" | "language" | "description" | "achievements" | "activities" | "advisor" | "website" | "issuingAuthority" | "signature" | "verificationStatus" | "visibility" | "tags" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["academicRecord"]>
+  export type AcademicRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "institution" | "institutionLogo" | "country" | "city" | "educationLevel" | "program" | "department" | "faculty" | "major" | "minor" | "session" | "startDate" | "endDate" | "currentStatus" | "graduated" | "expectedGraduation" | "studentId" | "registrationNumber" | "cgpa" | "scale" | "credits" | "language" | "description" | "achievements" | "activities" | "advisor" | "website" | "issuingAuthority" | "signature" | "verificationStatus" | "visibility" | "tags" | "notes" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["academicRecord"]>
   export type AcademicRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
     transcripts?: boolean | AcademicRecord$transcriptsArgs<ExtArgs>
     semesters?: boolean | AcademicRecord$semestersArgs<ExtArgs>
     courses?: boolean | AcademicRecord$coursesArgs<ExtArgs>
@@ -13420,15 +13475,18 @@ export namespace Prisma {
   }
   export type AcademicRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
   }
   export type AcademicRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | AcademicRecord$organizationArgs<ExtArgs>
   }
 
   export type $AcademicRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AcademicRecord"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      organization: Prisma.$OrganizationPayload<ExtArgs> | null
       transcripts: Prisma.$AcademicTranscriptPayload<ExtArgs>[]
       semesters: Prisma.$AcademicSemesterPayload<ExtArgs>[]
       courses: Prisma.$AcademicCoursePayload<ExtArgs>[]
@@ -13474,6 +13532,7 @@ export namespace Prisma {
       deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
+      organizationId: string | null
     }, ExtArgs["result"]["academicRecord"]>
     composites: {}
   }
@@ -13869,6 +13928,7 @@ export namespace Prisma {
   export interface Prisma__AcademicRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    organization<T extends AcademicRecord$organizationArgs<ExtArgs> = {}>(args?: Subset<T, AcademicRecord$organizationArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     transcripts<T extends AcademicRecord$transcriptsArgs<ExtArgs> = {}>(args?: Subset<T, AcademicRecord$transcriptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicTranscriptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     semesters<T extends AcademicRecord$semestersArgs<ExtArgs> = {}>(args?: Subset<T, AcademicRecord$semestersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicSemesterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     courses<T extends AcademicRecord$coursesArgs<ExtArgs> = {}>(args?: Subset<T, AcademicRecord$coursesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13941,6 +14001,7 @@ export namespace Prisma {
     readonly deletedAt: FieldRef<"AcademicRecord", 'DateTime'>
     readonly createdAt: FieldRef<"AcademicRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"AcademicRecord", 'DateTime'>
+    readonly organizationId: FieldRef<"AcademicRecord", 'String'>
   }
     
 
@@ -14334,6 +14395,25 @@ export namespace Prisma {
      * Limit how many AcademicRecords to delete.
      */
     limit?: number
+  }
+
+  /**
+   * AcademicRecord.organization
+   */
+  export type AcademicRecord$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Organization
+     */
+    select?: OrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Organization
+     */
+    omit?: OrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationInclude<ExtArgs> | null
+    where?: OrganizationWhereInput
   }
 
   /**
@@ -19424,6 +19504,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    organizationId: string | null
   }
 
   export type ProfessionalCertificateMaxAggregateOutputType = {
@@ -19454,6 +19535,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    organizationId: string | null
   }
 
   export type ProfessionalCertificateCountAggregateOutputType = {
@@ -19486,6 +19568,7 @@ export namespace Prisma {
     deletedAt: number
     createdAt: number
     updatedAt: number
+    organizationId: number
     _all: number
   }
 
@@ -19518,6 +19601,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
   }
 
   export type ProfessionalCertificateMaxAggregateInputType = {
@@ -19548,6 +19632,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
   }
 
   export type ProfessionalCertificateCountAggregateInputType = {
@@ -19580,6 +19665,7 @@ export namespace Prisma {
     deletedAt?: true
     createdAt?: true
     updatedAt?: true
+    organizationId?: true
     _all?: true
   }
 
@@ -19685,6 +19771,7 @@ export namespace Prisma {
     deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    organizationId: string | null
     _count: ProfessionalCertificateCountAggregateOutputType | null
     _min: ProfessionalCertificateMinAggregateOutputType | null
     _max: ProfessionalCertificateMaxAggregateOutputType | null
@@ -19734,7 +19821,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["professionalCertificate"]>
 
   export type ProfessionalCertificateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -19767,7 +19856,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["professionalCertificate"]>
 
   export type ProfessionalCertificateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -19800,7 +19891,9 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["professionalCertificate"]>
 
   export type ProfessionalCertificateSelectScalar = {
@@ -19833,23 +19926,28 @@ export namespace Prisma {
     deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    organizationId?: boolean
   }
 
-  export type ProfessionalCertificateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "certificateNumber" | "credentialId" | "issuer" | "issuerLogo" | "issueDate" | "expiryDate" | "noExpiration" | "category" | "level" | "skills" | "description" | "verificationUrl" | "verificationId" | "qrCodeUrl" | "certificatePdf" | "certificateImage" | "certificateHash" | "tags" | "notes" | "visibility" | "status" | "verificationStatus" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["professionalCertificate"]>
+  export type ProfessionalCertificateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "certificateNumber" | "credentialId" | "issuer" | "issuerLogo" | "issueDate" | "expiryDate" | "noExpiration" | "category" | "level" | "skills" | "description" | "verificationUrl" | "verificationId" | "qrCodeUrl" | "certificatePdf" | "certificateImage" | "certificateHash" | "tags" | "notes" | "visibility" | "status" | "verificationStatus" | "isArchived" | "deletedAt" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["professionalCertificate"]>
   export type ProfessionalCertificateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }
   export type ProfessionalCertificateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }
   export type ProfessionalCertificateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    organization?: boolean | ProfessionalCertificate$organizationArgs<ExtArgs>
   }
 
   export type $ProfessionalCertificatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProfessionalCertificate"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      organization: Prisma.$OrganizationPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19881,6 +19979,7 @@ export namespace Prisma {
       deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
+      organizationId: string | null
     }, ExtArgs["result"]["professionalCertificate"]>
     composites: {}
   }
@@ -20276,6 +20375,7 @@ export namespace Prisma {
   export interface Prisma__ProfessionalCertificateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    organization<T extends ProfessionalCertificate$organizationArgs<ExtArgs> = {}>(args?: Subset<T, ProfessionalCertificate$organizationArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20334,6 +20434,7 @@ export namespace Prisma {
     readonly deletedAt: FieldRef<"ProfessionalCertificate", 'DateTime'>
     readonly createdAt: FieldRef<"ProfessionalCertificate", 'DateTime'>
     readonly updatedAt: FieldRef<"ProfessionalCertificate", 'DateTime'>
+    readonly organizationId: FieldRef<"ProfessionalCertificate", 'String'>
   }
     
 
@@ -20727,6 +20828,25 @@ export namespace Prisma {
      * Limit how many ProfessionalCertificates to delete.
      */
     limit?: number
+  }
+
+  /**
+   * ProfessionalCertificate.organization
+   */
+  export type ProfessionalCertificate$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Organization
+     */
+    select?: OrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Organization
+     */
+    omit?: OrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationInclude<ExtArgs> | null
+    where?: OrganizationWhereInput
   }
 
   /**
@@ -51251,6 +51371,9 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    academicRecords?: boolean | Organization$academicRecordsArgs<ExtArgs>
+    professionalCertificates?: boolean | Organization$professionalCertificatesArgs<ExtArgs>
+    _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organization"]>
 
   export type OrganizationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -51303,6 +51426,9 @@ export namespace Prisma {
   export type OrganizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "code" | "logoUrl" | "websiteUrl" | "category" | "country" | "description" | "isVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
   export type OrganizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    academicRecords?: boolean | Organization$academicRecordsArgs<ExtArgs>
+    professionalCertificates?: boolean | Organization$professionalCertificatesArgs<ExtArgs>
+    _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -51315,6 +51441,8 @@ export namespace Prisma {
     name: "Organization"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      academicRecords: Prisma.$AcademicRecordPayload<ExtArgs>[]
+      professionalCertificates: Prisma.$ProfessionalCertificatePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -51724,6 +51852,8 @@ export namespace Prisma {
   export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    academicRecords<T extends Organization$academicRecordsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$academicRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    professionalCertificates<T extends Organization$professionalCertificatesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$professionalCertificatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProfessionalCertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -52161,6 +52291,54 @@ export namespace Prisma {
   }
 
   /**
+   * Organization.academicRecords
+   */
+  export type Organization$academicRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicRecord
+     */
+    select?: AcademicRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicRecord
+     */
+    omit?: AcademicRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicRecordInclude<ExtArgs> | null
+    where?: AcademicRecordWhereInput
+    orderBy?: AcademicRecordOrderByWithRelationInput | AcademicRecordOrderByWithRelationInput[]
+    cursor?: AcademicRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AcademicRecordScalarFieldEnum | AcademicRecordScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.professionalCertificates
+   */
+  export type Organization$professionalCertificatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProfessionalCertificate
+     */
+    select?: ProfessionalCertificateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProfessionalCertificate
+     */
+    omit?: ProfessionalCertificateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProfessionalCertificateInclude<ExtArgs> | null
+    where?: ProfessionalCertificateWhereInput
+    orderBy?: ProfessionalCertificateOrderByWithRelationInput | ProfessionalCertificateOrderByWithRelationInput[]
+    cursor?: ProfessionalCertificateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProfessionalCertificateScalarFieldEnum | ProfessionalCertificateScalarFieldEnum[]
+  }
+
+  /**
    * Organization without action
    */
   export type OrganizationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -52320,7 +52498,8 @@ export namespace Prisma {
     isArchived: 'isArchived',
     deletedAt: 'deletedAt',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    organizationId: 'organizationId'
   };
 
   export type AcademicRecordScalarFieldEnum = (typeof AcademicRecordScalarFieldEnum)[keyof typeof AcademicRecordScalarFieldEnum]
@@ -52432,7 +52611,8 @@ export namespace Prisma {
     isArchived: 'isArchived',
     deletedAt: 'deletedAt',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    organizationId: 'organizationId'
   };
 
   export type ProfessionalCertificateScalarFieldEnum = (typeof ProfessionalCertificateScalarFieldEnum)[keyof typeof ProfessionalCertificateScalarFieldEnum]
@@ -54307,7 +54487,9 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"AcademicRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"AcademicRecord"> | Date | string
     updatedAt?: DateTimeFilter<"AcademicRecord"> | Date | string
+    organizationId?: StringNullableFilter<"AcademicRecord"> | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
     transcripts?: AcademicTranscriptListRelationFilter
     semesters?: AcademicSemesterListRelationFilter
     courses?: AcademicCourseListRelationFilter
@@ -54354,7 +54536,9 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
+    organization?: OrganizationOrderByWithRelationInput
     transcripts?: AcademicTranscriptOrderByRelationAggregateInput
     semesters?: AcademicSemesterOrderByRelationAggregateInput
     courses?: AcademicCourseOrderByRelationAggregateInput
@@ -54404,7 +54588,9 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"AcademicRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"AcademicRecord"> | Date | string
     updatedAt?: DateTimeFilter<"AcademicRecord"> | Date | string
+    organizationId?: StringNullableFilter<"AcademicRecord"> | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
     transcripts?: AcademicTranscriptListRelationFilter
     semesters?: AcademicSemesterListRelationFilter
     courses?: AcademicCourseListRelationFilter
@@ -54451,6 +54637,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
     _count?: AcademicRecordCountOrderByAggregateInput
     _avg?: AcademicRecordAvgOrderByAggregateInput
     _max?: AcademicRecordMaxOrderByAggregateInput
@@ -54501,6 +54688,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableWithAggregatesFilter<"AcademicRecord"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"AcademicRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AcademicRecord"> | Date | string
+    organizationId?: StringNullableWithAggregatesFilter<"AcademicRecord"> | string | null
   }
 
   export type AcademicTranscriptWhereInput = {
@@ -54941,7 +55129,9 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProfessionalCertificate"> | Date | string | null
     createdAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
     updatedAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
+    organizationId?: StringNullableFilter<"ProfessionalCertificate"> | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
   }
 
   export type ProfessionalCertificateOrderByWithRelationInput = {
@@ -54974,7 +55164,9 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
+    organization?: OrganizationOrderByWithRelationInput
   }
 
   export type ProfessionalCertificateWhereUniqueInput = Prisma.AtLeast<{
@@ -55010,7 +55202,9 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProfessionalCertificate"> | Date | string | null
     createdAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
     updatedAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
+    organizationId?: StringNullableFilter<"ProfessionalCertificate"> | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
   }, "id">
 
   export type ProfessionalCertificateOrderByWithAggregationInput = {
@@ -55043,6 +55237,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
     _count?: ProfessionalCertificateCountOrderByAggregateInput
     _max?: ProfessionalCertificateMaxOrderByAggregateInput
     _min?: ProfessionalCertificateMinOrderByAggregateInput
@@ -55081,6 +55276,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableWithAggregatesFilter<"ProfessionalCertificate"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ProfessionalCertificate"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ProfessionalCertificate"> | Date | string
+    organizationId?: StringNullableWithAggregatesFilter<"ProfessionalCertificate"> | string | null
   }
 
   export type ResearchPaperWhereInput = {
@@ -58131,6 +58327,8 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Organization"> | Date | string
     updatedAt?: DateTimeFilter<"Organization"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    academicRecords?: AcademicRecordListRelationFilter
+    professionalCertificates?: ProfessionalCertificateListRelationFilter
   }
 
   export type OrganizationOrderByWithRelationInput = {
@@ -58147,6 +58345,8 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    academicRecords?: AcademicRecordOrderByRelationAggregateInput
+    professionalCertificates?: ProfessionalCertificateOrderByRelationAggregateInput
   }
 
   export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -58166,6 +58366,8 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Organization"> | Date | string
     updatedAt?: DateTimeFilter<"Organization"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    academicRecords?: AcademicRecordListRelationFilter
+    professionalCertificates?: ProfessionalCertificateListRelationFilter
   }, "id">
 
   export type OrganizationOrderByWithAggregationInput = {
@@ -58846,6 +59048,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAcademicRecordsInput
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
@@ -58892,6 +59095,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -58938,6 +59142,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
@@ -58984,6 +59189,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -59030,6 +59236,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type AcademicRecordUpdateManyMutationInput = {
@@ -59113,6 +59320,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AcademicTranscriptCreateInput = {
@@ -59602,6 +59810,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutCertificatesInput
+    organization?: OrganizationCreateNestedOneWithoutProfessionalCertificatesInput
   }
 
   export type ProfessionalCertificateUncheckedCreateInput = {
@@ -59634,6 +59843,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type ProfessionalCertificateUpdateInput = {
@@ -59666,6 +59876,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCertificatesNestedInput
+    organization?: OrganizationUpdateOneWithoutProfessionalCertificatesNestedInput
   }
 
   export type ProfessionalCertificateUncheckedUpdateInput = {
@@ -59698,6 +59909,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProfessionalCertificateCreateManyInput = {
@@ -59730,6 +59942,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type ProfessionalCertificateUpdateManyMutationInput = {
@@ -59793,6 +60006,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ResearchPaperCreateInput = {
@@ -63461,6 +63675,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrganizationsInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutOrganizationInput
+    professionalCertificates?: ProfessionalCertificateCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateInput = {
@@ -63476,6 +63692,8 @@ export namespace Prisma {
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutOrganizationInput
+    professionalCertificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUpdateInput = {
@@ -63491,6 +63709,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrganizationsNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutOrganizationNestedInput
+    professionalCertificates?: ProfessionalCertificateUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateInput = {
@@ -63506,6 +63726,8 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+    professionalCertificates?: ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateManyInput = {
@@ -64226,6 +64448,11 @@ export namespace Prisma {
     not?: NestedEnumVisibilityFilter<$PrismaModel> | $Enums.Visibility
   }
 
+  export type OrganizationNullableScalarRelationFilter = {
+    is?: OrganizationWhereInput | null
+    isNot?: OrganizationWhereInput | null
+  }
+
   export type AcademicTranscriptListRelationFilter = {
     every?: AcademicTranscriptWhereInput
     some?: AcademicTranscriptWhereInput
@@ -64306,6 +64533,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type AcademicRecordAvgOrderByAggregateInput = {
@@ -64351,6 +64579,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type AcademicRecordMinOrderByAggregateInput = {
@@ -64390,6 +64619,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type AcademicRecordSumOrderByAggregateInput = {
@@ -64847,6 +65077,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type ProfessionalCertificateMaxOrderByAggregateInput = {
@@ -64877,6 +65108,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type ProfessionalCertificateMinOrderByAggregateInput = {
@@ -64907,6 +65139,7 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type EnumCertificateCategoryWithAggregatesFilter<$PrismaModel = never> = {
@@ -68603,6 +68836,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type OrganizationCreateNestedOneWithoutAcademicRecordsInput = {
+    create?: XOR<OrganizationCreateWithoutAcademicRecordsInput, OrganizationUncheckedCreateWithoutAcademicRecordsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutAcademicRecordsInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
   export type AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput = {
     create?: XOR<AcademicTranscriptCreateWithoutAcademicRecordInput, AcademicTranscriptUncheckedCreateWithoutAcademicRecordInput> | AcademicTranscriptCreateWithoutAcademicRecordInput[] | AcademicTranscriptUncheckedCreateWithoutAcademicRecordInput[]
     connectOrCreate?: AcademicTranscriptCreateOrConnectWithoutAcademicRecordInput | AcademicTranscriptCreateOrConnectWithoutAcademicRecordInput[]
@@ -68704,6 +68943,16 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAcademicRecordsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAcademicRecordsInput, UserUpdateWithoutAcademicRecordsInput>, UserUncheckedUpdateWithoutAcademicRecordsInput>
+  }
+
+  export type OrganizationUpdateOneWithoutAcademicRecordsNestedInput = {
+    create?: XOR<OrganizationCreateWithoutAcademicRecordsInput, OrganizationUncheckedCreateWithoutAcademicRecordsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutAcademicRecordsInput
+    upsert?: OrganizationUpsertWithoutAcademicRecordsInput
+    disconnect?: OrganizationWhereInput | boolean
+    delete?: OrganizationWhereInput | boolean
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutAcademicRecordsInput, OrganizationUpdateWithoutAcademicRecordsInput>, OrganizationUncheckedUpdateWithoutAcademicRecordsInput>
   }
 
   export type AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput = {
@@ -69028,6 +69277,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type OrganizationCreateNestedOneWithoutProfessionalCertificatesInput = {
+    create?: XOR<OrganizationCreateWithoutProfessionalCertificatesInput, OrganizationUncheckedCreateWithoutProfessionalCertificatesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutProfessionalCertificatesInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
   export type EnumCertificateCategoryFieldUpdateOperationsInput = {
     set?: $Enums.CertificateCategory
   }
@@ -69056,6 +69311,16 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutCertificatesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCertificatesInput, UserUpdateWithoutCertificatesInput>, UserUncheckedUpdateWithoutCertificatesInput>
+  }
+
+  export type OrganizationUpdateOneWithoutProfessionalCertificatesNestedInput = {
+    create?: XOR<OrganizationCreateWithoutProfessionalCertificatesInput, OrganizationUncheckedCreateWithoutProfessionalCertificatesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutProfessionalCertificatesInput
+    upsert?: OrganizationUpsertWithoutProfessionalCertificatesInput
+    disconnect?: OrganizationWhereInput | boolean
+    delete?: OrganizationWhereInput | boolean
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutProfessionalCertificatesInput, OrganizationUpdateWithoutProfessionalCertificatesInput>, OrganizationUncheckedUpdateWithoutProfessionalCertificatesInput>
   }
 
   export type ResearchPaperCreatekeywordsInput = {
@@ -70130,6 +70395,34 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type AcademicRecordCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput> | AcademicRecordCreateWithoutOrganizationInput[] | AcademicRecordUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: AcademicRecordCreateOrConnectWithoutOrganizationInput | AcademicRecordCreateOrConnectWithoutOrganizationInput[]
+    createMany?: AcademicRecordCreateManyOrganizationInputEnvelope
+    connect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+  }
+
+  export type ProfessionalCertificateCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput> | ProfessionalCertificateCreateWithoutOrganizationInput[] | ProfessionalCertificateUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: ProfessionalCertificateCreateOrConnectWithoutOrganizationInput | ProfessionalCertificateCreateOrConnectWithoutOrganizationInput[]
+    createMany?: ProfessionalCertificateCreateManyOrganizationInputEnvelope
+    connect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+  }
+
+  export type AcademicRecordUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput> | AcademicRecordCreateWithoutOrganizationInput[] | AcademicRecordUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: AcademicRecordCreateOrConnectWithoutOrganizationInput | AcademicRecordCreateOrConnectWithoutOrganizationInput[]
+    createMany?: AcademicRecordCreateManyOrganizationInputEnvelope
+    connect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+  }
+
+  export type ProfessionalCertificateUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput> | ProfessionalCertificateCreateWithoutOrganizationInput[] | ProfessionalCertificateUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: ProfessionalCertificateCreateOrConnectWithoutOrganizationInput | ProfessionalCertificateCreateOrConnectWithoutOrganizationInput[]
+    createMany?: ProfessionalCertificateCreateManyOrganizationInputEnvelope
+    connect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+  }
+
   export type EnumOrganizationCategoryFieldUpdateOperationsInput = {
     set?: $Enums.OrganizationCategory
   }
@@ -70140,6 +70433,62 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutOrganizationsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOrganizationsInput, UserUpdateWithoutOrganizationsInput>, UserUncheckedUpdateWithoutOrganizationsInput>
+  }
+
+  export type AcademicRecordUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput> | AcademicRecordCreateWithoutOrganizationInput[] | AcademicRecordUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: AcademicRecordCreateOrConnectWithoutOrganizationInput | AcademicRecordCreateOrConnectWithoutOrganizationInput[]
+    upsert?: AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput | AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: AcademicRecordCreateManyOrganizationInputEnvelope
+    set?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    disconnect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    delete?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    connect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    update?: AcademicRecordUpdateWithWhereUniqueWithoutOrganizationInput | AcademicRecordUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: AcademicRecordUpdateManyWithWhereWithoutOrganizationInput | AcademicRecordUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: AcademicRecordScalarWhereInput | AcademicRecordScalarWhereInput[]
+  }
+
+  export type ProfessionalCertificateUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput> | ProfessionalCertificateCreateWithoutOrganizationInput[] | ProfessionalCertificateUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: ProfessionalCertificateCreateOrConnectWithoutOrganizationInput | ProfessionalCertificateCreateOrConnectWithoutOrganizationInput[]
+    upsert?: ProfessionalCertificateUpsertWithWhereUniqueWithoutOrganizationInput | ProfessionalCertificateUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: ProfessionalCertificateCreateManyOrganizationInputEnvelope
+    set?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    disconnect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    delete?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    connect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    update?: ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput | ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput | ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: ProfessionalCertificateScalarWhereInput | ProfessionalCertificateScalarWhereInput[]
+  }
+
+  export type AcademicRecordUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput> | AcademicRecordCreateWithoutOrganizationInput[] | AcademicRecordUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: AcademicRecordCreateOrConnectWithoutOrganizationInput | AcademicRecordCreateOrConnectWithoutOrganizationInput[]
+    upsert?: AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput | AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: AcademicRecordCreateManyOrganizationInputEnvelope
+    set?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    disconnect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    delete?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    connect?: AcademicRecordWhereUniqueInput | AcademicRecordWhereUniqueInput[]
+    update?: AcademicRecordUpdateWithWhereUniqueWithoutOrganizationInput | AcademicRecordUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: AcademicRecordUpdateManyWithWhereWithoutOrganizationInput | AcademicRecordUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: AcademicRecordScalarWhereInput | AcademicRecordScalarWhereInput[]
+  }
+
+  export type ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput> | ProfessionalCertificateCreateWithoutOrganizationInput[] | ProfessionalCertificateUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: ProfessionalCertificateCreateOrConnectWithoutOrganizationInput | ProfessionalCertificateCreateOrConnectWithoutOrganizationInput[]
+    upsert?: ProfessionalCertificateUpsertWithWhereUniqueWithoutOrganizationInput | ProfessionalCertificateUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: ProfessionalCertificateCreateManyOrganizationInputEnvelope
+    set?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    disconnect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    delete?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    connect?: ProfessionalCertificateWhereUniqueInput | ProfessionalCertificateWhereUniqueInput[]
+    update?: ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput | ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput | ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: ProfessionalCertificateScalarWhereInput | ProfessionalCertificateScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -71264,6 +71613,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
@@ -71309,6 +71659,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -71354,6 +71705,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organization?: OrganizationCreateNestedOneWithoutProfessionalCertificatesInput
   }
 
   export type ProfessionalCertificateUncheckedCreateWithoutUserInput = {
@@ -71385,6 +71737,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type ProfessionalCertificateCreateOrConnectWithoutUserInput = {
@@ -72589,6 +72942,8 @@ export namespace Prisma {
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    academicRecords?: AcademicRecordCreateNestedManyWithoutOrganizationInput
+    professionalCertificates?: ProfessionalCertificateCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutUserInput = {
@@ -72603,6 +72958,8 @@ export namespace Prisma {
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutOrganizationInput
+    professionalCertificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutUserInput = {
@@ -72805,6 +73162,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"AcademicRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"AcademicRecord"> | Date | string
     updatedAt?: DateTimeFilter<"AcademicRecord"> | Date | string
+    organizationId?: StringNullableFilter<"AcademicRecord"> | string | null
   }
 
   export type ProfessionalCertificateUpsertWithWhereUniqueWithoutUserInput = {
@@ -72856,6 +73214,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProfessionalCertificate"> | Date | string | null
     createdAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
     updatedAt?: DateTimeFilter<"ProfessionalCertificate"> | Date | string
+    organizationId?: StringNullableFilter<"ProfessionalCertificate"> | string | null
   }
 
   export type ResearchPaperUpsertWithWhereUniqueWithoutUserInput = {
@@ -74558,6 +74917,43 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutAcademicRecordsInput, UserUncheckedCreateWithoutAcademicRecordsInput>
   }
 
+  export type OrganizationCreateWithoutAcademicRecordsInput = {
+    id?: string
+    name: string
+    code?: string | null
+    logoUrl?: string | null
+    websiteUrl?: string | null
+    category?: $Enums.OrganizationCategory
+    country?: string | null
+    description?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOrganizationsInput
+    professionalCertificates?: ProfessionalCertificateCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutAcademicRecordsInput = {
+    id?: string
+    userId: string
+    name: string
+    code?: string | null
+    logoUrl?: string | null
+    websiteUrl?: string | null
+    category?: $Enums.OrganizationCategory
+    country?: string | null
+    description?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    professionalCertificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutAcademicRecordsInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutAcademicRecordsInput, OrganizationUncheckedCreateWithoutAcademicRecordsInput>
+  }
+
   export type AcademicTranscriptCreateWithoutAcademicRecordInput = {
     id?: string
     title: string
@@ -74811,6 +75207,49 @@ export namespace Prisma {
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type OrganizationUpsertWithoutAcademicRecordsInput = {
+    update: XOR<OrganizationUpdateWithoutAcademicRecordsInput, OrganizationUncheckedUpdateWithoutAcademicRecordsInput>
+    create: XOR<OrganizationCreateWithoutAcademicRecordsInput, OrganizationUncheckedCreateWithoutAcademicRecordsInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutAcademicRecordsInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutAcademicRecordsInput, OrganizationUncheckedUpdateWithoutAcademicRecordsInput>
+  }
+
+  export type OrganizationUpdateWithoutAcademicRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    websiteUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOrganizationCategoryFieldUpdateOperationsInput | $Enums.OrganizationCategory
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOrganizationsNestedInput
+    professionalCertificates?: ProfessionalCertificateUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutAcademicRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    websiteUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOrganizationCategoryFieldUpdateOperationsInput | $Enums.OrganizationCategory
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    professionalCertificates?: ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
   export type AcademicTranscriptUpsertWithWhereUniqueWithoutAcademicRecordInput = {
     where: AcademicTranscriptWhereUniqueInput
     update: XOR<AcademicTranscriptUpdateWithoutAcademicRecordInput, AcademicTranscriptUncheckedUpdateWithoutAcademicRecordInput>
@@ -74992,6 +75431,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAcademicRecordsInput
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentCreateNestedManyWithoutAcademicRecordInput
@@ -75037,6 +75477,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -75140,6 +75581,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUpdateManyWithoutAcademicRecordNestedInput
@@ -75185,6 +75627,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -75246,6 +75689,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAcademicRecordsInput
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentCreateNestedManyWithoutAcademicRecordInput
@@ -75291,6 +75735,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -75435,6 +75880,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUpdateManyWithoutAcademicRecordNestedInput
@@ -75480,6 +75926,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -75590,6 +76037,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAcademicRecordsInput
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentCreateNestedManyWithoutAcademicRecordInput
@@ -75635,6 +76083,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
     attachments?: AcademicAttachmentUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -75733,6 +76182,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUpdateManyWithoutAcademicRecordNestedInput
@@ -75778,6 +76228,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
     attachments?: AcademicAttachmentUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -75866,6 +76317,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAcademicRecordsInput
+    organization?: OrganizationCreateNestedOneWithoutAcademicRecordsInput
     transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
@@ -75911,6 +76363,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
     transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
     semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
     courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
@@ -75972,6 +76425,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
@@ -76017,6 +76471,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -76101,6 +76556,43 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutCertificatesInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutCertificatesInput, UserUncheckedCreateWithoutCertificatesInput>
+  }
+
+  export type OrganizationCreateWithoutProfessionalCertificatesInput = {
+    id?: string
+    name: string
+    code?: string | null
+    logoUrl?: string | null
+    websiteUrl?: string | null
+    category?: $Enums.OrganizationCategory
+    country?: string | null
+    description?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOrganizationsInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutProfessionalCertificatesInput = {
+    id?: string
+    userId: string
+    name: string
+    code?: string | null
+    logoUrl?: string | null
+    websiteUrl?: string | null
+    category?: $Enums.OrganizationCategory
+    country?: string | null
+    description?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutProfessionalCertificatesInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutProfessionalCertificatesInput, OrganizationUncheckedCreateWithoutProfessionalCertificatesInput>
   }
 
   export type UserUpsertWithoutCertificatesInput = {
@@ -76188,6 +76680,49 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type OrganizationUpsertWithoutProfessionalCertificatesInput = {
+    update: XOR<OrganizationUpdateWithoutProfessionalCertificatesInput, OrganizationUncheckedUpdateWithoutProfessionalCertificatesInput>
+    create: XOR<OrganizationCreateWithoutProfessionalCertificatesInput, OrganizationUncheckedCreateWithoutProfessionalCertificatesInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutProfessionalCertificatesInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutProfessionalCertificatesInput, OrganizationUncheckedUpdateWithoutProfessionalCertificatesInput>
+  }
+
+  export type OrganizationUpdateWithoutProfessionalCertificatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    websiteUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOrganizationCategoryFieldUpdateOperationsInput | $Enums.OrganizationCategory
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOrganizationsNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutProfessionalCertificatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    websiteUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOrganizationCategoryFieldUpdateOperationsInput | $Enums.OrganizationCategory
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserCreateWithoutResearchPapersInput = {
@@ -81272,6 +81807,182 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutOrganizationsInput, UserUncheckedCreateWithoutOrganizationsInput>
   }
 
+  export type AcademicRecordCreateWithoutOrganizationInput = {
+    id?: string
+    institution: string
+    institutionLogo?: string | null
+    country: string
+    city?: string | null
+    educationLevel: $Enums.EducationLevel
+    program: string
+    department?: string | null
+    faculty?: string | null
+    major?: string | null
+    minor?: string | null
+    session?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    currentStatus?: $Enums.AcademicStatus
+    graduated?: boolean
+    expectedGraduation?: Date | string | null
+    studentId?: string | null
+    registrationNumber?: string | null
+    cgpa?: number | null
+    scale?: number | null
+    credits?: number | null
+    language?: string | null
+    description?: string | null
+    achievements?: AcademicRecordCreateachievementsInput | string[]
+    activities?: AcademicRecordCreateactivitiesInput | string[]
+    advisor?: string | null
+    website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
+    verificationStatus?: $Enums.VerificationStatus
+    visibility?: $Enums.Visibility
+    tags?: AcademicRecordCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAcademicRecordsInput
+    transcripts?: AcademicTranscriptCreateNestedManyWithoutAcademicRecordInput
+    semesters?: AcademicSemesterCreateNestedManyWithoutAcademicRecordInput
+    courses?: AcademicCourseCreateNestedManyWithoutAcademicRecordInput
+    attachments?: AcademicAttachmentCreateNestedManyWithoutAcademicRecordInput
+  }
+
+  export type AcademicRecordUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    userId: string
+    institution: string
+    institutionLogo?: string | null
+    country: string
+    city?: string | null
+    educationLevel: $Enums.EducationLevel
+    program: string
+    department?: string | null
+    faculty?: string | null
+    major?: string | null
+    minor?: string | null
+    session?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    currentStatus?: $Enums.AcademicStatus
+    graduated?: boolean
+    expectedGraduation?: Date | string | null
+    studentId?: string | null
+    registrationNumber?: string | null
+    cgpa?: number | null
+    scale?: number | null
+    credits?: number | null
+    language?: string | null
+    description?: string | null
+    achievements?: AcademicRecordCreateachievementsInput | string[]
+    activities?: AcademicRecordCreateactivitiesInput | string[]
+    advisor?: string | null
+    website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
+    verificationStatus?: $Enums.VerificationStatus
+    visibility?: $Enums.Visibility
+    tags?: AcademicRecordCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    transcripts?: AcademicTranscriptUncheckedCreateNestedManyWithoutAcademicRecordInput
+    semesters?: AcademicSemesterUncheckedCreateNestedManyWithoutAcademicRecordInput
+    courses?: AcademicCourseUncheckedCreateNestedManyWithoutAcademicRecordInput
+    attachments?: AcademicAttachmentUncheckedCreateNestedManyWithoutAcademicRecordInput
+  }
+
+  export type AcademicRecordCreateOrConnectWithoutOrganizationInput = {
+    where: AcademicRecordWhereUniqueInput
+    create: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type AcademicRecordCreateManyOrganizationInputEnvelope = {
+    data: AcademicRecordCreateManyOrganizationInput | AcademicRecordCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProfessionalCertificateCreateWithoutOrganizationInput = {
+    id?: string
+    title: string
+    certificateNumber?: string | null
+    credentialId?: string | null
+    issuer: string
+    issuerLogo?: string | null
+    issueDate: Date | string
+    expiryDate?: Date | string | null
+    noExpiration?: boolean
+    category?: $Enums.CertificateCategory
+    level?: $Enums.CertificateLevel
+    skills?: ProfessionalCertificateCreateskillsInput | string[]
+    description?: string | null
+    verificationUrl?: string | null
+    verificationId?: string | null
+    qrCodeUrl?: string | null
+    certificatePdf?: string | null
+    certificateImage?: string | null
+    certificateHash?: string | null
+    tags?: ProfessionalCertificateCreatetagsInput | string[]
+    notes?: string | null
+    visibility?: $Enums.Visibility
+    status?: $Enums.CertificateStatus
+    verificationStatus?: $Enums.VerificationStatus
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCertificatesInput
+  }
+
+  export type ProfessionalCertificateUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    userId: string
+    title: string
+    certificateNumber?: string | null
+    credentialId?: string | null
+    issuer: string
+    issuerLogo?: string | null
+    issueDate: Date | string
+    expiryDate?: Date | string | null
+    noExpiration?: boolean
+    category?: $Enums.CertificateCategory
+    level?: $Enums.CertificateLevel
+    skills?: ProfessionalCertificateCreateskillsInput | string[]
+    description?: string | null
+    verificationUrl?: string | null
+    verificationId?: string | null
+    qrCodeUrl?: string | null
+    certificatePdf?: string | null
+    certificateImage?: string | null
+    certificateHash?: string | null
+    tags?: ProfessionalCertificateCreatetagsInput | string[]
+    notes?: string | null
+    visibility?: $Enums.Visibility
+    status?: $Enums.CertificateStatus
+    verificationStatus?: $Enums.VerificationStatus
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProfessionalCertificateCreateOrConnectWithoutOrganizationInput = {
+    where: ProfessionalCertificateWhereUniqueInput
+    create: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type ProfessionalCertificateCreateManyOrganizationInputEnvelope = {
+    data: ProfessionalCertificateCreateManyOrganizationInput | ProfessionalCertificateCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutOrganizationsInput = {
     update: XOR<UserUpdateWithoutOrganizationsInput, UserUncheckedUpdateWithoutOrganizationsInput>
     create: XOR<UserCreateWithoutOrganizationsInput, UserUncheckedCreateWithoutOrganizationsInput>
@@ -81359,6 +82070,38 @@ export namespace Prisma {
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: AcademicRecordWhereUniqueInput
+    update: XOR<AcademicRecordUpdateWithoutOrganizationInput, AcademicRecordUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<AcademicRecordCreateWithoutOrganizationInput, AcademicRecordUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type AcademicRecordUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: AcademicRecordWhereUniqueInput
+    data: XOR<AcademicRecordUpdateWithoutOrganizationInput, AcademicRecordUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type AcademicRecordUpdateManyWithWhereWithoutOrganizationInput = {
+    where: AcademicRecordScalarWhereInput
+    data: XOR<AcademicRecordUpdateManyMutationInput, AcademicRecordUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type ProfessionalCertificateUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: ProfessionalCertificateWhereUniqueInput
+    update: XOR<ProfessionalCertificateUpdateWithoutOrganizationInput, ProfessionalCertificateUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<ProfessionalCertificateCreateWithoutOrganizationInput, ProfessionalCertificateUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: ProfessionalCertificateWhereUniqueInput
+    data: XOR<ProfessionalCertificateUpdateWithoutOrganizationInput, ProfessionalCertificateUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput = {
+    where: ProfessionalCertificateScalarWhereInput
+    data: XOR<ProfessionalCertificateUpdateManyMutationInput, ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
   export type AccountCreateManyUserInput = {
     id: string
     accountId: string
@@ -81423,6 +82166,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type ProfessionalCertificateCreateManyUserInput = {
@@ -81454,6 +82198,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    organizationId?: string | null
   }
 
   export type ResearchPaperCreateManyUserInput = {
@@ -82057,6 +82802,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneWithoutAcademicRecordsNestedInput
     transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
@@ -82102,6 +82848,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
     semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
     courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
@@ -82147,6 +82894,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProfessionalCertificateUpdateWithoutUserInput = {
@@ -82178,6 +82926,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneWithoutProfessionalCertificatesNestedInput
   }
 
   export type ProfessionalCertificateUncheckedUpdateWithoutUserInput = {
@@ -82209,6 +82958,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProfessionalCertificateUncheckedUpdateManyWithoutUserInput = {
@@ -82240,6 +82990,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ResearchPaperUpdateWithoutUserInput = {
@@ -83687,6 +84438,8 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicRecords?: AcademicRecordUpdateManyWithoutOrganizationNestedInput
+    professionalCertificates?: ProfessionalCertificateUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutUserInput = {
@@ -83701,6 +84454,8 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+    professionalCertificates?: ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateManyWithoutUserInput = {
@@ -84509,6 +85264,310 @@ export namespace Prisma {
     riskScore?: IntFieldUpdateOperationsInput | number
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AcademicRecordCreateManyOrganizationInput = {
+    id?: string
+    userId: string
+    institution: string
+    institutionLogo?: string | null
+    country: string
+    city?: string | null
+    educationLevel: $Enums.EducationLevel
+    program: string
+    department?: string | null
+    faculty?: string | null
+    major?: string | null
+    minor?: string | null
+    session?: string | null
+    startDate: Date | string
+    endDate?: Date | string | null
+    currentStatus?: $Enums.AcademicStatus
+    graduated?: boolean
+    expectedGraduation?: Date | string | null
+    studentId?: string | null
+    registrationNumber?: string | null
+    cgpa?: number | null
+    scale?: number | null
+    credits?: number | null
+    language?: string | null
+    description?: string | null
+    achievements?: AcademicRecordCreateachievementsInput | string[]
+    activities?: AcademicRecordCreateactivitiesInput | string[]
+    advisor?: string | null
+    website?: string | null
+    issuingAuthority?: string | null
+    signature?: string | null
+    verificationStatus?: $Enums.VerificationStatus
+    visibility?: $Enums.Visibility
+    tags?: AcademicRecordCreatetagsInput | string[]
+    notes?: string | null
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProfessionalCertificateCreateManyOrganizationInput = {
+    id?: string
+    userId: string
+    title: string
+    certificateNumber?: string | null
+    credentialId?: string | null
+    issuer: string
+    issuerLogo?: string | null
+    issueDate: Date | string
+    expiryDate?: Date | string | null
+    noExpiration?: boolean
+    category?: $Enums.CertificateCategory
+    level?: $Enums.CertificateLevel
+    skills?: ProfessionalCertificateCreateskillsInput | string[]
+    description?: string | null
+    verificationUrl?: string | null
+    verificationId?: string | null
+    qrCodeUrl?: string | null
+    certificatePdf?: string | null
+    certificateImage?: string | null
+    certificateHash?: string | null
+    tags?: ProfessionalCertificateCreatetagsInput | string[]
+    notes?: string | null
+    visibility?: $Enums.Visibility
+    status?: $Enums.CertificateStatus
+    verificationStatus?: $Enums.VerificationStatus
+    isArchived?: boolean
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AcademicRecordUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    institution?: StringFieldUpdateOperationsInput | string
+    institutionLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+    program?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    faculty?: NullableStringFieldUpdateOperationsInput | string | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    minor?: NullableStringFieldUpdateOperationsInput | string | null
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentStatus?: EnumAcademicStatusFieldUpdateOperationsInput | $Enums.AcademicStatus
+    graduated?: BoolFieldUpdateOperationsInput | boolean
+    expectedGraduation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cgpa?: NullableFloatFieldUpdateOperationsInput | number | null
+    scale?: NullableFloatFieldUpdateOperationsInput | number | null
+    credits?: NullableFloatFieldUpdateOperationsInput | number | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    achievements?: AcademicRecordUpdateachievementsInput | string[]
+    activities?: AcademicRecordUpdateactivitiesInput | string[]
+    advisor?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: AcademicRecordUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAcademicRecordsNestedInput
+    transcripts?: AcademicTranscriptUpdateManyWithoutAcademicRecordNestedInput
+    semesters?: AcademicSemesterUpdateManyWithoutAcademicRecordNestedInput
+    courses?: AcademicCourseUpdateManyWithoutAcademicRecordNestedInput
+    attachments?: AcademicAttachmentUpdateManyWithoutAcademicRecordNestedInput
+  }
+
+  export type AcademicRecordUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    institution?: StringFieldUpdateOperationsInput | string
+    institutionLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+    program?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    faculty?: NullableStringFieldUpdateOperationsInput | string | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    minor?: NullableStringFieldUpdateOperationsInput | string | null
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentStatus?: EnumAcademicStatusFieldUpdateOperationsInput | $Enums.AcademicStatus
+    graduated?: BoolFieldUpdateOperationsInput | boolean
+    expectedGraduation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cgpa?: NullableFloatFieldUpdateOperationsInput | number | null
+    scale?: NullableFloatFieldUpdateOperationsInput | number | null
+    credits?: NullableFloatFieldUpdateOperationsInput | number | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    achievements?: AcademicRecordUpdateachievementsInput | string[]
+    activities?: AcademicRecordUpdateactivitiesInput | string[]
+    advisor?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: AcademicRecordUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transcripts?: AcademicTranscriptUncheckedUpdateManyWithoutAcademicRecordNestedInput
+    semesters?: AcademicSemesterUncheckedUpdateManyWithoutAcademicRecordNestedInput
+    courses?: AcademicCourseUncheckedUpdateManyWithoutAcademicRecordNestedInput
+    attachments?: AcademicAttachmentUncheckedUpdateManyWithoutAcademicRecordNestedInput
+  }
+
+  export type AcademicRecordUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    institution?: StringFieldUpdateOperationsInput | string
+    institutionLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+    program?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    faculty?: NullableStringFieldUpdateOperationsInput | string | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    minor?: NullableStringFieldUpdateOperationsInput | string | null
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentStatus?: EnumAcademicStatusFieldUpdateOperationsInput | $Enums.AcademicStatus
+    graduated?: BoolFieldUpdateOperationsInput | boolean
+    expectedGraduation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cgpa?: NullableFloatFieldUpdateOperationsInput | number | null
+    scale?: NullableFloatFieldUpdateOperationsInput | number | null
+    credits?: NullableFloatFieldUpdateOperationsInput | number | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    achievements?: AcademicRecordUpdateachievementsInput | string[]
+    activities?: AcademicRecordUpdateactivitiesInput | string[]
+    advisor?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    issuingAuthority?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    tags?: AcademicRecordUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProfessionalCertificateUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    certificateNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    credentialId?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: StringFieldUpdateOperationsInput | string
+    issuerLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noExpiration?: BoolFieldUpdateOperationsInput | boolean
+    category?: EnumCertificateCategoryFieldUpdateOperationsInput | $Enums.CertificateCategory
+    level?: EnumCertificateLevelFieldUpdateOperationsInput | $Enums.CertificateLevel
+    skills?: ProfessionalCertificateUpdateskillsInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    certificatePdf?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateImage?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateHash?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: ProfessionalCertificateUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    status?: EnumCertificateStatusFieldUpdateOperationsInput | $Enums.CertificateStatus
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCertificatesNestedInput
+  }
+
+  export type ProfessionalCertificateUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    certificateNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    credentialId?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: StringFieldUpdateOperationsInput | string
+    issuerLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noExpiration?: BoolFieldUpdateOperationsInput | boolean
+    category?: EnumCertificateCategoryFieldUpdateOperationsInput | $Enums.CertificateCategory
+    level?: EnumCertificateLevelFieldUpdateOperationsInput | $Enums.CertificateLevel
+    skills?: ProfessionalCertificateUpdateskillsInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    certificatePdf?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateImage?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateHash?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: ProfessionalCertificateUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    status?: EnumCertificateStatusFieldUpdateOperationsInput | $Enums.CertificateStatus
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    certificateNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    credentialId?: NullableStringFieldUpdateOperationsInput | string | null
+    issuer?: StringFieldUpdateOperationsInput | string
+    issuerLogo?: NullableStringFieldUpdateOperationsInput | string | null
+    issueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noExpiration?: BoolFieldUpdateOperationsInput | boolean
+    category?: EnumCertificateCategoryFieldUpdateOperationsInput | $Enums.CertificateCategory
+    level?: EnumCertificateLevelFieldUpdateOperationsInput | $Enums.CertificateLevel
+    skills?: ProfessionalCertificateUpdateskillsInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    qrCodeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    certificatePdf?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateImage?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateHash?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: ProfessionalCertificateUpdatetagsInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+    status?: EnumCertificateStatusFieldUpdateOperationsInput | $Enums.CertificateStatus
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

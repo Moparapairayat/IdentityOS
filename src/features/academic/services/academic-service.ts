@@ -148,12 +148,20 @@ export async function getAcademicRecordById(id: string, userId: string) {
 
 export async function createAcademicRecord(userId: string, data: AcademicRecordValues) {
   const { semesters, attachments, ...recordData } = data;
+  let organizationId = (recordData as any).organizationId;
+
+  if (!organizationId && recordData.institution) {
+    const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
+    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE");
+    if (org) organizationId = org.id;
+  }
 
   return prisma.$transaction(async (tx) => {
     const record = await tx.academicRecord.create({
       data: {
         ...recordData,
         userId,
+        organizationId,
         attachments: attachments && attachments.length > 0
           ? {
               create: attachments.map((att) => ({
@@ -166,7 +174,7 @@ export async function createAcademicRecord(userId: string, data: AcademicRecordV
               })),
             }
           : undefined,
-      },
+      } as any,
     });
 
     if (semesters && semesters.length > 0) {
@@ -225,6 +233,13 @@ export async function updateAcademicRecord(
   }
 
   const { semesters, attachments, ...recordData } = data;
+  let organizationId = (recordData as any).organizationId;
+
+  if (!organizationId && recordData.institution) {
+    const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
+    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE");
+    if (org) organizationId = org.id;
+  }
 
   // Handle semesters & courses update cleanly if provided
   if (semesters) {
@@ -242,6 +257,7 @@ export async function updateAcademicRecord(
     where: { id },
     data: {
       ...recordData,
+      organizationId,
       semesters: semesters && semesters.length > 0
         ? {
             create: semesters.map((sem) => ({

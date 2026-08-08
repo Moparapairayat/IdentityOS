@@ -42,3 +42,13 @@ export async function deleteOrganizationAction(id: string) {
   revalidatePath("/career");
   return result;
 }
+
+export async function syncUserOrganizationsAction() {
+  const session = await requireOwner();
+  const { syncUserOrganizationsFromRecords } = await import("../services/organization-service");
+  const result = await syncUserOrganizationsFromRecords(session.user.id);
+  revalidatePath("/organizations");
+  revalidatePath("/certificates");
+  revalidatePath("/academic");
+  return result;
+}

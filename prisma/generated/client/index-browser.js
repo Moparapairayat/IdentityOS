@@ -230,7 +230,8 @@ exports.Prisma.AcademicRecordScalarFieldEnum = {
   isArchived: 'isArchived',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  organizationId: 'organizationId'
 };
 
 exports.Prisma.AcademicTranscriptScalarFieldEnum = {
@@ -327,7 +328,8 @@ exports.Prisma.ProfessionalCertificateScalarFieldEnum = {
   isArchived: 'isArchived',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  organizationId: 'organizationId'
 };
 
 exports.Prisma.ResearchPaperScalarFieldEnum = {

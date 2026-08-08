@@ -115,13 +115,21 @@ export async function getCertificateById(id: string, userId: string) {
 
 export async function createCertificate(userId: string, data: CertificateRecordValues) {
   const verificationId = data.verificationId || `CERT-VERIFIED-${crypto.randomBytes(10).toString("hex").toUpperCase()}`;
+  let organizationId = (data as any).organizationId;
+
+  if (!organizationId && data.issuer) {
+    const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
+    const org = await ensureOrganization(userId, data.issuer, "CERTIFICATION_BODY", data.issuerLogo);
+    if (org) organizationId = org.id;
+  }
 
   return prisma.professionalCertificate.create({
     data: {
       ...data,
       verificationId,
       userId,
-    },
+      organizationId,
+    } as any,
   });
 }
 
@@ -138,9 +146,19 @@ export async function updateCertificate(
     throw new Error("Certificate not found");
   }
 
+  let organizationId = (data as any).organizationId;
+  if (!organizationId && data.issuer) {
+    const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
+    const org = await ensureOrganization(userId, data.issuer, "CERTIFICATION_BODY", data.issuerLogo);
+    if (org) organizationId = org.id;
+  }
+
   return prisma.professionalCertificate.update({
     where: { id },
-    data,
+    data: {
+      ...data,
+      organizationId,
+    } as any,
   });
 }
 

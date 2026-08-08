@@ -70,3 +70,82 @@ export async function deleteOrganization(userId: string, id: string) {
     where: { id },
   });
 }
+
+export async function ensureOrganization(
+  userId: string,
+  name: string,
+  category: "UNIVERSITY_COLLEGE" | "COMPANY_EMPLOYER" | "ONLINE_PLATFORM" | "CERTIFICATION_BODY" | "OTHER" = "OTHER",
+  logoUrl?: string | null
+) {
+  if (!name || !name.trim()) return null;
+  const trimmedName = name.trim();
+
+  const existing = await prisma.organization.findFirst({
+    where: {
+      userId,
+      name: { equals: trimmedName, mode: "insensitive" },
+    },
+  });
+
+  if (existing) {
+    if (logoUrl && !existing.logoUrl) {
+      await prisma.organization.update({
+        where: { id: existing.id },
+        data: { logoUrl: logoUrl.trim() },
+      });
+    }
+    return existing;
+  }
+
+  return prisma.organization.create({
+    data: {
+      userId,
+      name: trimmedName,
+      category,
+      logoUrl: logoUrl?.trim() || null,
+    },
+  });
+}
+
+export async function syncUserOrganizationsFromRecords(userId: string) {
+  const [certs, academics] = await Promise.all([
+    prisma.professionalCertificate.findMany({
+      where: { userId, deletedAt: null },
+      select: { id: true, issuer: true, issuerLogo: true, organizationId: true },
+    }),
+    prisma.academicRecord.findMany({
+      where: { userId, deletedAt: null },
+      select: { id: true, institution: true, organizationId: true },
+    }),
+  ]);
+
+  let syncedCount = 0;
+
+  for (const cert of certs) {
+    if (cert.issuer) {
+      const org = await ensureOrganization(userId, cert.issuer, "CERTIFICATION_BODY", cert.issuerLogo);
+      if (org && (cert as any).organizationId !== org.id) {
+        await prisma.professionalCertificate.update({
+          where: { id: cert.id },
+          data: { organizationId: org.id } as any,
+        });
+        syncedCount++;
+      }
+    }
+  }
+
+  for (const acad of academics) {
+    if (acad.institution) {
+      const org = await ensureOrganization(userId, acad.institution, "UNIVERSITY_COLLEGE");
+      if (org && (acad as any).organizationId !== org.id) {
+        await prisma.academicRecord.update({
+          where: { id: acad.id },
+          data: { organizationId: org.id } as any,
+        });
+        syncedCount++;
+      }
+    }
+  }
+
+  return { syncedCount };
+}

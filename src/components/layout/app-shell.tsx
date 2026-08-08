@@ -10,11 +10,11 @@ export function AppShell({
   user,
 }: {
   children: ReactNode;
-  user: { name: string; email: string; image?: string | null };
+  user: { name: string; email: string; image?: string | null; handle?: string | null };
 }) {
   return (
     <div className="bg-muted/35 min-h-screen lg:flex">
-      <AppSidebar />
+      <AppSidebar user={user} />
       <div className="min-w-0 flex-1">
         <AppHeader user={user} />
         <main className="mx-auto w-full max-w-7xl p-4 sm:p-5">{children}</main>
