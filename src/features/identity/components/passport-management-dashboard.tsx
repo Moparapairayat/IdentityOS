@@ -204,6 +204,7 @@ interface PassportManagementDashboardProps {
   initialVerificationToken?: string;
   initialVerifiedCount?: number;
   initialTrustIndex?: number;
+  initialAcademicDegree?: string;
 }
 
 export function PassportManagementDashboard({
@@ -220,6 +221,7 @@ export function PassportManagementDashboard({
   initialVerificationToken = "IDV-99482757933",
   initialVerifiedCount = 14,
   initialTrustIndex = 98,
+  initialAcademicDegree = "M.SC COMPUTER SCIENCE",
 }: PassportManagementDashboardProps) {
   const [passport, setPassport] = useState<PassportData>({
     name: initialName,
@@ -229,7 +231,7 @@ export function PassportManagementDashboard({
     bloodGroup: initialBloodGroup,
     avatarUrl: initialAvatarUrl,
     handle: initialHandle,
-    academicDegree: "M.SC COMPUTER SCIENCE",
+    academicDegree: initialAcademicDegree,
     location: initialLocation,
     verificationToken: initialVerificationToken,
     githubUrl: initialGithubUrl,
@@ -603,14 +605,14 @@ export function PassportManagementDashboard({
       // Capture Front Card PNG
       const originalSide = activeSide;
       setActiveSide("front");
-      await new Promise((r) => setTimeout(r, 150));
+      await new Promise((r) => setTimeout(r, 250));
       const frontDataUrl = await captureElement(target as HTMLElement);
       const frontBase64 = frontDataUrl.replace(/^data:image\/png;base64,/, "");
       zip.file("passport_front.png", frontBase64, { base64: true });
 
       // Capture Back Card PNG
       setActiveSide("back");
-      await new Promise((r) => setTimeout(r, 150));
+      await new Promise((r) => setTimeout(r, 250));
       const backDataUrl = await captureElement(target as HTMLElement);
       const backBase64 = backDataUrl.replace(/^data:image\/png;base64,/, "");
       zip.file("passport_back.png", backBase64, { base64: true });

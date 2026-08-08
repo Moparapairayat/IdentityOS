@@ -13,7 +13,7 @@ export default async function PassportPage() {
   const session = await requireOwner();
   const userId = session.user.id;
 
-  const [user, academicCount, certCount, paperCount, projCount, skillCount] = await Promise.all([
+  const [user, latestAcademic, academicCount, certCount, paperCount, projCount, skillCount] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -24,6 +24,11 @@ export default async function PassportPage() {
           select: { handle: true, location: true, phone: true, github: true, linkedIn: true },
         },
       },
+    }),
+    prisma.academicRecord.findFirst({
+      where: { userId, deletedAt: null },
+      select: { program: true },
+      orderBy: { createdAt: "desc" },
     }),
     prisma.academicRecord.count({ where: { userId, deletedAt: null } }),
     prisma.professionalCertificate.count({ where: { userId, deletedAt: null } }),
@@ -44,6 +49,8 @@ export default async function PassportPage() {
   const bonus = Math.min(28, verifiedRecordsCount * 3 + (user?.ownerProfile?.github ? 5 : 0) + (user?.ownerProfile?.linkedIn ? 5 : 0));
   const trustIndex = Math.min(99, baseScore + bonus);
 
+  const initialAcademicDegree = latestAcademic?.program || "M.SC COMPUTER SCIENCE";
+
   return (
     <PassportManagementDashboard
       initialName={user?.name || session.user.name || "MOPARA PAIR AYAT"}
@@ -57,6 +64,7 @@ export default async function PassportPage() {
       initialVerificationToken={verificationToken}
       initialVerifiedCount={Math.max(1, verifiedRecordsCount)}
       initialTrustIndex={trustIndex}
+      initialAcademicDegree={initialAcademicDegree}
     />
   );
 }

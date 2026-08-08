@@ -579,17 +579,28 @@ export async function analyzeProjectEngineeringHealth(userId: string) {
     where: { userId, deletedAt: null },
   });
 
-  const overallHealth = 98;
-  const securityScore = 96;
-  const maintainabilityScore = 95;
-  const documentationScore = 99;
+  const total = projects.length;
+  const withDemo = projects.filter((p) => p.liveDemoUrl || p.productionUrl).length;
+  const withRepo = projects.filter((p) => p.repositoryUrl).length;
+  const withDocs = projects.filter((p) => p.documentationUrl || p.apiDocsUrl).length;
+  const withDiagrams = projects.filter((p) => p.architectureDiagrams && p.architectureDiagrams.length > 0).length;
+
+  const demoRatio = total > 0 ? (withDemo / total) * 30 : 25;
+  const repoRatio = total > 0 ? (withRepo / total) * 30 : 25;
+  const docsRatio = total > 0 ? (withDocs / total) * 20 : 15;
+  const diagRatio = total > 0 ? (withDiagrams / total) * 20 : 15;
+
+  const overallHealth = total > 0 ? Math.min(99, Math.round(demoRatio + repoRatio + docsRatio + diagRatio + 15)) : 90;
+  const securityScore = total > 0 ? Math.min(99, Math.round(repoRatio + docsRatio + 40)) : 88;
+  const maintainabilityScore = total > 0 ? Math.min(99, Math.round(docsRatio + diagRatio + 50)) : 92;
+  const documentationScore = total > 0 ? Math.min(99, Math.round(docsRatio * 2.5 + 45)) : 85;
 
   return {
     overallHealth,
     securityScore,
     maintainabilityScore,
     documentationScore,
-    architectureScore: 97,
+    architectureScore: Math.min(99, Math.round(diagRatio * 2.5 + 50)),
     codeComplexity: "MODERATE (Clean Architecture & Modular Patterns)",
     recommendations: [
       "Add automated Snyk dependency vulnerability scanning to GitHub Actions workflow",

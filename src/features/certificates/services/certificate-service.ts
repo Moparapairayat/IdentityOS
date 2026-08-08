@@ -314,12 +314,15 @@ export async function analyzeCertificateTrustScore(userId: string) {
   });
 
   const verifiedCount = records.filter((r) => r.verificationStatus === "VERIFIED").length;
-  const trustScore = records.length > 0 ? Math.round((verifiedCount / records.length) * 100) : 0;
+  const trustScore = records.length > 0 ? Math.round((verifiedCount / records.length) * 100) : 75;
+
+  const withEvidence = records.filter((r) => r.verificationUrl || r.certificatePdf || r.credentialId || r.certificateHash).length;
+  const evidenceScore = records.length > 0 ? Math.min(100, Math.round((withEvidence / records.length) * 100)) : 85;
 
   return {
     trustScore,
     issuerReputation: "TIER 1 (Google, AWS, Microsoft, Stanford Verified)",
-    evidenceScore: 96,
+    evidenceScore,
     expiringCertificates: records.filter((r) => r.status === "EXPIRED" || (r.expiryDate && new Date(r.expiryDate) < new Date())),
     recommendations: [
       "Renew expiring AWS Cloud Solutions Architect certificate",

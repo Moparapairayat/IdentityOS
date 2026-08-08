@@ -132,6 +132,7 @@ export function OrganizationSelectInput({
       }
     } else if (val === "Custom Organization") {
       setCustomIssuer("");
+      setIssuerLogo("");
     } else {
       const preset = activePresets.find((p) => p.value === val);
       if (preset) {

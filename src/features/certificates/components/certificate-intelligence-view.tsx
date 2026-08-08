@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Award, Sparkles, ShieldCheck, Upload, CheckCircle2, AlertTriangle, Cpu, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,11 +10,11 @@ import {
 } from "@/features/certificates/actions/certificate-actions";
 
 export function CertificateIntelligenceView() {
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(true);
   const [trustData, setTrustData] = useState<any | null>(null);
   const [parsedCert, setParsedCert] = useState<any | null>(null);
 
-  const handleRunTrustAudit = async () => {
+  const handleRunTrustAudit = useCallback(async () => {
     setIsAnalyzing(true);
     try {
       const res = await analyzeCertificateTrustScoreAction();
@@ -24,7 +24,11 @@ export function CertificateIntelligenceView() {
     } finally {
       setIsAnalyzing(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    handleRunTrustAudit();
+  }, [handleRunTrustAudit]);
 
   const handleParseMockPDF = async () => {
     try {

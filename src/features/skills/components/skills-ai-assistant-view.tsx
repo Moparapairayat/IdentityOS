@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Bot, Sparkles, Brain, FileCheck, RefreshCw, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,10 +11,10 @@ interface SkillsAiAssistantViewProps {
 }
 
 export function SkillsAiAssistantView({ onRefresh }: SkillsAiAssistantViewProps) {
-  const [isScanning, setIsScanning] = useState(false);
+  const [isScanning, setIsScanning] = useState(true);
   const [scanResult, setScanResult] = useState<any | null>(null);
 
-  const handleScanPlatform = async () => {
+  const handleScanPlatform = useCallback(async () => {
     setIsScanning(true);
     try {
       const res = await autoScanAndDetectSkillsAction();
@@ -25,7 +25,11 @@ export function SkillsAiAssistantView({ onRefresh }: SkillsAiAssistantViewProps)
     } finally {
       setIsScanning(false);
     }
-  };
+  }, [onRefresh]);
+
+  useEffect(() => {
+    handleScanPlatform();
+  }, [handleScanPlatform]);
 
   return (
     <div className="space-y-6 rounded-2xl border border-border/80 bg-card p-6 shadow-sm">

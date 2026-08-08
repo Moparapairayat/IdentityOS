@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import crypto from "crypto";
 
 export async function GET() {
   try {
@@ -94,7 +95,8 @@ export async function GET() {
     const rawHandle = userProfile?.ownerProfile?.handle || userProfile?.name?.toLowerCase().replace(/\s+/g, "") || "identity";
     const handle = rawHandle.startsWith("@") ? rawHandle.slice(1) : rawHandle;
     const academicDegree = highestAcademic?.program ? highestAcademic.program.toUpperCase() : "VERIFIED IDENTITY";
-    const verificationToken = `IDV-${userId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}`;
+    const tokenHash = crypto.createHash("sha256").update(`${userId}:${handle}`).digest("hex").substring(0, 11).toUpperCase();
+    const verificationToken = `IDV-${tokenHash}`;
 
     // Weekly activity calculation (last 7 days)
     const now = new Date();

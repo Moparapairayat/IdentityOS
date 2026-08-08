@@ -164,7 +164,10 @@ export function AcademicTranscriptGeneratorModal({
     window.print();
   };
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://verification.othm.org.uk/verify/${verificationId}`;
+  const baseUrl = typeof window !== "undefined"
+    ? window.location.origin
+    : (process.env.NEXT_PUBLIC_APP_URL || "https://identityos.org");
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`${baseUrl}/access/${verificationId}`)}`;
 
   // Process courses/units list
   const allCourses = record.semesters && record.semesters.length > 0

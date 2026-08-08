@@ -84,6 +84,7 @@ export function OrganizationManagerDialog({
 
   useEffect(() => {
     if (isOpen) {
+      setErrorMsg(null);
       loadOrganizations();
       resetForm();
     }

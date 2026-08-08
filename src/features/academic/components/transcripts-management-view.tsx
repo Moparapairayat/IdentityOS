@@ -146,7 +146,7 @@ export function TranscriptsManagementView() {
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs rounded-xl bg-muted/40 p-2.5 border border-border/50">
                     <div>
                       <span className="text-muted-foreground text-[10px] block">CGPA</span>
-                      <span className="font-bold text-foreground">{t.cgpa ? `${t.cgpa} / 4.0` : "N/A"}</span>
+                      <span className="font-bold text-foreground">{t.cgpa ? `${t.cgpa} / ${t.academicRecord?.scale || 4.0}` : "N/A"}</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground text-[10px] block">Total Credits</span>

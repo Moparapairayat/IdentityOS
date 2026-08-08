@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Cpu, Sparkles, GitBranch, Github, Code2, ShieldAlert, FileCode2, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,12 +11,12 @@ import {
 } from "@/features/projects/actions/project-actions";
 
 export function ProjectEngineeringView() {
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(true);
   const [healthData, setHealthData] = useState<any | null>(null);
   const [repoQuery, setRepoQuery] = useState("");
   const [repoMeta, setRepoMeta] = useState<any | null>(null);
 
-  const handleRunEngineeringAudit = async () => {
+  const handleRunEngineeringAudit = useCallback(async () => {
     setIsAnalyzing(true);
     try {
       const res = await analyzeProjectEngineeringHealthAction();
@@ -26,7 +26,11 @@ export function ProjectEngineeringView() {
     } finally {
       setIsAnalyzing(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    handleRunEngineeringAudit();
+  }, [handleRunEngineeringAudit]);
 
   const handleSyncRepo = async (e: React.FormEvent) => {
     e.preventDefault();

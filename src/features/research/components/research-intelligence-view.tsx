@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { BookOpenCheck, Sparkles, Globe, Search, BookOpen, Layers, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,13 +12,13 @@ import {
 } from "@/features/research/actions/research-actions";
 
 export function ResearchIntelligenceView() {
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(true);
   const [impactData, setImpactData] = useState<any | null>(null);
   const [litReview, setLitReview] = useState<any | null>(null);
   const [doiQuery, setDoiQuery] = useState("");
   const [parsedDoi, setParsedDoi] = useState<any | null>(null);
 
-  const handleRunImpactAudit = async () => {
+  const handleRunImpactAudit = useCallback(async () => {
     setIsAnalyzing(true);
     try {
       const [resImpact, resLit] = await Promise.all([
@@ -32,7 +32,11 @@ export function ResearchIntelligenceView() {
     } finally {
       setIsAnalyzing(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    handleRunImpactAudit();
+  }, [handleRunImpactAudit]);
 
   const handleFetchDoi = async (e: React.FormEvent) => {
     e.preventDefault();
