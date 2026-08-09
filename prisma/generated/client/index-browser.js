@@ -869,6 +869,16 @@ exports.Prisma.OrganizationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.OrganizationCategoryItemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  label: 'label',
+  description: 'description',
+  colorClass: 'colorClass',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1410,7 +1420,8 @@ exports.Prisma.ModelName = {
   SystemAuditLog: 'SystemAuditLog',
   VaultDocument: 'VaultDocument',
   VaultAuditLog: 'VaultAuditLog',
-  Organization: 'Organization'
+  Organization: 'Organization',
+  OrganizationCategoryItem: 'OrganizationCategoryItem'
 };
 
 /**

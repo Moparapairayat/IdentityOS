@@ -72,6 +72,67 @@ async function main() {
     },
   });
 
+  // 4.5. Create Sample & Preset Organizations for Demo User
+  console.log("Ensuring sample and preset organizations for demo user...");
+  const presets = [
+    { name: "Google", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg", websiteUrl: "https://google.com" },
+    { name: "Microsoft", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg", websiteUrl: "https://microsoft.com" },
+    { name: "AWS", category: "CERTIFICATION_BODY" as const, code: "AWS", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", websiteUrl: "https://aws.amazon.com" },
+    { name: "Amazon Web Services (AWS)", category: "CERTIFICATION_BODY" as const, code: "AWS", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", websiteUrl: "https://aws.amazon.com" },
+    { name: "Cisco", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg", websiteUrl: "https://cisco.com" },
+    { name: "IBM", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg", websiteUrl: "https://ibm.com" },
+    { name: "Oracle", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg", websiteUrl: "https://oracle.com" },
+    { name: "Meta", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg", websiteUrl: "https://meta.com" },
+    { name: "Coursera", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg", websiteUrl: "https://coursera.org" },
+    { name: "edX", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/8/8f/EdX_logo.svg", websiteUrl: "https://edx.org" },
+    { name: "Udemy", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Udemy_logo.svg", websiteUrl: "https://udemy.com" },
+    { name: "DataCamp", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0e/DataCamp_logo.svg", websiteUrl: "https://datacamp.com" },
+    { name: "LinkedIn Learning", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png", websiteUrl: "https://linkedin.com/learning" },
+    { name: "Codecademy", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Codecademy.svg", websiteUrl: "https://codecademy.com" },
+    { name: "BUET", category: "UNIVERSITY_COLLEGE" as const, code: "BUET", logoUrl: "https://upload.wikimedia.org/wikipedia/en/9/9f/BUET_LOGO.svg", websiteUrl: "https://buet.ac.bd", country: "Bangladesh" },
+    { name: "Daffodil International University", category: "UNIVERSITY_COLLEGE" as const, code: "DIU", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Daffodil_International_University_Logo.svg", websiteUrl: "https://daffodilvarsity.edu.bd", country: "Bangladesh" },
+    { name: "University of Dhaka", category: "UNIVERSITY_COLLEGE" as const, code: "DU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/b/b2/University_of_Dhaka_logo.svg", websiteUrl: "https://du.ac.bd", country: "Bangladesh" },
+    { name: "North South University", category: "UNIVERSITY_COLLEGE" as const, code: "NSU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/d/d7/North_South_University_Monogram.svg", websiteUrl: "https://northsouth.edu", country: "Bangladesh" },
+    { name: "BRAC University", category: "UNIVERSITY_COLLEGE" as const, code: "BRACU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/2/23/BRAC_University_logo.svg", websiteUrl: "https://bracu.ac.bd", country: "Bangladesh" },
+    { name: "Stanford University", category: "UNIVERSITY_COLLEGE" as const, code: "STANFORD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seal_of_Leland_Stanford_Junior_University.svg", websiteUrl: "https://stanford.edu", country: "United States" },
+    { name: "Massachusetts Institute of Technology (MIT)", category: "UNIVERSITY_COLLEGE" as const, code: "MIT", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0c/MIT_logo.svg", websiteUrl: "https://mit.edu", country: "United States" },
+    { name: "Harvard University", category: "UNIVERSITY_COLLEGE" as const, code: "HARVARD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg", websiteUrl: "https://harvard.edu", country: "United States" },
+    { name: "University of Oxford", category: "UNIVERSITY_COLLEGE" as const, code: "OXFORD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Oxford-University-Circlet.svg", websiteUrl: "https://ox.ac.uk", country: "United Kingdom" },
+  ];
+
+  for (const item of presets) {
+    const existing = await prisma.organization.findFirst({
+      where: {
+        userId: user.id,
+        name: { equals: item.name.trim(), mode: "insensitive" },
+      },
+    });
+    if (!existing) {
+      await prisma.organization.create({
+        data: {
+          userId: user.id,
+          name: item.name,
+          category: item.category,
+          code: (item as any).code || null,
+          logoUrl: item.logoUrl,
+          websiteUrl: item.websiteUrl,
+          country: (item as any).country || null,
+          isVerified: true,
+        },
+      });
+    }
+  }
+
+  const stanfordOrg = await prisma.organization.findFirst({
+    where: { userId: user.id, name: { equals: "Stanford University", mode: "insensitive" } },
+  });
+  const mitOrg = await prisma.organization.findFirst({
+    where: { userId: user.id, name: { equals: "Massachusetts Institute of Technology (MIT)", mode: "insensitive" } },
+  });
+  const awsOrg = await prisma.organization.findFirst({
+    where: { userId: user.id, name: { equals: "AWS", mode: "insensitive" } },
+  });
+
   // 5. Create Sample Academic Records for Demo
   const existingAcademicCount = await prisma.academicRecord.count({
     where: { userId: user.id },
@@ -83,6 +144,7 @@ async function main() {
     const bscRecord = await prisma.academicRecord.create({
       data: {
         userId: user.id,
+        organizationId: stanfordOrg?.id,
         institution: "Stanford University",
         institutionLogo: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=120&auto=format&fit=crop&q=80",
         country: "United States",
@@ -163,6 +225,7 @@ async function main() {
     const mscRecord = await prisma.academicRecord.create({
       data: {
         userId: user.id,
+        organizationId: mitOrg?.id,
         institution: "Massachusetts Institute of Technology (MIT)",
         institutionLogo: "https://images.unsplash.com/photo-1562774053-701939374585?w=120&auto=format&fit=crop&q=80",
         country: "United States",
@@ -199,6 +262,7 @@ async function main() {
       data: [
         {
           userId: user.id,
+          organizationId: awsOrg?.id,
           title: "AWS Certified Solutions Architect – Associate",
           credentialId: "AWS-SAA-90182",
           certificateNumber: "CERT-AWS-2023-99",
@@ -219,6 +283,41 @@ async function main() {
         },
       ],
     });
+  }
+
+  // 6.5. Sync any existing unlinked academic/certificate records to organizations
+  const unlinkedCerts = await prisma.professionalCertificate.findMany({
+    where: { userId: user.id, organizationId: null },
+  });
+  for (const cert of unlinkedCerts) {
+    if (cert.issuer) {
+      const match = await prisma.organization.findFirst({
+        where: { userId: user.id, name: { equals: cert.issuer.trim(), mode: "insensitive" } },
+      });
+      if (match) {
+        await prisma.professionalCertificate.update({
+          where: { id: cert.id },
+          data: { organizationId: match.id },
+        });
+      }
+    }
+  }
+
+  const unlinkedAcademics = await prisma.academicRecord.findMany({
+    where: { userId: user.id, organizationId: null },
+  });
+  for (const acad of unlinkedAcademics) {
+    if (acad.institution) {
+      const match = await prisma.organization.findFirst({
+        where: { userId: user.id, name: { equals: acad.institution.trim(), mode: "insensitive" } },
+      });
+      if (match) {
+        await prisma.academicRecord.update({
+          where: { id: acad.id },
+          data: { organizationId: match.id },
+        });
+      }
+    }
   }
 
   // 7. Create Sample Research Papers

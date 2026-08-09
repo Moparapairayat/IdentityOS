@@ -11,6 +11,8 @@ import {
   CheckCircle2,
   ExternalLink,
   Sparkles,
+  Upload,
+  Tag,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -23,6 +25,8 @@ import {
   updateOrganizationAction,
 } from "../actions/organization-actions";
 import { OrganizationValues } from "../schemas/organization-schema";
+import { getAllCategories } from "../services/organization-category-service";
+import { OrganizationCategoryManagerDialog } from "./organization-category-manager-dialog";
 
 interface OrganizationManagerDialogProps {
   isOpen: boolean;
@@ -69,6 +73,62 @@ export function OrganizationManagerDialog({
   const [category, setCategory] = useState("OTHER");
   const [description, setDescription] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingLogo, setIsUploadingLogo] = useState(false);
+  const [isCategoryManagerOpen, setIsCategoryManagerOpen] = useState(false);
+  const [allCategoriesList, setAllCategoriesList] = useState<any[]>([]);
+
+  const refreshCategories = async () => {
+    try {
+      const { getCustomCategoriesAction } = await import("../actions/organization-actions");
+      const dbCats = await getCustomCategoriesAction();
+      const customOptions = (dbCats || []).map((c: any) => ({ value: c.id, label: c.label }));
+      setAllCategoriesList([...categoryFormOptions, ...customOptions]);
+    } catch (err) {
+      setAllCategoriesList(categoryFormOptions);
+    }
+  };
+
+  useEffect(() => {
+    refreshCategories();
+  }, []);
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setIsUploadingLogo(true);
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("category", "organization");
+
+      const res = await fetch("/api/storage/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const uploadedUrl = data.url || data.fileUrl;
+        if (uploadedUrl) {
+          setLogoUrl(uploadedUrl);
+          return;
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setLogoUrl(event.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch (err) {
+      console.error("Logo upload error:", err);
+    } finally {
+      setIsUploadingLogo(false);
+    }
+  };
 
   const loadOrganizations = async () => {
     try {
@@ -336,13 +396,26 @@ export function OrganizationManagerDialog({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Category
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-xs font-semibold text-foreground block">
+                      Category
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setIsCategoryManagerOpen(true)}
+                      className="text-[10px] font-semibold text-primary hover:underline flex items-center gap-0.5"
+                    >
+                      <Tag className="size-2.5" /> Manage
+                    </button>
+                  </div>
                   <Select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    options={categoryFormOptions}
+                    options={
+                      allCategoriesList.length > 0
+                        ? allCategoriesList.map((c) => ({ value: c.value || c.id || "OTHER", label: c.label }))
+                        : categoryFormOptions
+                    }
                   />
                 </div>
               </div>
@@ -350,17 +423,17 @@ export function OrganizationManagerDialog({
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-semibold text-foreground block">
-                    Logo Image URL
+                    Organization Logo (URL or Direct Upload)
                   </label>
                   {logoUrl && (
-                    <span className="text-[10px] text-emerald-600 font-medium bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-                      Preview Active
+                    <span className="text-[10px] text-emerald-600 font-medium bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded flex items-center gap-1">
+                      <Sparkles className="size-3" /> Preview Active
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
                   {logoUrl && (
-                    <div className="size-9 rounded-lg border border-border bg-white dark:bg-slate-900 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="size-9 rounded-lg border border-border bg-white dark:bg-slate-900 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
                       <img
                         src={logoUrl}
                         alt="Logo preview"
@@ -372,7 +445,7 @@ export function OrganizationManagerDialog({
                     </div>
                   )}
                   <Input
-                    placeholder="https://..."
+                    placeholder="https://... (or click Upload File)"
                     value={logoUrl}
                     onChange={(e) => setLogoUrl(e.target.value)}
                     onKeyDown={(e) => {
@@ -381,8 +454,26 @@ export function OrganizationManagerDialog({
                         handleSave();
                       }
                     }}
-                    className="flex-1"
+                    className="flex-1 text-xs"
                   />
+                  <input
+                    type="file"
+                    id="org-logo-upload-input"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleLogoUpload}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={isUploadingLogo}
+                    onClick={() => document.getElementById("org-logo-upload-input")?.click()}
+                    className="h-9 px-3 text-xs shrink-0 gap-1.5"
+                  >
+                    <Upload className="size-3.5" />
+                    {isUploadingLogo ? "Uploading..." : "Upload File"}
+                  </Button>
                 </div>
               </div>
 
@@ -429,6 +520,15 @@ export function OrganizationManagerDialog({
           </Button>
         </DialogFooter>
       </DialogContent>
+
+      <OrganizationCategoryManagerDialog
+        isOpen={isCategoryManagerOpen}
+        onClose={() => {
+          setIsCategoryManagerOpen(false);
+          refreshCategories();
+        }}
+        onCategoriesUpdated={refreshCategories}
+      />
     </Dialog>
   );
 }

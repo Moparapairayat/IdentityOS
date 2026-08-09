@@ -317,15 +317,21 @@ export function PassportManagementDashboard({
       setIsSaving(true);
       await updatePassportAction({
         name: passport.name,
+        email: passport.email,
         avatarUrl: passport.avatarUrl,
         handle: passport.handle,
         location: passport.location,
         phone: passport.phone,
         academicDegree: passport.academicDegree,
+        dateOfBirth: passport.dateOfBirth,
+        bloodGroup: passport.bloodGroup,
         githubUrl: passport.githubUrl,
         linkedInUrl: passport.linkedInUrl,
       });
       setSaveSuccess(true);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("identityos:passport-updated"));
+      }
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err: any) {
       console.error("Failed to save passport:", err);
@@ -342,24 +348,51 @@ export function PassportManagementDashboard({
         if (!res.ok) return;
         const data = await res.json();
         if (data.passport) {
+          const matchedDegree = DEGREE_OPTIONS.find(
+            (d) => d.toLowerCase() === data.passport.academicDegree?.toLowerCase()
+          ) || data.passport.academicDegree;
+
           setPassport((prev) => ({
             ...prev,
             name: data.passport.name || prev.name,
+            email: data.passport.email || prev.email,
+            phone: data.passport.phone || prev.phone,
+            dateOfBirth: data.passport.dateOfBirth || prev.dateOfBirth,
+            bloodGroup: data.passport.bloodGroup || prev.bloodGroup,
             avatarUrl: data.passport.image ?? prev.avatarUrl,
             handle: data.passport.handle ? `@${data.passport.handle.replace(/^@+/, "")}` : prev.handle,
             location: data.passport.location ?? prev.location,
             githubUrl: data.passport.githubUrl ?? prev.githubUrl,
             linkedInUrl: data.passport.linkedInUrl ?? prev.linkedInUrl,
-            academicDegree: data.passport.academicDegree ?? prev.academicDegree,
+            academicDegree: matchedDegree || prev.academicDegree,
             verifiedCount: data.stats?.verifiedProofs ?? prev.verifiedCount,
             verificationToken: data.passport.verificationToken ?? prev.verificationToken,
           }));
+
+          if (data.passport.location) {
+            const locParts = data.passport.location.split(",").map((s: string) => s.trim());
+            setAddrParts({
+              street1: locParts[0] || "",
+              street2: locParts.length > 5 ? locParts[1] : "",
+              city: locParts.length > 5 ? locParts[2] : locParts[1] || "",
+              state: locParts.length > 5 ? locParts[3] : locParts[2] || "",
+              zip: locParts.length > 5 ? locParts[4] : locParts[3] || "",
+              country: locParts.length > 5 ? locParts[5] : locParts[4] || (locParts.length === 1 ? data.passport.location : ""),
+            });
+          }
         }
       } catch (err) {
         console.error("Failed to fetch live passport stats:", err);
       }
     }
     fetchLiveStats();
+
+    window.addEventListener("focus", fetchLiveStats);
+    window.addEventListener("identityos:passport-updated", fetchLiveStats);
+    return () => {
+      window.removeEventListener("focus", fetchLiveStats);
+      window.removeEventListener("identityos:passport-updated", fetchLiveStats);
+    };
   }, []);
 
   const [activeSide, setActiveSide] = useState<"front" | "back">("front");
@@ -1272,7 +1305,7 @@ export function PassportManagementDashboard({
                       fieldErrors.academicDegree ? "border-rose-500 focus:ring-rose-500" : "border-input focus:ring-emerald-500"
                     )}
                   >
-                    {!DEGREE_OPTIONS.includes(passport.academicDegree) && (
+                    {!DEGREE_OPTIONS.some((d) => d.toLowerCase() === passport.academicDegree?.toLowerCase()) && (
                       <option value={passport.academicDegree}>{passport.academicDegree}</option>
                     )}
                     {DEGREE_OPTIONS.map((d) => (

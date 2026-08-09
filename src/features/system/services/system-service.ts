@@ -51,6 +51,46 @@ export async function getNotifications(userId: string) {
   });
 }
 
+export async function getUnreadNotificationCount(userId: string) {
+  return prisma.systemNotification.count({
+    where: { userId, isRead: false },
+  });
+}
+
+export async function createNotification(
+  userId: string,
+  data: {
+    title: string;
+    message: string;
+    category?: string;
+    linkUrl?: string;
+  }
+) {
+  return prisma.systemNotification.create({
+    data: {
+      userId,
+      title: data.title,
+      message: data.message,
+      category: data.category || "SYSTEM",
+      linkUrl: data.linkUrl || null,
+    },
+  });
+}
+
+export async function markNotificationAsRead(id: string, userId: string) {
+  return prisma.systemNotification.updateMany({
+    where: { id, userId },
+    data: { isRead: true },
+  });
+}
+
+export async function markAllNotificationsAsRead(userId: string) {
+  return prisma.systemNotification.updateMany({
+    where: { userId, isRead: false },
+    data: { isRead: true },
+  });
+}
+
 export async function getSystemApiKeys(userId: string) {
   return prisma.systemApiKey.findMany({
     where: { userId },

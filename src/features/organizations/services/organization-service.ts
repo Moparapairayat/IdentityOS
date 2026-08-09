@@ -1,7 +1,71 @@
 import { prisma } from "@/lib/prisma";
+import { OrganizationCategory } from "../../../../prisma/generated/client";
 import { OrganizationValues } from "../schemas/organization-schema";
 
+export const DEFAULT_PRESET_ORGANIZATIONS = [
+  // CERTIFICATION_BODY / ONLINE_PLATFORM
+  { name: "Google", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg", websiteUrl: "https://google.com" },
+  { name: "Microsoft", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg", websiteUrl: "https://microsoft.com" },
+  { name: "Amazon Web Services (AWS)", category: "CERTIFICATION_BODY" as const, code: "AWS", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", websiteUrl: "https://aws.amazon.com" },
+  { name: "Cisco", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg", websiteUrl: "https://cisco.com" },
+  { name: "IBM", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg", websiteUrl: "https://ibm.com" },
+  { name: "Oracle", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg", websiteUrl: "https://oracle.com" },
+  { name: "Meta", category: "CERTIFICATION_BODY" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg", websiteUrl: "https://meta.com" },
+  { name: "Coursera", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg", websiteUrl: "https://coursera.org" },
+  { name: "edX", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/8/8f/EdX_logo.svg", websiteUrl: "https://edx.org" },
+  { name: "Udemy", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Udemy_logo.svg", websiteUrl: "https://udemy.com" },
+  { name: "DataCamp", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0e/DataCamp_logo.svg", websiteUrl: "https://datacamp.com" },
+  { name: "LinkedIn Learning", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png", websiteUrl: "https://linkedin.com/learning" },
+  { name: "Codecademy", category: "ONLINE_PLATFORM" as const, logoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Codecademy.svg", websiteUrl: "https://codecademy.com" },
+
+  // UNIVERSITY_COLLEGE
+  { name: "BUET", category: "UNIVERSITY_COLLEGE" as const, code: "BUET", logoUrl: "https://upload.wikimedia.org/wikipedia/en/9/9f/BUET_LOGO.svg", websiteUrl: "https://buet.ac.bd", country: "Bangladesh" },
+  { name: "Daffodil International University", category: "UNIVERSITY_COLLEGE" as const, code: "DIU", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Daffodil_International_University_Logo.svg", websiteUrl: "https://daffodilvarsity.edu.bd", country: "Bangladesh" },
+  { name: "University of Dhaka", category: "UNIVERSITY_COLLEGE" as const, code: "DU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/b/b2/University_of_Dhaka_logo.svg", websiteUrl: "https://du.ac.bd", country: "Bangladesh" },
+  { name: "North South University", category: "UNIVERSITY_COLLEGE" as const, code: "NSU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/d/d7/North_South_University_Monogram.svg", websiteUrl: "https://northsouth.edu", country: "Bangladesh" },
+  { name: "BRAC University", category: "UNIVERSITY_COLLEGE" as const, code: "BRACU", logoUrl: "https://upload.wikimedia.org/wikipedia/en/2/23/BRAC_University_logo.svg", websiteUrl: "https://bracu.ac.bd", country: "Bangladesh" },
+  { name: "Stanford University", category: "UNIVERSITY_COLLEGE" as const, code: "STANFORD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seal_of_Leland_Stanford_Junior_University.svg", websiteUrl: "https://stanford.edu", country: "United States" },
+  { name: "Massachusetts Institute of Technology (MIT)", category: "UNIVERSITY_COLLEGE" as const, code: "MIT", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0c/MIT_logo.svg", websiteUrl: "https://mit.edu", country: "United States" },
+  { name: "Harvard University", category: "UNIVERSITY_COLLEGE" as const, code: "HARVARD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg", websiteUrl: "https://harvard.edu", country: "United States" },
+  { name: "University of Oxford", category: "UNIVERSITY_COLLEGE" as const, code: "OXFORD", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Oxford-University-Circlet.svg", websiteUrl: "https://ox.ac.uk", country: "United Kingdom" },
+];
+
+export async function seedPresetOrganizationsForUser(userId: string) {
+  let createdCount = 0;
+  for (const preset of DEFAULT_PRESET_ORGANIZATIONS) {
+    const existing = await prisma.organization.findFirst({
+      where: {
+        userId,
+        name: { equals: preset.name.trim(), mode: "insensitive" },
+      },
+    });
+
+    if (!existing) {
+      await prisma.organization.create({
+        data: {
+          userId,
+          name: preset.name,
+          category: preset.category,
+          code: (preset as any).code || null,
+          logoUrl: preset.logoUrl,
+          websiteUrl: preset.websiteUrl,
+          country: (preset as any).country || null,
+          isVerified: true,
+        },
+      });
+      createdCount++;
+    }
+  }
+  return { createdCount };
+}
+
 export async function getUserOrganizations(userId: string, category?: string) {
+  const count = await prisma.organization.count({ where: { userId } });
+  if (count === 0) {
+    await seedPresetOrganizationsForUser(userId);
+    await syncUserOrganizationsFromRecords(userId);
+  }
+
   const where: any = { userId };
   if (category && category !== "ALL") {
     where.category = category;
@@ -27,7 +91,7 @@ export async function createOrganization(userId: string, data: OrganizationValue
       code: data.code?.trim() || null,
       logoUrl: data.logoUrl?.trim() || null,
       websiteUrl: data.websiteUrl?.trim() || null,
-      category: data.category || "OTHER",
+      category: (data.category || "OTHER") as OrganizationCategory,
       country: data.country?.trim() || null,
       description: data.description?.trim() || null,
       isVerified: Boolean(data.isVerified),
@@ -45,19 +109,56 @@ export async function updateOrganization(
     throw new Error("Organization not found");
   }
 
-  return prisma.organization.update({
+  const updatedOrg = await prisma.organization.update({
     where: { id },
     data: {
       name: data.name !== undefined ? data.name.trim() : undefined,
       code: data.code !== undefined ? (data.code?.trim() || null) : undefined,
       logoUrl: data.logoUrl !== undefined ? (data.logoUrl?.trim() || null) : undefined,
       websiteUrl: data.websiteUrl !== undefined ? (data.websiteUrl?.trim() || null) : undefined,
-      category: data.category !== undefined ? data.category : undefined,
+      category: data.category !== undefined ? (data.category as OrganizationCategory) : undefined,
       country: data.country !== undefined ? (data.country?.trim() || null) : undefined,
       description: data.description !== undefined ? (data.description?.trim() || null) : undefined,
       isVerified: data.isVerified !== undefined ? Boolean(data.isVerified) : undefined,
     },
   });
+
+  const newLogoUrl = data.logoUrl !== undefined ? (data.logoUrl?.trim() || null) : undefined;
+  const newName = data.name !== undefined ? data.name.trim() : undefined;
+
+  if (newLogoUrl !== undefined || newName !== undefined) {
+    const academicUpdateData: any = {};
+    if (newLogoUrl !== undefined) academicUpdateData.institutionLogo = newLogoUrl;
+    if (newName !== undefined) academicUpdateData.institution = newName;
+
+    await prisma.academicRecord.updateMany({
+      where: {
+        userId,
+        OR: [
+          { organizationId: id },
+          { institution: { equals: existing.name.trim(), mode: "insensitive" } },
+        ],
+      },
+      data: academicUpdateData,
+    });
+
+    const certUpdateData: any = {};
+    if (newLogoUrl !== undefined) certUpdateData.issuerLogo = newLogoUrl;
+    if (newName !== undefined) certUpdateData.issuer = newName;
+
+    await prisma.professionalCertificate.updateMany({
+      where: {
+        userId,
+        OR: [
+          { organizationId: id },
+          { issuer: { equals: existing.name.trim(), mode: "insensitive" } },
+        ],
+      },
+      data: certUpdateData,
+    });
+  }
+
+  return updatedOrg;
 }
 
 export async function deleteOrganization(userId: string, id: string) {
@@ -148,4 +249,38 @@ export async function syncUserOrganizationsFromRecords(userId: string) {
   }
 
   return { syncedCount };
+}
+
+export async function getUserCustomCategories(userId: string) {
+  return (prisma as any).organizationCategoryItem.findMany({
+    where: { userId },
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+export async function createCustomCategoryDB(userId: string, label: string, description?: string) {
+  return (prisma as any).organizationCategoryItem.create({
+    data: {
+      userId,
+      label: label.trim(),
+      description: description?.trim() || null,
+      colorClass: "bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/40 dark:text-pink-400 dark:border-pink-800",
+    },
+  });
+}
+
+export async function updateCustomCategoryDB(userId: string, id: string, label: string, description?: string) {
+  return (prisma as any).organizationCategoryItem.update({
+    where: { id },
+    data: {
+      label: label.trim(),
+      description: description?.trim() || null,
+    },
+  });
+}
+
+export async function deleteCustomCategoryDB(userId: string, id: string) {
+  return (prisma as any).organizationCategoryItem.delete({
+    where: { id },
+  });
 }

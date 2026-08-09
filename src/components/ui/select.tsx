@@ -27,11 +27,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           )}
           {...props}
         >
-          {options.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
+          {options.map((opt, index) => {
+            const keyVal = opt.value !== undefined && opt.value !== null && opt.value !== "" ? opt.value : index;
+            return (
+              <option key={`${keyVal}-${index}`} value={opt.value}>
+                {opt.label}
+              </option>
+            );
+          })}
         </select>
         {error && <p className="text-xs text-destructive">{error}</p>}
       </div>

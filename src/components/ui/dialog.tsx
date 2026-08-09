@@ -61,7 +61,12 @@ export function DialogContent({
       />
       <div
         className={cn(
-          "relative z-50 w-full max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col items-center justify-center",
+          "relative z-50 w-full rounded-2xl animate-in zoom-in-95 duration-200 flex flex-col",
+          !className?.includes("bg-") && "bg-card",
+          !className?.includes("border-") && "border border-border",
+          !className?.includes("p-") && "p-6",
+          !className?.includes("shadow-") && "shadow-2xl",
+          !className?.includes("max-w-") && "max-w-2xl",
           className
         )}
         {...props}
@@ -69,7 +74,7 @@ export function DialogContent({
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer z-10"
+          className="print-hide print:hidden absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer z-10"
         >
           <X className="size-4" />
           <span className="sr-only">Close dialog</span>

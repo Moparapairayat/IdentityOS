@@ -92,12 +92,20 @@ export async function getCertificates(
       orderBy,
       skip,
       take: limit,
+      include: {
+        organization: true,
+      },
     }),
     prisma.professionalCertificate.count({ where }),
   ]);
 
+  const mappedRecords = records.map((record) => ({
+    ...record,
+    issuerLogo: record.organization?.logoUrl || record.issuerLogo,
+  }));
+
   return {
-    records,
+    records: mappedRecords,
     pagination: {
       total,
       page,
@@ -108,9 +116,18 @@ export async function getCertificates(
 }
 
 export async function getCertificateById(id: string, userId: string) {
-  return prisma.professionalCertificate.findFirst({
+  const record = await prisma.professionalCertificate.findFirst({
     where: { id, userId, deletedAt: null },
+    include: {
+      organization: true,
+    },
   });
+
+  if (!record) return null;
+  return {
+    ...record,
+    issuerLogo: record.organization?.logoUrl || record.issuerLogo,
+  };
 }
 
 export async function createCertificate(userId: string, data: CertificateRecordValues) {

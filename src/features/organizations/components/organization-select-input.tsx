@@ -24,15 +24,15 @@ const PRESET_CERTIFIERS = [
 ];
 
 const PRESET_UNIVERSITIES = [
-  { value: "BUET", label: "BUET (Bangladesh Univ of Engineering & Tech)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/9/9f/BUET_LOGO.svg" },
-  { value: "Daffodil International University", label: "Daffodil International University (DIU)", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Daffodil_International_University_Logo.svg" },
-  { value: "University of Dhaka", label: "University of Dhaka (DU)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/b/b2/University_of_Dhaka_logo.svg" },
-  { value: "North South University", label: "North South University (NSU)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/d/d7/North_South_University_Monogram.svg" },
-  { value: "BRAC University", label: "BRAC University", logoUrl: "https://upload.wikimedia.org/wikipedia/en/2/23/BRAC_University_logo.svg" },
-  { value: "Stanford University", label: "Stanford University", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seal_of_Leland_Stanford_Junior_University.svg" },
-  { value: "MIT", label: "Massachusetts Institute of Technology (MIT)", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0c/MIT_logo.svg" },
-  { value: "Harvard University", label: "Harvard University", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg" },
-  { value: "University of Oxford", label: "University of Oxford", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Oxford-University-Circlet.svg" },
+  { value: "BUET", label: "BUET (Bangladesh Univ of Engineering & Tech)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/9/9f/BUET_LOGO.svg", country: "Bangladesh", city: "Dhaka", websiteUrl: "https://buet.ac.bd" },
+  { value: "Daffodil International University", label: "Daffodil International University (DIU)", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Daffodil_International_University_Logo.svg", country: "Bangladesh", city: "Dhaka", websiteUrl: "https://daffodilvarsity.edu.bd" },
+  { value: "University of Dhaka", label: "University of Dhaka (DU)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/b/b2/University_of_Dhaka_logo.svg", country: "Bangladesh", city: "Dhaka", websiteUrl: "https://du.ac.bd" },
+  { value: "North South University", label: "North South University (NSU)", logoUrl: "https://upload.wikimedia.org/wikipedia/en/d/d7/North_South_University_Monogram.svg", country: "Bangladesh", city: "Dhaka", websiteUrl: "https://northsouth.edu" },
+  { value: "BRAC University", label: "BRAC University", logoUrl: "https://upload.wikimedia.org/wikipedia/en/2/23/BRAC_University_logo.svg", country: "Bangladesh", city: "Dhaka", websiteUrl: "https://bracu.ac.bd" },
+  { value: "Stanford University", label: "Stanford University", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seal_of_Leland_Stanford_Junior_University.svg", country: "United States", city: "Stanford, CA", websiteUrl: "https://stanford.edu" },
+  { value: "MIT", label: "Massachusetts Institute of Technology (MIT)", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0c/MIT_logo.svg", country: "United States", city: "Cambridge, MA", websiteUrl: "https://mit.edu" },
+  { value: "Harvard University", label: "Harvard University", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg", country: "United States", city: "Cambridge, MA", websiteUrl: "https://harvard.edu" },
+  { value: "University of Oxford", label: "University of Oxford", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Oxford-University-Circlet.svg", country: "United Kingdom", city: "Oxford", websiteUrl: "https://ox.ac.uk" },
 ];
 
 interface OrganizationSelectInputProps {
@@ -45,6 +45,7 @@ interface OrganizationSelectInputProps {
   label?: string;
   existingRecords?: any[];
   categoryFilter?: "UNIVERSITY_COLLEGE" | "CERTIFICATION" | "COMPANY_EMPLOYER" | "ALL";
+  onOrganizationSelect?: (details: { country?: string; city?: string; websiteUrl?: string }) => void;
 }
 
 export function OrganizationSelectInput({
@@ -57,6 +58,7 @@ export function OrganizationSelectInput({
   label = "Issuing Organization *",
   existingRecords = [],
   categoryFilter = "ALL",
+  onOrganizationSelect,
 }: OrganizationSelectInputProps) {
   const [userOrgs, setUserOrgs] = useState<any[]>([]);
   const [isManagerOpen, setIsManagerOpen] = useState(false);
@@ -94,8 +96,8 @@ export function OrganizationSelectInput({
     return true;
   });
 
-  // Filter Presets by Module Category
-  const activePresets =
+  // Filter Presets by Module Category (excluding ones already present in DB userOrgs)
+  const rawActivePresets =
     categoryFilter === "UNIVERSITY_COLLEGE"
       ? PRESET_UNIVERSITIES
       : categoryFilter === "CERTIFICATION"
@@ -104,11 +106,15 @@ export function OrganizationSelectInput({
       ? [...PRESET_UNIVERSITIES, ...PRESET_CERTIFIERS]
       : PRESET_CERTIFIERS;
 
+  const activePresets = rawActivePresets.filter(
+    (p) => !userOrgs.some((o) => o.name.trim().toLowerCase() === p.label.trim().toLowerCase() || o.name.trim().toLowerCase() === p.value.trim().toLowerCase())
+  );
+
   // Build select options
   const selectOptions = [
     ...filteredUserOrgs.map((o) => ({
       value: `user_org_${o.id}`,
-      label: `⭐ ${o.name}${o.code ? ` (${o.code})` : ""}`,
+      label: `${o.isVerified ? "⭐ " : ""}${o.name}${o.code ? ` (${o.code})` : ""}`,
       orgData: o,
     })),
     ...activePresets.map((p) => ({
@@ -129,6 +135,13 @@ export function OrganizationSelectInput({
       if (found) {
         setCustomIssuer(found.name);
         if (found.logoUrl) setIssuerLogo(found.logoUrl);
+        if (onOrganizationSelect) {
+          onOrganizationSelect({
+            country: found.country || undefined,
+            city: found.city || undefined,
+            websiteUrl: found.websiteUrl || undefined,
+          });
+        }
       }
     } else if (val === "Custom Organization") {
       setCustomIssuer("");
@@ -138,6 +151,13 @@ export function OrganizationSelectInput({
       if (preset) {
         setCustomIssuer("");
         if (preset.logoUrl) setIssuerLogo(preset.logoUrl);
+        if (onOrganizationSelect) {
+          onOrganizationSelect({
+            country: (preset as any).country || undefined,
+            city: (preset as any).city || undefined,
+            websiteUrl: (preset as any).websiteUrl || undefined,
+          });
+        }
       }
     }
   };
@@ -210,7 +230,7 @@ export function OrganizationSelectInput({
             />
           </div>
 
-          {issuer === "Custom Organization" || issuer.startsWith("user_org_") ? (
+          {issuer === "Custom Organization" ? (
             <div>
               <label className="text-xs font-semibold text-foreground mb-1 block">
                 Specify Organization Name *
@@ -223,39 +243,6 @@ export function OrganizationSelectInput({
               />
             </div>
           ) : null}
-
-          <div className={issuer === "Custom Organization" || issuer.startsWith("user_org_") ? "sm:col-span-2" : ""}>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold text-foreground block">
-                Issuer Logo URL
-              </label>
-              {issuerLogo && (
-                <span className="text-[10px] text-emerald-600 font-medium bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
-                  <Sparkles className="size-3" /> Logo Active
-                </span>
-              )}
-            </div>
-            <div className="relative flex items-center gap-2">
-              {issuerLogo && (
-                <div className="size-9 rounded-lg border border-border bg-white dark:bg-slate-900 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
-                  <img
-                    src={issuerLogo}
-                    alt="Logo preview"
-                    className="max-h-full max-w-full object-contain"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = "none";
-                    }}
-                  />
-                </div>
-              )}
-              <Input
-                placeholder="https://..."
-                value={issuerLogo}
-                onChange={(e) => setIssuerLogo(e.target.value)}
-                className="flex-1"
-              />
-            </div>
-          </div>
         </div>
       </div>
 

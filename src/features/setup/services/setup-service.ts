@@ -202,6 +202,21 @@ export async function executeInitialSetup(payload: SetupPayload) {
       },
     });
 
+    // 2.5. Create Account Credentials for Password Sign-In
+    if (payload.password) {
+      const salt = crypto.randomBytes(16).toString("hex");
+      const hashedPassword = `${salt}:${crypto.scryptSync(payload.password, salt, 64).toString("hex")}`;
+      await tx.account.create({
+        data: {
+          id: `acc_${userId}`,
+          userId: userId,
+          accountId: cleanEmail,
+          providerId: "credential",
+          password: hashedPassword,
+        },
+      });
+    }
+
     // 3. Create Owner Profile
     await tx.ownerProfile.create({
       data: {

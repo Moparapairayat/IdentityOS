@@ -110,6 +110,8 @@ export function AcademicRecordFormDialog({
   const [credits, setCredits] = useState<string>("");
   const [language, setLanguage] = useState("English");
   const [description, setDescription] = useState("");
+  const [thesisTitle, setThesisTitle] = useState("");
+  const [academicHonors, setAcademicHonors] = useState("");
   const [achievements, setAchievements] = useState<string[]>([]);
   const [newAchievement, setNewAchievement] = useState("");
   const [activities, setActivities] = useState<string[]>([]);
@@ -173,6 +175,9 @@ export function AcademicRecordFormDialog({
       setVisibility(initialData.visibility || "PUBLIC");
       setTags(initialData.tags || []);
       setNotes(initialData.notes || "");
+      const notesStr = initialData.notes || "";
+      setThesisTitle(notesStr.includes("Thesis:") ? notesStr.split("Thesis:")[1]?.split("\n")[0]?.trim() || "" : "");
+      setAcademicHonors(notesStr.includes("Honors:") ? notesStr.split("Honors:")[1]?.split("\n")[0]?.trim() || "" : "");
       setIssuingAuthority(initialData.issuingAuthority || "");
       setSignature(initialData.signature || "");
       setSemesters(initialData.semesters || []);
@@ -202,6 +207,8 @@ export function AcademicRecordFormDialog({
       setCredits("");
       setLanguage("English");
       setDescription("");
+      setThesisTitle("");
+      setAcademicHonors("");
       setAchievements([]);
       setActivities([]);
       setAdvisor("");
@@ -332,7 +339,11 @@ export function AcademicRecordFormDialog({
         verificationStatus,
         visibility,
         tags,
-        notes: notes || undefined,
+        notes: [
+          notes,
+          thesisTitle ? `Thesis: ${thesisTitle}` : null,
+          academicHonors ? `Honors: ${academicHonors}` : null,
+        ].filter(Boolean).join("\n") || undefined,
         semesters,
         attachments,
       });
@@ -369,20 +380,20 @@ export function AcademicRecordFormDialog({
         <form onSubmit={handleFormSubmit} className="space-y-4">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid grid-cols-5 w-full rounded-xl bg-muted/60 p-1">
-              <TabsTrigger value="basic" className="text-xs">
-                Institution
+              <TabsTrigger value="basic" className="text-xs gap-1.5">
+                <Building className="size-3.5" /> Institution
               </TabsTrigger>
-              <TabsTrigger value="program" className="text-xs">
-                Program & Dates
+              <TabsTrigger value="program" className="text-xs gap-1.5">
+                <BookOpen className="size-3.5" /> Program & Thesis
               </TabsTrigger>
-              <TabsTrigger value="performance" className="text-xs">
-                Performance
+              <TabsTrigger value="performance" className="text-xs gap-1.5">
+                <Award className="size-3.5" /> Performance & Honors
               </TabsTrigger>
-              <TabsTrigger value="semesters" className="text-xs">
-                Semesters
+              <TabsTrigger value="semesters" className="text-xs gap-1.5">
+                <GraduationCap className="size-3.5" /> Semesters
               </TabsTrigger>
-              <TabsTrigger value="attachments" className="text-xs">
-                Attachments
+              <TabsTrigger value="attachments" className="text-xs gap-1.5">
+                <Paperclip className="size-3.5" /> Documents
               </TabsTrigger>
             </TabsList>
 
@@ -397,6 +408,11 @@ export function AcademicRecordFormDialog({
                 setIssuerLogo={setInstitutionLogo}
                 label="University / Institution *"
                 categoryFilter="UNIVERSITY_COLLEGE"
+                onOrganizationSelect={({ country: c, city: ct, websiteUrl: web }) => {
+                  if (c) setCountry(c);
+                  if (ct) setCity(ct);
+                  if (web) setWebsite(web);
+                }}
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -442,29 +458,6 @@ export function AcademicRecordFormDialog({
                     placeholder="https://stanford.edu"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Issuing Authority
-                  </label>
-                  <Input
-                    placeholder="e.g. Ministry of Education, University Grants Commission"
-                    value={issuingAuthority}
-                    onChange={(e) => setIssuingAuthority(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-foreground mb-1 block">
-                    Signatory / Signature
-                  </label>
-                  <Input
-                    placeholder="e.g. Registrar, Controller of Examinations"
-                    value={signature}
-                    onChange={(e) => setSignature(e.target.value)}
                   />
                 </div>
               </div>
@@ -592,7 +585,30 @@ export function AcademicRecordFormDialog({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border/40">
+                <div>
+                  <label className="text-xs font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                    <BookOpen className="size-3.5 text-primary" /> Thesis / Dissertation Title (Optional)
+                  </label>
+                  <Input
+                    placeholder="e.g. Generative Agent Architectures for Autonomous Decision Systems"
+                    value={thesisTitle}
+                    onChange={(e) => setThesisTitle(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                    <Award className="size-3.5 text-amber-500" /> Academic Honors & Distinction
+                  </label>
+                  <Input
+                    placeholder="e.g. Summa Cum Laude, Dean's Honor Roll, First Class First"
+                    value={academicHonors}
+                    onChange={(e) => setAcademicHonors(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
                 <input
                   type="checkbox"
                   id="graduated-check"
@@ -653,6 +669,29 @@ export function AcademicRecordFormDialog({
                 </div>
               </div>
 
+              {cgpa && (
+                <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+                    <Award className="size-4 text-amber-500 shrink-0" />
+                    <span>Calculated Result Honor: {
+                      (() => {
+                        const num = parseFloat(cgpa);
+                        const sc = parseFloat(scale) || 4.0;
+                        const r = !isNaN(num) && sc > 0 ? num / sc : 0;
+                        if (r >= 0.9) return "First Class with Distinction (Honors) 🌟";
+                        if (r >= 0.8) return "First Class Honours ⭐";
+                        if (r >= 0.7) return "Second Class (Upper Division) 🎓";
+                        if (r >= 0.6) return "Second Class (Lower Division)";
+                        return "Completed / Valid Record";
+                      })()
+                    }</span>
+                  </div>
+                  <span className="text-xs font-mono font-bold text-foreground">
+                    {cgpa} / {scale || "4.0"} CGPA
+                  </span>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground mb-1 block">
@@ -684,6 +723,64 @@ export function AcademicRecordFormDialog({
                     onChange={(e) => setAdvisor(e.target.value)}
                   />
                 </div>
+              </div>
+
+              {/* INTERACTIVE ACHIEVEMENTS & AWARDS PILL CHIPS */}
+              <div className="space-y-2 pt-1 border-t border-border/40">
+                <label className="text-xs font-semibold text-foreground block">
+                  Academic Achievements & Awards (Pill Chips)
+                </label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    placeholder="Type an achievement (e.g. Dean's Honor Roll 2022) and press Add"
+                    value={newAchievement}
+                    onChange={(e) => setNewAchievement(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        if (newAchievement.trim()) {
+                          setAchievements((prev) => [...prev, newAchievement.trim()]);
+                          setNewAchievement("");
+                        }
+                      }
+                    }}
+                    className="text-xs"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (newAchievement.trim()) {
+                        setAchievements((prev) => [...prev, newAchievement.trim()]);
+                        setNewAchievement("");
+                      }
+                    }}
+                    className="h-9 px-3 text-xs shrink-0 gap-1"
+                  >
+                    <Plus className="size-3.5" /> Add
+                  </Button>
+                </div>
+                {achievements.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {achievements.map((ach, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary border border-primary/20"
+                      >
+                        <Award className="size-3 text-amber-500" />
+                        {ach}
+                        <button
+                          type="button"
+                          onClick={() => setAchievements((prev) => prev.filter((_, i) => i !== idx))}
+                          className="hover:text-destructive text-muted-foreground ml-1 font-bold"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -909,22 +1006,35 @@ export function AcademicRecordFormDialog({
                       type="file"
                       accept=".pdf,image/*"
                       className="hidden"
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         const file = e.target.files?.[0];
                         if (file) {
-                          const fakeUrl = URL.createObjectURL(file);
-                          setAttachments((prev) => [
-                            ...prev,
-                            {
-                              id: `att-${Date.now()}`,
-                              title: `Official Scanned Transcript (${file.name})`,
-                              category: "TRANSCRIPT_PDF",
-                              fileUrl: fakeUrl,
-                              fileName: file.name,
-                              fileType: file.type || "application/pdf",
-                              fileSize: file.size,
-                            },
-                          ]);
+                          try {
+                            const uploadData = new FormData();
+                            uploadData.append("file", file);
+                            uploadData.append("category", "academic");
+                            const res = await fetch("/api/storage/upload", {
+                              method: "POST",
+                              body: uploadData,
+                            });
+                            const result = await res.json();
+                            const uploadedUrl = result.url || result.fileUrl || URL.createObjectURL(file);
+
+                            setAttachments((prev) => [
+                              ...prev,
+                              {
+                                id: `att-${Date.now()}`,
+                                title: `Official Scanned Transcript (${file.name})`,
+                                category: "TRANSCRIPT_PDF",
+                                fileUrl: uploadedUrl,
+                                fileName: file.name,
+                                fileType: file.type || "application/pdf",
+                                fileSize: file.size,
+                              },
+                            ]);
+                          } catch (err) {
+                            console.error("Attachment upload failed:", err);
+                          }
                         }
                       }}
                     />

@@ -100,6 +100,15 @@ export async function getAcademicRecords(
       skip,
       take: limit,
       include: {
+        organization: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            image: true,
+          },
+        },
         semesters: {
           where: { deletedAt: null },
           orderBy: { semesterNumber: "asc" },
@@ -116,8 +125,13 @@ export async function getAcademicRecords(
     prisma.academicRecord.count({ where }),
   ]);
 
+  const mappedRecords = records.map((record) => ({
+    ...record,
+    institutionLogo: record.organization?.logoUrl || record.institutionLogo,
+  }));
+
   return {
-    records,
+    records: mappedRecords,
     pagination: {
       total,
       page,
@@ -128,9 +142,18 @@ export async function getAcademicRecords(
 }
 
 export async function getAcademicRecordById(id: string, userId: string) {
-  return prisma.academicRecord.findFirst({
+  const record = await prisma.academicRecord.findFirst({
     where: { id, userId, deletedAt: null },
     include: {
+      organization: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
       semesters: {
         where: { deletedAt: null },
         orderBy: { semesterNumber: "asc" },
@@ -144,6 +167,12 @@ export async function getAcademicRecordById(id: string, userId: string) {
       },
     },
   });
+
+  if (!record) return null;
+  return {
+    ...record,
+    institutionLogo: record.organization?.logoUrl || record.institutionLogo,
+  };
 }
 
 export async function createAcademicRecord(userId: string, data: AcademicRecordValues) {
@@ -152,7 +181,7 @@ export async function createAcademicRecord(userId: string, data: AcademicRecordV
 
   if (!organizationId && recordData.institution) {
     const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
-    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE");
+    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE", recordData.institutionLogo);
     if (org) organizationId = org.id;
   }
 
@@ -237,7 +266,7 @@ export async function updateAcademicRecord(
 
   if (!organizationId && recordData.institution) {
     const { ensureOrganization } = await import("@/features/organizations/services/organization-service");
-    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE");
+    const org = await ensureOrganization(userId, recordData.institution, "UNIVERSITY_COLLEGE", recordData.institutionLogo);
     if (org) organizationId = org.id;
   }
 
@@ -253,11 +282,29 @@ export async function updateAcademicRecord(
     ]);
   }
 
+  if (attachments) {
+    await prisma.academicAttachment.deleteMany({
+      where: { academicRecordId: id },
+    });
+  }
+
   return prisma.academicRecord.update({
     where: { id },
     data: {
       ...recordData,
       organizationId,
+      attachments: attachments && attachments.length > 0
+        ? {
+            create: attachments.map((att) => ({
+              title: att.title,
+              category: att.category,
+              fileUrl: att.fileUrl,
+              fileName: att.fileName,
+              fileType: att.fileType,
+              fileSize: att.fileSize,
+            })),
+          }
+        : undefined,
       semesters: semesters && semesters.length > 0
         ? {
             create: semesters.map((sem) => ({

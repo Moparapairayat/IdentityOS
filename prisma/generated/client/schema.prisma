@@ -11,42 +11,43 @@ datasource db {
 }
 
 model User {
-  id                   String                    @id
-  name                 String
-  email                String                    @unique
-  emailVerified        Boolean                   @default(false) @map("email_verified")
-  image                String?
-  createdAt            DateTime                  @default(now()) @map("created_at")
-  updatedAt            DateTime                  @updatedAt @map("updated_at")
-  accounts             Account[]
-  sessions             Session[]
-  ownerProfile         OwnerProfile?
-  identity             Identity?
-  academicRecords      AcademicRecord[]
-  certificates         ProfessionalCertificate[]
-  researchPapers       ResearchPaper[]
-  projects             Project[]
-  professionalProfiles ProfessionalProfile[]
-  skills               Skill[]
-  careerExperiences    CareerExperience[]
-  careerReferences     CareerReference[]
-  resumes              Resume[]
-  coverLetters         CoverLetter[]
-  shareLinks           ShareLink[]
-  sharePackages        SharePackage[]
-  shareAccessLogs      ShareAccessLog[]
-  knowledgeNodes       KnowledgeNode[]
-  knowledgeEdges       KnowledgeEdge[]
-  aiRecommendations    AiRecommendation[]
-  aiInsights           AiInsight[]
-  automationRules      SystemAutomationRule[]
-  notifications        SystemNotification[]
-  apiKeys              SystemApiKey[]
-  webhooks             SystemWebhook[]
-  auditLogs            SystemAuditLog[]
-  vaultDocuments       VaultDocument[]
-  vaultAuditLogs       VaultAuditLog[]
-  organizations        Organization[]
+  id                        String                     @id
+  name                      String
+  email                     String                     @unique
+  emailVerified             Boolean                    @default(false) @map("email_verified")
+  image                     String?
+  createdAt                 DateTime                   @default(now()) @map("created_at")
+  updatedAt                 DateTime                   @updatedAt @map("updated_at")
+  accounts                  Account[]
+  sessions                  Session[]
+  ownerProfile              OwnerProfile?
+  identity                  Identity?
+  academicRecords           AcademicRecord[]
+  certificates              ProfessionalCertificate[]
+  researchPapers            ResearchPaper[]
+  projects                  Project[]
+  professionalProfiles      ProfessionalProfile[]
+  skills                    Skill[]
+  careerExperiences         CareerExperience[]
+  careerReferences          CareerReference[]
+  resumes                   Resume[]
+  coverLetters              CoverLetter[]
+  shareLinks                ShareLink[]
+  sharePackages             SharePackage[]
+  shareAccessLogs           ShareAccessLog[]
+  knowledgeNodes            KnowledgeNode[]
+  knowledgeEdges            KnowledgeEdge[]
+  aiRecommendations         AiRecommendation[]
+  aiInsights                AiInsight[]
+  automationRules           SystemAutomationRule[]
+  notifications             SystemNotification[]
+  apiKeys                   SystemApiKey[]
+  webhooks                  SystemWebhook[]
+  auditLogs                 SystemAuditLog[]
+  vaultDocuments            VaultDocument[]
+  vaultAuditLogs            VaultAuditLog[]
+  organizations             Organization[]
+  organizationCategoryItems OrganizationCategoryItem[]
 
   @@map("users")
 }
@@ -1591,4 +1592,19 @@ model Organization {
   @@index([userId])
   @@index([category])
   @@map("organizations")
+}
+
+model OrganizationCategoryItem {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  label       String
+  description String?
+  colorClass  String?  @map("color_class")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("organization_category_items")
 }

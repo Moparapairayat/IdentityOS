@@ -19,6 +19,7 @@ export async function createOrganizationAction(values: OrganizationValues) {
   const session = await requireOwner();
   const data = organizationSchema.parse(values);
   const result = await createOrganization(session.user.id, data);
+  revalidatePath("/organizations");
   revalidatePath("/certificates");
   revalidatePath("/academic");
   revalidatePath("/career");
@@ -28,6 +29,7 @@ export async function createOrganizationAction(values: OrganizationValues) {
 export async function updateOrganizationAction(id: string, values: Partial<OrganizationValues>) {
   const session = await requireOwner();
   const result = await updateOrganization(session.user.id, id, values);
+  revalidatePath("/organizations");
   revalidatePath("/certificates");
   revalidatePath("/academic");
   revalidatePath("/career");
@@ -37,6 +39,7 @@ export async function updateOrganizationAction(id: string, values: Partial<Organ
 export async function deleteOrganizationAction(id: string) {
   const session = await requireOwner();
   const result = await deleteOrganization(session.user.id, id);
+  revalidatePath("/organizations");
   revalidatePath("/certificates");
   revalidatePath("/academic");
   revalidatePath("/career");
@@ -50,5 +53,35 @@ export async function syncUserOrganizationsAction() {
   revalidatePath("/organizations");
   revalidatePath("/certificates");
   revalidatePath("/academic");
+  return result;
+}
+
+export async function getCustomCategoriesAction() {
+  const session = await requireOwner();
+  const { getUserCustomCategories } = await import("../services/organization-service");
+  return getUserCustomCategories(session.user.id);
+}
+
+export async function createCustomCategoryAction(label: string, description?: string) {
+  const session = await requireOwner();
+  const { createCustomCategoryDB } = await import("../services/organization-service");
+  const result = await createCustomCategoryDB(session.user.id, label, description);
+  revalidatePath("/organizations");
+  return result;
+}
+
+export async function updateCustomCategoryAction(id: string, label: string, description?: string) {
+  const session = await requireOwner();
+  const { updateCustomCategoryDB } = await import("../services/organization-service");
+  const result = await updateCustomCategoryDB(session.user.id, id, label, description);
+  revalidatePath("/organizations");
+  return result;
+}
+
+export async function deleteCustomCategoryAction(id: string) {
+  const session = await requireOwner();
+  const { deleteCustomCategoryDB } = await import("../services/organization-service");
+  const result = await deleteCustomCategoryDB(session.user.id, id);
+  revalidatePath("/organizations");
   return result;
 }

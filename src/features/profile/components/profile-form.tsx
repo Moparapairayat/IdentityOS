@@ -345,6 +345,9 @@ function compressImage(file: File, maxWidth = 500, quality = 0.85): Promise<stri
     setStatus("idle");
     try {
       await updateProfile(values);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("identityos:passport-updated"));
+      }
       router.refresh();
       setStatus("saved");
       setTimeout(() => setStatus("idle"), 4000);

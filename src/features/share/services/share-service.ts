@@ -382,7 +382,16 @@ export async function resolvePublicShareByToken(
         country: visitorMeta?.country || "United States",
       },
     }),
-  ]);
+    prisma.systemNotification.create({
+      data: {
+        userId: link.userId,
+        title: "Share Link Accessed",
+        message: `Your sovereign share package for "${link.targetRecipient || "Recipient"}" was viewed by a recipient (${visitorMeta?.country || "Global"}).`,
+        category: "SHARE",
+        linkUrl: "/share",
+      },
+    }),
+  ]).catch(() => null);
 
   // Fetch permitted module evidence items
   const [profile, academics, certs, research, projects, skills, resumes, experiences] = await Promise.all([

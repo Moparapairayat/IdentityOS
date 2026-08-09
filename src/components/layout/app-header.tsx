@@ -39,14 +39,32 @@ export function AppHeader({ user }: AppHeaderProps) {
   const router = useRouter();
   const { setCommandPaletteOpen, setMobileNavigationOpen } = useAdminShell();
   const [copiedHandle, setCopiedHandle] = useState(false);
-  const [notifCount, setNotifCount] = useState(2);
-  const [notifsRead, setNotifsRead] = useState(false);
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [notifCount, setNotifCount] = useState(0);
   const [domainHost, setDomainHost] = useState("localhost:3000");
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await fetch("/api/system/notifications/stream");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success) {
+          setNotifications(data.notifications || []);
+          setNotifCount(data.unreadCount || 0);
+        }
+      }
+    } catch (err) {
+      // silent fallback
+    }
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       setDomainHost(window.location.host);
     }
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 12000);
+    return () => clearInterval(interval);
   }, []);
 
   const rawHandle = user.handle || (user.name ? user.name.toLowerCase().replace(/\s+/g, "") : "user");
@@ -59,10 +77,16 @@ export function AppHeader({ user }: AppHeaderProps) {
     router.refresh();
   };
 
-  const markAllRead = (e: React.MouseEvent) => {
+  const markAllRead = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    setNotifCount(0);
-    setNotifsRead(true);
+    try {
+      const { markAllNotificationsAsReadAction } = await import("@/features/system/actions/system-actions");
+      await markAllNotificationsAsReadAction();
+      setNotifCount(0);
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (err) {
+      setNotifCount(0);
+    }
   };
 
   const copyProfileLink = (e: React.MouseEvent) => {
@@ -72,6 +96,13 @@ export function AppHeader({ user }: AppHeaderProps) {
     setTimeout(() => setCopiedHandle(false), 2000);
   };
 
+  const formatTimeAgo = (dateStr: string) => {
+    const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
+    if (diff < 60) return "Just now";
+    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+    return `${Math.floor(diff / 86400)}d ago`;
+  };
 
   return (
     <header className="bg-background/90 dark:bg-background/85 sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border/60 px-4 backdrop-blur-2xl sm:px-6 shadow-xs transition-all">
@@ -143,7 +174,7 @@ export function AppHeader({ user }: AppHeaderProps) {
                   </span>
                 )}
               </div>
-              {!notifsRead && (
+              {notifCount > 0 && (
                 <button
                   type="button"
                   onClick={markAllRead}
@@ -155,24 +186,43 @@ export function AppHeader({ user }: AppHeaderProps) {
             </div>
 
             {/* Notification Items */}
-            <div className="space-y-2">
-              <div className="p-2.5 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-500/20 flex items-start gap-2.5">
-                <ShieldCheck className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <div className="space-y-0.5 text-left">
-                  <p className="text-xs font-bold text-foreground leading-snug">Profile Strength at 90%</p>
-                  <p className="text-[11px] text-muted-foreground">Add social links to achieve 100% Verified Status.</p>
-                  <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold block pt-0.5">Just now</span>
+            <div className="space-y-2 max-h-72 overflow-y-auto">
+              {notifications.length === 0 ? (
+                <div className="py-6 text-center text-xs text-muted-foreground">
+                  No notifications yet.
                 </div>
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-card border border-border/60 flex items-start gap-2.5">
-                <CheckCircle2 className="size-4 text-teal-500 shrink-0 mt-0.5" />
-                <div className="space-y-0.5 text-left">
-                  <p className="text-xs font-bold text-foreground leading-snug">Academic Ledger Synced</p>
-                  <p className="text-[11px] text-muted-foreground">Degree credentials confirmed on IdentityOS node.</p>
-                  <span className="text-[9px] font-mono text-muted-foreground block pt-0.5">2 hours ago</span>
-                </div>
-              </div>
+              ) : (
+                notifications.map((notif) => (
+                  <div
+                    key={notif.id}
+                    onClick={() => {
+                      if (notif.linkUrl) router.push(notif.linkUrl);
+                    }}
+                    className={`p-2.5 rounded-xl border transition-all text-left cursor-pointer flex items-start gap-2.5 ${
+                      !notif.isRead
+                        ? "bg-emerald-500/10 dark:bg-emerald-950/40 border-emerald-500/20 hover:bg-emerald-500/15"
+                        : "bg-card border-border/60 hover:bg-muted/50"
+                    }`}
+                  >
+                    {notif.category === "SECURITY" ? (
+                      <ShieldCheck className="size-4 text-amber-500 shrink-0 mt-0.5" />
+                    ) : (
+                      <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
+                    )}
+                    <div className="space-y-0.5 text-left flex-1 min-w-0">
+                      <p className="text-xs font-bold text-foreground leading-snug truncate">
+                        {notif.title}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground line-clamp-2">
+                        {notif.message}
+                      </p>
+                      <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold block pt-0.5">
+                        {formatTimeAgo(notif.createdAt)}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </DropdownMenu>

@@ -16,6 +16,9 @@ import {
   exportFullIdentityOSPackage,
   getAutomationRules,
   getNotifications,
+  getUnreadNotificationCount,
+  markNotificationAsRead,
+  markAllNotificationsAsRead,
   getSystemApiKeys,
   getSystemAuditLogs,
   getSystemHealthStatus,
@@ -48,6 +51,25 @@ export async function createAutomationRuleAction(values: any) {
 export async function getNotificationsAction() {
   const session = await requireOwner();
   return getNotifications(session.user.id);
+}
+
+export async function getUnreadNotificationCountAction() {
+  const session = await requireOwner();
+  return getUnreadNotificationCount(session.user.id);
+}
+
+export async function markNotificationAsReadAction(id: string) {
+  const session = await requireOwner();
+  await markNotificationAsRead(id, session.user.id);
+  revalidatePath("/");
+  return { success: true };
+}
+
+export async function markAllNotificationsAsReadAction() {
+  const session = await requireOwner();
+  await markAllNotificationsAsRead(session.user.id);
+  revalidatePath("/");
+  return { success: true };
 }
 
 export async function getSystemApiKeysAction() {

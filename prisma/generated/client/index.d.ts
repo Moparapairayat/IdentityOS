@@ -198,6 +198,11 @@ export type VaultAuditLog = $Result.DefaultSelection<Prisma.$VaultAuditLogPayloa
  * 
  */
 export type Organization = $Result.DefaultSelection<Prisma.$OrganizationPayload>
+/**
+ * Model OrganizationCategoryItem
+ * 
+ */
+export type OrganizationCategoryItem = $Result.DefaultSelection<Prisma.$OrganizationCategoryItemPayload>
 
 /**
  * Enums
@@ -1446,6 +1451,16 @@ export class PrismaClient<
     * ```
     */
   get organization(): Prisma.OrganizationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizationCategoryItem`: Exposes CRUD operations for the **OrganizationCategoryItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizationCategoryItems
+    * const organizationCategoryItems = await prisma.organizationCategoryItem.findMany()
+    * ```
+    */
+  get organizationCategoryItem(): Prisma.OrganizationCategoryItemDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1923,7 +1938,8 @@ export namespace Prisma {
     SystemAuditLog: 'SystemAuditLog',
     VaultDocument: 'VaultDocument',
     VaultAuditLog: 'VaultAuditLog',
-    Organization: 'Organization'
+    Organization: 'Organization',
+    OrganizationCategoryItem: 'OrganizationCategoryItem'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1942,7 +1958,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight" | "systemAutomationRule" | "systemNotification" | "systemApiKey" | "systemWebhook" | "systemAuditLog" | "vaultDocument" | "vaultAuditLog" | "organization"
+      modelProps: "user" | "session" | "account" | "verification" | "identity" | "ownerProfile" | "academicRecord" | "academicTranscript" | "academicSemester" | "academicCourse" | "academicAttachment" | "professionalCertificate" | "researchPaper" | "project" | "professionalProfile" | "skill" | "skillEvidence" | "careerExperience" | "careerReference" | "resume" | "coverLetter" | "shareLink" | "sharePackage" | "shareAccessLog" | "shareVerificationLog" | "knowledgeNode" | "knowledgeEdge" | "aiRecommendation" | "aiInsight" | "systemAutomationRule" | "systemNotification" | "systemApiKey" | "systemWebhook" | "systemAuditLog" | "vaultDocument" | "vaultAuditLog" | "organization" | "organizationCategoryItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4684,6 +4700,80 @@ export namespace Prisma {
           }
         }
       }
+      OrganizationCategoryItem: {
+        payload: Prisma.$OrganizationCategoryItemPayload<ExtArgs>
+        fields: Prisma.OrganizationCategoryItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizationCategoryItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizationCategoryItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizationCategoryItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizationCategoryItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizationCategoryItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizationCategoryItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizationCategoryItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OrganizationCategoryItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>[]
+          }
+          delete: {
+            args: Prisma.OrganizationCategoryItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          update: {
+            args: Prisma.OrganizationCategoryItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizationCategoryItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizationCategoryItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OrganizationCategoryItemUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>[]
+          }
+          upsert: {
+            args: Prisma.OrganizationCategoryItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationCategoryItemPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizationCategoryItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizationCategoryItem>
+          }
+          groupBy: {
+            args: Prisma.OrganizationCategoryItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizationCategoryItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizationCategoryItemCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizationCategoryItemCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4817,6 +4907,7 @@ export namespace Prisma {
     vaultDocument?: VaultDocumentOmit
     vaultAuditLog?: VaultAuditLogOmit
     organization?: OrganizationOmit
+    organizationCategoryItem?: OrganizationCategoryItemOmit
   }
 
   /* Types for Logging */
@@ -4924,6 +5015,7 @@ export namespace Prisma {
     vaultDocuments: number
     vaultAuditLogs: number
     organizations: number
+    organizationCategoryItems: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4954,6 +5046,7 @@ export namespace Prisma {
     vaultDocuments?: boolean | UserCountOutputTypeCountVaultDocumentsArgs
     vaultAuditLogs?: boolean | UserCountOutputTypeCountVaultAuditLogsArgs
     organizations?: boolean | UserCountOutputTypeCountOrganizationsArgs
+    organizationCategoryItems?: boolean | UserCountOutputTypeCountOrganizationCategoryItemsArgs
   }
 
   // Custom InputTypes
@@ -5154,6 +5247,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountOrganizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOrganizationCategoryItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizationCategoryItemWhereInput
   }
 
 
@@ -5703,6 +5803,7 @@ export namespace Prisma {
     vaultDocuments?: boolean | User$vaultDocumentsArgs<ExtArgs>
     vaultAuditLogs?: boolean | User$vaultAuditLogsArgs<ExtArgs>
     organizations?: boolean | User$organizationsArgs<ExtArgs>
+    organizationCategoryItems?: boolean | User$organizationCategoryItemsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5767,6 +5868,7 @@ export namespace Prisma {
     vaultDocuments?: boolean | User$vaultDocumentsArgs<ExtArgs>
     vaultAuditLogs?: boolean | User$vaultAuditLogsArgs<ExtArgs>
     organizations?: boolean | User$organizationsArgs<ExtArgs>
+    organizationCategoryItems?: boolean | User$organizationCategoryItemsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5804,6 +5906,7 @@ export namespace Prisma {
       vaultDocuments: Prisma.$VaultDocumentPayload<ExtArgs>[]
       vaultAuditLogs: Prisma.$VaultAuditLogPayload<ExtArgs>[]
       organizations: Prisma.$OrganizationPayload<ExtArgs>[]
+      organizationCategoryItems: Prisma.$OrganizationCategoryItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6236,6 +6339,7 @@ export namespace Prisma {
     vaultDocuments<T extends User$vaultDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, User$vaultDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     vaultAuditLogs<T extends User$vaultAuditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$vaultAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VaultAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     organizations<T extends User$organizationsArgs<ExtArgs> = {}>(args?: Subset<T, User$organizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    organizationCategoryItems<T extends User$organizationCategoryItemsArgs<ExtArgs> = {}>(args?: Subset<T, User$organizationCategoryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7343,6 +7447,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrganizationScalarFieldEnum | OrganizationScalarFieldEnum[]
+  }
+
+  /**
+   * User.organizationCategoryItems
+   */
+  export type User$organizationCategoryItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    where?: OrganizationCategoryItemWhereInput
+    orderBy?: OrganizationCategoryItemOrderByWithRelationInput | OrganizationCategoryItemOrderByWithRelationInput[]
+    cursor?: OrganizationCategoryItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizationCategoryItemScalarFieldEnum | OrganizationCategoryItemScalarFieldEnum[]
   }
 
   /**
@@ -52358,6 +52486,1090 @@ export namespace Prisma {
 
 
   /**
+   * Model OrganizationCategoryItem
+   */
+
+  export type AggregateOrganizationCategoryItem = {
+    _count: OrganizationCategoryItemCountAggregateOutputType | null
+    _min: OrganizationCategoryItemMinAggregateOutputType | null
+    _max: OrganizationCategoryItemMaxAggregateOutputType | null
+  }
+
+  export type OrganizationCategoryItemMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    label: string | null
+    description: string | null
+    colorClass: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrganizationCategoryItemMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    label: string | null
+    description: string | null
+    colorClass: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrganizationCategoryItemCountAggregateOutputType = {
+    id: number
+    userId: number
+    label: number
+    description: number
+    colorClass: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OrganizationCategoryItemMinAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    description?: true
+    colorClass?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrganizationCategoryItemMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    description?: true
+    colorClass?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrganizationCategoryItemCountAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    description?: true
+    colorClass?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OrganizationCategoryItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizationCategoryItem to aggregate.
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationCategoryItems to fetch.
+     */
+    orderBy?: OrganizationCategoryItemOrderByWithRelationInput | OrganizationCategoryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizationCategoryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationCategoryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationCategoryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizationCategoryItems
+    **/
+    _count?: true | OrganizationCategoryItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizationCategoryItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizationCategoryItemMaxAggregateInputType
+  }
+
+  export type GetOrganizationCategoryItemAggregateType<T extends OrganizationCategoryItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizationCategoryItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizationCategoryItem[P]>
+      : GetScalarType<T[P], AggregateOrganizationCategoryItem[P]>
+  }
+
+
+
+
+  export type OrganizationCategoryItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizationCategoryItemWhereInput
+    orderBy?: OrganizationCategoryItemOrderByWithAggregationInput | OrganizationCategoryItemOrderByWithAggregationInput[]
+    by: OrganizationCategoryItemScalarFieldEnum[] | OrganizationCategoryItemScalarFieldEnum
+    having?: OrganizationCategoryItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizationCategoryItemCountAggregateInputType | true
+    _min?: OrganizationCategoryItemMinAggregateInputType
+    _max?: OrganizationCategoryItemMaxAggregateInputType
+  }
+
+  export type OrganizationCategoryItemGroupByOutputType = {
+    id: string
+    userId: string
+    label: string
+    description: string | null
+    colorClass: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: OrganizationCategoryItemCountAggregateOutputType | null
+    _min: OrganizationCategoryItemMinAggregateOutputType | null
+    _max: OrganizationCategoryItemMaxAggregateOutputType | null
+  }
+
+  type GetOrganizationCategoryItemGroupByPayload<T extends OrganizationCategoryItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizationCategoryItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizationCategoryItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizationCategoryItemGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizationCategoryItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizationCategoryItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    description?: boolean
+    colorClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizationCategoryItem"]>
+
+  export type OrganizationCategoryItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    description?: boolean
+    colorClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizationCategoryItem"]>
+
+  export type OrganizationCategoryItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    description?: boolean
+    colorClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizationCategoryItem"]>
+
+  export type OrganizationCategoryItemSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    description?: boolean
+    colorClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OrganizationCategoryItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "label" | "description" | "colorClass" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationCategoryItem"]>
+  export type OrganizationCategoryItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type OrganizationCategoryItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type OrganizationCategoryItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizationCategoryItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizationCategoryItem"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      label: string
+      description: string | null
+      colorClass: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["organizationCategoryItem"]>
+    composites: {}
+  }
+
+  type OrganizationCategoryItemGetPayload<S extends boolean | null | undefined | OrganizationCategoryItemDefaultArgs> = $Result.GetResult<Prisma.$OrganizationCategoryItemPayload, S>
+
+  type OrganizationCategoryItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizationCategoryItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizationCategoryItemCountAggregateInputType | true
+    }
+
+  export interface OrganizationCategoryItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizationCategoryItem'], meta: { name: 'OrganizationCategoryItem' } }
+    /**
+     * Find zero or one OrganizationCategoryItem that matches the filter.
+     * @param {OrganizationCategoryItemFindUniqueArgs} args - Arguments to find a OrganizationCategoryItem
+     * @example
+     * // Get one OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizationCategoryItemFindUniqueArgs>(args: SelectSubset<T, OrganizationCategoryItemFindUniqueArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizationCategoryItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizationCategoryItemFindUniqueOrThrowArgs} args - Arguments to find a OrganizationCategoryItem
+     * @example
+     * // Get one OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizationCategoryItemFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizationCategoryItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizationCategoryItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemFindFirstArgs} args - Arguments to find a OrganizationCategoryItem
+     * @example
+     * // Get one OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizationCategoryItemFindFirstArgs>(args?: SelectSubset<T, OrganizationCategoryItemFindFirstArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizationCategoryItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemFindFirstOrThrowArgs} args - Arguments to find a OrganizationCategoryItem
+     * @example
+     * // Get one OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizationCategoryItemFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizationCategoryItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizationCategoryItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizationCategoryItems
+     * const organizationCategoryItems = await prisma.organizationCategoryItem.findMany()
+     * 
+     * // Get first 10 OrganizationCategoryItems
+     * const organizationCategoryItems = await prisma.organizationCategoryItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizationCategoryItemWithIdOnly = await prisma.organizationCategoryItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizationCategoryItemFindManyArgs>(args?: SelectSubset<T, OrganizationCategoryItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizationCategoryItem.
+     * @param {OrganizationCategoryItemCreateArgs} args - Arguments to create a OrganizationCategoryItem.
+     * @example
+     * // Create one OrganizationCategoryItem
+     * const OrganizationCategoryItem = await prisma.organizationCategoryItem.create({
+     *   data: {
+     *     // ... data to create a OrganizationCategoryItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizationCategoryItemCreateArgs>(args: SelectSubset<T, OrganizationCategoryItemCreateArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizationCategoryItems.
+     * @param {OrganizationCategoryItemCreateManyArgs} args - Arguments to create many OrganizationCategoryItems.
+     * @example
+     * // Create many OrganizationCategoryItems
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizationCategoryItemCreateManyArgs>(args?: SelectSubset<T, OrganizationCategoryItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OrganizationCategoryItems and returns the data saved in the database.
+     * @param {OrganizationCategoryItemCreateManyAndReturnArgs} args - Arguments to create many OrganizationCategoryItems.
+     * @example
+     * // Create many OrganizationCategoryItems
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OrganizationCategoryItems and only return the `id`
+     * const organizationCategoryItemWithIdOnly = await prisma.organizationCategoryItem.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OrganizationCategoryItemCreateManyAndReturnArgs>(args?: SelectSubset<T, OrganizationCategoryItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OrganizationCategoryItem.
+     * @param {OrganizationCategoryItemDeleteArgs} args - Arguments to delete one OrganizationCategoryItem.
+     * @example
+     * // Delete one OrganizationCategoryItem
+     * const OrganizationCategoryItem = await prisma.organizationCategoryItem.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizationCategoryItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizationCategoryItemDeleteArgs>(args: SelectSubset<T, OrganizationCategoryItemDeleteArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizationCategoryItem.
+     * @param {OrganizationCategoryItemUpdateArgs} args - Arguments to update one OrganizationCategoryItem.
+     * @example
+     * // Update one OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizationCategoryItemUpdateArgs>(args: SelectSubset<T, OrganizationCategoryItemUpdateArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizationCategoryItems.
+     * @param {OrganizationCategoryItemDeleteManyArgs} args - Arguments to filter OrganizationCategoryItems to delete.
+     * @example
+     * // Delete a few OrganizationCategoryItems
+     * const { count } = await prisma.organizationCategoryItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizationCategoryItemDeleteManyArgs>(args?: SelectSubset<T, OrganizationCategoryItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizationCategoryItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizationCategoryItems
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizationCategoryItemUpdateManyArgs>(args: SelectSubset<T, OrganizationCategoryItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizationCategoryItems and returns the data updated in the database.
+     * @param {OrganizationCategoryItemUpdateManyAndReturnArgs} args - Arguments to update many OrganizationCategoryItems.
+     * @example
+     * // Update many OrganizationCategoryItems
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OrganizationCategoryItems and only return the `id`
+     * const organizationCategoryItemWithIdOnly = await prisma.organizationCategoryItem.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OrganizationCategoryItemUpdateManyAndReturnArgs>(args: SelectSubset<T, OrganizationCategoryItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OrganizationCategoryItem.
+     * @param {OrganizationCategoryItemUpsertArgs} args - Arguments to update or create a OrganizationCategoryItem.
+     * @example
+     * // Update or create a OrganizationCategoryItem
+     * const organizationCategoryItem = await prisma.organizationCategoryItem.upsert({
+     *   create: {
+     *     // ... data to create a OrganizationCategoryItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizationCategoryItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizationCategoryItemUpsertArgs>(args: SelectSubset<T, OrganizationCategoryItemUpsertArgs<ExtArgs>>): Prisma__OrganizationCategoryItemClient<$Result.GetResult<Prisma.$OrganizationCategoryItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizationCategoryItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemCountArgs} args - Arguments to filter OrganizationCategoryItems to count.
+     * @example
+     * // Count the number of OrganizationCategoryItems
+     * const count = await prisma.organizationCategoryItem.count({
+     *   where: {
+     *     // ... the filter for the OrganizationCategoryItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizationCategoryItemCountArgs>(
+      args?: Subset<T, OrganizationCategoryItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizationCategoryItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizationCategoryItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizationCategoryItemAggregateArgs>(args: Subset<T, OrganizationCategoryItemAggregateArgs>): Prisma.PrismaPromise<GetOrganizationCategoryItemAggregateType<T>>
+
+    /**
+     * Group by OrganizationCategoryItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationCategoryItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizationCategoryItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizationCategoryItemGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizationCategoryItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizationCategoryItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizationCategoryItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizationCategoryItem model
+   */
+  readonly fields: OrganizationCategoryItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizationCategoryItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizationCategoryItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizationCategoryItem model
+   */
+  interface OrganizationCategoryItemFieldRefs {
+    readonly id: FieldRef<"OrganizationCategoryItem", 'String'>
+    readonly userId: FieldRef<"OrganizationCategoryItem", 'String'>
+    readonly label: FieldRef<"OrganizationCategoryItem", 'String'>
+    readonly description: FieldRef<"OrganizationCategoryItem", 'String'>
+    readonly colorClass: FieldRef<"OrganizationCategoryItem", 'String'>
+    readonly createdAt: FieldRef<"OrganizationCategoryItem", 'DateTime'>
+    readonly updatedAt: FieldRef<"OrganizationCategoryItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizationCategoryItem findUnique
+   */
+  export type OrganizationCategoryItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationCategoryItem to fetch.
+     */
+    where: OrganizationCategoryItemWhereUniqueInput
+  }
+
+  /**
+   * OrganizationCategoryItem findUniqueOrThrow
+   */
+  export type OrganizationCategoryItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationCategoryItem to fetch.
+     */
+    where: OrganizationCategoryItemWhereUniqueInput
+  }
+
+  /**
+   * OrganizationCategoryItem findFirst
+   */
+  export type OrganizationCategoryItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationCategoryItem to fetch.
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationCategoryItems to fetch.
+     */
+    orderBy?: OrganizationCategoryItemOrderByWithRelationInput | OrganizationCategoryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizationCategoryItems.
+     */
+    cursor?: OrganizationCategoryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationCategoryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationCategoryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizationCategoryItems.
+     */
+    distinct?: OrganizationCategoryItemScalarFieldEnum | OrganizationCategoryItemScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationCategoryItem findFirstOrThrow
+   */
+  export type OrganizationCategoryItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationCategoryItem to fetch.
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationCategoryItems to fetch.
+     */
+    orderBy?: OrganizationCategoryItemOrderByWithRelationInput | OrganizationCategoryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizationCategoryItems.
+     */
+    cursor?: OrganizationCategoryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationCategoryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationCategoryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizationCategoryItems.
+     */
+    distinct?: OrganizationCategoryItemScalarFieldEnum | OrganizationCategoryItemScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationCategoryItem findMany
+   */
+  export type OrganizationCategoryItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationCategoryItems to fetch.
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationCategoryItems to fetch.
+     */
+    orderBy?: OrganizationCategoryItemOrderByWithRelationInput | OrganizationCategoryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizationCategoryItems.
+     */
+    cursor?: OrganizationCategoryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationCategoryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationCategoryItems.
+     */
+    skip?: number
+    distinct?: OrganizationCategoryItemScalarFieldEnum | OrganizationCategoryItemScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationCategoryItem create
+   */
+  export type OrganizationCategoryItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizationCategoryItem.
+     */
+    data: XOR<OrganizationCategoryItemCreateInput, OrganizationCategoryItemUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizationCategoryItem createMany
+   */
+  export type OrganizationCategoryItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizationCategoryItems.
+     */
+    data: OrganizationCategoryItemCreateManyInput | OrganizationCategoryItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizationCategoryItem createManyAndReturn
+   */
+  export type OrganizationCategoryItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * The data used to create many OrganizationCategoryItems.
+     */
+    data: OrganizationCategoryItemCreateManyInput | OrganizationCategoryItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrganizationCategoryItem update
+   */
+  export type OrganizationCategoryItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizationCategoryItem.
+     */
+    data: XOR<OrganizationCategoryItemUpdateInput, OrganizationCategoryItemUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizationCategoryItem to update.
+     */
+    where: OrganizationCategoryItemWhereUniqueInput
+  }
+
+  /**
+   * OrganizationCategoryItem updateMany
+   */
+  export type OrganizationCategoryItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizationCategoryItems.
+     */
+    data: XOR<OrganizationCategoryItemUpdateManyMutationInput, OrganizationCategoryItemUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizationCategoryItems to update
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * Limit how many OrganizationCategoryItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizationCategoryItem updateManyAndReturn
+   */
+  export type OrganizationCategoryItemUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * The data used to update OrganizationCategoryItems.
+     */
+    data: XOR<OrganizationCategoryItemUpdateManyMutationInput, OrganizationCategoryItemUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizationCategoryItems to update
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * Limit how many OrganizationCategoryItems to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrganizationCategoryItem upsert
+   */
+  export type OrganizationCategoryItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizationCategoryItem to update in case it exists.
+     */
+    where: OrganizationCategoryItemWhereUniqueInput
+    /**
+     * In case the OrganizationCategoryItem found by the `where` argument doesn't exist, create a new OrganizationCategoryItem with this data.
+     */
+    create: XOR<OrganizationCategoryItemCreateInput, OrganizationCategoryItemUncheckedCreateInput>
+    /**
+     * In case the OrganizationCategoryItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizationCategoryItemUpdateInput, OrganizationCategoryItemUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizationCategoryItem delete
+   */
+  export type OrganizationCategoryItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizationCategoryItem to delete.
+     */
+    where: OrganizationCategoryItemWhereUniqueInput
+  }
+
+  /**
+   * OrganizationCategoryItem deleteMany
+   */
+  export type OrganizationCategoryItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizationCategoryItems to delete
+     */
+    where?: OrganizationCategoryItemWhereInput
+    /**
+     * Limit how many OrganizationCategoryItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizationCategoryItem without action
+   */
+  export type OrganizationCategoryItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationCategoryItem
+     */
+    select?: OrganizationCategoryItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationCategoryItem
+     */
+    omit?: OrganizationCategoryItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationCategoryItemInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -53230,6 +54442,19 @@ export namespace Prisma {
   export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
 
 
+  export const OrganizationCategoryItemScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    label: 'label',
+    description: 'description',
+    colorClass: 'colorClass',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OrganizationCategoryItemScalarFieldEnum = (typeof OrganizationCategoryItemScalarFieldEnum)[keyof typeof OrganizationCategoryItemScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -53963,6 +55188,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentListRelationFilter
     vaultAuditLogs?: VaultAuditLogListRelationFilter
     organizations?: OrganizationListRelationFilter
+    organizationCategoryItems?: OrganizationCategoryItemListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -54002,6 +55228,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentOrderByRelationAggregateInput
     vaultAuditLogs?: VaultAuditLogOrderByRelationAggregateInput
     organizations?: OrganizationOrderByRelationAggregateInput
+    organizationCategoryItems?: OrganizationCategoryItemOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -54044,6 +55271,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentListRelationFilter
     vaultAuditLogs?: VaultAuditLogListRelationFilter
     organizations?: OrganizationListRelationFilter
+    organizationCategoryItems?: OrganizationCategoryItemListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -58406,6 +59634,71 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Organization"> | Date | string
   }
 
+  export type OrganizationCategoryItemWhereInput = {
+    AND?: OrganizationCategoryItemWhereInput | OrganizationCategoryItemWhereInput[]
+    OR?: OrganizationCategoryItemWhereInput[]
+    NOT?: OrganizationCategoryItemWhereInput | OrganizationCategoryItemWhereInput[]
+    id?: StringFilter<"OrganizationCategoryItem"> | string
+    userId?: StringFilter<"OrganizationCategoryItem"> | string
+    label?: StringFilter<"OrganizationCategoryItem"> | string
+    description?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    colorClass?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    createdAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+    updatedAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type OrganizationCategoryItemOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    description?: SortOrderInput | SortOrder
+    colorClass?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type OrganizationCategoryItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrganizationCategoryItemWhereInput | OrganizationCategoryItemWhereInput[]
+    OR?: OrganizationCategoryItemWhereInput[]
+    NOT?: OrganizationCategoryItemWhereInput | OrganizationCategoryItemWhereInput[]
+    userId?: StringFilter<"OrganizationCategoryItem"> | string
+    label?: StringFilter<"OrganizationCategoryItem"> | string
+    description?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    colorClass?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    createdAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+    updatedAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type OrganizationCategoryItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    description?: SortOrderInput | SortOrder
+    colorClass?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OrganizationCategoryItemCountOrderByAggregateInput
+    _max?: OrganizationCategoryItemMaxOrderByAggregateInput
+    _min?: OrganizationCategoryItemMinOrderByAggregateInput
+  }
+
+  export type OrganizationCategoryItemScalarWhereWithAggregatesInput = {
+    AND?: OrganizationCategoryItemScalarWhereWithAggregatesInput | OrganizationCategoryItemScalarWhereWithAggregatesInput[]
+    OR?: OrganizationCategoryItemScalarWhereWithAggregatesInput[]
+    NOT?: OrganizationCategoryItemScalarWhereWithAggregatesInput | OrganizationCategoryItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizationCategoryItem"> | string
+    userId?: StringWithAggregatesFilter<"OrganizationCategoryItem"> | string
+    label?: StringWithAggregatesFilter<"OrganizationCategoryItem"> | string
+    description?: StringNullableWithAggregatesFilter<"OrganizationCategoryItem"> | string | null
+    colorClass?: StringNullableWithAggregatesFilter<"OrganizationCategoryItem"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"OrganizationCategoryItem"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OrganizationCategoryItem"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -58443,6 +59736,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -58482,6 +59776,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -58521,6 +59816,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -58560,6 +59856,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -63774,6 +65071,75 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OrganizationCategoryItemCreateInput = {
+    id?: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOrganizationCategoryItemsInput
+  }
+
+  export type OrganizationCategoryItemUncheckedCreateInput = {
+    id?: string
+    userId: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrganizationCategoryItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOrganizationCategoryItemsNestedInput
+  }
+
+  export type OrganizationCategoryItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizationCategoryItemCreateManyInput = {
+    id?: string
+    userId: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrganizationCategoryItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizationCategoryItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -63992,6 +65358,12 @@ export namespace Prisma {
     none?: OrganizationWhereInput
   }
 
+  export type OrganizationCategoryItemListRelationFilter = {
+    every?: OrganizationCategoryItemWhereInput
+    some?: OrganizationCategoryItemWhereInput
+    none?: OrganizationCategoryItemWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -64102,6 +65474,10 @@ export namespace Prisma {
   }
 
   export type OrganizationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizationCategoryItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -67535,6 +68911,36 @@ export namespace Prisma {
     _max?: NestedEnumOrganizationCategoryFilter<$PrismaModel>
   }
 
+  export type OrganizationCategoryItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    colorClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrganizationCategoryItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    colorClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrganizationCategoryItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    colorClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -67736,6 +69142,13 @@ export namespace Prisma {
     connect?: OrganizationWhereUniqueInput | OrganizationWhereUniqueInput[]
   }
 
+  export type OrganizationCategoryItemCreateNestedManyWithoutUserInput = {
+    create?: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput> | OrganizationCategoryItemCreateWithoutUserInput[] | OrganizationCategoryItemUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OrganizationCategoryItemCreateOrConnectWithoutUserInput | OrganizationCategoryItemCreateOrConnectWithoutUserInput[]
+    createMany?: OrganizationCategoryItemCreateManyUserInputEnvelope
+    connect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -67935,6 +69348,13 @@ export namespace Prisma {
     connectOrCreate?: OrganizationCreateOrConnectWithoutUserInput | OrganizationCreateOrConnectWithoutUserInput[]
     createMany?: OrganizationCreateManyUserInputEnvelope
     connect?: OrganizationWhereUniqueInput | OrganizationWhereUniqueInput[]
+  }
+
+  export type OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput> | OrganizationCategoryItemCreateWithoutUserInput[] | OrganizationCategoryItemUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OrganizationCategoryItemCreateOrConnectWithoutUserInput | OrganizationCategoryItemCreateOrConnectWithoutUserInput[]
+    createMany?: OrganizationCategoryItemCreateManyUserInputEnvelope
+    connect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -68351,6 +69771,20 @@ export namespace Prisma {
     deleteMany?: OrganizationScalarWhereInput | OrganizationScalarWhereInput[]
   }
 
+  export type OrganizationCategoryItemUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput> | OrganizationCategoryItemCreateWithoutUserInput[] | OrganizationCategoryItemUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OrganizationCategoryItemCreateOrConnectWithoutUserInput | OrganizationCategoryItemCreateOrConnectWithoutUserInput[]
+    upsert?: OrganizationCategoryItemUpsertWithWhereUniqueWithoutUserInput | OrganizationCategoryItemUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OrganizationCategoryItemCreateManyUserInputEnvelope
+    set?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    disconnect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    delete?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    connect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    update?: OrganizationCategoryItemUpdateWithWhereUniqueWithoutUserInput | OrganizationCategoryItemUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OrganizationCategoryItemUpdateManyWithWhereWithoutUserInput | OrganizationCategoryItemUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OrganizationCategoryItemScalarWhereInput | OrganizationCategoryItemScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -68747,6 +70181,20 @@ export namespace Prisma {
     update?: OrganizationUpdateWithWhereUniqueWithoutUserInput | OrganizationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: OrganizationUpdateManyWithWhereWithoutUserInput | OrganizationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: OrganizationScalarWhereInput | OrganizationScalarWhereInput[]
+  }
+
+  export type OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput> | OrganizationCategoryItemCreateWithoutUserInput[] | OrganizationCategoryItemUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OrganizationCategoryItemCreateOrConnectWithoutUserInput | OrganizationCategoryItemCreateOrConnectWithoutUserInput[]
+    upsert?: OrganizationCategoryItemUpsertWithWhereUniqueWithoutUserInput | OrganizationCategoryItemUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OrganizationCategoryItemCreateManyUserInputEnvelope
+    set?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    disconnect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    delete?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    connect?: OrganizationCategoryItemWhereUniqueInput | OrganizationCategoryItemWhereUniqueInput[]
+    update?: OrganizationCategoryItemUpdateWithWhereUniqueWithoutUserInput | OrganizationCategoryItemUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OrganizationCategoryItemUpdateManyWithWhereWithoutUserInput | OrganizationCategoryItemUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OrganizationCategoryItemScalarWhereInput | OrganizationCategoryItemScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -70489,6 +71937,20 @@ export namespace Prisma {
     update?: ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput | ProfessionalCertificateUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput | ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: ProfessionalCertificateScalarWhereInput | ProfessionalCertificateScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutOrganizationCategoryItemsInput = {
+    create?: XOR<UserCreateWithoutOrganizationCategoryItemsInput, UserUncheckedCreateWithoutOrganizationCategoryItemsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOrganizationCategoryItemsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutOrganizationCategoryItemsNestedInput = {
+    create?: XOR<UserCreateWithoutOrganizationCategoryItemsInput, UserUncheckedCreateWithoutOrganizationCategoryItemsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOrganizationCategoryItemsInput
+    upsert?: UserUpsertWithoutOrganizationCategoryItemsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOrganizationCategoryItemsInput, UserUpdateWithoutOrganizationCategoryItemsInput>, UserUncheckedUpdateWithoutOrganizationCategoryItemsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -72972,6 +74434,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OrganizationCategoryItemCreateWithoutUserInput = {
+    id?: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrganizationCategoryItemUncheckedCreateWithoutUserInput = {
+    id?: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrganizationCategoryItemCreateOrConnectWithoutUserInput = {
+    where: OrganizationCategoryItemWhereUniqueInput
+    create: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput>
+  }
+
+  export type OrganizationCategoryItemCreateManyUserInputEnvelope = {
+    data: OrganizationCategoryItemCreateManyUserInput | OrganizationCategoryItemCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -74164,6 +75654,35 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Organization"> | Date | string
   }
 
+  export type OrganizationCategoryItemUpsertWithWhereUniqueWithoutUserInput = {
+    where: OrganizationCategoryItemWhereUniqueInput
+    update: XOR<OrganizationCategoryItemUpdateWithoutUserInput, OrganizationCategoryItemUncheckedUpdateWithoutUserInput>
+    create: XOR<OrganizationCategoryItemCreateWithoutUserInput, OrganizationCategoryItemUncheckedCreateWithoutUserInput>
+  }
+
+  export type OrganizationCategoryItemUpdateWithWhereUniqueWithoutUserInput = {
+    where: OrganizationCategoryItemWhereUniqueInput
+    data: XOR<OrganizationCategoryItemUpdateWithoutUserInput, OrganizationCategoryItemUncheckedUpdateWithoutUserInput>
+  }
+
+  export type OrganizationCategoryItemUpdateManyWithWhereWithoutUserInput = {
+    where: OrganizationCategoryItemScalarWhereInput
+    data: XOR<OrganizationCategoryItemUpdateManyMutationInput, OrganizationCategoryItemUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type OrganizationCategoryItemScalarWhereInput = {
+    AND?: OrganizationCategoryItemScalarWhereInput | OrganizationCategoryItemScalarWhereInput[]
+    OR?: OrganizationCategoryItemScalarWhereInput[]
+    NOT?: OrganizationCategoryItemScalarWhereInput | OrganizationCategoryItemScalarWhereInput[]
+    id?: StringFilter<"OrganizationCategoryItem"> | string
+    userId?: StringFilter<"OrganizationCategoryItem"> | string
+    label?: StringFilter<"OrganizationCategoryItem"> | string
+    description?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    colorClass?: StringNullableFilter<"OrganizationCategoryItem"> | string | null
+    createdAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+    updatedAt?: DateTimeFilter<"OrganizationCategoryItem"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -74200,6 +75719,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -74238,6 +75758,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -74292,6 +75813,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -74330,6 +75852,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -74368,6 +75891,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -74406,6 +75930,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -74460,6 +75985,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -74498,6 +76024,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIdentityInput = {
@@ -74536,6 +76063,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIdentityInput = {
@@ -74574,6 +76102,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIdentityInput = {
@@ -74628,6 +76157,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIdentityInput = {
@@ -74666,6 +76196,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOwnerProfileInput = {
@@ -74704,6 +76235,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOwnerProfileInput = {
@@ -74742,6 +76274,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOwnerProfileInput = {
@@ -74796,6 +76329,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnerProfileInput = {
@@ -74834,6 +76368,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAcademicRecordsInput = {
@@ -74872,6 +76407,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAcademicRecordsInput = {
@@ -74910,6 +76446,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAcademicRecordsInput = {
@@ -75167,6 +76704,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -75205,6 +76743,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrganizationUpsertWithoutAcademicRecordsInput = {
@@ -76513,6 +78052,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -76551,6 +78091,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -76642,6 +78183,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -76680,6 +78222,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrganizationUpsertWithoutProfessionalCertificatesInput = {
@@ -76761,6 +78304,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResearchPapersInput = {
@@ -76799,6 +78343,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResearchPapersInput = {
@@ -76853,6 +78398,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResearchPapersInput = {
@@ -76891,6 +78437,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProjectsInput = {
@@ -76929,6 +78476,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectsInput = {
@@ -76967,6 +78515,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectsInput = {
@@ -77021,6 +78570,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -77059,6 +78609,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProfessionalProfilesInput = {
@@ -77097,6 +78648,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfessionalProfilesInput = {
@@ -77135,6 +78687,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfessionalProfilesInput = {
@@ -77189,6 +78742,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfessionalProfilesInput = {
@@ -77227,6 +78781,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillEvidenceCreateWithoutSkillInput = {
@@ -77307,6 +78862,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSkillsInput = {
@@ -77345,6 +78901,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSkillsInput = {
@@ -77435,6 +78992,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -77473,6 +79031,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SkillCreateWithoutEvidencesInput = {
@@ -77615,6 +79174,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerExperiencesInput = {
@@ -77653,6 +79213,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerExperiencesInput = {
@@ -77707,6 +79268,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerExperiencesInput = {
@@ -77745,6 +79307,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCareerReferencesInput = {
@@ -77783,6 +79346,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCareerReferencesInput = {
@@ -77821,6 +79385,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCareerReferencesInput = {
@@ -77875,6 +79440,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCareerReferencesInput = {
@@ -77913,6 +79479,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumesInput = {
@@ -77951,6 +79518,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumesInput = {
@@ -77989,6 +79557,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumesInput = {
@@ -78043,6 +79612,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumesInput = {
@@ -78081,6 +79651,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLettersInput = {
@@ -78119,6 +79690,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLettersInput = {
@@ -78157,6 +79729,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLettersInput = {
@@ -78211,6 +79784,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLettersInput = {
@@ -78249,6 +79823,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutShareLinksInput = {
@@ -78287,6 +79862,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareLinksInput = {
@@ -78325,6 +79901,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareLinksInput = {
@@ -78482,6 +80059,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareLinksInput = {
@@ -78520,6 +80098,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SharePackageUpsertWithoutShareLinksInput = {
@@ -78644,6 +80223,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharePackagesInput = {
@@ -78682,6 +80262,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharePackagesInput = {
@@ -78812,6 +80393,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharePackagesInput = {
@@ -78850,6 +80432,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkUpsertWithWhereUniqueWithoutPackageInput = {
@@ -78975,6 +80558,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutShareAccessLogsInput = {
@@ -79013,6 +80597,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutShareAccessLogsInput = {
@@ -79144,6 +80729,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutShareAccessLogsInput = {
@@ -79182,6 +80768,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ShareLinkCreateWithoutVerificationLogsInput = {
@@ -79368,6 +80955,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeNodesInput = {
@@ -79406,6 +80994,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeNodesInput = {
@@ -79524,6 +81113,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeNodesInput = {
@@ -79562,6 +81152,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeEdgeUpsertWithWhereUniqueWithoutSourceNodeInput = {
@@ -79632,6 +81223,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutKnowledgeEdgesInput = {
@@ -79670,6 +81262,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutKnowledgeEdgesInput = {
@@ -79794,6 +81387,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKnowledgeEdgesInput = {
@@ -79832,6 +81426,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type KnowledgeNodeUpsertWithoutOutgoingEdgesInput = {
@@ -79952,6 +81547,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiRecommendationsInput = {
@@ -79990,6 +81586,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiRecommendationsInput = {
@@ -80044,6 +81641,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiRecommendationsInput = {
@@ -80082,6 +81680,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAiInsightsInput = {
@@ -80120,6 +81719,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiInsightsInput = {
@@ -80158,6 +81758,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiInsightsInput = {
@@ -80212,6 +81813,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiInsightsInput = {
@@ -80250,6 +81852,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAutomationRulesInput = {
@@ -80288,6 +81891,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAutomationRulesInput = {
@@ -80326,6 +81930,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAutomationRulesInput = {
@@ -80380,6 +81985,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutomationRulesInput = {
@@ -80418,6 +82024,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -80456,6 +82063,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -80494,6 +82102,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -80548,6 +82157,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -80586,6 +82196,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutApiKeysInput = {
@@ -80624,6 +82235,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutApiKeysInput = {
@@ -80662,6 +82274,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutApiKeysInput = {
@@ -80716,6 +82329,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutApiKeysInput = {
@@ -80754,6 +82368,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutWebhooksInput = {
@@ -80792,6 +82407,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWebhooksInput = {
@@ -80830,6 +82446,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWebhooksInput = {
@@ -80884,6 +82501,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWebhooksInput = {
@@ -80922,6 +82540,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAuditLogsInput = {
@@ -80960,6 +82579,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -80998,6 +82618,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -81052,6 +82673,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -81090,6 +82712,7 @@ export namespace Prisma {
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutVaultDocumentsInput = {
@@ -81128,6 +82751,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVaultDocumentsInput = {
@@ -81166,6 +82790,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVaultDocumentsInput = {
@@ -81254,6 +82879,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVaultDocumentsInput = {
@@ -81292,6 +82918,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type VaultAuditLogUpsertWithWhereUniqueWithoutDocumentInput = {
@@ -81346,6 +82973,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     organizations?: OrganizationCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVaultAuditLogsInput = {
@@ -81384,6 +83012,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVaultAuditLogsInput = {
@@ -81559,6 +83188,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVaultAuditLogsInput = {
@@ -81597,6 +83227,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type VaultDocumentUpsertWithoutAuditLogsInput = {
@@ -81762,6 +83393,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
     vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationsInput = {
@@ -81800,6 +83432,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
     vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
     vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationsInput = {
@@ -82030,6 +83663,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
     vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationsInput = {
@@ -82068,6 +83702,7 @@ export namespace Prisma {
     auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
     vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
     vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    organizationCategoryItems?: OrganizationCategoryItemUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AcademicRecordUpsertWithWhereUniqueWithoutOrganizationInput = {
@@ -82100,6 +83735,178 @@ export namespace Prisma {
   export type ProfessionalCertificateUpdateManyWithWhereWithoutOrganizationInput = {
     where: ProfessionalCertificateScalarWhereInput
     data: XOR<ProfessionalCertificateUpdateManyMutationInput, ProfessionalCertificateUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type UserCreateWithoutOrganizationCategoryItemsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileCreateNestedOneWithoutUserInput
+    identity?: IdentityCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileCreateNestedManyWithoutUserInput
+    skills?: SkillCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceCreateNestedManyWithoutUserInput
+    resumes?: ResumeCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogCreateNestedManyWithoutUserInput
+    organizations?: OrganizationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutOrganizationCategoryItemsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    ownerProfile?: OwnerProfileUncheckedCreateNestedOneWithoutUserInput
+    identity?: IdentityUncheckedCreateNestedOneWithoutOwnerInput
+    academicRecords?: AcademicRecordUncheckedCreateNestedManyWithoutUserInput
+    certificates?: ProfessionalCertificateUncheckedCreateNestedManyWithoutUserInput
+    researchPapers?: ResearchPaperUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutUserInput
+    professionalProfiles?: ProfessionalProfileUncheckedCreateNestedManyWithoutUserInput
+    skills?: SkillUncheckedCreateNestedManyWithoutUserInput
+    careerExperiences?: CareerExperienceUncheckedCreateNestedManyWithoutUserInput
+    careerReferences?: CareerReferenceUncheckedCreateNestedManyWithoutUserInput
+    resumes?: ResumeUncheckedCreateNestedManyWithoutUserInput
+    coverLetters?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    shareLinks?: ShareLinkUncheckedCreateNestedManyWithoutUserInput
+    sharePackages?: SharePackageUncheckedCreateNestedManyWithoutUserInput
+    shareAccessLogs?: ShareAccessLogUncheckedCreateNestedManyWithoutUserInput
+    knowledgeNodes?: KnowledgeNodeUncheckedCreateNestedManyWithoutUserInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedCreateNestedManyWithoutUserInput
+    aiRecommendations?: AiRecommendationUncheckedCreateNestedManyWithoutUserInput
+    aiInsights?: AiInsightUncheckedCreateNestedManyWithoutUserInput
+    automationRules?: SystemAutomationRuleUncheckedCreateNestedManyWithoutUserInput
+    notifications?: SystemNotificationUncheckedCreateNestedManyWithoutUserInput
+    apiKeys?: SystemApiKeyUncheckedCreateNestedManyWithoutUserInput
+    webhooks?: SystemWebhookUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: SystemAuditLogUncheckedCreateNestedManyWithoutUserInput
+    vaultDocuments?: VaultDocumentUncheckedCreateNestedManyWithoutUserInput
+    vaultAuditLogs?: VaultAuditLogUncheckedCreateNestedManyWithoutUserInput
+    organizations?: OrganizationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutOrganizationCategoryItemsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOrganizationCategoryItemsInput, UserUncheckedCreateWithoutOrganizationCategoryItemsInput>
+  }
+
+  export type UserUpsertWithoutOrganizationCategoryItemsInput = {
+    update: XOR<UserUpdateWithoutOrganizationCategoryItemsInput, UserUncheckedUpdateWithoutOrganizationCategoryItemsInput>
+    create: XOR<UserCreateWithoutOrganizationCategoryItemsInput, UserUncheckedCreateWithoutOrganizationCategoryItemsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOrganizationCategoryItemsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOrganizationCategoryItemsInput, UserUncheckedUpdateWithoutOrganizationCategoryItemsInput>
+  }
+
+  export type UserUpdateWithoutOrganizationCategoryItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUpdateOneWithoutUserNestedInput
+    identity?: IdentityUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUpdateManyWithoutUserNestedInput
+    skills?: SkillUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUpdateManyWithoutUserNestedInput
+    organizations?: OrganizationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOrganizationCategoryItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    ownerProfile?: OwnerProfileUncheckedUpdateOneWithoutUserNestedInput
+    identity?: IdentityUncheckedUpdateOneWithoutOwnerNestedInput
+    academicRecords?: AcademicRecordUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: ProfessionalCertificateUncheckedUpdateManyWithoutUserNestedInput
+    researchPapers?: ResearchPaperUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutUserNestedInput
+    professionalProfiles?: ProfessionalProfileUncheckedUpdateManyWithoutUserNestedInput
+    skills?: SkillUncheckedUpdateManyWithoutUserNestedInput
+    careerExperiences?: CareerExperienceUncheckedUpdateManyWithoutUserNestedInput
+    careerReferences?: CareerReferenceUncheckedUpdateManyWithoutUserNestedInput
+    resumes?: ResumeUncheckedUpdateManyWithoutUserNestedInput
+    coverLetters?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    shareLinks?: ShareLinkUncheckedUpdateManyWithoutUserNestedInput
+    sharePackages?: SharePackageUncheckedUpdateManyWithoutUserNestedInput
+    shareAccessLogs?: ShareAccessLogUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeNodes?: KnowledgeNodeUncheckedUpdateManyWithoutUserNestedInput
+    knowledgeEdges?: KnowledgeEdgeUncheckedUpdateManyWithoutUserNestedInput
+    aiRecommendations?: AiRecommendationUncheckedUpdateManyWithoutUserNestedInput
+    aiInsights?: AiInsightUncheckedUpdateManyWithoutUserNestedInput
+    automationRules?: SystemAutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: SystemNotificationUncheckedUpdateManyWithoutUserNestedInput
+    apiKeys?: SystemApiKeyUncheckedUpdateManyWithoutUserNestedInput
+    webhooks?: SystemWebhookUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: SystemAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    vaultDocuments?: VaultDocumentUncheckedUpdateManyWithoutUserNestedInput
+    vaultAuditLogs?: VaultAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    organizations?: OrganizationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -82684,6 +84491,15 @@ export namespace Prisma {
     country?: string | null
     description?: string | null
     isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrganizationCategoryItemCreateManyUserInput = {
+    id?: string
+    label: string
+    description?: string | null
+    colorClass?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -84468,6 +86284,33 @@ export namespace Prisma {
     country?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizationCategoryItemUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizationCategoryItemUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizationCategoryItemUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    colorClass?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

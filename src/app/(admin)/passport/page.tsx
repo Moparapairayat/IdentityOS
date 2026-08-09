@@ -21,7 +21,7 @@ export default async function PassportPage() {
         email: true,
         image: true,
         ownerProfile: {
-          select: { handle: true, location: true, phone: true, github: true, linkedIn: true },
+          select: { handle: true, headline: true, location: true, phone: true, bio: true, github: true, linkedIn: true },
         },
       },
     }),
@@ -49,13 +49,27 @@ export default async function PassportPage() {
   const bonus = Math.min(28, verifiedRecordsCount * 3 + (user?.ownerProfile?.github ? 5 : 0) + (user?.ownerProfile?.linkedIn ? 5 : 0));
   const trustIndex = Math.min(99, baseScore + bonus);
 
-  const initialAcademicDegree = latestAcademic?.program || "M.SC COMPUTER SCIENCE";
+  const initialAcademicDegree = user?.ownerProfile?.headline || latestAcademic?.program || "M.SC COMPUTER SCIENCE";
+
+  let dob = "12 AUG 2000";
+  let bloodGroup = "O+";
+  if (user?.ownerProfile?.bio && user.ownerProfile.bio.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(user.ownerProfile.bio);
+      if (parsed.dob) dob = parsed.dob;
+      if (parsed.bloodGroup) bloodGroup = parsed.bloodGroup;
+    } catch (e) {
+      // fallback
+    }
+  }
 
   return (
     <PassportManagementDashboard
       initialName={user?.name || session.user.name || "MOPARA PAIR AYAT"}
       initialEmail={user?.email || session.user.email || "moparapairayat@gmail.com"}
       initialPhone={user?.ownerProfile?.phone || "+880 1700-000000"}
+      initialDateOfBirth={dob}
+      initialBloodGroup={bloodGroup}
       initialAvatarUrl={user?.image || session.user.image || undefined}
       initialHandle={handle}
       initialLocation={user?.ownerProfile?.location || "BANGLADESH (GLOBAL)"}

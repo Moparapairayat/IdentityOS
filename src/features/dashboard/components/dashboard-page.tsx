@@ -136,11 +136,14 @@ export function DashboardPage({
               name: data.passport.name || prev.name,
               email: data.passport.email || prev.email,
               phone: data.passport.phone || prev.phone,
-              dateOfBirth: data.passport.dateOfBirth || prev.dateOfBirth,
               avatarUrl: data.passport.image ?? prev.avatarUrl,
+              handle: data.passport.handle ? `@${data.passport.handle.replace(/^@+/, "")}` : prev.handle,
+              headline: data.passport.headline || prev.headline,
               location: data.passport.location ?? prev.location,
               githubUrl: data.passport.githubUrl ?? prev.githubUrl,
               linkedInUrl: data.passport.linkedInUrl ?? prev.linkedInUrl,
+              academicDegree: data.passport.academicDegree || prev.academicDegree,
+              verificationToken: data.passport.verificationToken || prev.verificationToken,
             }));
           }
           if (data.stats) setDbStats(data.stats);
@@ -155,7 +158,11 @@ export function DashboardPage({
     fetchLiveStats();
 
     window.addEventListener("focus", fetchLiveStats);
-    return () => window.removeEventListener("focus", fetchLiveStats);
+    window.addEventListener("identityos:passport-updated", fetchLiveStats);
+    return () => {
+      window.removeEventListener("focus", fetchLiveStats);
+      window.removeEventListener("identityos:passport-updated", fetchLiveStats);
+    };
   }, []);
 
   const handleExportPassport = async () => {

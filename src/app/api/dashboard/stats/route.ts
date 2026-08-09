@@ -35,7 +35,7 @@ export async function GET() {
           email: true,
           image: true,
           ownerProfile: {
-            select: { handle: true, headline: true, location: true, github: true, linkedIn: true },
+            select: { handle: true, headline: true, location: true, phone: true, bio: true, website: true, github: true, linkedIn: true },
           },
         },
       }),
@@ -94,7 +94,11 @@ export async function GET() {
     // Passport Card dynamic database metadata
     const rawHandle = userProfile?.ownerProfile?.handle || userProfile?.name?.toLowerCase().replace(/\s+/g, "") || "identity";
     const handle = rawHandle.startsWith("@") ? rawHandle.slice(1) : rawHandle;
-    const academicDegree = highestAcademic?.program ? highestAcademic.program.toUpperCase() : "VERIFIED IDENTITY";
+    const academicDegree = userProfile?.ownerProfile?.headline
+      ? userProfile.ownerProfile.headline
+      : highestAcademic?.program
+        ? highestAcademic.program
+        : "Verified Identity";
     const tokenHash = crypto.createHash("sha256").update(`${userId}:${handle}`).digest("hex").substring(0, 11).toUpperCase();
     const verificationToken = `IDV-${tokenHash}`;
 
@@ -170,13 +174,29 @@ export async function GET() {
       );
     }
 
+    let dateOfBirth = "12 AUG 2000";
+    let bloodGroup = "O+";
+    if (userProfile?.ownerProfile?.bio && userProfile.ownerProfile.bio.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(userProfile.ownerProfile.bio);
+        if (parsed.dob) dateOfBirth = parsed.dob;
+        if (parsed.bloodGroup) bloodGroup = parsed.bloodGroup;
+      } catch (e) {}
+    }
+
     return NextResponse.json({
       passport: {
         name: userProfile?.name || null,
+        email: userProfile?.email || null,
         image: userProfile?.image || null,
         handle,
         headline: userProfile?.ownerProfile?.headline || "Verified Digital Identity",
         location: userProfile?.ownerProfile?.location || undefined,
+        phone: userProfile?.ownerProfile?.phone || undefined,
+        dateOfBirth,
+        bloodGroup,
+        bio: userProfile?.ownerProfile?.bio || undefined,
+        website: userProfile?.ownerProfile?.website || undefined,
         githubUrl: userProfile?.ownerProfile?.github || undefined,
         linkedInUrl: userProfile?.ownerProfile?.linkedIn || undefined,
         academicDegree,

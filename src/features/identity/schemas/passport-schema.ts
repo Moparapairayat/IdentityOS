@@ -22,6 +22,7 @@ export const passportSchema = z.object({
   phone: z.string().trim().min(6, "Mobile phone number must contain at least 6 digits."),
   academicDegree: z.string().trim().min(2, "Academic Degree is required."),
   dateOfBirth: z.string().trim().min(5, "Date of Birth is required."),
+  bloodGroup: z.string().trim().optional(),
   githubUrl: optionalUrl,
   linkedInUrl: optionalUrl,
   street1: z.string().trim().max(150, "Street address is too long."),
