@@ -1046,38 +1046,143 @@ export function PassportManagementDashboard({
 
   // Direct Browser Print (100% Respects Active Preset, Crop Marks, Watermark & Page Format)
   const handleDirectPrint = async () => {
+    // 1. Open popup window synchronously on user click gesture to bypass popup blockers completely!
+    const printWin = typeof window !== "undefined" ? window.open("", "_blank") : null;
+    if (printWin) {
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>Preparing Print Document...</title>
+            <style>
+              body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+              .card { background: #ffffff; padding: 24px 32px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); text-align: center; border: 1px solid #e2e8f0; }
+              .spinner { width: 36px; height: 36px; border: 3.5px solid #e2e8f0; border-top-color: #059669; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px auto; }
+              @keyframes spin { to { transform: rotate(360deg); } }
+              h3 { margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #064e3b; }
+              p { margin: 0; font-size: 12px; color: #64748b; font-weight: 500; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <div class="spinner"></div>
+              <h3>Preparing Printable Preset Document</h3>
+              <p>Rendering High-DPI Vector Print Layout...</p>
+            </div>
+          </body>
+        </html>
+      `);
+    }
+
     try {
-      const { pdf } = await generatePassportPDF();
-      const pdfBlob = pdf.output("blob");
-      const blobUrl = URL.createObjectURL(pdfBlob);
+      setIsExportingPDF(true);
+      const target = cardTargetRef.current || document.getElementById("passport-studio-card-target");
+      if (!target) throw new Error("Target card element not found");
 
-      const printFrame = document.createElement("iframe");
-      printFrame.style.position = "fixed";
-      printFrame.style.right = "0";
-      printFrame.style.bottom = "0";
-      printFrame.style.width = "0";
-      printFrame.style.height = "0";
-      printFrame.style.border = "0";
-      printFrame.src = blobUrl;
-      document.body.appendChild(printFrame);
+      let pngDataUrl = "";
+      if (exportPreset === "a4-pair") {
+        const originalSide = activeSide;
+        setActiveSide("front");
+        await new Promise((r) => setTimeout(r, 150));
+        const frontUrl = await captureElement(target as HTMLElement);
 
-      printFrame.onload = () => {
-        try {
-          printFrame.contentWindow?.focus();
-          printFrame.contentWindow?.print();
-        } catch (e) {
-          console.error("Direct print iframe error:", e);
+        setActiveSide("back");
+        await new Promise((r) => setTimeout(r, 150));
+        const backUrl = await captureElement(target as HTMLElement);
+
+        setActiveSide(originalSide);
+
+        if (printWin && !printWin.closed) {
+          printWin.document.open();
+          printWin.document.write(`
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <title>Print Dual Side Passport - ${passport.name}</title>
+                <style>
+                  @page { size: A4 portrait; margin: 10mm; }
+                  body { margin: 0; padding: 20px; font-family: system-ui, sans-serif; background: #ffffff; text-align: center; }
+                  .header { margin-bottom: 20px; color: #064e3b; }
+                  .header h2 { margin: 0 0 4px 0; font-size: 18px; font-weight: 800; }
+                  .header p { margin: 0; font-size: 12px; color: #64748b; }
+                  .pair-container { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 30px 0; position: relative; }
+                  .card-box { border: 1.5px dashed #cbd5e1; padding: 8px; border-radius: 12px; background: #fafafa; display: inline-block; }
+                  .card-box img { max-width: ${cardOrientation === "landscape" ? "320px" : "220px"}; height: auto; border-radius: 8px; }
+                  .label { font-size: 11px; font-weight: 700; color: #064e3b; margin-bottom: 6px; text-transform: uppercase; }
+                  .fold-line { border-left: 2px dashed #059669; height: 100%; position: absolute; left: 50%; top: 0; }
+                  .fold-badge { font-size: 10px; font-weight: 700; color: #059669; margin-top: 10px; }
+                  @media print {
+                    body { padding: 0; }
+                    .no-print { display: none !important; }
+                  }
+                </style>
+              </head>
+              <body>
+                <div class="header">
+                  <h2>OFFICIAL ACADEMIC PASSPORT CARD (DUAL SIDE PAIR)</h2>
+                  <p>IdentityOS Sovereign Identity Network · Printable Front & Back Credential</p>
+                </div>
+                <div class="pair-container">
+                  <div class="card-box">
+                    <div class="label">Front Cover</div>
+                    <img src="${frontUrl}" />
+                  </div>
+                  <div class="card-box">
+                    <div class="label">Back Cover / Ledger</div>
+                    <img src="${backUrl}" />
+                  </div>
+                </div>
+                <div class="fold-badge">✂ Fold along center line for 1:1 CR-80 PVC sleeve fitting</div>
+                <script>
+                  setTimeout(function() {
+                    window.focus();
+                    window.print();
+                  }, 600);
+                </script>
+              </body>
+            </html>
+          `);
+          printWin.document.close();
+          return;
         }
-      };
+      } else {
+        pngDataUrl = await captureElement(target as HTMLElement);
+      }
 
-      setTimeout(() => {
-        if (document.body.contains(printFrame)) {
-          document.body.removeChild(printFrame);
-        }
-      }, 6000);
+      if (printWin && !printWin.closed) {
+        printWin.document.open();
+        printWin.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>Print Passport Card - ${passport.name}</title>
+              <style>
+                @page { size: auto; margin: 0mm; }
+                body, html { margin: 0; padding: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; }
+                .print-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+                img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+                @media print {
+                  body, html { padding: 0; margin: 0; background: none; }
+                  .print-frame { padding: 0; }
+                  img { box-shadow: none; max-width: 100%; max-height: 100vh; }
+                }
+              </style>
+            </head>
+            <body>
+              <div class="print-frame">
+                <img src="${pngDataUrl}" onload="setTimeout(function(){ window.focus(); window.print(); }, 400);" />
+              </div>
+            </body>
+          </html>
+        `);
+        printWin.document.close();
+      }
     } catch (err) {
       console.error("Direct print failed:", err);
+      if (printWin && !printWin.closed) printWin.close();
       window.print();
+    } finally {
+      setIsExportingPDF(false);
     }
   };
 
@@ -1782,6 +1887,29 @@ export function PassportManagementDashboard({
                   <span>3mm Press Bleed</span>
                 </label>
               </div>
+            </div>
+
+            {/* Direct Action Bar inside Presets Card */}
+            <div className="pt-3 border-t border-border flex items-center justify-end gap-2.5 flex-wrap">
+              <Button
+                type="button"
+                onClick={handleDirectPrint}
+                disabled={isExportingPDF}
+                variant="outline"
+                className="h-9 rounded-xl px-4 font-extrabold text-xs border-border hover:bg-muted cursor-pointer gap-1.5"
+              >
+                <Printer className="size-3.5 text-emerald-600" />
+                <span>Print Selected Preset</span>
+              </Button>
+              <Button
+                type="button"
+                onClick={handleDownloadPDF}
+                disabled={isExportingPDF}
+                className="h-9 rounded-xl px-4 font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs border-0 cursor-pointer gap-1.5"
+              >
+                {isExportingPDF ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+                <span>Export Preset PDF</span>
+              </Button>
             </div>
           </div>
         </div>
