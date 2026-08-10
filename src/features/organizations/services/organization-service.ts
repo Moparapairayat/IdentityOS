@@ -71,10 +71,26 @@ export async function getUserOrganizations(userId: string, category?: string) {
     where.category = category;
   }
 
-  return prisma.organization.findMany({
+  const rawOrgs = await prisma.organization.findMany({
     where,
     orderBy: { name: "asc" },
   });
+
+  // Deduplicate organizations by case-insensitive name to prevent dropdown duplication
+  const uniqueOrgsMap = new Map<string, any>();
+  for (const org of rawOrgs) {
+    const cleanKey = org.name.trim().toLowerCase();
+    if (!uniqueOrgsMap.has(cleanKey)) {
+      uniqueOrgsMap.set(cleanKey, org);
+    } else {
+      const existing = uniqueOrgsMap.get(cleanKey);
+      if ((!existing.logoUrl && org.logoUrl) || (!existing.isVerified && org.isVerified)) {
+        uniqueOrgsMap.set(cleanKey, org);
+      }
+    }
+  }
+
+  return Array.from(uniqueOrgsMap.values());
 }
 
 export async function getOrganizationById(userId: string, id: string) {
@@ -84,10 +100,34 @@ export async function getOrganizationById(userId: string, id: string) {
 }
 
 export async function createOrganization(userId: string, data: OrganizationValues) {
+  const trimmedName = data.name.trim();
+
+  // Prevent creating duplicate DB organization if already exists
+  const existing = await prisma.organization.findFirst({
+    where: {
+      userId,
+      name: { equals: trimmedName, mode: "insensitive" },
+    },
+  });
+
+  if (existing) {
+    return prisma.organization.update({
+      where: { id: existing.id },
+      data: {
+        code: data.code?.trim() || existing.code,
+        logoUrl: data.logoUrl?.trim() || existing.logoUrl,
+        websiteUrl: data.websiteUrl?.trim() || existing.websiteUrl,
+        category: (data.category || existing.category) as OrganizationCategory,
+        country: data.country?.trim() || existing.country,
+        description: data.description?.trim() || existing.description,
+      },
+    });
+  }
+
   return prisma.organization.create({
     data: {
       userId,
-      name: data.name.trim(),
+      name: trimmedName,
       code: data.code?.trim() || null,
       logoUrl: data.logoUrl?.trim() || null,
       websiteUrl: data.websiteUrl?.trim() || null,
@@ -126,11 +166,12 @@ export async function updateOrganization(
   const newLogoUrl = data.logoUrl !== undefined ? (data.logoUrl?.trim() || null) : undefined;
   const newName = data.name !== undefined ? data.name.trim() : undefined;
 
-  if (newLogoUrl !== undefined || newName !== undefined) {
-    const academicUpdateData: any = {};
-    if (newLogoUrl !== undefined) academicUpdateData.institutionLogo = newLogoUrl;
-    if (newName !== undefined) academicUpdateData.institution = newName;
+  // Always update linked Academic Records and Certificates when organization changes
+  const academicUpdateData: any = {};
+  if (newLogoUrl !== undefined) academicUpdateData.institutionLogo = newLogoUrl;
+  if (newName !== undefined) academicUpdateData.institution = newName;
 
+  if (Object.keys(academicUpdateData).length > 0) {
     await prisma.academicRecord.updateMany({
       where: {
         userId,
@@ -141,11 +182,13 @@ export async function updateOrganization(
       },
       data: academicUpdateData,
     });
+  }
 
-    const certUpdateData: any = {};
-    if (newLogoUrl !== undefined) certUpdateData.issuerLogo = newLogoUrl;
-    if (newName !== undefined) certUpdateData.issuer = newName;
+  const certUpdateData: any = {};
+  if (newLogoUrl !== undefined) certUpdateData.issuerLogo = newLogoUrl;
+  if (newName !== undefined) certUpdateData.issuer = newName;
 
+  if (Object.keys(certUpdateData).length > 0) {
     await prisma.professionalCertificate.updateMany({
       where: {
         userId,
@@ -167,9 +210,15 @@ export async function deleteOrganization(userId: string, id: string) {
     throw new Error("Organization not found");
   }
 
-  return prisma.organization.delete({
+  // Delete organization record
+  const result = await prisma.organization.delete({
     where: { id },
   });
+
+  // Re-sync remaining records to any alternate surviving organization if available
+  await syncUserOrganizationsFromRecords(userId);
+
+  return result;
 }
 
 export async function ensureOrganization(

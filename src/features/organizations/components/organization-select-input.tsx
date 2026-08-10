@@ -107,10 +107,21 @@ export function OrganizationSelectInput({
       : PRESET_CERTIFIERS;
 
   const activePresets = rawActivePresets.filter(
-    (p) => !userOrgs.some((o) => o.name.trim().toLowerCase() === p.label.trim().toLowerCase() || o.name.trim().toLowerCase() === p.value.trim().toLowerCase())
+    (p) =>
+      !userOrgs.some((o) => {
+        const oName = o.name.trim().toLowerCase();
+        const pVal = p.value.trim().toLowerCase();
+        const pLab = p.label.trim().toLowerCase();
+        return (
+          oName === pVal ||
+          oName === pLab ||
+          pLab.startsWith(oName) ||
+          oName.startsWith(pVal)
+        );
+      })
   );
 
-  // Build select options
+  // Build select options with deduplicated items
   const selectOptions = [
     ...filteredUserOrgs.map((o) => ({
       value: `user_org_${o.id}`,

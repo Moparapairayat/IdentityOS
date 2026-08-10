@@ -197,6 +197,10 @@ export function OrganizationManagerDialog({
         await createOrganizationAction(payload);
       }
 
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("identityos:organization-updated"));
+      }
+
       resetForm();
       await loadOrganizations();
     } catch (err: any) {
@@ -210,6 +214,9 @@ export function OrganizationManagerDialog({
     if (!confirm("Are you sure you want to delete this organization?")) return;
     try {
       await deleteOrganizationAction(id);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("identityos:organization-updated"));
+      }
       await loadOrganizations();
     } catch (err: any) {
       setErrorMsg("Failed to delete organization");

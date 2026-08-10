@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import {
   Printer,
@@ -17,6 +17,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { toPng } from "html-to-image";
 import jsPDF from "jspdf";
+import QRCode from "qrcode";
 
 interface AcademicTranscriptGeneratorModalProps {
   isOpen: boolean;
@@ -28,12 +29,12 @@ type TemplateTheme = "OTHM_UK" | "IVY_CLASSIC" | "TECH_STEM" | "SOVEREIGN_MINIMA
 
 // OTHM UK Security Pattern
 const GuillocheFinePattern = () => (
-  <svg className="absolute inset-0 size-full pointer-events-none opacity-25" xmlns="http://www.w3.org/2000/svg">
+  <svg className="absolute inset-0 size-full pointer-events-none opacity-35" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="guilloche-fine" width="20" height="20" patternUnits="userSpaceOnUse">
-        <path d="M 0,10 Q 5,0 10,10 Q 15,20 20,10 Q 15,0 10,10 Q 5,20 0,10 Z" fill="none" stroke="#0284c7" strokeWidth="0.4" />
-        <circle cx="10" cy="10" r="5" fill="none" stroke="#0369a1" strokeWidth="0.3" strokeDasharray="1 1" />
-        <path d="M 10,0 L 10,20 M 0,10 L 20,10" fill="none" stroke="#38bdf8" strokeWidth="0.25" opacity="0.6" />
+        <path d="M 0,10 Q 5,0 10,10 Q 15,20 20,10 Q 15,0 10,10 Q 5,20 0,10 Z" fill="none" stroke="#0284c7" strokeWidth="0.6" />
+        <circle cx="10" cy="10" r="5" fill="none" stroke="#0369a1" strokeWidth="0.4" strokeDasharray="1 1" />
+        <path d="M 10,0 L 10,20 M 0,10 L 20,10" fill="none" stroke="#38bdf8" strokeWidth="0.3" opacity="0.7" />
       </pattern>
     </defs>
     <rect width="100%" height="100%" fill="url(#guilloche-fine)" />
@@ -42,12 +43,12 @@ const GuillocheFinePattern = () => (
 
 // Ivy Classic Filigree Royal Pattern
 const IvyClassicPattern = () => (
-  <svg className="absolute inset-0 size-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+  <svg className="absolute inset-0 size-full pointer-events-none opacity-30" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="ivy-classic" width="28" height="28" patternUnits="userSpaceOnUse">
-        <path d="M 14,0 L 28,14 L 14,28 L 0,14 Z" fill="none" stroke="#1e3a8a" strokeWidth="0.5" />
-        <circle cx="14" cy="14" r="7" fill="none" stroke="#b45309" strokeWidth="0.35" />
-        <path d="M 0,0 L 28,28 M 28,0 L 0,28" fill="none" stroke="#1d4ed8" strokeWidth="0.2" opacity="0.5" />
+        <path d="M 14,0 L 28,14 L 14,28 L 0,14 Z" fill="none" stroke="#1e3a8a" strokeWidth="0.6" />
+        <circle cx="14" cy="14" r="7" fill="none" stroke="#b45309" strokeWidth="0.45" />
+        <path d="M 0,0 L 28,28 M 28,0 L 0,28" fill="none" stroke="#1d4ed8" strokeWidth="0.3" opacity="0.6" />
       </pattern>
     </defs>
     <rect width="100%" height="100%" fill="url(#ivy-classic)" />
@@ -56,17 +57,19 @@ const IvyClassicPattern = () => (
 
 // Silicon Valley Tech STEM Cyber Grid Pattern
 const TechStemPattern = () => (
-  <svg className="absolute inset-0 size-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+  <svg className="absolute inset-0 size-full pointer-events-none opacity-30" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="tech-stem" width="16" height="16" patternUnits="userSpaceOnUse">
-        <rect width="16" height="16" fill="none" stroke="#059669" strokeWidth="0.3" />
-        <circle cx="8" cy="8" r="2" fill="none" stroke="#10b981" strokeWidth="0.4" />
-        <path d="M 8,0 L 8,16 M 0,8 L 16,8" fill="none" stroke="#34d399" strokeWidth="0.2" opacity="0.4" />
+        <rect width="16" height="16" fill="none" stroke="#059669" strokeWidth="0.4" />
+        <circle cx="8" cy="8" r="2" fill="none" stroke="#10b981" strokeWidth="0.5" />
+        <path d="M 8,0 L 8,16 M 0,8 L 16,8" fill="none" stroke="#34d399" strokeWidth="0.3" opacity="0.5" />
       </pattern>
     </defs>
     <rect width="100%" height="100%" fill="url(#tech-stem)" />
   </svg>
 );
+
+
 
 export function AcademicTranscriptGeneratorModal({
   isOpen,
@@ -79,6 +82,36 @@ export function AcademicTranscriptGeneratorModal({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [dropdownCoords, setDropdownCoords] = useState({ top: 0, left: 0 });
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+
+  // Generate 100% real, standard, camera-scannable QR Code PNG Data URL
+  useEffect(() => {
+    if (!record) return;
+    let isMounted = true;
+    const vId = record.verificationCode || record.verificationId || (record.id ? `ID-TRANSCRIPT-${record.id}` : "ID-TRANSCRIPT-2026-BZGC");
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://identityos.org";
+    const link = record.verificationUrl || `${origin}/verify/${vId}`;
+
+    QRCode.toDataURL(link, {
+      width: 300,
+      margin: 1,
+      color: {
+        dark: "#000000",
+        light: "#ffffff",
+      },
+      errorCorrectionLevel: "M",
+    })
+      .then((url: string) => {
+        if (isMounted) setQrDataUrl(url);
+      })
+      .catch((err: unknown) => {
+        console.error("Failed to generate real QR code:", err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [record]);
 
   // Close on outside click
   useEffect(() => {
@@ -179,7 +212,7 @@ export function AcademicTranscriptGeneratorModal({
 
   if (!record) return null;
 
-  const verificationId = record.verificationCode || `ID-TRANSCRIPT-${record.id?.substring(0, 8).toUpperCase() || "2026-BZGC"}`;
+  const verificationId = record.verificationCode || record.verificationId || (record.id ? `ID-TRANSCRIPT-${record.id}` : "ID-TRANSCRIPT-2026-BZGC");
   const serialNumber = record.serialNumber || record.credentialId || `82444267-01-BZGC`;
   const rawDate = record.endDate || record.startDate || record.updatedAt || record.createdAt || "2026-05-28";
   const issueDate = new Date(rawDate).toLocaleDateString("en-GB", {
@@ -192,133 +225,179 @@ export function AcademicTranscriptGeneratorModal({
   const programTitle = (record.degreeName || record.program || record.fieldOfStudy || "OTHM LEVEL 3 FOUNDATION DIPLOMA IN INFORMATION TECHNOLOGY").toUpperCase();
   const institutionName = (record.institution || record.institutionName || "BITHM COLLEGE OF PROFESSIONALS").toUpperCase();
 
-  const handlePrint = async () => {
+  const handlePrint = () => {
     const printElement = document.getElementById("transcript-paper");
-    if (!printElement) return;
+    if (!printElement) {
+      window.print();
+      return;
+    }
 
     try {
-      // Generate ultra high-DPI 4K canvas data URL for 1:1 print fidelity
-      const width = printElement.offsetWidth;
-      const height = printElement.offsetHeight;
-
-      const dataUrl = await toPng(printElement, {
-        quality: 1.0,
-        pixelRatio: 4,
-        width: width,
-        height: height,
-        backgroundColor: "#ffffff",
-        style: {
-          boxShadow: "none",
-          borderRadius: "0px",
-          margin: "0px",
-          transform: "none",
-        },
-        filter: (node) => {
-          if (node instanceof HTMLElement && node.classList.contains("print-hide")) {
-            return false;
+      // Extract all head styles, links, and stylesheets for 100% 1:1 Tailwind CSS & font rendering
+      const headNodes = Array.from(document.head.children);
+      const headStyles = headNodes
+        .map((node) => {
+          if (node.tagName === "STYLE" || node.tagName === "LINK") {
+            return node.outerHTML;
           }
-          return true;
-        },
-      });
+          return "";
+        })
+        .join("\n");
+
+      // Clone transcript paper DOM node
+      const clone = printElement.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll(".print-hide").forEach((el) => el.remove());
 
       // Create isolated print iframe
       const iframe = document.createElement("iframe");
-      iframe.style.position = "fixed";
-      iframe.style.right = "0";
-      iframe.style.bottom = "0";
-      iframe.style.width = "0";
-      iframe.style.height = "0";
+      iframe.style.position = "absolute";
+      iframe.style.top = "-10000px";
+      iframe.style.left = "-10000px";
+      iframe.style.width = "210mm";
+      iframe.style.minHeight = "297mm";
       iframe.style.border = "0";
+      iframe.src = "about:blank";
       document.body.appendChild(iframe);
 
-      const doc = iframe.contentWindow?.document;
-      if (!doc) return;
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument || win?.document;
 
-      doc.open();
-      doc.write(`
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Official Academic Transcript - ${studentName}</title>
-            <style>
-              @page {
-                size: A4 portrait;
-                margin: 0;
-              }
-              html, body {
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 210mm !important;
-                height: 297mm !important;
-                background: white !important;
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-                overflow: hidden !important;
-              }
-              img {
-                width: 210mm !important;
-                height: 297mm !important;
-                object-fit: fill !important;
-                display: block !important;
-              }
-            </style>
-          </head>
-          <body>
-            <img src="${dataUrl}" alt="Transcript" />
-          </body>
-        </html>
-      `);
-      doc.close();
+      if (!doc || !win) {
+        if (document.body.contains(iframe)) document.body.removeChild(iframe);
+        window.print();
+        return;
+      }
 
-      setTimeout(() => {
-        iframe.contentWindow?.focus();
-        iframe.contentWindow?.print();
-        setTimeout(() => {
-          if (document.body.contains(iframe)) {
-            document.body.removeChild(iframe);
+      const htmlContent = `<!DOCTYPE html>
+<html>
+  <head>
+    <title>Official Academic Transcript - ${studentName}</title>
+    ${headStyles}
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      *, ::before, ::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #transcript-print-wrapper {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: white !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+      }
+      #transcript-paper {
+        max-width: 210mm !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 8mm 12mm 14mm 12mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        background: white !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="transcript-print-wrapper">${clone.outerHTML}</div>
+  </body>
+</html>`;
+
+      try {
+        doc.open();
+        doc.write(htmlContent);
+        doc.close();
+      } catch {
+        doc.documentElement.innerHTML = htmlContent;
+      }
+
+      let hasPrinted = false;
+      const triggerPrint = () => {
+        if (hasPrinted) return;
+        hasPrinted = true;
+        try {
+          win.focus();
+          win.print();
+        } catch (e) {
+          console.warn("Iframe print fallback:", e);
+          window.print();
+        } finally {
+          setTimeout(() => {
+            if (document.body.contains(iframe)) {
+              document.body.removeChild(iframe);
+            }
+          }, 1000);
+        }
+      };
+
+      const imgs = Array.from(doc.images);
+      if (imgs.length === 0) {
+        setTimeout(triggerPrint, 250);
+      } else {
+        let loadedCount = 0;
+        const onImgDone = () => {
+          loadedCount++;
+          if (loadedCount >= imgs.length) {
+            setTimeout(triggerPrint, 250);
           }
-        }, 1000);
-      }, 200);
+        };
+        imgs.forEach((img) => {
+          if (img.complete) {
+            onImgDone();
+          } else {
+            img.onload = onImgDone;
+            img.onerror = onImgDone;
+          }
+        });
+        // Backup safety timer if images fail to fire events
+        setTimeout(triggerPrint, 1200);
+      }
     } catch (err) {
-      console.error("Print engine error fallback:", err);
+      console.warn("Print execution error fallback:", err);
       window.print();
     }
   };
 
   const handleDownloadPdf = async () => {
     const element = document.getElementById("transcript-paper");
-    if (!element) {
-      handlePrint();
-      return;
-    }
+    if (!element) return;
 
     try {
       setIsExportingPdf(true);
 
-      const width = element.offsetWidth;
-      const height = element.offsetHeight;
-
-      // Convert transcript paper element directly to crisp PNG data URL via html-to-image
-      const dataUrl = await toPng(element, {
-        quality: 1.0,
-        pixelRatio: 4, // Ultra-High 4K Commercial Press Quality (340+ DPI)
-        width: width,
-        height: height,
+      const html2canvas = (await import("html2canvas")).default;
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
         backgroundColor: "#ffffff",
-        style: {
-          boxShadow: "none",
-          borderRadius: "0px",
-          margin: "0px",
-          transform: "none",
-        },
-        filter: (node) => {
-          if (node instanceof HTMLElement && node.classList.contains("print-hide")) {
-            return false;
-          }
-          return true;
-        },
+        logging: false,
+        ignoreElements: (node) => node.classList?.contains("print-hide") || false,
       });
+
+      const dataUrl = canvas.toDataURL("image/png", 1.0);
 
       const pdf = new jsPDF({
         orientation: "portrait",
@@ -330,18 +409,19 @@ export function AcademicTranscriptGeneratorModal({
       const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
 
       pdf.addImage(dataUrl, "PNG", 0, 0, pdfWidth, pdfHeight, undefined, "FAST");
-      
+
       const cleanFileName = `Official_Academic_Transcript_${studentName.replace(/\s+/g, "_")}_${serialNumber}.pdf`;
       pdf.save(cleanFileName);
     } catch (err) {
-      console.error("Direct PDF export failed via html-to-image, using print engine:", err);
-      handlePrint();
+      console.error("Direct image PDF export error:", err);
     } finally {
       setIsExportingPdf(false);
     }
   };
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://verification.othm.org.uk/verify/${verificationId}`;
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://identityos.org";
+  const verifyLink = record.verificationUrl || `${baseUrl}/verify/${verificationId}`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(verifyLink)}`;
 
   // Process courses/units list dynamically from record
   const allCourses = record.courses && record.courses.length > 0
@@ -371,9 +451,23 @@ export function AcademicTranscriptGeneratorModal({
         { courseCode: "T/618/6097", courseName: "CYBER SECURITY", level: "3", credit: 10, ects: 5, grade: "PASS" },
         { courseCode: "R/618/6091", courseName: "CODING AND WEBSITE DEVELOPMENT", level: "3", credit: 10, ects: 5, grade: "PASS" },
         { courseCode: "A/618/6098", courseName: "SOCIAL MEDIA FOR BUSINESS", level: "3", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "K/618/6099", courseName: "ADVANCED DATA SCIENCE & ML", level: "4", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "H/618/6100", courseName: "CLOUD ARCHITECTURE & DEVOPS", level: "4", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "F/618/6101", courseName: "SOFTWARE ENGINEERING & PATTERNS", level: "4", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "D/618/6102", courseName: "DISTRIBUTED DATABASE SYSTEMS", level: "4", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "B/618/6103", courseName: "ARTIFICIAL INTELLIGENCE & NEURAL NETS", level: "4", credit: 10, ects: 5, grade: "PASS" },
+        { courseCode: "J/618/6104", courseName: "BLOCKCHAIN & CRYPTOGRAPHIC LEDGERS", level: "4", credit: 10, ects: 5, grade: "PASS" },
       ];
 
   const totalCredits = record.credits || allCourses.reduce((acc: number, c: any) => acc + (c.credit || 10), 0);
+
+  const courseCount = allCourses.length;
+  const tableCellPadding = courseCount <= 6 ? "py-2 px-2" : courseCount <= 10 ? "py-1 px-1.5" : "py-0.5 px-1";
+  const tableFontSize = courseCount <= 6 ? "text-[11px]" : courseCount <= 10 ? "text-[10px]" : "text-[9px]";
+  const metadataSpacingClass = courseCount <= 6 ? "space-y-1.5 text-[11px] text-slate-700 font-medium pt-4" : courseCount <= 10 ? "space-y-1 text-[10px] text-slate-700 font-medium pt-2" : "space-y-0 text-[9px] text-slate-700 font-medium pt-1";
+  const signatureTopClass = courseCount <= 6 ? "relative z-10 pt-6 space-y-1" : courseCount <= 10 ? "relative z-10 pt-2 space-y-0.5" : "relative z-10 pt-1 space-y-0";
+  const footerTopClass = courseCount <= 6 ? "relative z-10 pt-6 mb-5 sm:mb-6 flex items-end justify-between mt-auto" : courseCount <= 10 ? "relative z-10 pt-2 mb-3 sm:mb-4 flex items-end justify-between mt-auto" : "relative z-10 pt-1 mb-2 flex items-end justify-between mt-auto";
+  const docSpaceClass = courseCount <= 6 ? "space-y-4 relative z-10" : courseCount <= 10 ? "space-y-2.5 relative z-10" : "space-y-1.5 relative z-10";
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -413,8 +507,8 @@ export function AcademicTranscriptGeneratorModal({
                     key={t.key}
                     onClick={() => { setActiveTemplate(t.key); setThemeDropdownOpen(false); }}
                     className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold text-left whitespace-nowrap transition-colors cursor-pointer ${activeTemplate === t.key
-                        ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
-                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
+                      ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                       }`}
                   >
                     <span>{t.label}</span>
@@ -467,13 +561,13 @@ export function AcademicTranscriptGeneratorModal({
           <div
             id="transcript-paper"
             ref={printRef}
-            className={`bg-white p-6 sm:p-8 shadow-2xl text-slate-900 relative overflow-hidden print:border-none print:shadow-none font-sans border rounded-none max-w-[700px] w-full mx-auto flex flex-col justify-between h-[990px] min-h-[990px] aspect-[210/297] box-border ${activeTemplate === "IVY_CLASSIC"
-                ? "border-amber-700/40"
-                : activeTemplate === "TECH_STEM"
-                  ? "border-emerald-600/40"
-                  : activeTemplate === "SOVEREIGN_MINIMAL"
-                    ? "border-slate-400"
-                    : "border-slate-300"
+            className={`bg-white px-6 sm:px-8 pt-6 sm:pt-8 pb-10 sm:pb-12 shadow-2xl text-slate-900 relative overflow-hidden print:border-none print:shadow-none font-sans border rounded-none max-w-[700px] w-full mx-auto flex flex-col justify-between h-[990px] min-h-[990px] aspect-[210/297] box-border ${activeTemplate === "IVY_CLASSIC"
+              ? "border-amber-700/40"
+              : activeTemplate === "TECH_STEM"
+                ? "border-emerald-600/40"
+                : activeTemplate === "SOVEREIGN_MINIMAL"
+                  ? "border-slate-400"
+                  : "border-slate-300"
               }`}
           >
             {/* Background Security Pattern per Active Template */}
@@ -487,8 +581,8 @@ export function AcademicTranscriptGeneratorModal({
             {/* Inner Border Line Frame per Active Template */}
             {activeTemplate === "OTHM_UK" && (
               <>
-                <div className="absolute inset-3 sm:inset-4 border border-cyan-800/30 pointer-events-none" />
-                <div className="absolute inset-4 sm:inset-5 border border-cyan-600/20 pointer-events-none" />
+                <div className="absolute inset-2.5 sm:inset-3 border border-cyan-800/30 pointer-events-none" />
+                <div className="absolute inset-3.5 sm:inset-4 border border-cyan-600/20 pointer-events-none" />
               </>
             )}
             {activeTemplate === "IVY_CLASSIC" && (
@@ -508,36 +602,24 @@ export function AcademicTranscriptGeneratorModal({
             )}
 
             {/* Top & Middle Document Content Box */}
-            <div className="relative z-10 space-y-4">
+            <div className={docSpaceClass}>
               {/* Top Left & Right Header Logos - 1:1 Reference Match */}
               <div className="flex items-start justify-between relative z-10 pb-1">
-                {/* Top-Left OTHM / IdentityOS Brand Banner */}
+                {/* Top-Left Unified IdentityOS Brand Banner */}
                 <div className="flex flex-col text-left">
                   <div className={`flex items-center gap-1 font-black text-2xl tracking-tighter uppercase ${activeTemplate === "IVY_CLASSIC"
-                      ? "text-blue-950 font-serif"
-                      : activeTemplate === "TECH_STEM"
-                        ? "text-emerald-900 font-mono"
-                        : activeTemplate === "SOVEREIGN_MINIMAL"
-                          ? "text-slate-900 font-mono"
-                          : "text-cyan-800"
+                    ? "text-blue-950 font-serif"
+                    : activeTemplate === "TECH_STEM"
+                      ? "text-emerald-900 font-mono"
+                      : activeTemplate === "SOVEREIGN_MINIMAL"
+                        ? "text-slate-900 font-mono"
+                        : "text-cyan-900 font-sans"
                     }`}>
-                    {activeTemplate === "IVY_CLASSIC"
-                      ? "IVY VAULT"
-                      : activeTemplate === "TECH_STEM"
-                        ? "IDENTITYOS"
-                        : activeTemplate === "SOVEREIGN_MINIMAL"
-                          ? "IDENTITYOS"
-                          : "othm"}
+                    IDENTITYOS
                     <span className="text-xs text-cyan-600 font-bold ml-0.5">®</span>
                   </div>
                   <span className="text-[9px] font-extrabold tracking-widest text-slate-500 uppercase">
-                    {activeTemplate === "IVY_CLASSIC"
-                      ? "academic registry ■■■■"
-                      : activeTemplate === "TECH_STEM"
-                        ? "cyber matrix ■■■■"
-                        : activeTemplate === "SOVEREIGN_MINIMAL"
-                          ? "sovereign ledger ■■■■"
-                          : "qualifications ■■■■"}
+                    SOVEREIGN ACADEMIC VAULT ■■■■
                   </span>
                 </div>
 
@@ -563,10 +645,10 @@ export function AcademicTranscriptGeneratorModal({
               {/* Document Title & Learner Information Starting Below Logo */}
               <div className="space-y-4 relative z-10 pt-2">
                 <h1 className={`text-xl font-extrabold tracking-tight uppercase ${activeTemplate === "IVY_CLASSIC"
-                    ? "text-blue-950 font-serif"
-                    : activeTemplate === "TECH_STEM"
-                      ? "text-emerald-950 font-mono"
-                      : "text-slate-900"
+                  ? "text-blue-950 font-serif"
+                  : activeTemplate === "TECH_STEM"
+                    ? "text-emerald-950 font-mono"
+                    : "text-slate-900"
                   }`}>
                   TRANSCRIPT OF ACADEMIC RECORD
                 </h1>
@@ -576,18 +658,15 @@ export function AcademicTranscriptGeneratorModal({
                     {studentName}
                   </h2>
                   <p className={`text-xs font-bold uppercase ${activeTemplate === "IVY_CLASSIC"
-                      ? "text-blue-900"
-                      : activeTemplate === "TECH_STEM"
-                        ? "text-emerald-800 font-mono"
-                        : "text-slate-800"
+                    ? "text-blue-900"
+                    : activeTemplate === "TECH_STEM"
+                      ? "text-emerald-800 font-mono"
+                      : "text-slate-800"
                     }`}>
                     {programTitle}
                   </p>
                   <p className="text-[11px] text-slate-600 max-w-xl leading-relaxed pt-1">
-                    The learner has been awarded the following credits for achieving the required learning outcomes of the unit(s) listed
-                  </p>
-                  <p className="text-xs font-black uppercase text-slate-900 pt-2">
-                    {institutionName}
+                    The learner has been awarded the following credits by <span className="font-bold text-slate-900">{institutionName}</span> for achieving the required learning outcomes of the unit(s) listed below.
                   </p>
                 </div>
               </div>
@@ -595,11 +674,11 @@ export function AcademicTranscriptGeneratorModal({
               {/* Units / Courses Results Table */}
               <div className="relative z-10 pt-2">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className={`border-y text-[11px] font-bold text-slate-900 ${activeTemplate === "IVY_CLASSIC"
-                      ? "border-amber-800/60 bg-amber-50/40"
-                      : activeTemplate === "TECH_STEM"
-                        ? "border-emerald-600/60 bg-emerald-50/40"
-                        : "border-slate-400"
+                  <thead className={`border-y ${tableFontSize} font-bold text-slate-900 ${activeTemplate === "IVY_CLASSIC"
+                    ? "border-amber-800/60 bg-amber-50/40"
+                    : activeTemplate === "TECH_STEM"
+                      ? "border-emerald-600/60 bg-emerald-50/40"
+                      : "border-slate-400"
                     }`}>
                     <tr>
                       <th className="py-2 px-1">UNIT REF</th>
@@ -610,31 +689,31 @@ export function AcademicTranscriptGeneratorModal({
                       <th className="py-2 px-2 text-right">GRADE</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 text-[11px] font-semibold text-slate-800">
+                  <tbody className={`divide-y divide-slate-200 ${tableFontSize} font-semibold text-slate-800`}>
                     {allCourses.map((c: any, idx: number) => (
                       <tr key={idx} className="hover:bg-slate-50/60">
-                        <td className="py-1.5 px-1 font-bold">{c.courseCode}</td>
-                        <td className="py-1.5 px-2 font-sans font-bold">{c.courseName}</td>
-                        <td className="py-1.5 px-2 text-center">{c.level}</td>
-                        <td className="py-1.5 px-2 text-center">{c.credit}</td>
-                        <td className="py-1.5 px-2 text-center">{c.ects}</td>
-                        <td className="py-1.5 px-2 text-right font-black text-slate-900">{c.grade}</td>
+                        <td className={`${tableCellPadding} px-1 font-bold`}>{c.courseCode}</td>
+                        <td className={`${tableCellPadding} font-sans font-bold`}>{c.courseName}</td>
+                        <td className={`${tableCellPadding} text-center`}>{c.level}</td>
+                        <td className={`${tableCellPadding} text-center`}>{c.credit}</td>
+                        <td className={`${tableCellPadding} text-center`}>{c.ects}</td>
+                        <td className={`${tableCellPadding} text-right font-black text-slate-900`}>{c.grade}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 <div className={`border-t pt-2 text-[10px] font-bold uppercase tracking-tight ${activeTemplate === "IVY_CLASSIC"
-                    ? "border-amber-800/60 text-blue-950"
-                    : activeTemplate === "TECH_STEM"
-                      ? "border-emerald-600/60 text-emerald-950 font-mono"
-                      : "border-slate-400 text-slate-800"
+                  ? "border-amber-800/60 text-blue-950"
+                  : activeTemplate === "TECH_STEM"
+                    ? "border-emerald-600/60 text-emerald-950 font-mono"
+                    : "border-slate-400 text-slate-800"
                   }`}>
                   TOTAL CREDITS ACHIEVED: {totalCredits} | TOTAL ECTS CREDITS ACHIEVED: {Math.round(totalCredits / 2)} | GRADING TYPE: PASS / FAIL
                 </div>
               </div>
 
               {/* Assessment & Framework Metadata Details */}
-              <div className="relative z-10 space-y-1 text-[11px] text-slate-700 font-medium pt-2">
+              <div className={metadataSpacingClass}>
                 <p><span className="font-semibold text-slate-900">Language of assessment:</span> {record.language || "English"}</p>
                 <p><span className="font-semibold text-slate-900">European Qualifications Framework (EQF) Level 4</span></p>
                 <p className="font-mono text-[10px]">LRN: 260216030 | 270205 | DC1801234 | QAN: 603/7029/4</p>
@@ -643,7 +722,7 @@ export function AcademicTranscriptGeneratorModal({
               </div>
 
               {/* Official Signature Block */}
-              <div className="relative z-10 pt-4 space-y-1">
+              <div className={signatureTopClass}>
                 <div className="flex flex-col items-start">
                   {/* Authentic Digital Passport Signature SVG for Mopara Pair Ayat */}
                   <div className="h-12 w-52 text-slate-900 select-none -ml-3.5">
@@ -663,7 +742,7 @@ export function AcademicTranscriptGeneratorModal({
             </div>
 
             {/* Bottom Footer Seals, QR Code, and Watermark - EXACT 1:1 CLONE OF SCREENSHOT */}
-            <div className="relative z-10 pt-6 flex items-end justify-between mt-auto">
+            <div className={footerTopClass}>
               {/* Left Watermark Text & Bottom-Left Serial Number */}
               <div className="flex flex-col justify-between space-y-4">
                 <div className="text-2xl font-black uppercase text-slate-300 tracking-wider leading-tight select-none">
@@ -682,7 +761,11 @@ export function AcademicTranscriptGeneratorModal({
                     <span className="text-[7.5px] font-bold tracking-widest text-slate-500 uppercase block mb-0.5">
                       SCAN TO VERIFY
                     </span>
-                    <img src={qrUrl} alt="Verify QR Code" className="size-14 object-contain mix-blend-multiply" />
+                    {qrDataUrl ? (
+                      <img src={qrDataUrl} alt="Verify QR Code" className="size-14 object-contain mix-blend-multiply" />
+                    ) : (
+                      <div className="size-14 bg-slate-100 rounded animate-pulse" />
+                    )}
                   </div>
 
                   {/* Regulator / Crest Seal Badge per Active Template */}
@@ -732,10 +815,10 @@ export function AcademicTranscriptGeneratorModal({
                   {activeTemplate === "IVY_CLASSIC"
                     ? "Mopara Pair Ayat Personal Academic Registry & Sovereign Credentials Vault"
                     : activeTemplate === "TECH_STEM"
-                    ? "Mopara Pair Ayat // Zero-Trust Sovereign Matrix & Cryptographic Credentials Vault"
-                    : activeTemplate === "SOVEREIGN_MINIMAL"
-                    ? "Mopara Pair Ayat Personal OS • Sovereign Academic Ledger & Identity Vault"
-                    : "OTHM Qualifications & Mopara Pair Ayat Sovereign Registry • IdentityOS Verified Credential Vault"}
+                      ? "Mopara Pair Ayat // Zero-Trust Sovereign Matrix & Cryptographic Credentials Vault"
+                      : activeTemplate === "SOVEREIGN_MINIMAL"
+                        ? "Mopara Pair Ayat Personal OS • Sovereign Academic Ledger & Identity Vault"
+                        : "OTHM Qualifications & Mopara Pair Ayat Sovereign Registry • IdentityOS Verified Credential Vault"}
                 </p>
               </div>
             </div>

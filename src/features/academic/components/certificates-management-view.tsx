@@ -35,6 +35,13 @@ export function CertificatesManagementView() {
 
   useEffect(() => {
     loadData();
+
+    window.addEventListener("focus", loadData);
+    window.addEventListener("identityos:organization-updated", loadData);
+    return () => {
+      window.removeEventListener("focus", loadData);
+      window.removeEventListener("identityos:organization-updated", loadData);
+    };
   }, [filterCategory]);
 
   const handleAddDocument = async (e: React.FormEvent) => {

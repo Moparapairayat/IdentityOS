@@ -1,6 +1,7 @@
 import { Prisma } from "../../../../prisma/generated/client";
 import { prisma } from "@/lib/prisma";
 import * as crypto from "crypto";
+import QRCode from "qrcode";
 import {
   ShareQueryValues,
   ShareLinkValues,
@@ -106,11 +107,11 @@ export async function getShareLinkById(id: string, userId: string) {
     include: { package: true, accessLogs: { orderBy: { createdAt: "desc" }, take: 20 } },
   });
 }
-
 export async function createShareLink(userId: string, data: ShareLinkValues) {
   const token = `sl-${Date.now()}-${crypto.randomBytes(8).toString("hex")}`;
   const baseUrl = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(`${baseUrl}/access/${token}`)}`;
+  const accessUrl = `${baseUrl}/access/${token}`;
+  const qrCodeUrl = await QRCode.toDataURL(accessUrl, { width: 300, margin: 1, errorCorrectionLevel: "M" });
   const verificationId = `IDV-${crypto.randomBytes(8).toString("hex").toUpperCase()}`;
 
   const passwordHash = data.password && data.password.trim().length > 0

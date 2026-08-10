@@ -100,6 +100,13 @@ export function CertificateDashboard() {
 
   useEffect(() => {
     loadData();
+
+    window.addEventListener("focus", loadData);
+    window.addEventListener("identityos:organization-updated", loadData);
+    return () => {
+      window.removeEventListener("focus", loadData);
+      window.removeEventListener("identityos:organization-updated", loadData);
+    };
   }, [loadData]);
 
   const handleResetFilters = () => {

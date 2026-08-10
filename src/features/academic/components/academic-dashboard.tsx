@@ -99,6 +99,13 @@ export function AcademicDashboard() {
 
   useEffect(() => {
     fetchData();
+
+    window.addEventListener("focus", fetchData);
+    window.addEventListener("identityos:organization-updated", fetchData);
+    return () => {
+      window.removeEventListener("focus", fetchData);
+      window.removeEventListener("identityos:organization-updated", fetchData);
+    };
   }, [search, educationLevel, currentStatus, verificationStatus, sortBy, isArchived]);
 
   const handleResetFilters = () => {

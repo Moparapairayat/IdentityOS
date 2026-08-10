@@ -45,6 +45,16 @@ export function DashboardPage({
   handle: initialHandle = "identity",
   headline: initialHeadline,
   location: initialLocation,
+  email: initialEmail = "moparapairayat@gmail.com",
+  phone: initialPhone = "+880 1700-000000",
+  dateOfBirth: initialDateOfBirth = "12 AUG 2000",
+  bloodGroup: initialBloodGroup = "O+",
+  academicDegree: initialAcademicDegree = "M.SC COMPUTER SCIENCE",
+  verificationToken: initialVerificationToken = "IDV-99482757933",
+  trustIndex: initialTrustIndex = 98,
+  verifiedCount: initialVerifiedCount = 14,
+  githubUrl: initialGithubUrl = "",
+  linkedInUrl: initialLinkedInUrl = "",
 }: {
   userId: string;
   name: string;
@@ -52,6 +62,16 @@ export function DashboardPage({
   handle?: string;
   headline?: string;
   location?: string;
+  email?: string;
+  phone?: string;
+  dateOfBirth?: string;
+  bloodGroup?: string;
+  academicDegree?: string;
+  verificationToken?: string;
+  trustIndex?: number;
+  verifiedCount?: number;
+  githubUrl?: string;
+  linkedInUrl?: string;
 }) {
   const [isExporting, setIsExporting] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
@@ -62,6 +82,7 @@ export function DashboardPage({
     email?: string;
     phone?: string;
     dateOfBirth?: string;
+    bloodGroup?: string;
     avatarUrl?: string | null;
     handle: string;
     headline: string;
@@ -72,15 +93,18 @@ export function DashboardPage({
     verificationToken: string;
   }>({
     name: initialName,
-    email: "moparapairayat@gmail.com",
-    phone: "+880 1700-000000",
-    dateOfBirth: "12 AUG 2000",
+    email: initialEmail,
+    phone: initialPhone,
+    dateOfBirth: initialDateOfBirth,
+    bloodGroup: initialBloodGroup,
     avatarUrl: initialAvatarUrl,
     handle: initialHandle,
     headline: initialHeadline || "Verified Digital Identity",
     location: initialLocation,
-    academicDegree: "M.SC COMPUTER SCIENCE",
-    verificationToken: "IDV-99482757933",
+    academicDegree: initialAcademicDegree,
+    verificationToken: initialVerificationToken,
+    githubUrl: initialGithubUrl,
+    linkedInUrl: initialLinkedInUrl,
   });
 
   const [dbStats, setDbStats] = useState<{
@@ -136,6 +160,8 @@ export function DashboardPage({
               name: data.passport.name || prev.name,
               email: data.passport.email || prev.email,
               phone: data.passport.phone || prev.phone,
+              dateOfBirth: data.passport.dateOfBirth || prev.dateOfBirth,
+              bloodGroup: data.passport.bloodGroup || prev.bloodGroup,
               avatarUrl: data.passport.image ?? prev.avatarUrl,
               handle: data.passport.handle ? `@${data.passport.handle.replace(/^@+/, "")}` : prev.handle,
               headline: data.passport.headline || prev.headline,
@@ -159,9 +185,11 @@ export function DashboardPage({
 
     window.addEventListener("focus", fetchLiveStats);
     window.addEventListener("identityos:passport-updated", fetchLiveStats);
+    window.addEventListener("identityos:organization-updated", fetchLiveStats);
     return () => {
       window.removeEventListener("focus", fetchLiveStats);
       window.removeEventListener("identityos:passport-updated", fetchLiveStats);
+      window.removeEventListener("identityos:organization-updated", fetchLiveStats);
     };
   }, []);
 
@@ -725,6 +753,7 @@ export function DashboardPage({
             email={passportInfo.email}
             phone={passportInfo.phone}
             dateOfBirth={passportInfo.dateOfBirth}
+            bloodGroup={passportInfo.bloodGroup}
             avatarUrl={passportInfo.avatarUrl || undefined}
             handle={passportInfo.handle}
             headline={passportInfo.headline}
@@ -799,6 +828,7 @@ export function DashboardPage({
               email={passportInfo.email}
               phone={passportInfo.phone}
               dateOfBirth={passportInfo.dateOfBirth}
+              bloodGroup={passportInfo.bloodGroup}
               avatarUrl={passportInfo.avatarUrl || undefined}
               handle={passportInfo.handle}
               headline={passportInfo.headline}
