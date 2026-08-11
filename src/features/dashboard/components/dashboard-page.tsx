@@ -253,9 +253,10 @@ export function DashboardPage({
     if (wasDark) html.classList.remove("dark");
     try {
       return await toPng(element, {
-        pixelRatio: 3,
+        pixelRatio: 4, // 4× Pixel Density → 384 DPI Industry Pro Grade
         backgroundColor: "#f4f3ee",
         cacheBust: true,
+        skipFonts: true,
       });
     } finally {
       if (wasDark) html.classList.add("dark");

@@ -397,7 +397,8 @@ export function PassportManagementDashboard({
 
   const [activeSide, setActiveSide] = useState<"front" | "back">("front");
   const [cardOrientation, setCardOrientation] = useState<"portrait" | "landscape">("portrait");
-  const [exportPreset, setExportPreset] = useState<"wallet" | "a4-single" | "a4-pair" | "badge-grid" | "lanyard-badge">("wallet");
+  const [exportPreset, setExportPreset] = useState<"wallet" | "duplex-2page" | "a4-pair" | "a4-single" | "badge-grid" | "lanyard-badge">("wallet");
+  const [exportSide, setExportSide] = useState<"both" | "front" | "back">("both");
   const [showCropMarks, setShowCropMarks] = useState(true);
   const [includeBleed, setIncludeBleed] = useState(false);
   const [showWatermark, setShowWatermark] = useState(true);
@@ -418,16 +419,17 @@ export function PassportManagementDashboard({
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  // Helper to capture target element as Light Mode PNG
+  // Helper to capture target element as Light Mode PNG at 384 DPI Pro Grade
   const captureElement = async (el: HTMLElement): Promise<string> => {
     const html = document.documentElement;
     const wasDark = html.classList.contains("dark");
     if (wasDark) html.classList.remove("dark");
     try {
       return await toPng(el, {
-        pixelRatio: 3,
+        pixelRatio: 4, // 4× Pixel Density → 384 DPI Industry Pro Grade
         backgroundColor: "#f4f3ee",
         cacheBust: true,
+        skipFonts: true,
       });
     } finally {
       if (wasDark) html.classList.add("dark");
@@ -856,6 +858,79 @@ export function PassportManagementDashboard({
         pdf.text("2. Fold along the central dashed green line (✂ Fold Line) to align the two sides perfectly.", 25, boxY + 17);
         pdf.text("3. Laminate or insert into standard CR-80 (85.6mm x 54mm) PVC sleeve or lanyard badge holder.", 25, boxY + 22);
       }
+    } else if (exportPreset === "duplex-2page") {
+      // 2-Page Duplex Document (Page 1 Front, Page 2 Back)
+      const originalSide = activeSide;
+      setActiveSide("front");
+      await new Promise((r) => setTimeout(r, 150));
+      const frontDataUrl = await captureElement(target as HTMLElement);
+
+      setActiveSide("back");
+      await new Promise((r) => setTimeout(r, 150));
+      const backDataUrl = await captureElement(target as HTMLElement);
+
+      setActiveSide(originalSide);
+
+      const isLandscape = cardOrientation === "landscape";
+      const cardW = isLandscape ? 85.6 : 54;
+      const cardH = isLandscape ? 54 : 85.6;
+      const cardX = (pageW - cardW) / 2;
+      const cardY = (pageH - cardH) / 2;
+
+      // --- PAGE 1: FRONT SIDE ---
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(9);
+      pdf.setTextColor(6, 78, 59);
+      pdf.text("PAGE 1: FRONT COVER (SIDE 1)", pageW / 2, cardY - 6, { align: "center" });
+
+      pdf.addImage(frontDataUrl, "PNG", cardX, cardY, cardW, cardH);
+      if (includeBleed) drawCornerCropMarks(pdf, cardX, cardY, cardW, cardH, 3);
+      if (showCropMarks) {
+        pdf.setDrawColor(180, 180, 180);
+        pdf.setLineWidth(0.3);
+        pdf.setLineDashPattern([1.5, 1.5], 0);
+        pdf.rect(cardX - 1, cardY - 1, cardW + 2, cardH + 2);
+        pdf.setLineDashPattern([], 0);
+      }
+
+      // --- PAGE 2: BACK SIDE ---
+      pdf.addPage();
+
+      if (showWatermark) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(20);
+        pdf.setTextColor(230, 242, 238);
+        pdf.text("OFFICIAL ACADEMIC CREDENTIAL · VERIFIED PROOF", pageW / 2, pageH / 2 + 10, { align: "center", angle: 45 });
+      }
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      pdf.setTextColor(6, 78, 59);
+      pdf.text("OFFICIAL ACADEMIC PASSPORT CARD (DUPLEX DUAL SIDE)", pageW / 2, 18, { align: "center" });
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(100, 100, 100);
+      pdf.text("IdentityOS Sovereign Identity Network · Page 2: Back Ledger & Verification QR", pageW / 2, 24, { align: "center" });
+
+      pdf.setDrawColor(6, 78, 59);
+      pdf.setLineWidth(0.5);
+      pdf.line(20, 28, pageW - 20, 28);
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(9);
+      pdf.setTextColor(6, 78, 59);
+      pdf.text("PAGE 2: BACK LEDGER (SIDE 2)", pageW / 2, cardY - 6, { align: "center" });
+
+      pdf.addImage(backDataUrl, "PNG", cardX, cardY, cardW, cardH);
+      if (includeBleed) drawCornerCropMarks(pdf, cardX, cardY, cardW, cardH, 3);
+      if (showCropMarks) {
+        pdf.setDrawColor(180, 180, 180);
+        pdf.setLineWidth(0.3);
+        pdf.setLineDashPattern([1.5, 1.5], 0);
+        pdf.rect(cardX - 1, cardY - 1, cardW + 2, cardH + 2);
+        pdf.setLineDashPattern([], 0);
+      }
     } else if (exportPreset === "lanyard-badge") {
       // Lanyard Badge with Punch Hole Slot Header Area
       const dataUrl = await captureElement(target as HTMLElement);
@@ -1046,140 +1121,223 @@ export function PassportManagementDashboard({
 
   // Direct Browser Print (100% Respects Active Preset, Crop Marks, Watermark & Page Format)
   const handleDirectPrint = async () => {
-    // 1. Open popup window synchronously on user click gesture to bypass popup blockers completely!
-    const printWin = typeof window !== "undefined" ? window.open("", "_blank") : null;
-    if (printWin) {
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Preparing Print Document...</title>
-            <style>
-              body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
-              .card { background: #ffffff; padding: 24px 32px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); text-align: center; border: 1px solid #e2e8f0; }
-              .spinner { width: 36px; height: 36px; border: 3.5px solid #e2e8f0; border-top-color: #059669; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px auto; }
-              @keyframes spin { to { transform: rotate(360deg); } }
-              h3 { margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #064e3b; }
-              p { margin: 0; font-size: 12px; color: #64748b; font-weight: 500; }
-            </style>
-          </head>
-          <body>
-            <div class="card">
-              <div class="spinner"></div>
-              <h3>Preparing Printable Preset Document</h3>
-              <p>Rendering High-DPI Vector Print Layout...</p>
-            </div>
-          </body>
-        </html>
-      `);
-    }
+    const target = cardTargetRef.current || document.getElementById("passport-studio-card-target");
+    if (!target) return;
 
     try {
       setIsExportingPDF(true);
-      const target = cardTargetRef.current || document.getElementById("passport-studio-card-target");
-      if (!target) throw new Error("Target card element not found");
 
-      let pngDataUrl = "";
+      const isLandscape = cardOrientation === "landscape";
+      let bodyContent = "";
+
       if (exportPreset === "a4-pair") {
         const originalSide = activeSide;
         setActiveSide("front");
-        await new Promise((r) => setTimeout(r, 150));
+        await new Promise((r) => setTimeout(r, 200));
         const frontUrl = await captureElement(target as HTMLElement);
 
         setActiveSide("back");
-        await new Promise((r) => setTimeout(r, 150));
+        await new Promise((r) => setTimeout(r, 200));
         const backUrl = await captureElement(target as HTMLElement);
 
         setActiveSide(originalSide);
 
-        if (printWin && !printWin.closed) {
-          printWin.document.open();
-          printWin.document.write(`
-            <!DOCTYPE html>
-            <html>
-              <head>
-                <title>Print Dual Side Passport - ${passport.name}</title>
-                <style>
-                  @page { size: A4 portrait; margin: 10mm; }
-                  body { margin: 0; padding: 20px; font-family: system-ui, sans-serif; background: #ffffff; text-align: center; }
-                  .header { margin-bottom: 20px; color: #064e3b; }
-                  .header h2 { margin: 0 0 4px 0; font-size: 18px; font-weight: 800; }
-                  .header p { margin: 0; font-size: 12px; color: #64748b; }
-                  .pair-container { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 30px 0; position: relative; }
-                  .card-box { border: 1.5px dashed #cbd5e1; padding: 8px; border-radius: 12px; background: #fafafa; display: inline-block; }
-                  .card-box img { max-width: ${cardOrientation === "landscape" ? "320px" : "220px"}; height: auto; border-radius: 8px; }
-                  .label { font-size: 11px; font-weight: 700; color: #064e3b; margin-bottom: 6px; text-transform: uppercase; }
-                  .fold-line { border-left: 2px dashed #059669; height: 100%; position: absolute; left: 50%; top: 0; }
-                  .fold-badge { font-size: 10px; font-weight: 700; color: #059669; margin-top: 10px; }
-                  @media print {
-                    body { padding: 0; }
-                    .no-print { display: none !important; }
-                  }
-                </style>
-              </head>
-              <body>
-                <div class="header">
-                  <h2>OFFICIAL ACADEMIC PASSPORT CARD (DUAL SIDE PAIR)</h2>
-                  <p>IdentityOS Sovereign Identity Network · Printable Front & Back Credential</p>
+        bodyContent = `
+          <div style="text-align: center; padding: 20px;">
+            <h2 style="margin: 0 0 6px 0; font-size: 18px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD (DUAL SIDE PAIR)</h2>
+            <p style="margin: 0 0 24px 0; font-size: 11px; color: #64748b; font-weight: 600;">IdentityOS Sovereign Identity Network · Printable Front &amp; Back Credential</p>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 20px;">
+              <div style="text-align: center;">
+                <div style="font-size: 11px; font-weight: 800; color: #064e3b; margin-bottom: 6px; text-transform: uppercase;">FRONT COVER</div>
+                <div style="border: ${showCropMarks ? "1.5px dashed #94a3b8" : "none"}; padding: 6px; border-radius: 12px; background: #fafafa; display: inline-block;">
+                  <img src="${frontUrl}" style="width: ${isLandscape ? "320px" : "220px"}; height: auto; border-radius: 8px; display: block;" />
                 </div>
-                <div class="pair-container">
-                  <div class="card-box">
-                    <div class="label">Front Cover</div>
-                    <img src="${frontUrl}" />
-                  </div>
-                  <div class="card-box">
-                    <div class="label">Back Cover / Ledger</div>
-                    <img src="${backUrl}" />
-                  </div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 11px; font-weight: 800; color: #064e3b; margin-bottom: 6px; text-transform: uppercase;">BACK COVER / LEDGER</div>
+                <div style="border: ${showCropMarks ? "1.5px dashed #94a3b8" : "none"}; padding: 6px; border-radius: 12px; background: #fafafa; display: inline-block;">
+                  <img src="${backUrl}" style="width: ${isLandscape ? "320px" : "220px"}; height: auto; border-radius: 8px; display: block;" />
                 </div>
-                <div class="fold-badge">✂ Fold along center line for 1:1 CR-80 PVC sleeve fitting</div>
-                <script>
-                  setTimeout(function() {
-                    window.focus();
-                    window.print();
-                  }, 600);
-                </script>
-              </body>
-            </html>
-          `);
-          printWin.document.close();
-          return;
-        }
+              </div>
+            </div>
+            ${showCropMarks ? `<div style="font-size: 10px; font-weight: 700; color: #059669;">✂ Fold along center line for 1:1 CR-80 PVC sleeve fitting</div>` : ""}
+          </div>
+        `;
+      } else if (exportPreset === "duplex-2page") {
+        const originalSide = activeSide;
+        setActiveSide("front");
+        await new Promise((r) => setTimeout(r, 200));
+        const frontUrl = await captureElement(target as HTMLElement);
+
+        setActiveSide("back");
+        await new Promise((r) => setTimeout(r, 200));
+        const backUrl = await captureElement(target as HTMLElement);
+
+        setActiveSide(originalSide);
+
+        bodyContent = `
+          <!-- PAGE 1: FRONT -->
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 95vh; text-align: center; page-break-after: always; break-after: page;">
+            <h2 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD (DUPLEX SIDE 1)</h2>
+            <p style="margin: 0 0 20px 0; font-size: 11px; color: #64748b; font-weight: 600;">Page 1: Front Cover · IdentityOS Sovereign Identity Network</p>
+            <div style="border: ${showCropMarks ? "1.5px dashed #94a3b8" : "none"}; padding: 8px; border-radius: 14px; background: #fafafa; display: inline-block;">
+              <img src="${frontUrl}" style="width: ${isLandscape ? "360px" : "240px"}; height: auto; border-radius: 10px; display: block;" />
+            </div>
+            ${showCropMarks ? `<div style="font-size: 10px; font-weight: 700; color: #059669; margin-top: 12px;">✂ Side 1 (Front Cover)</div>` : ""}
+          </div>
+
+          <!-- PAGE 2: BACK -->
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 95vh; text-align: center;">
+            <h2 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD (DUPLEX SIDE 2)</h2>
+            <p style="margin: 0 0 20px 0; font-size: 11px; color: #64748b; font-weight: 600;">Page 2: Back Ledger &amp; QR · IdentityOS Sovereign Identity Network</p>
+            <div style="border: ${showCropMarks ? "1.5px dashed #94a3b8" : "none"}; padding: 8px; border-radius: 14px; background: #fafafa; display: inline-block;">
+              <img src="${backUrl}" style="width: ${isLandscape ? "360px" : "240px"}; height: auto; border-radius: 10px; display: block;" />
+            </div>
+            ${showCropMarks ? `<div style="font-size: 10px; font-weight: 700; color: #059669; margin-top: 12px;">✂ Side 2 (Back Ledger &amp; Verification QR)</div>` : ""}
+          </div>
+        `;
+      } else if (exportPreset === "badge-grid") {
+        const cardUrl = await captureElement(target as HTMLElement);
+        const gridItems = Array(6)
+          .fill(cardUrl)
+          .map(
+            (url) => `
+          <div style="border: ${showCropMarks ? "1px dashed #cbd5e1" : "none"}; padding: 4px; border-radius: 8px; display: flex; justify-content: center; align-items: center;">
+            <img src="${url}" style="width: ${isLandscape ? "260px" : "180px"}; height: auto; border-radius: 6px;" />
+          </div>
+        `
+          )
+          .join("");
+
+        bodyContent = `
+          <div style="text-align: center; padding: 15px;">
+            <h2 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD (3×2 BADGE SHEET)</h2>
+            <p style="margin: 0 0 16px 0; font-size: 10px; color: #64748b;">IdentityOS Sovereign Identity Network · 6x Printable Event Badges Grid</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; justify-items: center; align-items: center; max-width: 650px; margin: 0 auto;">
+              ${gridItems}
+            </div>
+            ${showCropMarks ? `<div style="font-size: 9px; font-weight: 700; color: #64748b; margin-top: 14px;">✂ Cut along dotted lines for 6x Printable ID Badges</div>` : ""}
+          </div>
+        `;
+      } else if (exportPreset === "lanyard-badge") {
+        const cardUrl = await captureElement(target as HTMLElement);
+        bodyContent = `
+          <div style="text-align: center; padding: 25px;">
+            <h2 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD (LANYARD BADGE)</h2>
+            <p style="margin: 0 0 20px 0; font-size: 11px; color: #64748b;">IdentityOS Sovereign Identity Network · Lanyard Badge with Punch Slot</p>
+            <div style="display: flex; flex-direction: column; align-items: center; margin: 0 auto; max-width: 320px;">
+              <div style="width: ${isLandscape ? "320px" : "220px"}; background: #f0f5f3; border: 1.5px solid #064e3b; border-radius: 8px 8px 0 0; padding: 8px 0; display: flex; flex-direction: column; align-items: center; border-bottom: none;">
+                <div style="width: 24px; height: 10px; border: 2px solid #064e3b; border-radius: 12px; background: white; margin-bottom: 4px;"></div>
+                <span style="font-size: 8px; font-weight: 800; color: #064e3b;">PUNCH HOLE HERE</span>
+              </div>
+              <div style="border: ${showCropMarks ? "1.5px dashed #064e3b" : "none"}; padding: 4px; border-radius: 0 0 12px 12px; background: #fafafa;">
+                <img src="${cardUrl}" style="width: ${isLandscape ? "320px" : "220px"}; height: auto; border-radius: 8px; display: block;" />
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (exportPreset === "wallet") {
+        const cardUrl = await captureElement(target as HTMLElement);
+        bodyContent = `
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; text-align: center;">
+            <h3 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: #064e3b;">1:1 CR-80 WALLET ID CARD</h3>
+            <p style="margin: 0 0 20px 0; font-size: 11px; color: #64748b;">Standard ISO/IEC 7810 (85.6mm × 54mm)</p>
+            <div style="border: ${showCropMarks ? "1.5px dashed #94a3b8" : "none"}; padding: 8px; border-radius: 14px; background: #fafafa; display: inline-block;">
+              <img src="${cardUrl}" style="width: ${isLandscape ? "340px" : "220px"}; height: auto; border-radius: 10px; display: block;" />
+            </div>
+            ${showCropMarks ? `<div style="font-size: 10px; font-weight: 700; color: #64748b; margin-top: 14px;">✂ Cut along outer dotted line for 1:1 Standard Wallet ID Card</div>` : ""}
+          </div>
+        `;
       } else {
-        pngDataUrl = await captureElement(target as HTMLElement);
+        const cardUrl = await captureElement(target as HTMLElement);
+        bodyContent = `
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; text-align: center;">
+            <h2 style="margin: 0 0 4px 0; font-size: 20px; font-weight: 800; color: #064e3b;">OFFICIAL ACADEMIC PASSPORT CARD</h2>
+            <p style="margin: 0 0 24px 0; font-size: 12px; color: #64748b;">IdentityOS Sovereign Identity Network · Official Display Document</p>
+            <div style="padding: 12px; border-radius: 16px; background: #ffffff; display: inline-block;">
+              <img src="${cardUrl}" style="width: ${isLandscape ? "520px" : "360px"}; height: auto; border-radius: 12px; display: block;" />
+            </div>
+          </div>
+        `;
       }
 
-      if (printWin && !printWin.closed) {
-        printWin.document.open();
-        printWin.document.write(`
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <title>Print Passport Card - ${passport.name}</title>
-              <style>
-                @page { size: auto; margin: 0mm; }
-                body, html { margin: 0; padding: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; }
-                .print-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
-                img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-                @media print {
-                  body, html { padding: 0; margin: 0; background: none; }
-                  .print-frame { padding: 0; }
-                  img { box-shadow: none; max-width: 100%; max-height: 100vh; }
-                }
-              </style>
-            </head>
-            <body>
-              <div class="print-frame">
-                <img src="${pngDataUrl}" onload="setTimeout(function(){ window.focus(); window.print(); }, 400);" />
-              </div>
-            </body>
-          </html>
-        `);
-        printWin.document.close();
+      const pageCssSize = paperFormat === "letter" ? "letter portrait" : paperFormat === "cr80" ? "54mm 85.6mm" : "A4 portrait";
+
+      const fullHtml = `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>Print Passport Card - ${passport.name}</title>
+            <style>
+              @page { size: ${pageCssSize}; margin: 0; }
+              *, ::before, ::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+              html, body { margin: 0; padding: 0; background: #ffffff; font-family: system-ui, -apple-system, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+              @media print {
+                body { background: white !important; }
+              }
+            </style>
+          </head>
+          <body>
+            ${bodyContent}
+          </body>
+        </html>
+      `;
+
+      const iframe = document.createElement("iframe");
+      iframe.style.position = "fixed";
+      iframe.style.left = "-10000px";
+      iframe.style.top = "-10000px";
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      iframe.style.border = "0";
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentDocument || iframe.contentWindow?.document;
+      if (!doc) {
+        if (document.body.contains(iframe)) document.body.removeChild(iframe);
+        window.print();
+        return;
+      }
+
+      doc.open();
+      doc.write(fullHtml);
+      doc.close();
+
+      const triggerPrint = () => {
+        try {
+          iframe.contentWindow?.focus();
+          iframe.contentWindow?.print();
+        } catch {
+          window.print();
+        } finally {
+          setTimeout(() => {
+            if (document.body.contains(iframe)) {
+              document.body.removeChild(iframe);
+            }
+          }, 1000);
+        }
+      };
+
+      const imgs = Array.from(doc.images);
+      if (imgs.length === 0) {
+        setTimeout(triggerPrint, 300);
+      } else {
+        let loaded = 0;
+        const onDone = () => {
+          loaded++;
+          if (loaded >= imgs.length) setTimeout(triggerPrint, 300);
+        };
+        imgs.forEach((img) => {
+          if (img.complete) onDone();
+          else {
+            img.onload = onDone;
+            img.onerror = onDone;
+          }
+        });
+        setTimeout(triggerPrint, 1200);
       }
     } catch (err) {
-      console.error("Direct print failed:", err);
-      if (printWin && !printWin.closed) printWin.close();
+      console.error("Print failed:", err);
       window.print();
     } finally {
       setIsExportingPDF(false);
@@ -1754,7 +1912,7 @@ export function PassportManagementDashboard({
               <h3 className="font-extrabold text-sm text-foreground">Print &amp; Export Presets</h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               <button
                 type="button"
                 onClick={() => setExportPreset("wallet")}
@@ -1770,6 +1928,23 @@ export function PassportManagementDashboard({
                   {exportPreset === "wallet" && <Check className="size-3.5 text-emerald-600" />}
                 </div>
                 <p className="text-[10px] text-muted-foreground">85.6mm × 54mm single side with cut lines</p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setExportPreset("duplex-2page")}
+                className={cn(
+                  "p-3 rounded-2xl border text-left transition-all cursor-pointer space-y-1 ring-1 ring-emerald-500/30",
+                  exportPreset === "duplex-2page"
+                    ? "border-emerald-600 bg-emerald-500/10 text-foreground font-bold shadow-2xs"
+                    : "border-border hover:bg-muted/40 text-muted-foreground",
+                )}
+              >
+                <div className="flex items-center justify-between text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+                  <span>Duplex (Both Sides)</span>
+                  {exportPreset === "duplex-2page" && <Check className="size-3.5 text-emerald-600" />}
+                </div>
+                <p className="text-[10px] text-muted-foreground">Page 1 Front + Page 2 Back for 2-sided PVC/Paper printers</p>
               </button>
 
               <button

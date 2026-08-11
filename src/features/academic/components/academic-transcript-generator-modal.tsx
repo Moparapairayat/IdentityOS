@@ -83,6 +83,7 @@ export function AcademicTranscriptGeneratorModal({
   const [dropdownCoords, setDropdownCoords] = useState({ top: 0, left: 0 });
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [logoDataUrl, setLogoDataUrl] = useState<string | null>(null);
 
   // Generate 100% real, standard, camera-scannable QR Code PNG Data URL
   useEffect(() => {
@@ -112,6 +113,35 @@ export function AcademicTranscriptGeneratorModal({
       isMounted = false;
     };
   }, [record]);
+
+  // Pre-fetch institution logo as a data URL so html-to-image never hits a
+  // cross-origin <img> (which makes toPng throw a plain {} object, not an Error)
+  useEffect(() => {
+    if (!record?.institutionLogo) return;
+    const url: string = record.institutionLogo;
+    // Skip data URLs and blob URLs — already local
+    if (url.startsWith("data:") || url.startsWith("blob:")) {
+      setLogoDataUrl(url);
+      return;
+    }
+    let isMounted = true;
+    fetch(url)
+      .then((res) => res.blob())
+      .then((blob) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          if (isMounted) setLogoDataUrl(reader.result as string);
+        };
+        reader.readAsDataURL(blob);
+      })
+      .catch(() => {
+        // If fetch fails (CORS etc.) fall back to direct URL — toPng will skip it
+        if (isMounted) setLogoDataUrl(url);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [record?.institutionLogo]);
 
   // Close on outside click
   useEffect(() => {
@@ -381,43 +411,157 @@ export function AcademicTranscriptGeneratorModal({
   };
 
   const handleDownloadPdf = async () => {
-    const element = document.getElementById("transcript-paper");
-    if (!element) return;
+    const sourceElem = document.getElementById("transcript-paper") as HTMLElement | null;
+    if (!sourceElem) return;
+
+    // 1:1 A4 dimensions at 96 DPI (210mm × 297mm)
+    const A4_PX_W = 794;
+    const A4_PX_H = 1123;
+
+    // Create an off-screen container completely isolated from modal/viewport constraints
+    const offscreenContainer = document.createElement("div");
+    offscreenContainer.style.position = "fixed";
+    offscreenContainer.style.left = "-9999px";
+    offscreenContainer.style.top = "0px";
+    offscreenContainer.style.width = `${A4_PX_W}px`;
+    offscreenContainer.style.height = `${A4_PX_H}px`;
+    offscreenContainer.style.backgroundColor = "#ffffff";
+    offscreenContainer.style.zIndex = "-9999";
+    offscreenContainer.style.overflow = "hidden";
+    offscreenContainer.style.boxSizing = "border-box";
+
+    // Deep clone the transcript DOM node
+    const clone = sourceElem.cloneNode(true) as HTMLElement;
+    clone.style.width = `${A4_PX_W}px`;
+    clone.style.height = `${A4_PX_H}px`;
+    clone.style.minWidth = `${A4_PX_W}px`;
+    clone.style.minHeight = `${A4_PX_H}px`;
+    clone.style.maxWidth = `${A4_PX_W}px`;
+    clone.style.maxHeight = `${A4_PX_H}px`;
+    clone.style.margin = "0";
+    clone.style.padding = "32px 40px 40px 40px"; // Balanced A4 padding
+    clone.style.boxSizing = "border-box";
+    clone.style.transform = "none";
+    clone.style.boxShadow = "none";
+    clone.style.border = "none";
+    clone.style.borderRadius = "0";
+
+    offscreenContainer.appendChild(clone);
+    document.body.appendChild(offscreenContainer);
+
+    // Colour props we need to inline (camelCase = CSSStyleDeclaration keys)
+    const COLOR_PROPS = [
+      "color", "backgroundColor",
+      "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
+      "outlineColor", "textDecorationColor",
+    ] as const;
+
+    const mapToSystemFont = (computed: string): string => {
+      const lower = computed.toLowerCase();
+      if (lower.includes("georgia") || lower.includes("times") || (lower.includes("serif") && !lower.includes("sans"))) {
+        return "Georgia, 'Times New Roman', Times, serif";
+      }
+      if (lower.includes("mono") || lower.includes("courier") || lower.includes("consolas") || lower.includes("source code")) {
+        return "'Courier New', Courier, monospace";
+      }
+      return "'Segoe UI', Arial, Helvetica, sans-serif";
+    };
 
     try {
       setIsExportingPdf(true);
 
-      const html2canvas = (await import("html2canvas")).default;
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: false,
+      // Walk source and clone trees in parallel to copy computed styles & font mappings
+      const sourceWalker = document.createTreeWalker(sourceElem, NodeFilter.SHOW_ELEMENT);
+      const cloneWalker = document.createTreeWalker(clone, NodeFilter.SHOW_ELEMENT);
+
+      let sNode = sourceWalker.currentNode as HTMLElement | null;
+      let cNode = cloneWalker.currentNode as HTMLElement | null;
+
+      while (sNode && cNode) {
+        if (sNode instanceof HTMLElement && cNode instanceof HTMLElement) {
+          const cs = window.getComputedStyle(sNode);
+          for (const p of COLOR_PROPS) {
+            const computed = cs[p as keyof CSSStyleDeclaration] as string;
+            if (computed) (cNode.style as any)[p] = computed;
+          }
+          if (cs.fontFamily) {
+            cNode.style.fontFamily = mapToSystemFont(cs.fontFamily);
+          }
+          cNode.style.colorScheme = "light";
+        }
+        sNode = sourceWalker.nextNode() as HTMLElement | null;
+        cNode = cloneWalker.nextNode() as HTMLElement | null;
+      }
+
+      // Pre-convert <img> tags in clone to local Data URLs to eliminate CORS issues
+      const TRANSPARENT_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+      const blobToDataUrl = (blob: Blob): Promise<string> =>
+        new Promise((res, rej) => {
+          const reader = new FileReader();
+          reader.onloadend = () => res(reader.result as string);
+          reader.onerror = rej;
+          reader.readAsDataURL(blob);
+        });
+
+      const cloneImgs = Array.from(clone.querySelectorAll("img")) as HTMLImageElement[];
+      await Promise.all(
+        cloneImgs.map(async (img) => {
+          const src = img.getAttribute("src") ?? "";
+          if (!src || src.startsWith("data:") || src.startsWith("blob:")) return;
+          try {
+            const res = await fetch(src, { mode: "cors", credentials: "omit" });
+            img.src = await blobToDataUrl(await res.blob());
+          } catch {
+            img.src = TRANSPARENT_GIF;
+          }
+        })
+      );
+
+      // Brief delay for DOM layout calculation inside offscreen container
+      await new Promise((r) => setTimeout(r, 120));
+
+      const dataUrl = await toPng(clone, {
+        quality: 1,
+        pixelRatio: 4, // 4× Pixel Density → 3176px × 4492px (~384 DPI Commercial Press Grade)
         backgroundColor: "#ffffff",
-        logging: false,
-        ignoreElements: (node) => node.classList?.contains("print-hide") || false,
+        width: A4_PX_W,
+        height: A4_PX_H,
+        skipFonts: true,
+        filter: (n) => !(n instanceof HTMLElement && n.classList.contains("print-hide")),
+        style: {
+          backgroundColor: "#ffffff",
+          colorScheme: "light",
+        },
       });
 
-      const dataUrl = canvas.toDataURL("image/png", 1.0);
-
+      // Generate pristine A4 PDF
       const pdf = new jsPDF({
         orientation: "portrait",
         unit: "mm",
         format: "a4",
+        compress: true,
       });
 
-      const pdfWidth = pdf.internal.pageSize.getWidth(); // 210mm
-      const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
-
-      pdf.addImage(dataUrl, "PNG", 0, 0, pdfWidth, pdfHeight, undefined, "FAST");
+      // 5mm safe printable margins (200mm × 287mm placement inside 210mm × 297mm A4)
+      // Prevents printer hardware margins (5-8mm) and US Letter paper format
+      // from clipping the footer, borders, or QR code.
+      pdf.addImage(dataUrl, "PNG", 5, 5, 200, 287, undefined, "FAST");
 
       const cleanFileName = `Official_Academic_Transcript_${studentName.replace(/\s+/g, "_")}_${serialNumber}.pdf`;
       pdf.save(cleanFileName);
     } catch (err) {
-      console.error("Direct image PDF export error:", err);
+      const errMsg = err instanceof Error
+        ? err.message
+        : (typeof err === "object" ? JSON.stringify(err) : String(err));
+      console.error("PDF export failed:", errMsg, err);
     } finally {
+      if (document.body.contains(offscreenContainer)) {
+        document.body.removeChild(offscreenContainer);
+      }
       setIsExportingPdf(false);
     }
   };
+
 
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://identityos.org";
   const verifyLink = record.verificationUrl || `${baseUrl}/verify/${verificationId}`;
@@ -624,9 +768,9 @@ export function AcademicTranscriptGeneratorModal({
                 </div>
 
                 {/* Top-Right Institution Logo / Crest */}
-                {record.institutionLogo && !record.institutionLogo.includes("unsplash.com") ? (
+                {logoDataUrl && !record.institutionLogo?.includes("unsplash.com") ? (
                   <img
-                    src={record.institutionLogo}
+                    src={logoDataUrl}
                     alt={record.institution}
                     className="h-14 max-w-[180px] object-contain"
                   />
